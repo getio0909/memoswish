@@ -1,0 +1,46 @@
+{
+  "fxhash@0.2.1": [
+    { "path": "fxhash-0.2.1.txt", "origin": "https://static.crates.io/crates/fxhash/fxhash-0.2.1.crate#lib.rs-L1-L10; Apache-2.0 text from repository LICENSE" }
+  ],
+  "governor@0.10.4": [
+    { "path": "governor-0.10.4-MIT.txt", "origin": "https://raw.githubusercontent.com/boinkor-net/governor/9f3a79dd47dd32acd589c562b8d4fefe99b93372/LICENSE" }
+  ],
+  "mac@0.1.1": [
+    { "path": "mac-0.1.1.txt", "origin": "https://static.crates.io/crates/mac/mac-0.1.1.crate#README.md-Author-and-License; Apache-2.0 text from repository LICENSE" }
+  ],
+  "match_token@0.35.0": [
+    { "path": "match_token-0.35.0-APACHE.txt", "origin": "https://raw.githubusercontent.com/servo/html5ever/6db7bbf1c4dfaecd28731950d427e40c8b911bef/LICENSE-APACHE" },
+    { "path": "match_token-0.35.0-MIT.txt", "origin": "https://raw.githubusercontent.com/servo/html5ever/6db7bbf1c4dfaecd28731950d427e40c8b911bef/LICENSE-MIT" }
+  ],
+  "selectors@0.31.0": [
+    { "path": "selectors-0.31.0.txt", "origin": "https://static.crates.io/crates/selectors/selectors-0.31.0.crate#lib.rs-L1-L3; MPL-2.0 text from priority-queue 2.7.0 MPL-2.0.txt" }
+  ],
+  "valuable@0.1.1": [
+    { "path": "valuable-0.1.1.txt", "origin": "https://raw.githubusercontent.com/tokio-rs/valuable/9efc29b6e58cef28f6566a47aa7e142a55fead77/LICENSE" }
+  ],
+  "wasite@0.1.0": [
+    { "path": "wasite-0.1.0-APACHE.txt", "origin": "https://raw.githubusercontent.com/ardaku/wasite/0c72934ad329ab4670eb017581640c2d6eceb289/LICENSE_APACHE_2_0.txt" },
+    { "path": "wasite-0.1.0-MIT.txt", "origin": "https://raw.githubusercontent.com/ardaku/wasite/0c72934ad329ab4670eb017581640c2d6eceb289/LICENSE_MIT.txt" }
+  ],
+  "jsonschema-regex@0.60.2": [
+    {"path":"jsonschema-0.60.2-MIT.txt","origin":"https://raw.githubusercontent.com/Stranger6667/jsonschema/0b657fa991c9333908e8c51e8a582d602aac5391/LICENSE; release .cargo_vcs_info.json pins the workspace commit"}
+  ],
+  "jsonschema-value@0.60.2": [
+    {"path":"jsonschema-0.60.2-MIT.txt","origin":"https://raw.githubusercontent.com/Stranger6667/jsonschema/0b657fa991c9333908e8c51e8a582d602aac5391/LICENSE; release .cargo_vcs_info.json pins the workspace commit"}
+  ],
+  "uuid-simd@0.8.0": [
+    {"path":"simd-0.8.0-MIT.txt","origin":"https://raw.githubusercontent.com/Nugine/simd/d74c030d9dc4f3cae02146d1f497ff62726ef09a/LICENSE; release .cargo_vcs_info.json pins the workspace commit"}
+  ],
+  "vsimd@0.8.0": [
+    {"path":"simd-0.8.0-MIT.txt","origin":"https://raw.githubusercontent.com/Nugine/simd/d74c030d9dc4f3cae02146d1f497ff62726ef09a/LICENSE; release .cargo_vcs_info.json pins the workspace commit"}
+  ],
+  "libfuzzer-sys@0.4.13": [
+    {"path": "libfuzzer-sys-0.4.13-LLVM.txt", "origin": "https://raw.githubusercontent.com/llvm/llvm-project/a47b42eb9f9b302167b4fc413e6c92798d65dd0b/LICENSE.TXT; exact upstream LLVM revision in libfuzzer-sys 0.4.13 update script"}
+  ],
+  "flutter_soloud@5.2.3": [
+    {
+      "path": "flutter-soloud-5.2.3-native.txt",
+      "origin": "https://pub.dev/api/archives/flutter_soloud-5.2.3.tar.gz; reviewed native notice excerpts and source hashes, see docs/licensing/flutter_soloud-5.2.3.md"
+    }
+  ]
+}

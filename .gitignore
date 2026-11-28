@@ -1,0 +1,43 @@
+# ---- 通用 ----
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.iml
+.env
+.env.*
+!.env.example
+
+# ---- 服务端（Rust） ----
+/data/
+/pg-data/
+jwt_secret
+memoswishd.toml
+memoswishd.*.toml
+!memoswishd.example.toml
+!memoswishd.*.example.toml
+/deployment.toml
+server/target/
+server/data/
+*.db
+*.db-shm
+*.db-wal
+server/config/learntokd.toml
+
+# ---- App（Flutter，详细规则见 apps/mobile/.gitignore） ----
+apps/mobile/build/
+apps/mobile/.dart_tool/
+
+# fuzz 只提交人工种子；发现的输入先转为确定性回归。
+server/fuzz/artifacts/
+server/fuzz/coverage/
+server/fuzz/target/
+
+node_modules/
+*.jks
+*.keystore
+*.key

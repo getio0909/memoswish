@@ -1,0 +1,8 @@
+name: memoswish_fitness
+publish_to: none
+environment:
+  sdk: ^3.13.7
+dependencies:
+  analyzer: 10.2.0
+  path: 1.9.1
+  yaml: 3.1.3

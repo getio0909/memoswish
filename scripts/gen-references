@@ -1,0 +1,42 @@
+#!/usr/bin/env node
+// 普通测试只比较字节，只有显式 --write 才写入生成目录。
+const fs = require('node:fs');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
+const root = path.resolve(__dirname, '..');
+const mode = process.argv[2];
+if (process.argv.length !== 3 || !['--write', '--check'].includes(mode)) {
+  console.error('Usage: scripts/gen-references --write|--check');
+  process.exit(2);
+}
+if (mode === '--check') {
+  for (const key of ['MEMOSWISH_BLESS', 'MEMOSWISH_COMPAT_INVENTORY_WRITE', 'LEARNTOK_BLESS', 'LEARNTOK_COMPAT_INVENTORY_WRITE']) delete process.env[key];
+}
+require('./legacy-environment.cjs');
+const args = ['test', '--locked', '-p', 'memoswishd'];
+if (mode === '--write') {
+  args.push('generated_refs::tests::references_are_deterministic', '--', '--exact', '--nocapture');
+} else {
+  args.push('generated_refs::');
+}
+const result = spawnSync(process.env.CARGO || 'cargo', args, {
+  cwd: path.join(root, 'server'), encoding: 'utf8', maxBuffer: 16 * 1024 * 1024,
+});
+process.stderr.write(result.stderr || '');
+if (result.error || result.status !== 0) {
+  console.error(result.error?.message || result.stdout || 'Reference command failed');
+  process.exit(result.status || 1);
+}
+if (mode === '--check') {
+  process.stdout.write(result.stdout);
+} else {
+  const marker = 'MEMOSWISH_GENERATED_REFERENCES=';
+  const line = result.stdout.split('\n').find(line => line.startsWith(marker));
+  if (!line) throw new Error('Missing generated reference payload');
+  const documents = JSON.parse(line.slice(marker.length));
+  for (const [name, text] of Object.entries(documents)) {
+    if (path.basename(name) !== name || !name.endsWith('.md')) throw new Error('Invalid generated path');
+    fs.writeFileSync(path.join(root, 'docs/generated', name), text);
+    console.log(`Generated docs/generated/${name}`);
+  }
+}

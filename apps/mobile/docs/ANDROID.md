@@ -1,0 +1,45 @@
+# Android 构建与签名
+
+使用 Flutter 3.47.9、JDK 21 和 Android SDK，安装 API 35、36、Build Tools 36.0.0、NDK 28.2.13676358 和 CMake 3.22.1，接受 SDK 许可。在仓库根运行 `make mobile-android`，或在客户端目录构建指定版本。
+
+## Flavor 与产物
+
+在 `apps/mobile/` 内逐项执行：
+
+```bash
+flutter build apk --debug --flavor community
+flutter build apk --debug --flavor commercial
+flutter build apk --release --flavor community
+flutter build apk --release --flavor commercial
+```
+
+产物位于 `apps/mobile/build/app/outputs/flutter-apk/app-<flavor>-<debug|release>.apk`。`commercial` 是公开核心的商业参考宿主，保留独立 application ID、资源、回调 scheme 和存储 namespace。debug 使用 Android 调试签名，仅供开发；release 必须提供发行者的签名输入，没有调试签名回退。
+
+## 从旧版切换
+
+社区版的 application ID 为 `com.memoswish.app`，商业参考版为 `com.memoswish.app.commercial`。早期应用使用 `dev.learntok` 系列 ID，可与这两个版本并排安装。Android 按 application ID 隔离存储，旧 App 的会话、缓存、自定义背景和待同步反馈不会自动迁移。
+
+切换前，先在旧 App 中同步待上传的学习反馈，并核对服务端已收到这些记录。然后在新 App 中连接原服务器并登录。以后覆盖升级同一 application ID 的应用时，需使用相同签名和更高的 versionCode。
+
+## Release 签名
+
+可以在构建进程环境中提供 `ANDROID_KEYSTORE_PATH`、`ANDROID_KEYSTORE_PASSWORD`、`ANDROID_KEY_ALIAS`、`ANDROID_KEY_PASSWORD`。也可创建未跟踪的 `apps/mobile/android/key.properties`：
+
+```properties
+storeFile=/absolute/private/path/upload.jks
+storePassword=<store-password>
+keyAlias=<key-alias>
+keyPassword=<key-password>
+```
+
+每项非空环境变量优先于同名含义的 properties 字段。`storeFile` 的相对路径以 `apps/mobile/android/` 为基准，建议使用绝对路径。密钥和 properties 文件必须留在版本控制外，不把密码放进命令参数或日志。仅向受信任的本地构建进程提供环境变量。缺字段或文件时 release 构建失败并提示补齐；debug 不要求这些字段。不同发行者分别注入自己的材料，仓库不创建生产密钥。
+
+资源开关使用 [AGP 9 官方迁移说明](https://developer.android.com/build/releases/agp-9-0-0-release-notes)，签名输入沿用 [Flutter Android 发布指南](https://docs.flutter.dev/deployment/android) 的 properties 字段；无新增 Gradle 插件或依赖。
+
+## 连接与诊断构建策略
+
+community 仅显示自托管连接，controller 同样拒绝官方云发现与登录。commercial 保留官方云能力及 `MEMOSWISH_CLOUD_URL` 配置。显式输入的自托管 URL 沿用原校验规则。
+
+默认地址按 `MEMOSWISH_SERVER_URL`、已保存地址、开发默认的顺序选择。仅 debug 在未配置时使用模拟器/loopback 地址；profile/release 的未配置字段为空并显示本地化 placeholder。HUD 的导航入口及覆盖层仅在 debug/profile 可用，旧版保存的启用偏好不能在 release 显示它。
+
+政策发现等待期间的本地操作和凭据边界见 [本地启动恢复](LOCAL_STARTUP_RECOVERY.md)。

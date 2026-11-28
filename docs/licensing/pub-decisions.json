@@ -1,0 +1,2738 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-11-11",
+  "reviewer": "Dependency maintainer; independent review pending",
+  "packages": [
+    {
+      "ecosystem": "pub-mobile",
+      "name": "args",
+      "version": "2.7.0",
+      "source": "https://pub.dev",
+      "checksum": "d0481093c50b1da8910eb0bb301626d4d8eb7284aa739614d2b394ee09e3ea04",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "dfb09c74e29386cd3e2719f32d4995d59526179753931d31840757c77fbf2791"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "async",
+      "version": "2.13.1",
+      "source": "https://pub.dev",
+      "checksum": "e2eb0491ba5ddb6177742d2da23904574082139b07c1e33b8503b9f46f3e1a37",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "85337aeeee55c79d4a1da86d1393354c14e4a5f0daf402de66ffe974c51694bf"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "ff15faa32a2e638107b7789592b14426162a75ba620044ee2340a20ec6ce5e73"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "audio_session",
+      "version": "0.2.4",
+      "source": "https://pub.dev",
+      "checksum": "f9e7711a0e24ca8b40f5d7ac374c3c6e55016f3157912badd18199cdbbca5c4d",
+      "selected_license": "MIT",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "2568490c678ba27cc8a405238637c4ba76adc632232f05dc1c36cbf59381dba4"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "boolean_selector",
+      "version": "2.1.2",
+      "source": "https://pub.dev",
+      "checksum": "8aab1771e1243a5063b8b0ff68042d67334e3feab9e95b9490f9a6ebf73b42ea",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "85337aeeee55c79d4a1da86d1393354c14e4a5f0daf402de66ffe974c51694bf"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "b71519245009a3b8f126196a5408ec031e216e8e0d985085958c6543f82a8a2a"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "characters",
+      "version": "1.4.1",
+      "source": "https://pub.dev",
+      "checksum": "faf38497bda5ead2a8c7615f4f7939df04333478bf32e4173fcb06d428b5716b",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "ce28e9ebbf4e63fa5f0e890ec4674bbdb7b37e9a5375d21749ae280471d55bed"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "0371d1da6a57fb791db29d29b95333429205f51f3cb2eb3a0c12d91838a38744"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "clock",
+      "version": "1.1.3",
+      "source": "https://pub.dev",
+      "checksum": "e51d50bca3217c9a9fa2b41a30e4a38971133f5f9ec7a3d57bae095007f1d28e",
+      "selected_license": "Apache-2.0",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "85337aeeee55c79d4a1da86d1393354c14e4a5f0daf402de66ffe974c51694bf"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "code_assets",
+      "version": "2.2.0",
+      "source": "https://pub.dev",
+      "checksum": "1ef22a0be3af9370bd9481ac76db114db92bfe75d5ca2b2d7bc911764478a4d9",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "21ae23b0b9ff67a2dc75ab085d1e8db8ac548c5faf370af17f28dd2ef3b52b7b"
+        }
+      ],
+      "evidence": "Inspected exact published LICENSE: Dart project BSD 3-Clause grant, retain full text and copyright. Required build-hook dependency resolution for flutter_soloud 5.2.3; re-review on identity or text drift."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "collection",
+      "version": "1.19.1",
+      "source": "https://pub.dev",
+      "checksum": "2f5709ae4d3d59dd8f7cd309b4e023046b57d8a6c82130785d2b0e5868084e76",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "9965f6b5036c40458713a1df4c9dd62fdad957fc600917c6b2634b47c240fb17"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "ff15faa32a2e638107b7789592b14426162a75ba620044ee2340a20ec6ce5e73"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "cross_file",
+      "version": "0.3.5+5",
+      "source": "https://pub.dev",
+      "checksum": "f141ea4f277af142a0356955707f6556f37b03947d39d55585981a06ca437bd6",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "7115f072c16c580ccad1ba3325c577cf326a37bd319987745edb508002e666e5"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "crypto",
+      "version": "3.0.8",
+      "source": "https://pub.dev",
+      "checksum": "e3626ae6270383c9e3a549f34c9e4cd26c09ae6a9adaab2bf4737a00340efdc4",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "85337aeeee55c79d4a1da86d1393354c14e4a5f0daf402de66ffe974c51694bf"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "ad6a71997da90924b2cfb1fb47ec46537f70faf469efe016168794ae45ed6888"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "cupertino_icons",
+      "version": "1.0.9",
+      "source": "https://pub.dev",
+      "checksum": "41e005c33bd814be4d3096aff55b1908d419fde52ca656c8c47719ec745873cd",
+      "selected_license": "MIT",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "310d6ab6483280280c9db122bded0a63c09558bc5743720f61dbcbb494db370a"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "desktop_webview_window",
+      "version": "0.3.2",
+      "source": "https://pub.dev",
+      "checksum": "20c3ac0f0404f72a0ce76f6f729f4dc656c04747f42e0a38d9553855b1d6012e",
+      "selected_license": "Apache-2.0",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "07e78d4ec132261d6487f8b8df8edc0f526b4d4a1a6041ee0994e26c9c4b23bc"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "dio",
+      "version": "5.11.1",
+      "source": "https://pub.dev",
+      "checksum": "852ec3b48cc431ac04fff978413c541502b67ffc3e26921e74e3d994694192c1",
+      "selected_license": "MIT",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "0b4d36faa9f74d67c3b7e082fc860c643b41f5bb14b4d262fe9c3559c88992b7"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "dio_web_adapter",
+      "version": "2.2.2",
+      "source": "https://pub.dev",
+      "checksum": "3a1b2cd7be71086f38504956e3ebcd2837288d231ff454bafa78021244102bfc",
+      "selected_license": "MIT",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "0b4d36faa9f74d67c3b7e082fc860c643b41f5bb14b4d262fe9c3559c88992b7"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "fake_async",
+      "version": "1.3.3",
+      "source": "https://pub.dev",
+      "checksum": "5368f224a74523e8d2e7399ea1638b37aecfca824a3cc4dfdf77bf1fa905ac44",
+      "selected_license": "Apache-2.0",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "85337aeeee55c79d4a1da86d1393354c14e4a5f0daf402de66ffe974c51694bf"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "ffi",
+      "version": "2.2.0",
+      "source": "https://pub.dev",
+      "checksum": "6d7fd89431262d8f3125e81b50d3847a091d846eafcd4fdb88dd06f36d705a45",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "ce28e9ebbf4e63fa5f0e890ec4674bbdb7b37e9a5375d21749ae280471d55bed"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "0371d1da6a57fb791db29d29b95333429205f51f3cb2eb3a0c12d91838a38744"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "ffi_leak_tracker",
+      "version": "0.1.2",
+      "source": "https://pub.dev",
+      "checksum": "4093d4ef9ca06ffe2786e73bfb25e22aa92112b9bb4ec941f11e3e6b61489a97",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "72bd1fb622f59a29139a5daa6df43f366779a65a5b6d40cf1aaeccd69d6e286e"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "332f290333e64ed007b4f59aeeebd8fd3ceaadfbfa226a6cf2a3ab1583281624"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "file",
+      "version": "7.0.1",
+      "source": "https://pub.dev",
+      "checksum": "a3b4f84adafef897088c160faf7dfffb7696046cb13ae90b508c2cbc95d3b8d4",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "f6df86b1412172537273e8e80ee2fb8a66aa7307ce0b39ea5ddab47ca41b8c49"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "fixnum",
+      "version": "1.1.1",
+      "source": "https://pub.dev",
+      "checksum": "b6dc7065e46c974bc7c5f143080a6764ec7a4be6da1285ececdc37be96de53be",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "248e79f516fa2e251121f5e84e9ee36794c9ed2cbc22a17158009cc961406316"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "ff0b91d4f3c32b25cb6ec84985e8da89b0ba2a2b2f7eef353cda5e5423a20390"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "flutter",
+      "version": "0.0.0",
+      "source": "Flutter SDK",
+      "checksum": null,
+      "sdkVersion": "3.47.9",
+      "selected_license": "LicenseRef-Flutter-SDK",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "a598db94b6290ffbe10b5ecf911057b6a943351c727fdda9e5f2891d68700a20"
+        },
+        {
+          "path": "Flutter-SDK/AUTHORS",
+          "sha256": "314d4e7d6d6b5d8697d261faebe48c50eaa0fadad69a2f8c34796591a25dce08"
+        },
+        {
+          "path": "Flutter-SDK/LICENSE",
+          "sha256": "a598db94b6290ffbe10b5ecf911057b6a943351c727fdda9e5f2891d68700a20"
+        }
+      ],
+      "evidence": "Exact SDK texts retained, including bundled third-party notices; native/component redistribution qualification deferred to release packaging review."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "flutter_lints",
+      "version": "6.0.0",
+      "source": "https://pub.dev",
+      "checksum": "3105dc8492f6183fb076ccf1f351ac3d60564bff92e20bfc4af9cc1651f4e7e1",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "695ff5aa8ddb46be748426859d8b77603bd4c31b94a4284cb60067d8ffaf8098"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "flutter_localizations",
+      "version": "0.0.0",
+      "source": "Flutter SDK",
+      "checksum": null,
+      "sdkVersion": "3.47.9",
+      "selected_license": "LicenseRef-Flutter-SDK",
+      "licenses": [
+        {
+          "path": "Flutter-SDK/AUTHORS",
+          "sha256": "314d4e7d6d6b5d8697d261faebe48c50eaa0fadad69a2f8c34796591a25dce08"
+        },
+        {
+          "path": "Flutter-SDK/LICENSE",
+          "sha256": "a598db94b6290ffbe10b5ecf911057b6a943351c727fdda9e5f2891d68700a20"
+        }
+      ],
+      "evidence": "flutter_localizations has no package-local LICENSE in Flutter 3.47.9; inspected the covering Flutter SDK LICENSE (BSD three-condition grant) and retain SDK AUTHORS and LICENSE. Use the existing SDK classification; native/component release qualification remains deferred to release packaging review. Re-review on SDK or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "flutter_markdown_plus",
+      "version": "1.0.12",
+      "source": "https://pub.dev",
+      "checksum": "fce641d6c2106cc495de1cd603f97a4f9d615a97a64011928ded380dbdade935",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "2e4233b13952bbe0f15242ef0f79698471ffc2aabd5edad1e4c0255fd6903098"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "flutter_math_fork",
+      "version": "0.7.4",
+      "source": "https://pub.dev",
+      "checksum": "6d5f2f1aa57ae539ffb0a04bb39d2da67af74601d685a161aff7ce5bda5fa407",
+      "selected_license": "Apache-2.0",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "flutter_riverpod",
+      "version": "3.4.3",
+      "source": "https://pub.dev",
+      "checksum": "2b7f9d2a3c730ac1a98221b420cef966b990fca7ab546ede324642ca57a533e3",
+      "selected_license": "MIT",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "757d9c09a9a2a701144328c0fd596234ea287ff62952b39cd22f9ad4caed1171"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "flutter_secure_storage",
+      "version": "11.2.0",
+      "source": "https://pub.dev",
+      "checksum": "d4e1fb6b2cb524868929e78dc0282fa000554b22060fb53789dc481c9fc95bb8",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "55dafb084270616f95b9bea53654adda8bdcad95c022a83c4cf8769073f829fa"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "flutter_secure_storage_darwin",
+      "version": "0.4.3",
+      "source": "https://pub.dev",
+      "checksum": "a031ceac9b070e62ef183cd7f7d1a8798ebde402d5049f0fe6eb3a51bd797a21",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "3754c516086c62307896512b68024837bee5d2bea42a55cfd03f7448b92b06c8"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "flutter_secure_storage_linux",
+      "version": "3.0.3",
+      "source": "https://pub.dev",
+      "checksum": "caa75bd78f017422912e3a904933113b2428eb79f981ac37acd2dd2a700458ea",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "55dafb084270616f95b9bea53654adda8bdcad95c022a83c4cf8769073f829fa"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "flutter_secure_storage_platform_interface",
+      "version": "2.1.1",
+      "source": "https://pub.dev",
+      "checksum": "64951127f001f546891c86f414972bf49ef2c4c8a4c92c65f5790cc0c9100045",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "55dafb084270616f95b9bea53654adda8bdcad95c022a83c4cf8769073f829fa"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "flutter_secure_storage_web",
+      "version": "2.1.1",
+      "source": "https://pub.dev",
+      "checksum": "073a62b3aeb866ab4ce795f960413948e51e5a42a9b0c8333b6daf5bb3208a1c",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "55dafb084270616f95b9bea53654adda8bdcad95c022a83c4cf8769073f829fa"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "flutter_secure_storage_windows",
+      "version": "4.2.2",
+      "source": "https://pub.dev",
+      "checksum": "471951813a97006d899db4948acc654a4f28c440083ea08178935ce20b173ec1",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "55dafb084270616f95b9bea53654adda8bdcad95c022a83c4cf8769073f829fa"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "flutter_soloud",
+      "version": "5.2.3",
+      "source": "https://pub.dev",
+      "checksum": "9a439ebd477ee7b1c5cdf0f70765fbfae21b484b5b5bfd1446057f61b4111003",
+      "selected_license": "MIT",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "d80ea01e33884518052268bc287bc5d217141224d77ac4781d9633bb407d1fba"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "b9dc28c049f389da9771414b0c30f5369c110b81765b12affed857a68efa04e4"
+        },
+        {
+          "path": "flutter-soloud-5.2.3-native.txt",
+          "origin": "https://pub.dev/api/archives/flutter_soloud-5.2.3.tar.gz; reviewed native notice excerpts and source hashes, see docs/licensing/flutter_soloud-5.2.3.md",
+          "sha256": "57c7bbdb24291bfbd098b11b362750229aec15bea85889323ef93946285a895c"
+        }
+      ],
+      "evidence": "Inspected exact 5.2.3 archive and MIT wrapper grant. MIT selection covers plugin code only. Native composite obligations, source hashes, preserved notices and accepted documented soloud-speech (rsynth-derived) provenance (public domain author statements + CC0 fallback for SoLoud changes; zlib interface; legal_readme text bundled in supplemental and generated NOTICE materials; residual risk: historical provenance relies on author statements; release maintainers; if any rights challenge or distributor objection arises, exclude the speech module at build time via a plugin build flag or minimal patched build before distribution) are reviewed separately in docs/licensing/flutter_soloud-5.2.3.md. Native notices are included through the existing supplemental inventory path; review final release payloads separately."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "flutter_svg",
+      "version": "2.3.2",
+      "source": "https://pub.dev",
+      "checksum": "100c19dcc4ff60083e95a44a6f44f3a1bb887d353c5d86f6a9b688aa3cb46236",
+      "selected_license": "MIT",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "dc54ae36c905edfbf3c6678ee34d8da5989d7ccc7b993857a9d89db06a67eb18"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "flutter_test",
+      "version": "0.0.0",
+      "source": "Flutter SDK",
+      "checksum": null,
+      "sdkVersion": "3.47.9",
+      "selected_license": "LicenseRef-Flutter-SDK",
+      "licenses": [
+        {
+          "path": "Flutter-SDK/AUTHORS",
+          "sha256": "314d4e7d6d6b5d8697d261faebe48c50eaa0fadad69a2f8c34796591a25dce08"
+        },
+        {
+          "path": "Flutter-SDK/LICENSE",
+          "sha256": "a598db94b6290ffbe10b5ecf911057b6a943351c727fdda9e5f2891d68700a20"
+        }
+      ],
+      "evidence": "Exact SDK texts retained, including bundled third-party notices; native/component redistribution qualification deferred to release packaging review."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "flutter_web_auth_2",
+      "version": "5.1.0",
+      "source": "https://pub.dev",
+      "checksum": "a7655829251ee63aae64a748f8512f36670d8eba4657b0055cdf5ef304a9d164",
+      "selected_license": "MIT",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "7b6d270f9ad96e5050a69481c571bcb0c56a13726442be6c9c3fe9676e07d5a6"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "flutter_web_auth_2_platform_interface",
+      "version": "5.0.0",
+      "source": "https://pub.dev",
+      "checksum": "ba0fbba55bffb47242025f96852ad1ffba34bc451568f56ef36e613612baffab",
+      "selected_license": "MIT",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "7b6d270f9ad96e5050a69481c571bcb0c56a13726442be6c9c3fe9676e07d5a6"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "flutter_web_plugins",
+      "version": "0.0.0",
+      "source": "Flutter SDK",
+      "checksum": null,
+      "sdkVersion": "3.47.9",
+      "selected_license": "LicenseRef-Flutter-SDK",
+      "licenses": [
+        {
+          "path": "Flutter-SDK/AUTHORS",
+          "sha256": "314d4e7d6d6b5d8697d261faebe48c50eaa0fadad69a2f8c34796591a25dce08"
+        },
+        {
+          "path": "Flutter-SDK/LICENSE",
+          "sha256": "a598db94b6290ffbe10b5ecf911057b6a943351c727fdda9e5f2891d68700a20"
+        }
+      ],
+      "evidence": "Exact SDK texts retained, including bundled third-party notices; native/component redistribution qualification deferred to release packaging review."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "glob",
+      "version": "2.2.0",
+      "source": "https://pub.dev",
+      "checksum": "218aeb56050c714f62a3182775320dfa04602b55074873e24e31bbd39bda96fb",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16"
+        }
+      ],
+      "evidence": "Inspected complete published LICENSE text and exact digest. Apache-2.0-compatible redistribution with original copyright, conditions and disclaimer retained. sqflite shares a transaction API across native and FFI; sqlite3/build hooks remain transitive. Re-review version/source/text changes; native artifact materials require release-specific review."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "hooks",
+      "version": "2.2.0",
+      "source": "https://pub.dev",
+      "checksum": "eaac480a35ec0814146c2c48d96aaa829e0e44a7662c88ae84c9edf4bc35651f",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "21ae23b0b9ff67a2dc75ab085d1e8db8ac548c5faf370af17f28dd2ef3b52b7b"
+        }
+      ],
+      "evidence": "Inspected exact published LICENSE: Dart project BSD 3-Clause grant, retain full text and copyright. Required build-hook dependency resolution for flutter_soloud 5.2.3; re-review on identity or text drift."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "http",
+      "version": "1.6.0",
+      "source": "https://pub.dev",
+      "checksum": "87721a4a50b19c7f1d49001e51409bddc46303966ce89a65af4f4e6004896412",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "http_parser",
+      "version": "4.1.2",
+      "source": "https://pub.dev",
+      "checksum": "178d74305e7866013777bab2c3d8726205dc5a4dd935297175b19a23a2e66571",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "intl",
+      "version": "0.20.3",
+      "source": "https://pub.dev",
+      "checksum": "1ca20c894b1717686a2319b8548763d812bc0aabdac580420a44c5178c57a867",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "f1130c1a10b9025c1565d54c311e9eed99f37e6ef52cb3acc3ca6a68d42d8dff"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "7e124af6a556f045cb3a20cafbdaa31602ac2c82cbcb3c3b15faaaf514b06028"
+        }
+      ],
+      "evidence": "inspected intl 0.20.3 published LICENSE and AUTHORS. LICENSE contains the BSD three-condition grant with non-endorsement and disclaimer; no alternative or additional grant in that text. Retain both collected files. Re-review on identity or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "jni",
+      "version": "1.1.1",
+      "source": "https://pub.dev",
+      "checksum": "d8df6dab6847855512fe44dd9032b0bbe34dda7bf7597e41d30750879779813f",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "08a004aa8956c3cf3b24f7f69c966247233953e18e6afaa61191ea47b7eb70f6"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "jni_flutter",
+      "version": "1.0.4+1",
+      "source": "https://pub.dev",
+      "checksum": "0dd33d67797560f66e961a6053882d4df54bd345bf063b8fe7ea133f7ad8b191",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "b1fcb475d67817411f335ac92872507011e574c4cb29cfdaaf7707b75641932c"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "jni_util",
+      "version": "1.0.0",
+      "source": "https://pub.dev",
+      "checksum": "1ba86da04a5f2bf18fde2edb235587e70c5b0fc5bd4ba955f46b00942c3fc35f",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "b1fcb475d67817411f335ac92872507011e574c4cb29cfdaaf7707b75641932c"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "just_audio",
+      "version": "0.10.6",
+      "source": "https://pub.dev",
+      "checksum": "e60aa97b233ddea025e13dfac59195207f528fa5e9e4a4a49a8c0766701e5fe6",
+      "selected_license": "MIT",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "63ce4443e916b27424700d7fe970003add9f54944daf732f2dbcc1d8caf1bbad"
+        }
+      ],
+      "evidence": "Inspected just_audio 0.10.6 published LICENSE (MIT package grant, Ryan Heise and contributors). The following ExoPlayer attribution is a separate bundled Apache-2.0 grant, not an alternative package license. Preserve both collected texts. Tagged upstream: https://raw.githubusercontent.com/ryanheise/just_audio/just_audio-v0.10.6/just_audio/LICENSE . Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "just_audio_platform_interface",
+      "version": "4.6.0",
+      "source": "https://pub.dev",
+      "checksum": "2532c8d6702528824445921c5ff10548b518b13f808c2e34c2fd54793b999a6a",
+      "selected_license": "MIT",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "2568490c678ba27cc8a405238637c4ba76adc632232f05dc1c36cbf59381dba4"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "just_audio_web",
+      "version": "0.4.16",
+      "source": "https://pub.dev",
+      "checksum": "6ba8a2a7e87d57d32f0f7b42856ade3d6a9fbe0f1a11fabae0a4f00bb73f0663",
+      "selected_license": "MIT",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "2568490c678ba27cc8a405238637c4ba76adc632232f05dc1c36cbf59381dba4"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "leak_tracker",
+      "version": "11.0.2",
+      "source": "https://pub.dev",
+      "checksum": "33e2e26bdd85a0112ec15400c8cbffea70d0f9c3407491f672a2fad47915e2de",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "08a004aa8956c3cf3b24f7f69c966247233953e18e6afaa61191ea47b7eb70f6"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "leak_tracker_flutter_testing",
+      "version": "3.0.10",
+      "source": "https://pub.dev",
+      "checksum": "1dbc140bb5a23c75ea9c4811222756104fbcd1a27173f0c34ca01e16bea473c1",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "08a004aa8956c3cf3b24f7f69c966247233953e18e6afaa61191ea47b7eb70f6"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "leak_tracker_testing",
+      "version": "3.0.2",
+      "source": "https://pub.dev",
+      "checksum": "8d5a2d49f4a66b49744b23b018848400d23e54caf9463f4eb20df3eb8acb2eb1",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "08a004aa8956c3cf3b24f7f69c966247233953e18e6afaa61191ea47b7eb70f6"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "lints",
+      "version": "6.1.0",
+      "source": "https://pub.dev",
+      "checksum": "12f842a479589fea194fe5c5a3095abc7be0c1f2ddfa9a0e76aed1dbd26a87df",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "421fe78c3b5df297f8b4ab2c74f2450a274ee6d245a113091f6b9f90570af193"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "listen",
+      "version": "1.0.1",
+      "source": "https://pub.dev",
+      "checksum": "47501a08016a43fcad79252439d723f50f14f88fa7bfd8a177e0a417e5c9e1f2",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "85337aeeee55c79d4a1da86d1393354c14e4a5f0daf402de66ffe974c51694bf"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "logging",
+      "version": "1.3.0",
+      "source": "https://pub.dev",
+      "checksum": "c8245ada5f1717ed44271ed1c26b8ce85ca3228fd2ffdb75468ab01979309d61",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "634da61850d266ef6ee073db837ec2ab10a9e9c1ea5597f6ff2f4ff5420d3948"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "dfb09c74e29386cd3e2719f32d4995d59526179753931d31840757c77fbf2791"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "markdown",
+      "version": "7.3.1",
+      "source": "https://pub.dev",
+      "checksum": "ee85086ad7698b42522c6ad42fe195f1b9898e4d974a1af4576c1a3a176cada9",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "74d0abc61920fc66bc506f3ff27999b99decd5247b78492796f0db9901102de2"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "0aa335b5e036b9efbb35ad7a35835cd32e4eb656c08bfe040550a9f6fa84fcc7"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "matcher",
+      "version": "0.12.20",
+      "source": "https://pub.dev",
+      "checksum": "31bd099b47c10cd1aeb55146a2d46ce0277630ecef3f7dae54ad7873f36696cd",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "material_color_utilities",
+      "version": "0.13.0",
+      "source": "https://pub.dev",
+      "checksum": "9c337007e82b1889149c82ed242ed1cb24a66044e30979c44912381e9be4c48b",
+      "selected_license": "Apache-2.0",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "d103f246ef4c18dab8af0c1dcf6a8af884e5cff554da7261a48ac43c17d98f2e"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "meta",
+      "version": "1.19.0",
+      "source": "https://pub.dev",
+      "checksum": "307249ce4ff29d58a18e97f6345f539382eb9c9c29ecda628900f31de0443dd9",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "b71519245009a3b8f126196a5408ec031e216e8e0d985085958c6543f82a8a2a"
+        }
+      ],
+      "evidence": "Inspected exact published LICENSE: Dart project BSD 3-Clause grant, retain full text and copyright. Required build-hook dependency resolution for flutter_soloud 5.2.3; re-review on identity or text drift."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "mime",
+      "version": "2.1.0",
+      "source": "https://pub.dev",
+      "checksum": "bd47de35f07e27267e69c8c8b22edf9473bfee170a60d60fcc93730c5144b7f6",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "85337aeeee55c79d4a1da86d1393354c14e4a5f0daf402de66ffe974c51694bf"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "ff15faa32a2e638107b7789592b14426162a75ba620044ee2340a20ec6ce5e73"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "native_toolchain_c",
+      "version": "0.19.6",
+      "source": "https://pub.dev",
+      "checksum": "120b6fc66acd8a5ddeaeb1e59b78836bb3ec9919bd9d9dfb1e2401985710c2c0",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "aa81abb1ac43e40d2f5a606385edd37e974a5858d4109f7f439dd43d964487a7"
+        }
+      ],
+      "evidence": "Inspected exact published LICENSE: Dart project BSD 3-Clause grant, retain full text and copyright. Required build-hook dependency resolution for flutter_soloud 5.2.3; re-review on identity or text drift."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "nested",
+      "version": "1.0.0",
+      "source": "https://pub.dev",
+      "checksum": "03bac4c528c64c95c722ec99280375a6f2fc708eec17c7b3f07253b626cd2a20",
+      "selected_license": "MIT",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "fccaeae95a39c93176de9321c734c90d8e36f465c48fcf278840844d8eab1af4"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "objective_c",
+      "version": "9.6.4",
+      "source": "https://pub.dev",
+      "checksum": "c965d264fd4b0b4dd402dce9d049b70656bf98d3ca108b9bc55d2544ceadbe5e",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "1cda25a8de6880c5338de0b4a06ee89e8537c213eb1379c16a4c035bfd198b5c"
+        }
+      ],
+      "evidence": "Inspected exact published LICENSE: Dart project BSD 3-Clause grant, retain full text and copyright. Required build-hook dependency resolution for flutter_soloud 5.2.3; re-review on identity or text drift."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "package_config",
+      "version": "3.0.0",
+      "source": "https://pub.dev",
+      "checksum": "ffcf4cf3d6c0b74ac43708d9f56625506e8a68aa935abe9d267a7330f320eb5d",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "85337aeeee55c79d4a1da86d1393354c14e4a5f0daf402de66ffe974c51694bf"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "0371d1da6a57fb791db29d29b95333429205f51f3cb2eb3a0c12d91838a38744"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "path",
+      "version": "1.9.1",
+      "source": "https://pub.dev",
+      "checksum": "75cca69d1490965be98c73ceaea117e8a04dd21217b37b292c9ddbec0d955bc5",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "path_parsing",
+      "version": "1.1.0",
+      "source": "https://pub.dev",
+      "checksum": "883402936929eac138ee0a45da5b0f2c80f89913e6dc3bf77eb65b84b409c6ca",
+      "selected_license": "MIT",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "f4fc0fe1e273823b06540b3b948640ff81f3a5c5dc7088972eef662fe450ad77"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "path_provider",
+      "version": "2.1.6",
+      "source": "https://pub.dev",
+      "checksum": "a7f4874f987173da295a61c181b8ee71dab59b332a486b391babf26a1b884825",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "e89602d9d136178bcf1e20cbdfe98c236050f7fefcd8e9a03a18fbc4aa771af4"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "path_provider_android",
+      "version": "2.3.1",
+      "source": "https://pub.dev",
+      "checksum": "69cbd515a62b94d32a7944f086b2f82b4ac40a1d45bebfc00813a430ab2dabcd",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "e89602d9d136178bcf1e20cbdfe98c236050f7fefcd8e9a03a18fbc4aa771af4"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "path_provider_foundation",
+      "version": "2.6.0",
+      "source": "https://pub.dev",
+      "checksum": "2a376b7d6392d80cd3705782d2caa734ca4727776db0b6ec36ef3f1855197699",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "e89602d9d136178bcf1e20cbdfe98c236050f7fefcd8e9a03a18fbc4aa771af4"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "path_provider_linux",
+      "version": "2.2.2",
+      "source": "https://pub.dev",
+      "checksum": "58c2005f147315b11e9b4a7bc889cd5203e250cba8e3f012dae259b4972b5c16",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "e89602d9d136178bcf1e20cbdfe98c236050f7fefcd8e9a03a18fbc4aa771af4"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "path_provider_platform_interface",
+      "version": "2.1.3",
+      "source": "https://pub.dev",
+      "checksum": "484838772624c3a4b94f1e44a3e19897fee738f2d5c4ce448443b0417f7c9dda",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "e89602d9d136178bcf1e20cbdfe98c236050f7fefcd8e9a03a18fbc4aa771af4"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "path_provider_windows",
+      "version": "2.3.0",
+      "source": "https://pub.dev",
+      "checksum": "bd6f00dbd873bfb70d0761682da2b3a2c2fccc2b9e84c495821639601d81afe7",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "e89602d9d136178bcf1e20cbdfe98c236050f7fefcd8e9a03a18fbc4aa771af4"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "petitparser",
+      "version": "7.0.2",
+      "source": "https://pub.dev",
+      "checksum": "91bd59303e9f769f108f8df05e371341b15d59e995e6806aefab827b58336675",
+      "selected_license": "MIT",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "8332497896b3560185cd227d89a2d22cb26899e8b9d911d5cb4461ef265a8c8e"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "d2e8ffdbe89acbc10d5d1f2b03e7dbddf0a9f1742e809176682b62ef3d573b3e"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "platform",
+      "version": "3.2.0",
+      "source": "https://pub.dev",
+      "checksum": "a36d119c13416516a7b5913fbe8af8531e11633d784c550b2125f76c758524ec",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "91bcc43f324ec24ce3eede84ec05af1902c704d9b62319790c726a77b7542c65"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "143839f62c9b7f88143ea9f688361c27050888acde7696b34e04414bd254fafc"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "plugin_platform_interface",
+      "version": "2.1.8",
+      "source": "https://pub.dev",
+      "checksum": "4820fbfdb9478b1ebae27888254d445073732dae3d6ea81f0b7e06d5dedc3f02",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "e89602d9d136178bcf1e20cbdfe98c236050f7fefcd8e9a03a18fbc4aa771af4"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "process",
+      "version": "5.0.6",
+      "source": "https://pub.dev",
+      "checksum": "4242ba3508d37e01808bdf71ad1d5bb93a8d671bf2e7450e6b1b353fb0808891",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "442a51acb67c08a879cf4666bf61968f446f2e64aa5ab60ab542443c88304341"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "5f018bbc25a55406d7a4e1d3229135439e315210b0050ca56dbb367a4934e85d"
+        }
+      ],
+      "evidence": "Inspected exact published LICENSE: Dart project BSD 3-Clause grant, retain full text and copyright. Required build-hook dependency resolution for flutter_soloud 5.2.3; re-review on identity or text drift."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "provider",
+      "version": "6.1.5+1",
+      "source": "https://pub.dev",
+      "checksum": "4e82183fa20e5ca25703ead7e05de9e4cceed1fbd1eadc1ac3cb6f565a09f272",
+      "selected_license": "MIT",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "fccaeae95a39c93176de9321c734c90d8e36f465c48fcf278840844d8eab1af4"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "pub_semver",
+      "version": "2.2.1",
+      "source": "https://pub.dev",
+      "checksum": "261236774e8b1d69cfc6b9eabbc96c40f25e7a2d6b171f3385d4f65d5734fb24",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "re_highlight",
+      "version": "0.0.3",
+      "source": "https://pub.dev",
+      "checksum": "6c4ac3f76f939fb7ca9df013df98526634e17d8f7460e028bd23a035870024f2",
+      "selected_license": "MIT",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "5d37eaa3f35293d2141f08ffeb897040380eeb25016a5a17f71200a56bf44767"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "record_use",
+      "version": "1.1.1",
+      "source": "https://pub.dev",
+      "checksum": "1cb8564af8d43b464294411db9217f5ec04891c6f22ee2c32d73ae05e88a6bd2",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "1cda25a8de6880c5338de0b4a06ee89e8537c213eb1379c16a4c035bfd198b5c"
+        }
+      ],
+      "evidence": "Inspected exact published LICENSE: Dart project BSD 3-Clause grant, retain full text and copyright. Required build-hook dependency resolution for flutter_soloud 5.2.3; re-review on identity or text drift."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "riverpod",
+      "version": "3.4.3",
+      "source": "https://pub.dev",
+      "checksum": "484dfc873ea4c4f4240e5635444fa066f87b07862b7279ebd004a2b71fba4b7a",
+      "selected_license": "MIT",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "757d9c09a9a2a701144328c0fd596234ea287ff62952b39cd22f9ad4caed1171"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "rxdart",
+      "version": "0.28.0",
+      "source": "https://pub.dev",
+      "checksum": "5c3004a4a8dbb94bd4bf5412a4def4acdaa12e12f269737a5751369e12d1a962",
+      "selected_license": "Apache-2.0",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "share_plus",
+      "version": "13.3.1",
+      "source": "https://pub.dev",
+      "checksum": "db40767f130189d53f3ae8a6393c217ff4a492da1baff718a9873679c0c00224",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "eb9741a672906ebd01fd9b3bef38f6c82eff250e91149cf404539ee7981079fd"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "share_plus_platform_interface",
+      "version": "7.2.0",
+      "source": "https://pub.dev",
+      "checksum": "365ef7379fc22507256adda3385152942ffce08935452bc972c2e52a0bebae41",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "3b38d48befd0af70b892e13d10c9e34679416c24a9277f962629951c64d71f4c"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "shared_preferences",
+      "version": "2.5.6",
+      "source": "https://pub.dev",
+      "checksum": "1e85e0dccf5b4a016077fea7dfbb4a7cb39c759ac1596fcf60c06deadb7da91f",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "e89602d9d136178bcf1e20cbdfe98c236050f7fefcd8e9a03a18fbc4aa771af4"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "shared_preferences_android",
+      "version": "2.5.4",
+      "source": "https://pub.dev",
+      "checksum": "33b38b07d9ac7d16aff0426c61418752fd3e7a8c7dc8be786c875d6ce673b002",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "e89602d9d136178bcf1e20cbdfe98c236050f7fefcd8e9a03a18fbc4aa771af4"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "shared_preferences_foundation",
+      "version": "2.5.7",
+      "source": "https://pub.dev",
+      "checksum": "2ec3934efa51e46117f23031cc141b8fc878e8525b94ec1ea4f7f586cf1b47ea",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "e89602d9d136178bcf1e20cbdfe98c236050f7fefcd8e9a03a18fbc4aa771af4"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "shared_preferences_linux",
+      "version": "2.4.1",
+      "source": "https://pub.dev",
+      "checksum": "580abfd40f415611503cae30adf626e6656dfb2f0cee8f465ece7b6defb40f2f",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "e89602d9d136178bcf1e20cbdfe98c236050f7fefcd8e9a03a18fbc4aa771af4"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "shared_preferences_platform_interface",
+      "version": "2.4.2",
+      "source": "https://pub.dev",
+      "checksum": "649dc798a33931919ea356c4305c2d1f81619ea6e92244070b520187b5140ef9",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "e89602d9d136178bcf1e20cbdfe98c236050f7fefcd8e9a03a18fbc4aa771af4"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "shared_preferences_web",
+      "version": "2.4.3",
+      "source": "https://pub.dev",
+      "checksum": "c49bd060261c9a3f0ff445892695d6212ff603ef3115edbb448509d407600019",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "627ef55e50a523bb3de7a19a02e9710465e51c8d0a85988660f9f9b66b300718"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "shared_preferences_windows",
+      "version": "2.4.1",
+      "source": "https://pub.dev",
+      "checksum": "94ef0f72b2d71bc3e700e025db3710911bd51a71cefb65cc609dd0d9a982e3c1",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "e89602d9d136178bcf1e20cbdfe98c236050f7fefcd8e9a03a18fbc4aa771af4"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "sky_engine",
+      "version": "0.0.0",
+      "source": "Flutter SDK",
+      "checksum": null,
+      "sdkVersion": "3.47.9",
+      "selected_license": "LicenseRef-Flutter-SDK",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "63f751e1f4c4e4027c21bee1ef3ec7ddfc0e2c040d25a33c6ba727972d611fd3"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "3c0040023a5789bf56d6bf41fd44f08b21758523d41f128fb7dd6beb398d1191"
+        },
+        {
+          "path": "Flutter-SDK/AUTHORS",
+          "sha256": "314d4e7d6d6b5d8697d261faebe48c50eaa0fadad69a2f8c34796591a25dce08"
+        },
+        {
+          "path": "Flutter-SDK/LICENSE",
+          "sha256": "a598db94b6290ffbe10b5ecf911057b6a943351c727fdda9e5f2891d68700a20"
+        }
+      ],
+      "evidence": "Exact SDK texts retained, including bundled third-party notices; native/component redistribution qualification deferred to release packaging review."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "source_span",
+      "version": "1.10.2",
+      "source": "https://pub.dev",
+      "checksum": "56a02f1f4cd1a2d96303c0144c93bd6d909eea6bee6bf5a0e0b685edbd4c47ab",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "sqflite",
+      "version": "2.4.6",
+      "source": "https://pub.dev",
+      "checksum": "ed2ff27268e051bde8f0848d6ab86e0f6c01566484d3d358a46ff5e842b36216",
+      "selected_license": "BSD-2-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "c81f9454cf3107c116bc3c1fd22b7d751523a2b11e17cf90c0db3327d3c9e0da"
+        }
+      ],
+      "evidence": "Inspected complete published LICENSE text and exact digest. Apache-2.0-compatible redistribution with original copyright, conditions and disclaimer retained. sqflite shares a transaction API across native and FFI; sqlite3/build hooks remain transitive. Re-review version/source/text changes; native artifact materials require release-specific review."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "sqflite_android",
+      "version": "2.4.6",
+      "source": "https://pub.dev",
+      "checksum": "e75917dbfe721e6938fc4ff18d3e61549f17cf88a4eba189e2b270290d0c9be3",
+      "selected_license": "BSD-2-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "c81f9454cf3107c116bc3c1fd22b7d751523a2b11e17cf90c0db3327d3c9e0da"
+        }
+      ],
+      "evidence": "Inspected complete published LICENSE text and exact digest. Apache-2.0-compatible redistribution with original copyright, conditions and disclaimer retained. sqflite shares a transaction API across native and FFI; sqlite3/build hooks remain transitive. Re-review version/source/text changes; native artifact materials require release-specific review."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "sqflite_common",
+      "version": "2.5.17",
+      "source": "https://pub.dev",
+      "checksum": "35a65713b6695fbc5f3596921c8af1dfe767942c96b6c5c80a739b16a10d47eb",
+      "selected_license": "BSD-2-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "c81f9454cf3107c116bc3c1fd22b7d751523a2b11e17cf90c0db3327d3c9e0da"
+        }
+      ],
+      "evidence": "Inspected complete published LICENSE text and exact digest. Apache-2.0-compatible redistribution with original copyright, conditions and disclaimer retained. sqflite shares a transaction API across native and FFI; sqlite3/build hooks remain transitive. Re-review version/source/text changes; native artifact materials require release-specific review."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "sqflite_common_ffi",
+      "version": "2.4.6",
+      "source": "https://pub.dev",
+      "checksum": "26911d808e4d33b3965da8821440ef4b021d3bc7282f5eb76e6621827995dd86",
+      "selected_license": "BSD-2-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "c81f9454cf3107c116bc3c1fd22b7d751523a2b11e17cf90c0db3327d3c9e0da"
+        }
+      ],
+      "evidence": "Inspected complete published LICENSE text and exact digest. Apache-2.0-compatible redistribution with original copyright, conditions and disclaimer retained. sqflite shares a transaction API across native and FFI; sqlite3/build hooks remain transitive. Re-review version/source/text changes; native artifact materials require release-specific review."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "sqflite_darwin",
+      "version": "2.4.6",
+      "source": "https://pub.dev",
+      "checksum": "6ef57df819b502e306d0b58ba6cb614952d294b825c003feba3c47764c20a825",
+      "selected_license": "BSD-2-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "c81f9454cf3107c116bc3c1fd22b7d751523a2b11e17cf90c0db3327d3c9e0da"
+        }
+      ],
+      "evidence": "Inspected complete published LICENSE text and exact digest. Apache-2.0-compatible redistribution with original copyright, conditions and disclaimer retained. sqflite shares a transaction API across native and FFI; sqlite3/build hooks remain transitive. Re-review version/source/text changes; native artifact materials require release-specific review."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "sqflite_platform_interface",
+      "version": "2.4.4",
+      "source": "https://pub.dev",
+      "checksum": "7bfeb7f9e09761147e8e3a4ff3f1d8979fe46a736f03f3805f572599ade69308",
+      "selected_license": "BSD-2-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "c81f9454cf3107c116bc3c1fd22b7d751523a2b11e17cf90c0db3327d3c9e0da"
+        }
+      ],
+      "evidence": "Inspected complete published LICENSE text and exact digest. Apache-2.0-compatible redistribution with original copyright, conditions and disclaimer retained. sqflite shares a transaction API across native and FFI; sqlite3/build hooks remain transitive. Re-review version/source/text changes; native artifact materials require release-specific review."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "sqlite3",
+      "version": "3.5.2",
+      "source": "https://pub.dev",
+      "checksum": "4c7fe79840389aaeaf05fd093f795b631b5a98e2bd28d54e555c100f4a9c7a1c",
+      "selected_license": "MIT",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "67e5d73a3a0c6e41f33d688a672b1161bf7f16e04da9ae48a7a14f1ba7436a4d"
+        }
+      ],
+      "evidence": "Inspected complete published LICENSE text and exact digest. Apache-2.0-compatible redistribution with original copyright, conditions and disclaimer retained. sqflite shares a transaction API across native and FFI; sqlite3/build hooks remain transitive. Re-review version/source/text changes; native artifact materials require release-specific review."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "stack_trace",
+      "version": "1.12.2",
+      "source": "https://pub.dev",
+      "checksum": "277654b3034d17ac6f9f1cb5595db011b1d5d41e8806866db28e0abaa101c490",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "ff0b91d4f3c32b25cb6ec84985e8da89b0ba2a2b2f7eef353cda5e5423a20390"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "state_notifier",
+      "version": "1.0.0",
+      "source": "https://pub.dev",
+      "checksum": "b8677376aa54f2d7c58280d5a007f9e8774f1968d1fb1c096adcb4792fba29bb",
+      "selected_license": "MIT",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "757d9c09a9a2a701144328c0fd596234ea287ff62952b39cd22f9ad4caed1171"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "stream_channel",
+      "version": "2.1.4",
+      "source": "https://pub.dev",
+      "checksum": "969e04c80b8bcdf826f8f16579c7b14d780458bd97f56d107d3950fdbeef059d",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "85337aeeee55c79d4a1da86d1393354c14e4a5f0daf402de66ffe974c51694bf"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "ff15faa32a2e638107b7789592b14426162a75ba620044ee2340a20ec6ce5e73"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "string_scanner",
+      "version": "1.4.1",
+      "source": "https://pub.dev",
+      "checksum": "921cd31725b72fe181906c6a94d987c78e3b98c2e205b397ea399d4054872b43",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "synchronized",
+      "version": "3.5.0",
+      "source": "https://pub.dev",
+      "checksum": "b3d516dbd3757ff2a458735e4f6cbac9ff261f576f6e87bcb17feabb39e657c5",
+      "selected_license": "MIT",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "6d07c6bb60afb906049d507e19fcc4c6b59e35c0dd0f8a7302e87b3fb0576900"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "term_glyph",
+      "version": "1.2.2",
+      "source": "https://pub.dev",
+      "checksum": "7f554798625ea768a7518313e58f83891c7f5024f88e46e7182a4558850a4b8e",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "85337aeeee55c79d4a1da86d1393354c14e4a5f0daf402de66ffe974c51694bf"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "ea97a7558a7bd7cee4e2355f7529e3cbebb0dcbb546ddb9a90f10c9eb6b08da5"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "test_api",
+      "version": "0.7.12",
+      "source": "https://pub.dev",
+      "checksum": "2a122cbe059f8b610d3a5415f42e255b6c17b1f21eee1d960f31080237fb4f11",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "ff1b9f0df9036c04be424b1e3ce12789bea880ad5ffc3a48e069ae2d40a087a4"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "tuple",
+      "version": "2.0.2",
+      "source": "https://pub.dev",
+      "checksum": "a97ce2013f240b2f3807bcbaf218765b6f301c3eff91092bcfa23a039e7dd151",
+      "selected_license": "BSD-2-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "ac2a4c7f94b7ee422639b33bfbf703784de43457e04c80f077566bb0c359f42d"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "9bc3a4d6be8548b2a59e7875f0ba53e7d2ad25e2feb652213ff05c2fd06f1c91"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "typed_data",
+      "version": "1.4.0",
+      "source": "https://pub.dev",
+      "checksum": "f9049c039ebfeb4cf7a7104a675823cd72dba8297f264b6637062516699fa006",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "85337aeeee55c79d4a1da86d1393354c14e4a5f0daf402de66ffe974c51694bf"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "ff15faa32a2e638107b7789592b14426162a75ba620044ee2340a20ec6ce5e73"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "url_launcher",
+      "version": "6.3.3",
+      "source": "https://pub.dev",
+      "checksum": "e8cc955c97e06df9879140a1fe301f3d493f01b7c62dec7f46834be31d7e9fda",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "e89602d9d136178bcf1e20cbdfe98c236050f7fefcd8e9a03a18fbc4aa771af4"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "url_launcher_android",
+      "version": "6.3.33",
+      "source": "https://pub.dev",
+      "checksum": "611e87fb320b70d1dd721dc46af89c98aceccea9b31fde49e084591414e0c610",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "e89602d9d136178bcf1e20cbdfe98c236050f7fefcd8e9a03a18fbc4aa771af4"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "url_launcher_ios",
+      "version": "6.4.2",
+      "source": "https://pub.dev",
+      "checksum": "8faa1aab294f1ab4040b43660c887b0418d5fa4f0cffef76a484e6aa1092eb4a",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "e89602d9d136178bcf1e20cbdfe98c236050f7fefcd8e9a03a18fbc4aa771af4"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "url_launcher_linux",
+      "version": "3.2.3",
+      "source": "https://pub.dev",
+      "checksum": "10f86fef4c2c43563fa6c211ff9cf757adf4d3ab762c56bd430664a947d70cd0",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "e89602d9d136178bcf1e20cbdfe98c236050f7fefcd8e9a03a18fbc4aa771af4"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "url_launcher_macos",
+      "version": "3.2.6",
+      "source": "https://pub.dev",
+      "checksum": "5e835a3b869c2d70325349c81c5a45c28e20791265b67b2669da6b08c5cd5201",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "e89602d9d136178bcf1e20cbdfe98c236050f7fefcd8e9a03a18fbc4aa771af4"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "url_launcher_platform_interface",
+      "version": "2.3.2",
+      "source": "https://pub.dev",
+      "checksum": "552f8a1e663569be95a8190206a38187b531910283c3e982193e4f2733f01029",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "e89602d9d136178bcf1e20cbdfe98c236050f7fefcd8e9a03a18fbc4aa771af4"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "url_launcher_web",
+      "version": "2.4.3",
+      "source": "https://pub.dev",
+      "checksum": "85c81589622fbc87c1c683aaea164d3604a7777495a79d91e39ffcdec39ddb34",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "d0236a600d4e4f345630699f1da6a5c8084e85eabca0093b71be5411a2d9c54c"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "url_launcher_windows",
+      "version": "3.1.6",
+      "source": "https://pub.dev",
+      "checksum": "6c5ad3f22cd4c38e089b81963b3cd7bb83b111b2df5dce008bb066162f42e429",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "e89602d9d136178bcf1e20cbdfe98c236050f7fefcd8e9a03a18fbc4aa771af4"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "uuid",
+      "version": "4.6.0",
+      "source": "https://pub.dev",
+      "checksum": "9b129329f58692f6e6578329498a8fe9fbe98f090beb764ffbb8ee2eadd01dcd",
+      "selected_license": "MIT",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "ad3e5523e51004e94ba9ce728805b1b4242dbccdb65e62b523800e35a8a7cfdc"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "vector_graphics",
+      "version": "1.2.5",
+      "source": "https://pub.dev",
+      "checksum": "4e5f106dfc6f0e4e7efe11603e38c34352d912905320b930128a9b1ad61363f4",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "695ff5aa8ddb46be748426859d8b77603bd4c31b94a4284cb60067d8ffaf8098"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "vector_graphics_codec",
+      "version": "1.1.13",
+      "source": "https://pub.dev",
+      "checksum": "99fd9fbd34d9f9a32efd7b6a6aae14125d8237b10403b422a6a6dfeac2806146",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "695ff5aa8ddb46be748426859d8b77603bd4c31b94a4284cb60067d8ffaf8098"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "vector_graphics_compiler",
+      "version": "1.3.4",
+      "source": "https://pub.dev",
+      "checksum": "4c9d2e7121eea8b4f160e6e435900a0ae7214cfc97c2d6cf84c25532b789b50d",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "695ff5aa8ddb46be748426859d8b77603bd4c31b94a4284cb60067d8ffaf8098"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "vector_math",
+      "version": "2.4.0",
+      "source": "https://pub.dev",
+      "checksum": "1d774bbdf6b72a0b12122fc1560c9c2d2a67db5a4a4cc2bd8a5c990ab20e3188",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "56fd7364e2b7eecf93324fadfc7af758e094b50dd8d4d452e73447fa59dfec69"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "vm_service",
+      "version": "15.4.0",
+      "source": "https://pub.dev",
+      "checksum": "89b11d62e1040ee681af3b4f1c97a803ecbf010c6e8b9c5896ee5b08c3bf7b78",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "ad6a71997da90924b2cfb1fb47ec46537f70faf469efe016168794ae45ed6888"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "web",
+      "version": "1.1.2",
+      "source": "https://pub.dev",
+      "checksum": "e119e82ac4795c7925103b7cf3768191f33941b99e7ccffbd6c645201d9f606b",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "aa913ff50d7542eb8cc35b9f48a80928ac6819ba9057f85d424655e3e8dc271c"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "win32",
+      "version": "6.4.0",
+      "source": "https://pub.dev",
+      "checksum": "a0b93865d5644f11cf6a8c3f6db909f1ec168958b5805f6cc684adea957cd63d",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "413666fdf8457741c651cf734509fcb686238c8a7ef91aaf36b5a0ac6525c889"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "87ef8bccdd619f2345ba5b9026cf1d6cccb305e36ab83849a8a3af9293abde7e"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "window_to_front",
+      "version": "0.0.4",
+      "source": "https://pub.dev",
+      "checksum": "14fad8984db4415e2eeb30b04bb77140b180e260d6cb66b26de126a8657a9241",
+      "selected_license": "MIT",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "bbbd29d536b44d2173d23789634383c853a70e197d141869640644f4b3c63bd7"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "xdg_directories",
+      "version": "1.1.0",
+      "source": "https://pub.dev",
+      "checksum": "7a3f37b05d989967cdddcbb571f1ea834867ae2faa29725fd085180e0883aa15",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "695ff5aa8ddb46be748426859d8b77603bd4c31b94a4284cb60067d8ffaf8098"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "xml",
+      "version": "7.0.1",
+      "source": "https://pub.dev",
+      "checksum": "67f0aff7be013d107995e9b75bf4e7f2c3ef2dfdb2c8e68024bba0a7fd5756a4",
+      "selected_license": "MIT",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "3fac2716d7c32fb440a5b70d63373eaed7e320717a6a1e42d964109713056c96"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "0be767174b97278f17da4923a74169e8645631f03ea3d8482ec3523c9b1a0dd3"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "yaml",
+      "version": "3.1.4",
+      "source": "https://pub.dev",
+      "checksum": "f67cdd8e07d3c6329146aaef1ba043542b3134c12489f553ca9a7435d1068aea",
+      "selected_license": "MIT",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "d47b93335401b052d79a2f5a3710e4cf7b5aed782faedf84d40fbdd6eb934ec7"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-tooling",
+      "name": "_fe_analyzer_shared",
+      "version": "96.0.0",
+      "source": "https://pub.dev",
+      "checksum": "3b19a47f6ea7c2632760777c78174f47f6aec1e05f0cd611380d4593b8af1dbc",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "efa31b5ac790016736fa9761642b0af16d37cd4fb483de2905adb5258cb89722"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-tooling",
+      "name": "analyzer",
+      "version": "10.2.0",
+      "source": "https://pub.dev",
+      "checksum": "0c516bc4ad36a1a75759e54d5047cb9d15cded4459df01aa35a0b5ec7db2c2a0",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "7e124af6a556f045cb3a20cafbdaa31602ac2c82cbcb3c3b15faaaf514b06028"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-tooling",
+      "name": "async",
+      "version": "2.13.1",
+      "source": "https://pub.dev",
+      "checksum": "e2eb0491ba5ddb6177742d2da23904574082139b07c1e33b8503b9f46f3e1a37",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "85337aeeee55c79d4a1da86d1393354c14e4a5f0daf402de66ffe974c51694bf"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "ff15faa32a2e638107b7789592b14426162a75ba620044ee2340a20ec6ce5e73"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-tooling",
+      "name": "collection",
+      "version": "1.19.1",
+      "source": "https://pub.dev",
+      "checksum": "2f5709ae4d3d59dd8f7cd309b4e023046b57d8a6c82130785d2b0e5868084e76",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "9965f6b5036c40458713a1df4c9dd62fdad957fc600917c6b2634b47c240fb17"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "ff15faa32a2e638107b7789592b14426162a75ba620044ee2340a20ec6ce5e73"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-tooling",
+      "name": "convert",
+      "version": "3.1.2",
+      "source": "https://pub.dev",
+      "checksum": "b30acd5944035672bc15c6b7a8b47d773e41e2f17de064350988c5d02adb1c68",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "85337aeeee55c79d4a1da86d1393354c14e4a5f0daf402de66ffe974c51694bf"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "ad6a71997da90924b2cfb1fb47ec46537f70faf469efe016168794ae45ed6888"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-tooling",
+      "name": "crypto",
+      "version": "3.0.8",
+      "source": "https://pub.dev",
+      "checksum": "e3626ae6270383c9e3a549f34c9e4cd26c09ae6a9adaab2bf4737a00340efdc4",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "85337aeeee55c79d4a1da86d1393354c14e4a5f0daf402de66ffe974c51694bf"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "ad6a71997da90924b2cfb1fb47ec46537f70faf469efe016168794ae45ed6888"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-tooling",
+      "name": "file",
+      "version": "7.0.1",
+      "source": "https://pub.dev",
+      "checksum": "a3b4f84adafef897088c160faf7dfffb7696046cb13ae90b508c2cbc95d3b8d4",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "f6df86b1412172537273e8e80ee2fb8a66aa7307ce0b39ea5ddab47ca41b8c49"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-tooling",
+      "name": "glob",
+      "version": "2.2.0",
+      "source": "https://pub.dev",
+      "checksum": "218aeb56050c714f62a3182775320dfa04602b55074873e24e31bbd39bda96fb",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-tooling",
+      "name": "meta",
+      "version": "1.19.0",
+      "source": "https://pub.dev",
+      "checksum": "307249ce4ff29d58a18e97f6345f539382eb9c9c29ecda628900f31de0443dd9",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "b71519245009a3b8f126196a5408ec031e216e8e0d985085958c6543f82a8a2a"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-tooling",
+      "name": "package_config",
+      "version": "2.2.0",
+      "source": "https://pub.dev",
+      "checksum": "f096c55ebb7deb7e384101542bfba8c52696c1b56fca2eb62827989ef2353bbc",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "85337aeeee55c79d4a1da86d1393354c14e4a5f0daf402de66ffe974c51694bf"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "0371d1da6a57fb791db29d29b95333429205f51f3cb2eb3a0c12d91838a38744"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-tooling",
+      "name": "path",
+      "version": "1.9.1",
+      "source": "https://pub.dev",
+      "checksum": "75cca69d1490965be98c73ceaea117e8a04dd21217b37b292c9ddbec0d955bc5",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-tooling",
+      "name": "pub_semver",
+      "version": "2.2.1",
+      "source": "https://pub.dev",
+      "checksum": "261236774e8b1d69cfc6b9eabbc96c40f25e7a2d6b171f3385d4f65d5734fb24",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-tooling",
+      "name": "source_span",
+      "version": "1.10.2",
+      "source": "https://pub.dev",
+      "checksum": "56a02f1f4cd1a2d96303c0144c93bd6d909eea6bee6bf5a0e0b685edbd4c47ab",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-tooling",
+      "name": "string_scanner",
+      "version": "1.4.1",
+      "source": "https://pub.dev",
+      "checksum": "921cd31725b72fe181906c6a94d987c78e3b98c2e205b397ea399d4054872b43",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-tooling",
+      "name": "term_glyph",
+      "version": "1.2.2",
+      "source": "https://pub.dev",
+      "checksum": "7f554798625ea768a7518313e58f83891c7f5024f88e46e7182a4558850a4b8e",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "85337aeeee55c79d4a1da86d1393354c14e4a5f0daf402de66ffe974c51694bf"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "ea97a7558a7bd7cee4e2355f7529e3cbebb0dcbb546ddb9a90f10c9eb6b08da5"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-tooling",
+      "name": "typed_data",
+      "version": "1.4.0",
+      "source": "https://pub.dev",
+      "checksum": "f9049c039ebfeb4cf7a7104a675823cd72dba8297f264b6637062516699fa006",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "85337aeeee55c79d4a1da86d1393354c14e4a5f0daf402de66ffe974c51694bf"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "ff15faa32a2e638107b7789592b14426162a75ba620044ee2340a20ec6ce5e73"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-tooling",
+      "name": "watcher",
+      "version": "1.2.1",
+      "source": "https://pub.dev",
+      "checksum": "1398c9f081a753f9226febe8900fce8f7d0a67163334e1c94a2438339d79d635",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-tooling",
+      "name": "yaml",
+      "version": "3.1.3",
+      "source": "https://pub.dev",
+      "checksum": "b9da305ac7c39faa3f030eccd175340f968459dae4af175130b3fc47e40d76ce",
+      "selected_license": "MIT",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "d47b93335401b052d79a2f5a3710e4cf7b5aed782faedf84d40fbdd6eb934ec7"
+        }
+      ],
+      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "file_selector_linux",
+      "version": "0.9.4+1",
+      "source": "https://pub.dev",
+      "checksum": "da76400e7872ce7637ffdce12749ec24169c25f6195c28372208e65a24bcd2ab",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "695ff5aa8ddb46be748426859d8b77603bd4c31b94a4284cb60067d8ffaf8098"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ],
+      "evidence": "UI1 inspected exact published LICENSE terms and digests. Flutter implementation is BSD-3-Clause. Retain all collected license texts and notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "file_selector_macos",
+      "version": "0.9.5+2",
+      "source": "https://pub.dev",
+      "checksum": "d785431f1910aac8a50e5c492cae912320158030a88703c67b9ef7f1f96fd7ba",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "695ff5aa8ddb46be748426859d8b77603bd4c31b94a4284cb60067d8ffaf8098"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ],
+      "evidence": "UI1 inspected exact published LICENSE terms and digests. Flutter implementation is BSD-3-Clause. Retain all collected license texts and notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "file_selector_platform_interface",
+      "version": "2.7.0",
+      "source": "https://pub.dev",
+      "checksum": "35e0bd61ebcdb91a3505813b055b09b79dfdc7d0aee9c09a7ba59ae4bb13dc85",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "627ef55e50a523bb3de7a19a02e9710465e51c8d0a85988660f9f9b66b300718"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ],
+      "evidence": "UI1 inspected exact published LICENSE terms and digests. Flutter implementation is BSD-3-Clause. Retain all collected license texts and notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "file_selector_windows",
+      "version": "0.9.3+6",
+      "source": "https://pub.dev",
+      "checksum": "fbefc5fb92c6d3cbe8d284a2cd971b593bb07d2cd6da8557b81a862250b4acec",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "695ff5aa8ddb46be748426859d8b77603bd4c31b94a4284cb60067d8ffaf8098"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ],
+      "evidence": "UI1 inspected exact published LICENSE terms and digests. Flutter implementation is BSD-3-Clause. Retain all collected license texts and notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "flutter_plugin_android_lifecycle",
+      "version": "2.0.35",
+      "source": "https://pub.dev",
+      "checksum": "3854fe5e3bff0b113c658f260b90c95dea17c92db0f2addeac2e343dd9969785",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "e89602d9d136178bcf1e20cbdfe98c236050f7fefcd8e9a03a18fbc4aa771af4"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ],
+      "evidence": "UI1 inspected exact published LICENSE terms and digests. Flutter implementation is BSD-3-Clause. Retain all collected license texts and notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "image_picker",
+      "version": "1.2.4",
+      "source": "https://pub.dev",
+      "checksum": "e71b1bd9e40124041128d60fc3034c7b1598e1bba4e570bba0c70301c817013a",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "10f7e54c7d9c0d9b3439b9b90fa04f55ef68107853f4d335b74d7cd313475420"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "8e22fae63e4e8ac897f0cb3018ed94ed730b3e5da5d42c6856a26ba524f0fd88"
+        }
+      ],
+      "evidence": "UI1 inspected exact published LICENSE terms and digests. Flutter implementation is BSD-3-Clause. Bundled aFileChooser remains Apache-2.0 with its full notices retained. Retain all collected license texts and notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "image_picker_android",
+      "version": "0.8.13+25",
+      "source": "https://pub.dev",
+      "checksum": "8a7823d5d3e884f7780829d85d92110d072bdcd9ed48e2be158d2abe91a912d4",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "7614dfe5993b2751dd929dd062a5b04ae279997ff59f8817cb5a44f1aeee1019"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "8e22fae63e4e8ac897f0cb3018ed94ed730b3e5da5d42c6856a26ba524f0fd88"
+        }
+      ],
+      "evidence": "UI1 inspected exact published LICENSE terms and digests. Flutter implementation is BSD-3-Clause. Bundled aFileChooser remains Apache-2.0 with its full notices retained. Retain all collected license texts and notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "image_picker_for_web",
+      "version": "3.1.1",
+      "source": "https://pub.dev",
+      "checksum": "66257a3191ab360d23a55c8241c91a6e329d31e94efa7be9cf7a212e65850214",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "b125a57fc16913c3592b25226afe57adf68cc725b7fbb1510be021a1d4cb7eb7"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ],
+      "evidence": "UI1 inspected exact published LICENSE terms and digests. Flutter implementation is BSD-3-Clause. Retain all collected license texts and notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "image_picker_ios",
+      "version": "0.8.13+15",
+      "source": "https://pub.dev",
+      "checksum": "f4e5650a81b268af3886bc789216ff6d56bdfa79934f93f1a5a8a303b8f60f77",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "e89602d9d136178bcf1e20cbdfe98c236050f7fefcd8e9a03a18fbc4aa771af4"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "8e22fae63e4e8ac897f0cb3018ed94ed730b3e5da5d42c6856a26ba524f0fd88"
+        }
+      ],
+      "evidence": "UI1 inspected exact published LICENSE terms and digests. Flutter implementation is BSD-3-Clause. Bundled aFileChooser remains Apache-2.0 with its full notices retained. Retain all collected license texts and notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "image_picker_linux",
+      "version": "0.2.2",
+      "source": "https://pub.dev",
+      "checksum": "1f81c5f2046b9ab724f85523e4af65be1d47b038160a8c8deed909762c308ed4",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "4379146cee4eb0a608d02035cf4b8e66c928cc19984d4865f7ce9fe6ac26038b"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ],
+      "evidence": "UI1 inspected exact published LICENSE terms and digests. Flutter implementation is BSD-3-Clause. Retain all collected license texts and notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "image_picker_macos",
+      "version": "0.2.2+1",
+      "source": "https://pub.dev",
+      "checksum": "86f0f15a309de7e1a552c12df9ce5b59fe927e71385329355aec4776c6a8ec91",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "4379146cee4eb0a608d02035cf4b8e66c928cc19984d4865f7ce9fe6ac26038b"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ],
+      "evidence": "UI1 inspected exact published LICENSE terms and digests. Flutter implementation is BSD-3-Clause. Retain all collected license texts and notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "image_picker_platform_interface",
+      "version": "2.11.2",
+      "source": "https://pub.dev",
+      "checksum": "2dee4b4e3be429db71472c9c559c981498070a61af1ba82e0e4986fc5dadc042",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "e89602d9d136178bcf1e20cbdfe98c236050f7fefcd8e9a03a18fbc4aa771af4"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ],
+      "evidence": "UI1 inspected exact published LICENSE terms and digests. Flutter implementation is BSD-3-Clause. Retain all collected license texts and notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "image_picker_windows",
+      "version": "0.2.2",
+      "source": "https://pub.dev",
+      "checksum": "d248c86554a72b5495a31c56f060cf73a41c7ff541689327b1a7dbccc33adfae",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "4379146cee4eb0a608d02035cf4b8e66c928cc19984d4865f7ce9fe6ac26038b"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ],
+      "evidence": "UI1 inspected exact published LICENSE terms and digests. Flutter implementation is BSD-3-Clause. Retain all collected license texts and notices. Re-review on version, source or text change."
+    }
+  ]
+}

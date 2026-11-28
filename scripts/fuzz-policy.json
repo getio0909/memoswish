@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "owner": "P3.11",
+  "cargo_fuzz": "0.13.2",
+  "nightly": "nightly-2026-08-01",
+  "rustc": "rustc 1.99.0-nightly (ad3d0bc14 2026-07-31)",
+  "runtime": {
+    "name": "libfuzzer-sys",
+    "version": "0.4.13",
+    "license": "(MIT OR Apache-2.0) AND NCSA",
+    "graph": "server/Cargo.lock"
+  },
+  "seconds_per_target": 30,
+  "seed": 3909,
+  "rss_limit_mb": 1024,
+  "targets": [
+    {
+      "name": "apkg",
+      "max_len": 10485760,
+      "timeout": 10
+    },
+    {
+      "name": "cloze",
+      "max_len": 262144,
+      "timeout": 2
+    },
+    {
+      "name": "wav",
+      "max_len": 10485760,
+      "timeout": 10
+    },
+    {
+      "name": "timestamp",
+      "max_len": 65536,
+      "timeout": 2
+    },
+    {
+      "name": "json",
+      "max_len": 262144,
+      "timeout": 10
+    }
+  ],
+  "tool_graph_sha256": "1bb6583393612f568b53e3ad79a5db6441b434c1aaf71b53e1298d5c97b18127"
+}

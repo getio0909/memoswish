@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "platform": "linux-x64",
+  "tools": [
+    {
+      "name": "osv-scanner",
+      "version": "2.7.1",
+      "license": "Apache-2.0",
+      "url": "https://github.com/google/osv-scanner/releases/download/v2.7.1/osv-scanner_linux_amd64",
+      "sha256": "fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8",
+      "format": "binary",
+      "version_args": [
+        "--version"
+      ],
+      "version_line": "osv-scanner version: 2.7.1"
+    },
+    {
+      "name": "cargo-cyclonedx",
+      "version": "0.5.10",
+      "license": "Apache-2.0",
+      "url": "https://github.com/CycloneDX/cyclonedx-rust-cargo/releases/download/cargo-cyclonedx-0.5.10/cargo-cyclonedx-x86_64-unknown-linux-musl.tar.xz",
+      "sha256": "528be9dd99ae522c3ee14fb881fd0cbf51767e8f12b74248f437e6a66b1a3c1b",
+      "format": "tar.xz",
+      "member": "cargo-cyclonedx-x86_64-unknown-linux-musl/cargo-cyclonedx",
+      "version_args": [
+        "cyclonedx",
+        "--version"
+      ],
+      "version_line": "cargo-cyclonedx-cyclonedx 0.5.10"
+    }
+  ]
+}
