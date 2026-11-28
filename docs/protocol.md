@@ -145,7 +145,7 @@ Schema：[feedback-batch.schema.json](../protocol/schemas/feedback-batch.schema.
 
 OIDC 方法与路径见 [生成端点参考](generated/http-endpoints.md)。`{provider}` 是已配置的 provider ID。start 接受 `OidcStartRequest` 并返回 `OidcStartResponse`，浏览器 launch 与 callback 使用绑定 Cookie 和固定 App 回调。complete 消费 `OidcCompleteRequest`，原生 exchange 消费 `OidcExchangeRequest`，两者返回 `AuthResponse`。link/start 要求最近交互登录。Apple events 接受签名通知 JSON。载荷校验、期限和身份规则如下。
 
-私有 scheme 返回地址使用无 authority 的绝对路径。社区版使用 `com.memoswish.app:/auth/callback`，商业版使用 `com.memoswish.app.commercial:/auth/callback`。服务端要求请求的 `return_uri` 与 `oidc.return_uris` 中的一项完全相同。同时支持两个版本时，将两个地址都加入列表。独立客户端仍可配置 HTTPS 返回地址。
+私有 scheme 返回地址使用无 authority 的绝对路径。社区版使用 `com.memoswish.app:/auth/callback`，商业版使用 `com.memoswish.app.commercial:/auth/callback`。`oidc.return_uris` 必须包含部署所支持的每个版本的完整返回地址，服务端逐字匹配请求的 `return_uri`。同时支持两个版本时须配置两个地址。HTTPS 返回地址仍可为独立客户端配置。
 
 start 请求包含严格白名单 `return_uri`、客户端随机 `app_state` 和 43 字符 base64url S256 `code_challenge`；原生另传配置内的 `native_client_id`。浏览器响应含 `attempt_id/expires_in/launch_url`；原生含 `attempt_id/expires_in/nonce`，省略 launch_url。客户端自己保留 verifier/app_state，服务端不返回 verifier。
 
@@ -157,9 +157,9 @@ start 请求包含严格白名单 `return_uri`、客户端随机 `app_state` 和
 
 OIDC 响应 no-store；回调不在 URL 中返回 App JWT/上游 Token。匿名操作固定键限流，body/query 16 KiB。Google/generic 仅 code + S256，Apple client_secret 为服务器 ES256 签名，ID-token 为 RS256。Apple 事件使用单独通知验证规则，不冒充 nonce-bound ID-token；撤销会使旧 App JWT、API Token、MCP grant 及浏览器状态失效。
 
-部署方可将支持微信登录的可信 OIDC broker 配置为 `kind = "generic"` 的提供者，由 broker 处理微信认证。服务端通过配置的 discovery URL 读取元数据，只访问允许的端点主机，并验证身份令牌的 issuer 与签名。在 broker 注册部署的 HTTPS 回调 `/v1/auth/oidc/{provider}/callback`，其中 `{provider}` 为配置的提供者 ID。参见[服务端配置示例](../server/config/memoswishd.example.toml)。
+微信登录通过支持微信认证的可信 OIDC broker 接入。将 broker 配置为 `kind = "generic"` 的提供者，并在 broker 注册 `oidc.public_base_url` 下的 HTTPS 回调 `/v1/auth/oidc/{provider}/callback`，其中 `{provider}` 为配置的提供者 ID。服务端从配置的 discovery URL 读取元数据，按 `allowed_hosts` 校验端点，并验证身份令牌的 issuer 与签名。参见[服务端配置示例](../server/config/memoswishd.example.toml)。
 
-移动端通过系统浏览器认证，社区版返回 `com.memoswish.app:/auth/callback`，商业版返回 `com.memoswish.app.commercial:/auth/callback`。在服务端的 `oidc.return_uris` 中添加部署所支持版本的完整返回地址。系统浏览器 launch 及 App API 均绑定发起登录的服务器，App 验证 state 后兑换 handoff，并将会话凭据写入 Keychain/Keystore。
+移动端使用系统认证会话和所属版本的返回地址。系统浏览器 launch 及 App API 均绑定发起登录的服务器。App 验证 state 后兑换 handoff，并将会话凭据保存到 Keychain/Keystore。原生 SDK exchange 暂不接入移动端。
 
 ## 8. 完整账户导出与擦除
 
@@ -247,7 +247,7 @@ lts_at_ 与 lts_rt_ 各含 256-bit 随机熵，摘要域与 API Token/MCP OAuth 
 
 刷新严格单次：父消费后旧 access 失效；重复父 refresh 会撤销同族所有后继，返回 401；未知凭据不撤销其他族。客户端必须 single-flight 刷新并原子保存新对。响应丢失后重试父凭据应重登，没有恢复回执。refresh 不延长原 auth_time 或绝对族期限，选工作区也不延长；其他族、API Token、MCP grant 保留独立撤销域。JSON 错误沿用 ApiError，401 带 Bearer challenge；成功凭据响应与列表 no-store。
 
-关联 deadline 为 min(start+300, 原交互认证时刻+300)，持锁后用数据库时间核验；等于 deadline 拒绝。pending 身份、消费、assurance 和 opaque 签发同事务。`sessions.legacy_verify_until` 是旧 JWT 的固定 UTC 截止时间，跨重启保持不变。达到截止时间后，旧 JWT 返回 401，客户端需重新登录。
+关联 deadline 为 min(start+300, 原交互认证时刻+300)，持锁后用数据库时间核验；等于 deadline 拒绝。pending 身份、消费、assurance 和 opaque 签发同事务。部署时通过 `sessions.legacy_verify_until` 设置旧 JWT 的固定截止时间，单位为 UTC Unix 秒。未配置时不启用这项截止检查。重启不会重新计时，达到配置的截止时间即返回 401，客户端需重新登录。[密钥与恢复](operations/session-keys.md)。
 
 ## 用量快照
 

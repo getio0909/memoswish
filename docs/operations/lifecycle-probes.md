@@ -66,7 +66,9 @@ containers:
 
 密码 workers/queue、来源及账户准入额度不参与 readiness；认证过载不触发健康副本摘除。独立 health-only listener 不经过业务认证或管理台 CSP 中间件，也不提供管理台资源。
 
-共享配置的 v1 marker 保留原字节；v2 admission marker 另外绑定 v1 指纹及 `mcp.rate_limit_burst/per_sec`。已有 v1 安装升级前先排空旧 writer，再用默认 MCP 额度运行匹配版本 migrator，创建 v2 marker。v1 未记录自定义额度时无法证明其身份，因此拒绝非默认值升级。后续每个运行角色均要求匹配 v2 marker。服务拒绝原地修改 marker 已绑定的共享配置，包括共享 keyring。配置冲突时须保留永久部署 marker，并恢复匹配的共享配置。
+共享配置的 v1 marker 保留原字节；v2 admission marker 另外绑定 v1 指纹及 `mcp.rate_limit_burst/per_sec`。已有 v1 安装升级前先排空旧 writer，再用默认 MCP 额度运行匹配版本 migrator，创建 v2 marker。v1 未记录自定义额度时无法证明其身份，因此拒绝非默认值升级。后续每个运行角色均要求匹配 v2 marker。
+
+共享部署当前无法原地轮换 keyring。永久部署 marker 绑定了共享 JWT 和 OIDC 加密密钥配置。即使同时更新所有副本的密钥，运行角色与 migrator 启动时仍会因配置与 marker 不符而失败。遇到这类冲突时，保留永久 marker 并恢复与之匹配的共享配置。
 
 旧安装只留下 v1 config 而没有 completion/admission 时也受默认额度升级限制，拒绝发生在任何对象发布前。全新安装允许自定义额度。首次 migrator 在确认所有 marker 均不存在后，先条件创建 `shared/deployment-v2.origin.sha256`，固定包含 v1 配置及 MCP 额度的摘要，再按 config → admission → 共享资源 → completion 顺序发布。初始化取消后保留该文件，由同配置 migrator 重启续做，不能删除或替换。旧安装不会补造来源。无来源但已有匹配 admission marker 的安装继续可用。
 

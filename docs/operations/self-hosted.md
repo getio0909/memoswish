@@ -62,25 +62,25 @@ set -euo pipefail
 node scripts/self-hosted-tools.mjs "$LT_TOOLS"
 ```
 
-在 Linux 默认的特权端口设置下，服务账户监听 `:443` 需要 `CAP_NET_BIND_SERVICE` 或等效的端口绑定安排。先安装提供 `setcap` 的工具包（Debian 上为 `libcap2-bin`）。以下由管理员安装已校验的 Caddy 二进制，授予文件 capability，并检查结果。安装目录和二进制由 root 持有，服务账户仅需读取和执行权限。替换二进制后重新授予并检查 capability。
+在 Linux 默认的特权端口设置下，Caddy 以服务账户监听 `:443` 需要 `CAP_NET_BIND_SERVICE`。Debian 上先安装 `libcap2-bin`。由管理员将已校验的 Caddy 安装到 root 持有且未以 `nosuid` 挂载的目录，授予文件 capability 并验证。替换 Caddy 二进制后，重新授予并验证该权限。
 
 ```bash
 set -euo pipefail
 LT_CADDY=/usr/local/libexec/memoswish/caddy
 sudo install -d -o root -g root -m 0755 "$(dirname "$LT_CADDY")"
 sudo install -o root -g root -m 0755 "$LT_TOOLS/caddy" "$LT_CADDY"
-sudo setcap cap_net_bind_service=+ep "$LT_CADDY"
-sudo setcap -v cap_net_bind_service=+ep "$LT_CADDY"
+sudo /usr/sbin/setcap cap_net_bind_service=+ep "$LT_CADDY"
+sudo /usr/sbin/setcap -v cap_net_bind_service=+ep "$LT_CADDY"
 ```
 
-回到服务账户的 shell，将 `LT_CADDY` 设为上述安装路径，再验证配置并启动 Caddy。
+回到服务账户的 shell，将 `LT_CADDY` 设为 `/usr/local/libexec/memoswish/caddy`，再验证配置并启动。使用非特权端口时，可省略 `LT_CADDY`，直接运行 `$LT_TOOLS/caddy`。
 
 ```bash
 set -euo pipefail
 source scripts/legacy-environment.sh
 env MEMOSWISH_DOMAIN="${MEMOSWISH_DOMAIN:?Set the deployment hostname}" \
   HOME="$LT_CADDY_HOME" XDG_DATA_HOME="$LT_CADDY_HOME/data" XDG_CONFIG_HOME="$LT_CADDY_HOME/config" \
-  scripts/run-caddy "$LT_CADDY" validate --config "$LT_CADDY_CONFIG" --adapter caddyfile
+  scripts/run-caddy "${LT_CADDY:-$LT_TOOLS/caddy}" validate --config "$LT_CADDY_CONFIG" --adapter caddyfile
 ```
 
 ```bash
@@ -88,7 +88,7 @@ set -euo pipefail
 source scripts/legacy-environment.sh
 exec env MEMOSWISH_DOMAIN="${MEMOSWISH_DOMAIN:?Set the deployment hostname}" \
   HOME="$LT_CADDY_HOME" XDG_DATA_HOME="$LT_CADDY_HOME/data" XDG_CONFIG_HOME="$LT_CADDY_HOME/config" \
-  scripts/run-caddy "$LT_CADDY" run --config "$LT_CADDY_CONFIG" --adapter caddyfile
+  scripts/run-caddy "${LT_CADDY:-$LT_TOOLS/caddy}" run --config "$LT_CADDY_CONFIG" --adapter caddyfile
 ```
 
 公网部署使用默认的 [ACME 片段](../../deploy/single-instance/tls-acme.caddy)。上线时从外部客户端验证证书链和域名，运行期间监控证书续期。
