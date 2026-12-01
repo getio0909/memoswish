@@ -1,8 +1,8 @@
 {
   "generatedBy": "Upstream source: make licenses-generate",
   "locks": {
-    "server/Cargo.lock": "1a76c740e46a1c3daa2c0cc1cfb64db3084d2804a802c93ed77d45d12d6297bc",
-    "apps/mobile/pubspec.lock": "2d023bfb4ea959980d23ae63ef1b71261181041647f4ed2a385a8c7454add42b",
+    "server/Cargo.lock": "6c38460ff7aaecae62b35e35d2c47841a83674ae7613d5957b3eb54525819e4b",
+    "apps/mobile/pubspec.lock": "ea045e58811fa162d58b7f740a288c4b308f237e270d223d76df3cafc796ba32",
     "scripts/fitness/pubspec.lock": "916eb3da6ba5213261e908ee1dacca70af3b1e666a011036a0d5c04cd75bb6c7"
   },
   "packages": [
@@ -251,8 +251,8 @@
     {
       "ecosystem": "cargo",
       "name": "anyhow",
-      "version": "1.0.104",
-      "source": "https://static.crates.io/crates/anyhow/anyhow-1.0.104.crate",
+      "version": "1.0.105",
+      "source": "https://static.crates.io/crates/anyhow/anyhow-1.0.105.crate",
       "upstream": "https://github.com/dtolnay/anyhow",
       "licenseExpression": "MIT OR Apache-2.0",
       "licenses": [
@@ -825,8 +825,8 @@
     {
       "ecosystem": "cargo",
       "name": "cap-std",
-      "version": "4.0.2",
-      "source": "https://static.crates.io/crates/cap-std/cap-std-4.0.2.crate",
+      "version": "4.0.3",
+      "source": "https://static.crates.io/crates/cap-std/cap-std-4.0.3.crate",
       "upstream": "https://github.com/bytecodealliance/cap-std",
       "licenseExpression": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
       "licenses": [
@@ -951,8 +951,8 @@
     {
       "ecosystem": "cargo",
       "name": "clap",
-      "version": "4.6.7",
-      "source": "https://static.crates.io/crates/clap/clap-4.6.7.crate",
+      "version": "4.6.10",
+      "source": "https://static.crates.io/crates/clap/clap-4.6.10.crate",
       "upstream": "https://github.com/clap-rs/clap",
       "licenseExpression": "MIT OR Apache-2.0",
       "licenses": [
@@ -969,8 +969,8 @@
     {
       "ecosystem": "cargo",
       "name": "clap_builder",
-      "version": "4.6.7",
-      "source": "https://static.crates.io/crates/clap_builder/clap_builder-4.6.7.crate",
+      "version": "4.6.10",
+      "source": "https://static.crates.io/crates/clap_builder/clap_builder-4.6.10.crate",
       "upstream": "https://github.com/clap-rs/clap",
       "licenseExpression": "MIT OR Apache-2.0",
       "licenses": [
@@ -987,8 +987,8 @@
     {
       "ecosystem": "cargo",
       "name": "clap_derive",
-      "version": "4.6.7",
-      "source": "https://static.crates.io/crates/clap_derive/clap_derive-4.6.7.crate",
+      "version": "4.6.9",
+      "source": "https://static.crates.io/crates/clap_derive/clap_derive-4.6.9.crate",
       "upstream": "https://github.com/clap-rs/clap",
       "licenseExpression": "MIT OR Apache-2.0",
       "licenses": [
@@ -1139,6 +1139,28 @@
         {
           "path": "LICENSE-MIT",
           "sha256": "bada9e7ed8dc00d63502053c455d7c8d7575dfb7e8277a2a832531844d900682"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "constant_time_eq",
+      "version": "0.6.2",
+      "source": "https://static.crates.io/crates/constant_time_eq/constant_time_eq-0.6.2.crate",
+      "upstream": "https://codeberg.org/cesarb/constant_time_eq",
+      "licenseExpression": "CC0-1.0 OR MIT-0 OR Apache-2.0",
+      "licenses": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "path": "LICENSE-CC0",
+          "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+        },
+        {
+          "path": "LICENSE-MIT0",
+          "sha256": "9a3aeb3f63659c4c6302d315e1d98784d1e8559858a47ff9562e091bb922d28d"
         }
       ]
     },
@@ -3028,8 +3050,8 @@
     {
       "ecosystem": "cargo",
       "name": "hyper",
-      "version": "1.12.0",
-      "source": "https://static.crates.io/crates/hyper/hyper-1.12.0.crate",
+      "version": "1.13.0",
+      "source": "https://static.crates.io/crates/hyper/hyper-1.13.0.crate",
       "upstream": "https://github.com/hyperium/hyper",
       "licenseExpression": "MIT",
       "licenses": [
@@ -3465,9 +3487,45 @@
     },
     {
       "ecosystem": "cargo",
+      "name": "jiff-core",
+      "version": "1.0.2",
+      "source": "https://static.crates.io/crates/jiff-core/jiff-core-1.0.2.crate",
+      "upstream": "https://github.com/BurntSushi/jiff",
+      "licenseExpression": "Unlicense OR MIT",
+      "licenses": [
+        {
+          "path": "COPYING",
+          "sha256": "01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
       "name": "jiff-static",
       "version": "0.2.40",
       "source": "https://static.crates.io/crates/jiff-static/jiff-static-0.2.40.crate",
+      "upstream": "https://github.com/BurntSushi/jiff",
+      "licenseExpression": "Unlicense OR MIT",
+      "licenses": [
+        {
+          "path": "COPYING",
+          "sha256": "01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "jiff-static",
+      "version": "1.0.3",
+      "source": "https://static.crates.io/crates/jiff-static/jiff-static-1.0.3.crate",
       "upstream": "https://github.com/BurntSushi/jiff",
       "licenseExpression": "Unlicense OR MIT",
       "licenses": [
@@ -3522,6 +3580,24 @@
       "name": "jiff",
       "version": "0.2.40",
       "source": "https://static.crates.io/crates/jiff/jiff-0.2.40.crate",
+      "upstream": "https://github.com/BurntSushi/jiff",
+      "licenseExpression": "Unlicense OR MIT",
+      "licenses": [
+        {
+          "path": "COPYING",
+          "sha256": "01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "jiff",
+      "version": "1.0.3",
+      "source": "https://static.crates.io/crates/jiff/jiff-1.0.3.crate",
       "upstream": "https://github.com/BurntSushi/jiff",
       "licenseExpression": "Unlicense OR MIT",
       "licenses": [
@@ -5382,8 +5458,8 @@
     {
       "ecosystem": "cargo",
       "name": "redis",
-      "version": "1.8.1",
-      "source": "https://static.crates.io/crates/redis/redis-1.8.1.crate",
+      "version": "1.8.3",
+      "source": "https://static.crates.io/crates/redis/redis-1.8.3.crate",
       "upstream": "https://github.com/redis-rs/redis-rs",
       "licenseExpression": "BSD-3-Clause",
       "licenses": [
@@ -5604,13 +5680,13 @@
     {
       "ecosystem": "cargo",
       "name": "rmcp",
-      "version": "3.9.0",
-      "source": "https://static.crates.io/crates/rmcp/rmcp-3.9.0.crate",
+      "version": "3.12.0",
+      "source": "https://static.crates.io/crates/rmcp/rmcp-3.12.0.crate",
       "upstream": "https://github.com/modelcontextprotocol/rust-sdk/",
       "licenseExpression": "Apache-2.0",
       "selectedLicense": "Apache-2.0 AND MIT",
       "licenseScope": "Crate code; non-specification documentation remains CC-BY-4.0 and requires separate release-material qualification.",
-      "licenseEvidence": "LICENSE preserves MIT contributions without relicensing consent; these are not an Apache alternative. Retain the complete transition notice and both grants. Source: https://raw.githubusercontent.com/modelcontextprotocol/rust-sdk/5596a8a0bba2a1ec5519cc855cdadf23e4dcecdc/LICENSE",
+      "licenseEvidence": "LICENSE preserves MIT contributions without relicensing consent; these are not an Apache alternative. Retain the complete transition notice and both grants. Source: https://static.crates.io/crates/rmcp/rmcp-3.12.0.crate",
       "licenses": [
         {
           "path": "LICENSE",
@@ -6849,8 +6925,8 @@
     {
       "ecosystem": "cargo",
       "name": "syn",
-      "version": "3.0.9",
-      "source": "https://static.crates.io/crates/syn/syn-3.0.9.crate",
+      "version": "3.0.10",
+      "source": "https://static.crates.io/crates/syn/syn-3.0.10.crate",
       "upstream": "https://github.com/dtolnay/syn",
       "licenseExpression": "MIT OR Apache-2.0",
       "licenses": [
@@ -7379,8 +7455,8 @@
     {
       "ecosystem": "cargo",
       "name": "typed-path",
-      "version": "0.12.4",
-      "source": "https://static.crates.io/crates/typed-path/typed-path-0.12.4.crate",
+      "version": "0.13.0",
+      "source": "https://static.crates.io/crates/typed-path/typed-path-0.13.0.crate",
       "upstream": "https://github.com/chipsenkbeil/typed-path",
       "licenseExpression": "MIT OR Apache-2.0",
       "licenses": [
@@ -8793,6 +8869,24 @@
     },
     {
       "ecosystem": "cargo",
+      "name": "zeroize_derive",
+      "version": "1.5.0",
+      "source": "https://static.crates.io/crates/zeroize_derive/zeroize_derive-1.5.0.crate",
+      "upstream": "https://github.com/RustCrypto/utils",
+      "licenseExpression": "Apache-2.0 OR MIT",
+      "licenses": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "b8c6939380a400f53e11923d50fcc4dd2fa1ba8339fd9d04cda38a0251b6c9b0"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
       "name": "zerotrie",
       "version": "0.2.5",
       "source": "https://static.crates.io/crates/zerotrie/zerotrie-0.2.5.crate",
@@ -8836,8 +8930,8 @@
     {
       "ecosystem": "cargo",
       "name": "zip",
-      "version": "9.0.5",
-      "source": "https://static.crates.io/crates/zip/zip-9.0.5.crate",
+      "version": "9.7.3",
+      "source": "https://static.crates.io/crates/zip/zip-9.7.3.crate",
       "upstream": "https://github.com/zip-rs/zip2",
       "licenseExpression": "MIT",
       "licenses": [
@@ -9046,14 +9140,32 @@
     {
       "ecosystem": "pub-mobile",
       "name": "cupertino_icons",
-      "version": "1.0.9",
+      "version": "2.0.0",
       "source": "https://pub.dev",
-      "checksum": "41e005c33bd814be4d3096aff55b1908d419fde52ca656c8c47719ec745873cd",
+      "checksum": "b7cc2390aac296c083bea762859413eb1cf5b630c70e0c7e4d831018f762a8b2",
       "upstream": "https://github.com/flutter/packages/tree/main/third_party/packages/cupertino_icons",
       "licenses": [
         {
           "path": "LICENSE",
           "sha256": "310d6ab6483280280c9db122bded0a63c09558bc5743720f61dbcbb494db370a"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "cupertino_ui",
+      "version": "1.1.7",
+      "source": "https://pub.dev",
+      "checksum": "c3eaf7f5bdfee36deb0b14a4cbf7602f1b6b8d8b8576b81f38fc08c25881c94c",
+      "upstream": "https://github.com/flutter/packages/tree/main/packages/cupertino_ui",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "695ff5aa8ddb46be748426859d8b77603bd4c31b94a4284cb60067d8ffaf8098"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
         }
       ]
     },
@@ -9370,9 +9482,9 @@
     {
       "ecosystem": "pub-mobile",
       "name": "flutter_riverpod",
-      "version": "3.4.3",
+      "version": "3.5.0",
       "source": "https://pub.dev",
-      "checksum": "2b7f9d2a3c730ac1a98221b420cef966b990fca7ab546ede324642ca57a533e3",
+      "checksum": "2ae1a93a868ae5f2d5358f521a4bfae0da7a3bfe77a60515ab5c28953b50557f",
       "upstream": "https://github.com/rrousselGit/riverpod",
       "licenses": [
         {
@@ -10010,6 +10122,24 @@
     },
     {
       "ecosystem": "pub-mobile",
+      "name": "material_ui",
+      "version": "1.12.0",
+      "source": "https://pub.dev",
+      "checksum": "222670e8b0340f8dd873b21e7a5fcc7fd1872402faa3b21848cd6d96366a3c88",
+      "upstream": "https://github.com/flutter/packages/tree/main/packages/material_ui",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "695ff5aa8ddb46be748426859d8b77603bd4c31b94a4284cb60067d8ffaf8098"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub-mobile",
       "name": "meta",
       "version": "1.19.0",
       "source": "https://pub.dev",
@@ -10367,9 +10497,9 @@
     {
       "ecosystem": "pub-mobile",
       "name": "riverpod",
-      "version": "3.4.3",
+      "version": "3.5.0",
       "source": "https://pub.dev",
-      "checksum": "484dfc873ea4c4f4240e5635444fa066f87b07862b7279ebd004a2b71fba4b7a",
+      "checksum": "24cbce92e87088cae0dd06caac3876c0b3abfd084901e7a93a3254d6daf4937d",
       "upstream": "https://github.com/rrousselGit/riverpod",
       "licenses": [
         {
@@ -10632,9 +10762,9 @@
     {
       "ecosystem": "pub-mobile",
       "name": "sqflite_common_ffi",
-      "version": "2.4.6",
+      "version": "2.4.7",
       "source": "https://pub.dev",
-      "checksum": "26911d808e4d33b3965da8821440ef4b021d3bc7282f5eb76e6621827995dd86",
+      "checksum": "9aad7a63bb8de6fe4c1e5367e8dcd8dfc89d491f44a526edf8e58a5a1fb1feed",
       "upstream": "https://github.com/tekartik/sqflite/tree/master/sqflite_common_ffi",
       "licenses": [
         {
@@ -11042,9 +11172,9 @@
     {
       "ecosystem": "pub-mobile",
       "name": "vector_math",
-      "version": "2.4.0",
+      "version": "2.4.4",
       "source": "https://pub.dev",
-      "checksum": "1d774bbdf6b72a0b12122fc1560c9c2d2a67db5a4a4cc2bd8a5c990ab20e3188",
+      "checksum": "fa49e1674cb84acb900141714e6c6e1f9ae099827c24d141430ff6819db4e1bc",
       "upstream": "https://github.com/flutter/core-packages/tree/main/packages/vector_math",
       "licenses": [
         {

@@ -184,9 +184,9 @@
     {
       "ecosystem": "pub-mobile",
       "name": "cupertino_icons",
-      "version": "1.0.9",
+      "version": "2.0.0",
       "source": "https://pub.dev",
-      "checksum": "41e005c33bd814be4d3096aff55b1908d419fde52ca656c8c47719ec745873cd",
+      "checksum": "b7cc2390aac296c083bea762859413eb1cf5b630c70e0c7e4d831018f762a8b2",
       "selected_license": "MIT",
       "licenses": [
         {
@@ -194,7 +194,26 @@
           "sha256": "310d6ab6483280280c9db122bded0a63c09558bc5743720f61dbcbb494db370a"
         }
       ],
-      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+      "evidence": "DEPS1 reviewed the exact published license and retained all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "cupertino_ui",
+      "version": "1.1.7",
+      "source": "https://pub.dev",
+      "checksum": "c3eaf7f5bdfee36deb0b14a4cbf7602f1b6b8d8b8576b81f38fc08c25881c94c",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "695ff5aa8ddb46be748426859d8b77603bd4c31b94a4284cb60067d8ffaf8098"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ],
+      "evidence": "DEPS1 reviewed the exact published license and retained all collected notices. Re-review on version, source or text change."
     },
     {
       "ecosystem": "pub-mobile",
@@ -432,9 +451,9 @@
     {
       "ecosystem": "pub-mobile",
       "name": "flutter_riverpod",
-      "version": "3.4.3",
+      "version": "3.5.0",
       "source": "https://pub.dev",
-      "checksum": "2b7f9d2a3c730ac1a98221b420cef966b990fca7ab546ede324642ca57a533e3",
+      "checksum": "2ae1a93a868ae5f2d5358f521a4bfae0da7a3bfe77a60515ab5c28953b50557f",
       "selected_license": "MIT",
       "licenses": [
         {
@@ -442,7 +461,7 @@
           "sha256": "757d9c09a9a2a701144328c0fd596234ea287ff62952b39cd22f9ad4caed1171"
         }
       ],
-      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+      "evidence": "DEPS1 reviewed the exact published license and retained all collected notices. Re-review on version, source or text change."
     },
     {
       "ecosystem": "pub-mobile",
@@ -961,6 +980,25 @@
     },
     {
       "ecosystem": "pub-mobile",
+      "name": "material_ui",
+      "version": "1.12.0",
+      "source": "https://pub.dev",
+      "checksum": "222670e8b0340f8dd873b21e7a5fcc7fd1872402faa3b21848cd6d96366a3c88",
+      "selected_license": "BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "695ff5aa8ddb46be748426859d8b77603bd4c31b94a4284cb60067d8ffaf8098"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ],
+      "evidence": "DEPS1 reviewed the exact published license and retained all collected notices. Re-review on version, source or text change."
+    },
+    {
+      "ecosystem": "pub-mobile",
       "name": "meta",
       "version": "1.19.0",
       "source": "https://pub.dev",
@@ -1340,9 +1378,9 @@
     {
       "ecosystem": "pub-mobile",
       "name": "riverpod",
-      "version": "3.4.3",
+      "version": "3.5.0",
       "source": "https://pub.dev",
-      "checksum": "484dfc873ea4c4f4240e5635444fa066f87b07862b7279ebd004a2b71fba4b7a",
+      "checksum": "24cbce92e87088cae0dd06caac3876c0b3abfd084901e7a93a3254d6daf4937d",
       "selected_license": "MIT",
       "licenses": [
         {
@@ -1350,7 +1388,7 @@
           "sha256": "757d9c09a9a2a701144328c0fd596234ea287ff62952b39cd22f9ad4caed1171"
         }
       ],
-      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+      "evidence": "DEPS1 reviewed the exact published license and retained all collected notices. Re-review on version, source or text change."
     },
     {
       "ecosystem": "pub-mobile",
@@ -1621,9 +1659,9 @@
     {
       "ecosystem": "pub-mobile",
       "name": "sqflite_common_ffi",
-      "version": "2.4.6",
+      "version": "2.4.7",
       "source": "https://pub.dev",
-      "checksum": "26911d808e4d33b3965da8821440ef4b021d3bc7282f5eb76e6621827995dd86",
+      "checksum": "9aad7a63bb8de6fe4c1e5367e8dcd8dfc89d491f44a526edf8e58a5a1fb1feed",
       "selected_license": "BSD-2-Clause",
       "licenses": [
         {
@@ -1631,7 +1669,7 @@
           "sha256": "c81f9454cf3107c116bc3c1fd22b7d751523a2b11e17cf90c0db3327d3c9e0da"
         }
       ],
-      "evidence": "Inspected complete published LICENSE text and exact digest. Apache-2.0-compatible redistribution with original copyright, conditions and disclaimer retained. sqflite shares a transaction API across native and FFI; sqlite3/build hooks remain transitive. Re-review version/source/text changes; native artifact materials require release-specific review."
+      "evidence": "DEPS1 reviewed the exact published license and retained all collected notices. Re-review on version, source or text change."
     },
     {
       "ecosystem": "pub-mobile",
@@ -2056,9 +2094,9 @@
     {
       "ecosystem": "pub-mobile",
       "name": "vector_math",
-      "version": "2.4.0",
+      "version": "2.4.4",
       "source": "https://pub.dev",
-      "checksum": "1d774bbdf6b72a0b12122fc1560c9c2d2a67db5a4a4cc2bd8a5c990ab20e3188",
+      "checksum": "fa49e1674cb84acb900141714e6c6e1f9ae099827c24d141430ff6819db4e1bc",
       "selected_license": "BSD-3-Clause",
       "licenses": [
         {
@@ -2070,7 +2108,7 @@
           "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
         }
       ],
-      "evidence": "Inspected published LICENSE terms and exact text digests; retain all collected notices. Re-review on version, source or text change."
+      "evidence": "DEPS1 reviewed the exact published license and retained all collected notices. Re-review on version, source or text change."
     },
     {
       "ecosystem": "pub-mobile",

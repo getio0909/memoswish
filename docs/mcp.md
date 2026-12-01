@@ -9,7 +9,7 @@
 | Stdio | `memoswishd mcp-stdio [--token ltk_...]` | 缺省为本地所有者（仅限本机进程拉起）；带 `--token` 时为该 Token 的身份 |
 | Streamable HTTP | `memoswishd serve` 后访问 `POST /mcp` | `Authorization: Bearer <MCP OAuth Token、ltk_ API Token 或 JWT>`；OAuth 需编译 mcp-oauth 并在多租户模式配置启用，单用户模式可省略 |
 
-- 传输与生命周期复用官方 rmcp 3.9.0，业务仍经 application 门面。协议采用 JSON-RPC 2.0，支持 `initialize`、`notifications/initialized`、`ping`、`tools/list`、`tools/call`、`resources/list`、`resources/read`、`resources/templates/list`、`prompts/list`、`prompts/get`。
+- 传输与生命周期复用官方 rmcp 3.12.0，业务仍经 application 门面。协议采用 JSON-RPC 2.0，支持 `initialize`、`notifications/initialized`、`ping`、`tools/list`、`tools/call`、`resources/list`、`resources/read`、`resources/templates/list`、`prompts/list`、`prompts/get`。
 - 协商版本为 `2025-11-25`、`2025-06-18`，请求受支持版本时原样返回，未知或旧 initialize 版本回退至最新支持版本。要求接收 batches 的旧版已退役，数组不执行业务。HTTP 版本头只接受上述版本，initialize 的头/body 必须一致，后续无头请求兼容映射为 `2025-06-18`。MCP 日期版本独立于 [HTTP JSON 业务协议](protocol.md)。
 - HTTP 使用真实无状态模式，忽略传入 `Mcp-Session-Id`，不签发会话头，不持有会话/重放存储。认证后的 GET/HEAD/DELETE 返回 405，Allow 为 POST。客户端断线后须核对业务结果，不自动重放不确定写操作。仅通知返回 202。保留 JSON-only、SSE-only、无 Accept 的旧客户端入口，含 JSON 时优先 JSON，SSE-only 使用 SDK SSE。拒绝不支持或 q=0 的媒体类型，Content-Type 须为 application/json，含 chunked 在内的请求体上限为 16 MiB。
 - 安全边界拒绝错误 JSON-RPC 版本、null/对象/数组/小数 ID、混合 request/result/error、工具形状通知及非法参数 envelope，拒绝前不执行业务或扣调用额度。stdio 使用同一规则与 16 MiB 行预算，语法错误以受控 parse-error 回复。
