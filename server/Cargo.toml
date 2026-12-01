@@ -44,7 +44,7 @@ tokio-util = { version = "0.7", features = ["codec"] }
 governor = { version = "=0.10.4", default-features = false, features = ["std"] }
 redis = { version = "=1.8.1", default-features = false, features = ["tokio-comp", "connection-manager", "script"] }
 aes-gcm = "0.10"
-quick-xml = { version = "0.41", features = ["serialize"] }
+quick-xml = { version = "0.42", features = ["serialize"] }
 getrandom = "0.4"
 url = "2.5.9"
 subtle = "2"
