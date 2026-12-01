@@ -1,7 +1,7 @@
 {
   "generatedBy": "Upstream source: make licenses-generate",
   "locks": {
-    "server/Cargo.lock": "933ccb82cea4c4582ea9598693f0b7481c818eef59483d5b4ccd7ef6b9c732d7",
+    "server/Cargo.lock": "1a76c740e46a1c3daa2c0cc1cfb64db3084d2804a802c93ed77d45d12d6297bc",
     "apps/mobile/pubspec.lock": "2d023bfb4ea959980d23ae63ef1b71261181041647f4ed2a385a8c7454add42b",
     "scripts/fitness/pubspec.lock": "916eb3da6ba5213261e908ee1dacca70af3b1e666a011036a0d5c04cd75bb6c7"
   },
@@ -1479,14 +1479,14 @@
     {
       "ecosystem": "cargo",
       "name": "curve25519-dalek",
-      "version": "5.0.0",
-      "source": "https://static.crates.io/crates/curve25519-dalek/curve25519-dalek-5.0.0.crate",
+      "version": "5.1.0",
+      "source": "https://static.crates.io/crates/curve25519-dalek/curve25519-dalek-5.1.0.crate",
       "upstream": "https://github.com/dalek-cryptography/curve25519-dalek/tree/main/curve25519-dalek",
       "licenseExpression": "BSD-3-Clause",
       "licenses": [
         {
           "path": "LICENSE",
-          "sha256": "403c53069750101aeb9df7e15f127056ceaf7e4e92d0b919a1f4c084afd5f1d4"
+          "sha256": "9a4eec2812a40c48df5d728f1829c7ca081178ff4baad9ba2c5ff424bf656077"
         }
       ]
     },

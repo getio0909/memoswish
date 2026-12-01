@@ -4,7 +4,7 @@
 
 连接[私有本机安装](self-hosted.md)后，在 App 的内容编辑入口创建卡组。新增卡默认存草稿，保存后显式发布才能进入学习。学习页的投递产生 delivery/session 身份，反馈使用同一身份与稳定 event ID。编辑时携带观察到的 revision，冲突后重新读取并合并。旧 create/import 接口维持历史发布行为，新任务使用严格 authoring 命令。
 
-下面配方使用真实 HTTP，创建一张草稿、验证学习不可见、发布、实际领取、提交并重放反馈、CAS 编辑、拒绝陈旧编辑，最后导出 DeckPack 2.0。`LT_BASE` 为当前实例业务 URL，认证部署另设置 `LT_TOKEN_FILE` 指向权限 0600 的私人凭据文件。零凭据路径省略该变量。输出仅包含验证结果。
+下面配方使用真实 HTTP，创建一张草稿、验证学习不可见、发布、实际领取、提交并重放反馈、CAS 编辑、拒绝陈旧编辑，最后导出 PortableDeckPack。`LT_BASE` 为当前实例业务 URL，认证部署另设置 `LT_TOKEN_FILE` 指向权限 0600 的私人凭据文件。零凭据路径省略该变量。输出仅包含验证结果。
 
 ```bash
 set -euo pipefail
@@ -15,7 +15,14 @@ else
 fi
 ```
 
-也可安装自带的起步卡组，或在导入入口预览 APKG/DeckPack，检查媒体、来源及权限后发布。来源中的 verified/publication 属于来源声明，目的工作区发布需要目的权限。操作返回 pending 时保留原 request ID，先查询原回执，避免更换身份重复消费。参考[HTTP](../generated/http-endpoints.md)和 [MCP](../generated/mcp-tools.md)生成契约。
+也可安装自带的起步卡组，或在 App 的“我的内容”中选择“导入内容包”，按来源准备要粘贴的 JSON。
+
+- Memoswish 卡组使用 `GET /v1/decks/{deck_id}/export/portable`，或调用 MCP `deck_export_portable` 并取出返回的 `structuredContent`。当前服务端根据卡片元数据导出 PortableDeckPack 2.1 或 2.2。将完整的内容包 JSON 粘贴到文本框，上限为 12 MiB。
+- Anki 卡组导出为 Anki Deck Package (`.apkg`)，勾选“Support older Anki versions”（支持较旧的 Anki 版本）。将导出的文件内容编码为单行 Base64，再把形如 `{"apkg_base64":"<Base64 字符串>"}` 的完整 JSON 粘贴到文本框。APKG 原文件上限为 10 MiB。[Anki 导出说明](https://docs.ankiweb.net/manual/exporting#deck-apkg)
+
+选择“导入为草稿”或“导入并发布”后直接提交。导入成功后，App 打开新卡组并立即显示第一页卡片。如果卡片加载失败，App 会提示“卡组已导入，但卡片加载失败。”点“重试”即可再次加载卡片，已导入的卡组会保留。
+
+来源中的 `verified` 和 `publication` 属于来源声明，目的工作区发布需要目的权限。通过 API 导入时，如果操作返回 `pending`，保留原 request ID 并先查询原回执，避免更换身份重复消费。参考 [HTTP](../generated/http-endpoints.md) 和 [MCP](../generated/mcp-tools.md) 生成契约。
 
 ## 本地语音
 
