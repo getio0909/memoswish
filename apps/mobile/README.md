@@ -4,6 +4,8 @@
 
 从仓库根目录使用 `make mobile-check` 运行离线测试，使用 `make e2e-local` 连接真实服务端。
 
+两版 App 的 SQLite FFI 库都从随仓库分发的 SQLite 3.53.4 源码构建。上游归档和源码校验值见[来源记录](third_party/sqlite/origin.json)，公有领域声明见 [NOTICE](third_party/sqlite/NOTICE)。
+
 ## 交互速查
 
 | 手势 | 行为 | 埋点字段 |
