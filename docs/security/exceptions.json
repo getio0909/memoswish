@@ -113,7 +113,7 @@
       "review": {
         "at": "2026-12-01T09:25:17Z",
         "by": "Dependency maintainer",
-        "evidence": "RustSec still marks all Chrono versions unmaintained and lists no patch or vulnerable function. Matched all 16 direct parents of locked 0.4.45 via Cargo metadata. Rechecked RFC 3339 wire fields, SQLite/PostgreSQL bindings and OIDC time checks. Switching first-party code to time or Jiff would leave at least oauth2 5.0.0 and openidconnect 4.1.0 with mandatory Chrono edges. DEPS1 rechecked the updated lock: rmcp 3.12.0 makes chrono optional and this workspace disables rmcp default features, reducing the direct parent set to 15."
+        "evidence": "RustSec still marks all Chrono versions unmaintained and lists no patch or vulnerable function. Matched all 16 direct parents of locked 0.4.45 via Cargo metadata. Rechecked RFC 3339 wire fields, SQLite/PostgreSQL bindings and OIDC time checks. Switching first-party code to time or Jiff would leave at least oauth2 5.0.0 and openidconnect 4.1.0 with mandatory Chrono edges. A follow-up review rechecked the updated lock: rmcp 3.12.0 makes chrono optional and this workspace disables rmcp default features, reducing the direct parent set to 15."
       },
       "upstream": "https://rustsec.org/advisories/RUSTSEC-2026-0543.html",
       "removal": "Remove Chrono from the all-features/all-targets graph after preserving timestamp contracts and storage compatibility, or remove the exception if RustSec withdraws the advisory.",
@@ -146,7 +146,7 @@
       "review": {
         "at": "2026-12-01T09:25:17Z",
         "by": "Dependency maintainer",
-        "evidence": "Cargo metadata shows redis 1.8.1 is the sole locked parent; the 1.8.3 manifest keeps the non-optional ^0.8 edge and 0.8.20/0.8.21 retain BSL-1.0. Matched the locked LICENSE SHA-256 c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566 to the inventory. In redis_limiter.rs the admission path uses Lua Script and SHA-256 keys; only redis calculate_value_digest calls XXH3. The current allowlist excludes BSL-1.0. DEPS1 verified that locked redis 1.8.3 is still the sole direct parent and xxhash-rust remains at 0.8.19."
+        "evidence": "Cargo metadata shows redis 1.8.1 is the sole locked parent; the 1.8.3 manifest keeps the non-optional ^0.8 edge and 0.8.20/0.8.21 retain BSL-1.0. Matched the locked LICENSE SHA-256 c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566 to the inventory. In redis_limiter.rs the admission path uses Lua Script and SHA-256 keys; only redis calculate_value_digest calls XXH3. The current allowlist excludes BSL-1.0. A follow-up review verified that locked redis 1.8.3 is still the sole direct parent and xxhash-rust remains at 0.8.19."
       },
       "upstream": "https://github.com/DoumanAsh/xxhash-rust",
       "removal": "Remove dependency or approve license globally after review",

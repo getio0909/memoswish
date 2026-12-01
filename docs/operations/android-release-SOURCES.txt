@@ -1,0 +1,1 @@
+MPL covered source archives are in sources/. Verify their SHA-256 against server/Cargo.lock. See docs/licensing/README.md and THIRD_PARTY_NOTICES.txt.
