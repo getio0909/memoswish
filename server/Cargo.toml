@@ -50,7 +50,7 @@ url = "2.5.9"
 subtle = "2"
 zip = { version = "9.0", default-features = false, features = ["deflate-flate2-zlib-rs"] }
 scraper = { version = "0.24", default-features = false }
-prost = "0.13"
+prost = "0.14"
 percent-encoding = "2"
 anyhow = "1"
 fsrs = "6.6"
