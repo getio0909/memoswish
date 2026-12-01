@@ -1,0 +1,37 @@
+name: Feature request
+description: Propose a new feature or improvement for Memoswish.
+labels:
+  - enhancement
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      description: Which part of Memoswish does this proposal affect?
+      options:
+        - server
+        - app
+        - docs
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or motivation
+      description: Describe the problem you want to solve or the workflow you want to improve.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the behavior, interface, or configuration you have in mind.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and additional context
+      description: Any workarounds, trade-offs, or examples. Remove credentials and personal data.
+    validations:
+      required: false

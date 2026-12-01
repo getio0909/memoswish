@@ -1,0 +1,80 @@
+name: Bug report
+description: Report a reproducible bug in the Memoswish server, app, or project docs.
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Do **not** report security vulnerabilities here—use [private vulnerability reporting](https://github.com/getio0909/memoswish/security/advisories/new) instead.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Release tag (for example, `1.0.0-rc.1`) or commit SHA.
+      placeholder: 1.0.0-rc.1
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      description: Which part of Memoswish is affected?
+      options:
+        - server
+        - app
+        - docs
+    validations:
+      required: true
+  - type: dropdown
+    id: deployment_profile
+    attributes:
+      label: Deployment profile
+      description: Database profile for server issues.
+      options:
+        - SQLite (embedded)
+        - PostgreSQL (horizontal)
+        - Not applicable (app or docs only)
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      description: Operating system, CPU architecture, and device or runtime version.
+      placeholder: Debian 12 x86_64 / Android 14
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Minimal steps needed to reproduce the bug.
+      placeholder: |
+        1. Start the server with ...
+        2. Run or open ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What actually happened.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and diagnostics
+      description: Paste relevant logs or error output. Remove credentials, API tokens, personal data, and private hostnames or IP addresses before submitting.
+      render: text
+    validations:
+      required: false
