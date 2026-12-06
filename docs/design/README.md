@@ -1,6 +1,6 @@
 # 设计文档
 
-- [社区版与商业版](editions.md)
+- [发行身份与产品边界](editions.md)
 - [可选诊断](diagnostics.md)
 
 | 范围 | 入口 |

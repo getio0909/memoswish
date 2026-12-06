@@ -4,7 +4,13 @@
 
 从仓库根目录使用 `make mobile-check` 运行离线测试，使用 `make e2e-local` 连接真实服务端。
 
-两版 App 的 SQLite FFI 库都从随仓库分发的 SQLite 3.53.4 源码构建。上游归档和源码校验值见[来源记录](third_party/sqlite/origin.json)，公有领域声明见 [NOTICE](third_party/sqlite/NOTICE)。
+App 的 SQLite FFI 库从随仓库分发的 SQLite 3.53.4 源码构建。上游归档和源码校验值见[来源记录](third_party/sqlite/origin.json)，公有领域声明见 [NOTICE](third_party/sqlite/NOTICE)。
+
+## 连接与发行配置
+
+App 支持手动输入自托管地址。有有效的构建时公共服务器地址时，连接页也会提供该入口，用户选择后才会发起连接。App 通过 `GET /v1/server-info` 检查协议主版本；单用户模式免登入，开启多租户认证的实例可用邮箱和密码登录，注册取决于实例配置。公共服务器与自托管默认地址使用不同的构建参数，详见 [Android 指南](docs/ANDROID.md#连接与诊断构建策略)。
+
+Memoswish 是单一 Apache-2.0 开源产品。1.0.0 签名 APK 使用 `community` flavor（`com.memoswish.app`），将在验收和推广后通过 GitHub Releases 分发。`commercial` flavor 目前只供过渡期 CI 使用，从未发行。原生身份包含应用 ID、回调 scheme 和存储命名空间，App 在读取凭据前校验身份。发行包的 OIDC 回调为 `com.memoswish.app:/auth/callback`，服务端须配置完整 URI。见[发行身份说明](../../docs/design/editions.md)。
 
 ## 交互速查
 

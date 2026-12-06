@@ -145,7 +145,7 @@ Schema：[feedback-batch.schema.json](../protocol/schemas/feedback-batch.schema.
 
 OIDC 方法与路径见 [生成端点参考](generated/http-endpoints.md)。`{provider}` 是已配置的 provider ID。start 接受 `OidcStartRequest` 并返回 `OidcStartResponse`，浏览器 launch 与 callback 使用绑定 Cookie 和固定 App 回调。complete 消费 `OidcCompleteRequest`，原生 exchange 消费 `OidcExchangeRequest`，两者返回 `AuthResponse`。link/start 要求最近交互登录。Apple events 接受签名通知 JSON。载荷校验、期限和身份规则如下。
 
-私有 scheme 返回地址使用无 authority 的绝对路径。社区版使用 `com.memoswish.app:/auth/callback`，商业版使用 `com.memoswish.app.commercial:/auth/callback`。`oidc.return_uris` 必须包含部署所支持的每个版本的完整返回地址，服务端逐字匹配请求的 `return_uri`。同时支持两个版本时须配置两个地址。HTTPS 返回地址仍可为独立客户端配置。
+私有 scheme 返回地址使用无 authority 的绝对路径。1.0.0 发行客户端使用 `com.memoswish.app:/auth/callback`。源码暂留过渡期 CI 构建使用的 `com.memoswish.app.commercial:/auth/callback`，对应的包从未发行，计划移除。`oidc.return_uris` 必须包含部署所支持客户端的完整返回地址，服务端逐字匹配请求的 `return_uri`。HTTPS 返回地址仍可为独立客户端配置。
 
 start 请求包含严格白名单 `return_uri`、客户端随机 `app_state` 和 43 字符 base64url S256 `code_challenge`；原生另传配置内的 `native_client_id`。浏览器响应含 `attempt_id/expires_in/launch_url`；原生含 `attempt_id/expires_in/nonce`，省略 launch_url。客户端自己保留 verifier/app_state，服务端不返回 verifier。
 
@@ -303,7 +303,7 @@ DeckPack 仅支持格式 1.0，完整校验先于入库；导入的 TTS/BGM 继�
 
 ## 解释操作（2.14）
 
-`POST /v1/cards/{card_id}/explain` 接受可选 `request_id`、`question`、`locale`。身份为 1–128 个安全 ASCII 字节，作用域是 tenant/user。相同身份与原始命令重放；改变 card/question/locale 返回 conflict。缺省身份只执行本地启发式，不替调用方生成付费身份。返回的 CardExplanation 保持原字段，新增可选 `operation: {request_id, disposition}`。
+`POST /v1/cards/{card_id}/explain` 接受可选 `request_id`、`question`、`locale`。身份为 1–128 个安全 ASCII 字节，作用域是 tenant/user。相同身份与原始命令重放；改变 card/question/locale 返回 conflict。缺省身份只执行本地启发式，不替调用方生成外部 AI 调用的计费请求 ID。返回的 CardExplanation 保持原字段，新增可选 `operation: {request_id, disposition}`。
 
 `GET /v1/explanations/{request_id}` 只查询当前主体的最小回执；缺失返回 not_found。处置为 local、pending、unresolved、settled、suppressed、expired 或 cancelled；正文过期和后台任务 dead 不证明费用已释放。未知客户端枚举按 unresolved 保守处理。
 
@@ -311,7 +311,7 @@ DeckPack 仅支持格式 1.0，完整校验先于入库；导入的 TTS/BGM 继�
 
 核账按当前有效账务凭据处理同租户同主体的 request_id，账户或成员世代变化不阻断核账。返回只有 operation 财务回执，不恢复原请求的执行或正文权限；普通查询、重放和发布仍受捕获世代约束。
 
-默认解释可按租户、用户、卡片修订、有效语言、配置摘要、提示和策略版本复用；任意追问只可在原身份的有界临时回执中读取。显式付费解释在预留前要求 隐私授权 external_ai 用途证据，缺失或撤回返回 forbidden 且无预算/attempt 写入。无持久身份或无预算的请求继续提供本地解析。撤回使旧正文和发布资格失效，晚到可信 usage 仍结算。详细规则见 [解释设计](design/ai-explanations.md)。
+默认解释可按租户、用户、卡片修订、有效语言、配置摘要、提示和策略版本复用；任意追问只可在原身份的有界临时回执中读取。显式请求调用外部 AI 生成解释时，预留提供方费用前须有 `external_ai` 隐私授权证据，缺失或撤回返回 forbidden 且无预算/attempt 写入。无持久身份或无预算的请求继续提供本地解析。撤回使旧正文和发布资格失效，晚到可信 usage 仍结算。详细规则见 [解释设计](design/ai-explanations.md)。
 ## 密码生命周期（2.15.0）
 
 账户证明独立于 OIDC。所有端点返回 REST ApiError，成功/失败均 no-store；匿名申请不披露账户资格或投递结果。请求体中的密码/验证码不进入 URL 或响应。

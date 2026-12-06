@@ -19,13 +19,13 @@ curl "http://127.0.0.1:8787/v1/feed?limit=3"
 
 配置键、合成默认值、构建条件和环境覆盖映射见 [生成的配置参考](../docs/generated/configuration.md)。命令行参数见下文，部署语义见各专题。
 
-## 认证与付费特性
+## 认证与编译特性
 
-默认构建包含 `mcp-oauth`、`oidc`，两者的运行时 enabled 默认 false；在 multi_tenant 模式配置开启，OAuth 另需 MCP HTTP。无需付费套餐即可启用两种认证。最小构建示例：
+Memoswish 是单一 Apache-2.0 开源产品。默认构建包含 `mcp-oauth` 和 `oidc`，两者的运行时开关默认关闭，可在 `multi_tenant` 模式独立开启。MCP OAuth 另需启用 MCP HTTP。最小构建示例：
 
 `cargo build --locked -p memoswishd --no-default-features --features self-hosted,sqlite,mcp-oauth`。
 
-`commercial-quota` 独立选择多租户 PlanQuota；其余构建使用计量 Unlimited，仍保留本地准入及安全限制。`commercial-saas` 是已弃用兼容别名，OSS 1.x 保留两种认证、付费策略、PostgreSQL 与 S3。已有商业部署保留该别名，或显式选择 commercial-quota，避免移除套餐限制。配置、持久 clients/grants/refresh、身份与撤销任务沿用原 schema 和摘要；保留 OIDC 配置及密钥直到待办撤销完成，关闭 feature 不会丢弃任务。
+默认及 1.0.0 发行构建使用计量型 `Unlimited` 策略，保留本地准入及安全限制。源码暂留的 `commercial-quota` 会为多租户构建选择 `PlanQuota`，遗留的 `commercial-saas` 别名还会启用两种认证、PostgreSQL 和 S3。两项遗留特性均未在默认或 1.0.0 发行构建中启用，后续将移除并以显式资源限额替换套餐逻辑。持久客户端、授权、刷新凭据、身份与撤销任务沿用原 schema 和摘要。请保留 OIDC 配置及密钥，直到待办撤销完成。
 
 ## CLI
 
@@ -71,7 +71,7 @@ OIDC 环境覆盖见 [生成的配置参考](../docs/generated/configuration.md)
 
 ## 对象存储选择
 
-默认 `object_store.backend = "local"` 使用 `<data_dir>/assets`。构建时添加 `--features s3`，或使用已包含 S3 的 `--features commercial-saas`，即可在 TOML 中设置 `[object_store] backend = "s3"`，并在 `[object_store.s3]` 配置 endpoint、bucket、region、access_key_id、secret_access_key；完整可复制配置见 [示例](config/memoswishd.example.toml)。未编译 S3 时选择该后端会启动失败。
+默认 `object_store.backend = "local"` 使用 `<data_dir>/assets`。构建时添加 `--features s3`，即可在 TOML 中设置 `[object_store] backend = "s3"`，并在 `[object_store.s3]` 配置 endpoint、bucket、region、access_key_id、secret_access_key；完整可复制配置见 [示例](config/memoswishd.example.toml)。未编译 S3 时选择该后端会启动失败。
 
 S3 环境覆盖及默认值见 [生成的配置参考](../docs/generated/configuration.md)。建议通过环境注入凭据，`memoswishd config` 对凭据脱敏。选中的 S3Store 实际用于媒体、导出及擦除，统一经过 TenantStore 的墓碑前后检查与有界 PUT 保护。
 
