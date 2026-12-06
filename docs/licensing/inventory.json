@@ -1,7 +1,7 @@
 {
   "generatedBy": "Upstream source: make licenses-generate",
   "locks": {
-    "server/Cargo.lock": "6c38460ff7aaecae62b35e35d2c47841a83674ae7613d5957b3eb54525819e4b",
+    "server/Cargo.lock": "723cd9cdf72fdc668e41e2e14e28d2f57d545091ebcd5b1ba47fbbe5ffbaf46d",
     "apps/mobile/pubspec.lock": "ea045e58811fa162d58b7f740a288c4b308f237e270d223d76df3cafc796ba32",
     "scripts/fitness/pubspec.lock": "916eb3da6ba5213261e908ee1dacca70af3b1e666a011036a0d5c04cd75bb6c7"
   },
@@ -4795,8 +4795,8 @@
     {
       "ecosystem": "cargo",
       "name": "pin-project-lite",
-      "version": "0.2.17",
-      "source": "https://static.crates.io/crates/pin-project-lite/pin-project-lite-0.2.17.crate",
+      "version": "0.2.19",
+      "source": "https://static.crates.io/crates/pin-project-lite/pin-project-lite-0.2.19.crate",
       "upstream": "https://github.com/taiki-e/pin-project-lite",
       "licenseExpression": "Apache-2.0 OR MIT",
       "licenses": [
