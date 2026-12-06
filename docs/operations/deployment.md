@@ -1,5 +1,7 @@
 # 部署配置与进程角色
 
+使用 Tier 2 尽力支持的 GHCR 镜像请参照 [Compose 快速安装](../../deploy/compose/README.zh-CN.md)。
+
 ## Embedded
 
 默认 `profile = "embedded"`、`role = "all_in_one"`。沿用 SQLite、本地资产、进程生命周期目录锁、自动规范迁移、本地所有者、安全的演示数据引导、worker 和清理。无需 PostgreSQL、Redis、S3 或 Collector。已擦除的 local 租户不会重新创建。已有命令及配置名保持有效。

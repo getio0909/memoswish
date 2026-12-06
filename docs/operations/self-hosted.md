@@ -1,5 +1,7 @@
 # 单实例自托管
 
+使用 Tier 2 尽力支持的 GHCR 镜像可直接复制 [Compose 快速安装目录](../../deploy/compose/README.zh-CN.md)，按指南完成本机体验或公网 HTTPS 部署。
+
 本指南适用于 Linux 原生 embedded/all_in_one、SQLite 和本地资产。私有本机所有者路径无需上游账户、Redis 或邮件。服务仅监听回环，远程使用私有隧道。公网部署使用下文的认证配置。
 
 ## 私有本机安装
