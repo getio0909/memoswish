@@ -8,7 +8,7 @@
 
 ## [1.0.0]
 
-1.0.0 仍处于发布准备阶段。服务端版本为 `1.0.0`，Android App 版本为 `1.0.0+2`（versionName `1.0.0`、versionCode `2`），HTTP JSON 协议保持 `2.22.0`。
+1.0.0 仍处于发布准备阶段。服务端版本为 `1.0.0`，Android App 版本为 `1.0.0+2`（versionName `1.0.0`、versionCode `2`），HTTP JSON 协议为 `2.23.0`。
 
 ### 支持范围
 

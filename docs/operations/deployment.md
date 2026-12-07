@@ -2,6 +2,10 @@
 
 使用 Tier 2 尽力支持的 GHCR 镜像请参照 [Compose 快速安装](../../deploy/compose/README.zh-CN.md)。
 
+公网入口可使用根地址或共享域名下的安装路径。业务路由由代理剥离前缀，OAuth 发现使用域名根下的两个精确路径。安装及核验见[原生部署](self-hosted.md#与已有站点共用域名)和 [Compose 部署](../../deploy/compose/README.zh-CN.md#与已有站点共用域名)。
+
+horizontal 的共享部署指纹包含 OAuth 和 OIDC 配置原值。各角色使用完全相同的配置文本值，包括末尾斜杠。迁移已有横向安装的公开地址时，应先核对共享配置身份；直接更改 issuer 会触发现有部署身份校验。[部署身份实现](../../server/crates/memoswishd/src/bootstrap.rs)
+
 ## Embedded
 
 默认 `profile = "embedded"`、`role = "all_in_one"`。沿用 SQLite、本地资产、进程生命周期目录锁、自动规范迁移、本地所有者、安全的演示数据引导、worker 和清理。无需 PostgreSQL、Redis、S3 或 Collector。已擦除的 local 租户不会重新创建。已有命令及配置名保持有效。

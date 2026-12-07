@@ -11,6 +11,8 @@
 | 键 | Rust 类型 | 默认值 | 环境变量 | 使用条件 | 来源 |
 | --- | --- | --- | --- | --- | --- |
 | `import_staging_limit` | `i64` | `2` | `MEMOSWISH_IMPORT_STAGING_LIMIT` | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
+| `tenant_asset_quota_bytes` | `u64` | `0` | `MEMOSWISH_TENANT_ASSET_QUOTA_BYTES` | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
+| `tenant_import_quota_bytes` | `i64` | `0` | `MEMOSWISH_TENANT_IMPORT_QUOTA_BYTES` | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
 | `profile` | `crate :: deployment :: Profile` | `"embedded"` | `MEMOSWISH_PROFILE` | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
 | `role` | `crate :: deployment :: Role` | `"all_in_one"` | `MEMOSWISH_ROLE` | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
 | `admission.backend` | `String` | `"memory"` | `MEMOSWISH_ADMISSION_BACKEND` | 所有构建 | [源码](../../server/crates/memoswishd/src/admission.rs) |
@@ -18,6 +20,8 @@
 | `admission.namespace` | `String` | `"learntok"` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/admission.rs) |
 | `admission.timeout_ms` | `u64` | `500` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/admission.rs) |
 | `admission.max_keys` | `usize` | `10000` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/admission.rs) |
+| `admission.password_source_burst` | `u32` | `20` | `MEMOSWISH_PASSWORD_SOURCE_BURST` | 所有构建 | [源码](../../server/crates/memoswishd/src/admission.rs) |
+| `admission.password_source_refill_secs` | `u32` | `5` | `MEMOSWISH_PASSWORD_SOURCE_REFILL_SECS` | 所有构建 | [源码](../../server/crates/memoswishd/src/admission.rs) |
 | `admission.work_failure` | `FailureMode` | `"closed"` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/admission.rs) |
 | `admission.auth_failure` | `FailureMode` | `"closed"` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/admission.rs) |
 | `admission.oauth_failure` | `FailureMode` | `"closed"` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/admission.rs) |
@@ -204,6 +208,8 @@
 | `MEMOSWISH_OIDC_PUBLIC_BASE_URL` | `oidc.public_base_url` |
 | `MEMOSWISH_OIDC_RETURN_URIS_JSON` | `oidc.return_uris` |
 | `MEMOSWISH_PASSWORD_PROFILE` | `password_profile` |
+| `MEMOSWISH_PASSWORD_SOURCE_BURST` | `admission.password_source_burst` |
+| `MEMOSWISH_PASSWORD_SOURCE_REFILL_SECS` | `admission.password_source_refill_secs` |
 | `MEMOSWISH_PROFILE` | `profile` |
 | `MEMOSWISH_REDIS_URL` | `admission.redis_url` |
 | `MEMOSWISH_REGISTRATION_OPEN` | `registration_open` |
@@ -220,6 +226,8 @@
 | `MEMOSWISH_SMTP_HOST` | `smtp.host` |
 | `MEMOSWISH_SMTP_PASSWORD` | `smtp.password` |
 | `MEMOSWISH_SMTP_USERNAME` | `smtp.username` |
+| `MEMOSWISH_TENANT_ASSET_QUOTA_BYTES` | `tenant_asset_quota_bytes` |
+| `MEMOSWISH_TENANT_IMPORT_QUOTA_BYTES` | `tenant_import_quota_bytes` |
 | `MEMOSWISH_TTS_ENGINE` | `tts.default_engine` |
 
 ## CLI 与日志环境入口

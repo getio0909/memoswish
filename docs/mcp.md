@@ -23,6 +23,23 @@
 
 ## 2. 客户端配置示例
 
+### 多用户服务器上的个人连接
+
+1. 登录 App 并进入要授权的工作区。打开「设置 → 账户管理 → AI 助手 / MCP」，复制服务地址；例如前缀为 `/study` 时，地址为 `https://example.com/study/mcp`。服务端挂载要求见第 8 节。
+2. 在支持远程连接器的 Claude Desktop 中添加自定义连接器，粘贴地址。Claude Code 支持云连接器的版本也可运行下方第一条命令；服务器须可从 Claude 云端访问。Codex 使用后两条命令。其他客户端选择 Streamable HTTP 和 OAuth，客户端自动发现元数据并注册；若服务端关闭动态注册，使用管理员为该客户端预注册的 ID。
+3. 浏览器中输入自己的邮箱与密码，将 App 中的工作区 ID 粘贴到登录表单。留空会使用该账户的默认工作区。授权页列出实际工作区和角色允许的请求权限，核对后允许。后续在 App 切换工作区不会改变此授权。OIDC-only 部署尚无浏览器 OAuth 登录入口。
+4. 在同一帮助页打开「Agent 授权」查看和撤销个人连接。已有令牌及其刷新家族随授权一并失效。旧服务端或旧登录会话没有清单入口时，可使用支持 OAuth 撤销的客户端或联系管理员。
+
+```sh
+claude mcp add --web memoswish 'https://example.com/mcp'
+codex mcp add memoswish --url 'https://example.com/mcp'
+codex mcp login memoswish
+```
+
+App 读取 `/v1/server-info` 现有 features 中的 `mcp-oauth-workspace` 来确认服务器已启用支持工作区选择的密码授权。旧版仅报告编译能力，须在浏览器核对默认工作区。Claude Code 的本地 HTTP 客户端若使用 localhost 名称作 HTTP 回调，会被第 8 节的回调规则拒绝。
+
+### 本地进程与兼容 Token
+
 支持 stdio 的 MCP 客户端：
 
 ```json
@@ -76,7 +93,9 @@ URI、资源模板、提示名称与参数见 [生成参考](generated/mcp-tools
 
 ## 8. MCP OAuth 授权（mcp-oauth）
 
-先设置 `mode="multi_tenant"`、启用 MCP HTTP，并按 `server/config/memoswishd.example.toml` 配置 `[oauth]`。issuer/public base 必须是相同的 HTTPS 根地址，resource 是该地址加 `/mcp`；路径前缀部署会启动失败。TLS 可由反向代理终止，Cookie 始终 Secure。公共地址取配置，不使用 Host/Forwarded。
+先设置 `mode="multi_tenant"`、启用 MCP HTTP，并按 `server/config/memoswishd.example.toml` 配置 `[oauth]`。issuer 与 public_base_url 填写同一 HTTPS 安装地址，resource 为该地址加 `/mcp`。使用子路径时，代理还需转发[域名根下两个精确的发现地址](operations/self-hosted.md#与已有站点共用域名)。TLS 可由反向代理终止，Cookie 始终 Secure。公共地址取配置，不使用 Host/Forwarded。
+
+根部署升级时保留已发布 issuer 的拼写，包括原有的末尾斜杠。子路径部署发布去掉末尾斜杠的 issuer，resource 也以 `/mcp` 结尾。
 
 OAuth 发现与授权端点、HTTP 方法和注册条件见 [生成的 HTTP 端点参考](generated/http-endpoints.md)。
 
@@ -117,6 +136,8 @@ feed_preview 通过应用门面的独立预览操作生成原页封套，明确 
 `tts_submit` 接受 `{request_id, card_ids, options?}`，目标为 1–100 个唯一现有卡片；options 沿用 `tts_synthesize`，显式版本必须匹配目标且为正数。整个批次、请求者和共享合成预留原子接受，执行和结果逐项独立。提交返回有序 `TtsSubmission`，不等待 provider 或挂载。相同 tenant/user/request_id 和原命令返回首次映射；目标顺序、选项或前提改变返回 conflict。重试先检查原身份，不重新读取当前卡片或解析默认配置。
 
 `tts_submission_status` 接受 `{request_id}`，仅当前授权的原所有者及相同世代可读。每项无 receipt 表示 pending；终态为 attached、conflict、not_found、requester_revoked 或 failed。complete 只表示每项已有持久终态。最小回执保留原目标、前置版本、结果版本及逻辑资产身份，无历史 Card、原始错误或交付 URL。后续卡片变更不重写事实。原凭据失效后不会用后继凭据自动挂载；后继可以在当前权限下查看结果。
+
+工作区媒体额度耗尽时，`failed` 回执带有 `error_code: "storage_quota_exceeded"`。查询及用相同 `request_id` 重放提交都会返回已保存的额度拒绝。释放存储或调高媒体额度后，用新的 `request_id` 提交。其他失败及旧版本中已写入的通用失败回执省略 `error_code`。
 
 两个工具均要求 `tts:generate content:read content:write` 与当前角色权限。数据库恢复覆盖已发布但尚未挂载的项目；SQL 故障仍为 pending，连接断开不取消已接受责任。原 `tts_synthesize` 响应保持兼容。持久提交和状态查询通过 MCP 提供。
 

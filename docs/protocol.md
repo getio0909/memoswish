@@ -1,4 +1,4 @@
-# Memoswish 前后端通信协议（2.22）
+# Memoswish 前后端通信协议（2.23）
 
 ## 1. 通用约定
 
@@ -8,12 +8,12 @@
 | 时间 | 默认 RFC 3339 UTC 字符串，例如 `2026-09-21T13:33:20Z`；会话 `auth_time` 与隐私证据 `recorded_at` 使用服务端 Unix 秒 |
 | 时长 | 毫秒整数，字段名以 `_ms` 结尾 |
 | ID | 字符串（服务端使用 UUID v7），客户端不得假定格式 |
-| 版本 | `PROTOCOL_VERSION = 2.22.0`，通过 `GET /v1/server-info` 下发；主版本不同时 App 必须提示升级 |
-| 认证 | App API 使用 `Authorization: Bearer <JWT 或 ltk_ API Token>`；MCP OAuth 启用时 `/mcp` 额外接受 `lto_at_` 访问令牌；单用户模式可省略 |
+| 版本 | `PROTOCOL_VERSION = 2.23.0`，通过 `GET /v1/server-info` 下发；主版本不同时 App 必须提示升级 |
+| 认证 | App API 使用 `Authorization: Bearer <lts_at_ 不透明访问令牌、JWT 或 ltk_ API Token>`；MCP OAuth 启用时 `/mcp` 额外接受 `lto_at_` 访问令牌；单用户模式可省略 |
 | 错误 | App REST 非 2xx 返回 [`ApiError`](../protocol/schemas/api-error.schema.json)：`{"code": "...", "message": "..."}`；MCP 与标准 OAuth 端点使用各自错误格式 |
 | 资产 URL | 以 `/` 开头表示相对服务端 base URL；私有资产仅向配置 API 的精确 origin 及资产端点携带 `Authorization` |
 
-错误码包括 `bad_request`(400)、`unauthorized`(401)、`forbidden`(403)、`not_found`(404)、`session_expired`(410)、`conflict`(409)、`use_explicit_command`(409)、`quota_exceeded`(429)、`unsupported`(501)、`internal`(500)、`temporarily_unavailable`(503)。对象 PUT 准入饱和或关闭时返回 503，REST 响应带 `Retry-After: 1`，客户端可稍后重试。
+错误码包括 `bad_request`(400)、`unauthorized`(401)、`forbidden`(403)、`not_found`(404)、`session_expired`(410)、`conflict`(409)、`use_explicit_command`(409)、`quota_exceeded`(429)、`storage_quota_exceeded`(429)、`unsupported`(501)、`internal`(500)、`temporarily_unavailable`(503)。对象 PUT 准入饱和或关闭时返回 503，REST 响应带 `Retry-After: 1`，客户端可稍后重试。
 
 `POST /v1/diagnostics/reports` 接受 `DiagnosticReport`（report_id、privacy_revision、captured_at_ms、purpose_version、build、platform、category、code、frames），返回 `DiagnosticReceipt`（report_id、duplicate）。仅当前本人第一方工作区凭据可提交；重复同内容返回 duplicate，ID 换内容或容量满返回 409，缺/旧用途证据返回 403，无效/超限 JSON 返回标准 400 envelope。body 上限 16 KiB，固定字段白名单，不能提交 tenant_id/user_id。客户端仅在 2.16+ 查询当前隐私用途并采集；旧 App 无须改变行为。保留、撤回、外发和覆盖边界见[诊断设计](design/diagnostics.md)。
 
@@ -119,6 +119,12 @@ Schema：[feedback-batch.schema.json](../protocol/schemas/feedback-batch.schema.
 
 1. 新增可选字段 = 次版本号 +1，双端必须容忍未知字段。
 2. 删除 / 重命名字段或改变语义 = 主版本号 +1，必须同时更新 `docs/protocol.md`、重新生成契约、更新 App 解析代码，并说明旧客户端的升级要求。
+
+### 近期协议变更
+
+| 版本 | 变更 |
+| --- | --- |
+| 2.23.0 | 持久 TTS 回执新增可选 `error_code`，用于报告工作区媒体额度拒绝 |
 
 ## 5. Anki 二进制导入
 
@@ -282,6 +288,8 @@ App 使用 opaque 会话端点刷新和撤销会话。迁移旧 JWT 时，运营
 ## 提交回执（2.9.0）
 
 MCP `tts_submit` / `tts_submission_status` 使用 Rust `TtsSubmission`。items 保留首次接受顺序；缺省 receipt 表示 pending。receipt 保存原始 item/card、expected_revision、disposition，成功时记录 resulting_revision；已发布时可包含逻辑 asset_id。未知 disposition 解码为 unknown，未知字段忽略，可选事实缺省省略。complete 表示每项都有终态回执，不能当作所有项成功。没有新 REST 端点；旧同步工具与 Card 响应形状保留。合成提交 使用 2.9.0，接续 2.8.0，契约由 Rust 源再生。
+
+从 2.23.0 起，工作区媒体额度拒绝产生 `disposition: "failed"` 和可选字段 `error_code: "storage_quota_exceeded"`。该回执持久保存并用于轮询和同请求 ID 重放。解码未知错误码时回退到 `unknown`。重试规则见 [MCP 持久 TTS 提交](mcp.md#持久-tts-提交)。
 
 ## 导入重试身份
 

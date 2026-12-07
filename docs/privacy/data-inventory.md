@@ -46,7 +46,7 @@
 
 | 路径 | 实际载荷与接收方 | 当前边界及运营方需填事项 |
 | --- | --- | --- |
-| App → 用户所选 REST 服务。Agent → MCP | 凭据、卡片/学习请求、提问及语言。服务端按权限返回资料和资产。 | API/MCP 同源授权不代表独立用途同意，现无隐私准入状态。部署须提供 TLS 与实际服务来源。 |
+| App → 用户所选 REST 服务。Agent → MCP | 凭据、卡片、学习请求、提问及语言。服务端按权限返回资料和资产。 | 启用托管隐私策略后，受覆盖的 REST 业务请求（含私有资产读取）、MCP 工具调用和资源列表及读取均检查账户是否已确认当前隐私通知、接受当前条款并自述达到允许地区的成年门槛。API Token 和 MCP OAuth 凭据沿用账户当前限制。外部 AI、外部 TTS 等可选处理另查当前用途授权。部署须提供 TLS 并说明实际服务来源。[服务端隐私契约](server-enforcement.md) |
 | 服务端 → 配置的 AI 兼容端点 | 卡片正反面标题、副标题及教学块中的正文和引文文本、代码及其语言、LaTeX 公式、列表项、表头和表格内容、图片替代文本、链接标题。另发送学习者的可选提问、目标 locale（业务入口未收到 locale 时采用卡片语言）、系统提示、配置的模型及请求参数。请求头包含随机 attempt ID 和运营方配置的 Bearer API key。卡片字段中排除 tenant/card 标识、图片文件、媒体路径、链接地址及任意附加属性。 | 外发须配置有效预算、稳定身份及字节和 TTL 上限，并具备当前外部 AI 用途同意。发送前持久登记 attempt，失败回退仍保留可能计费的责任。实际接收方由部署所配置的端点决定。[AI 实现](../../server/crates/memoswish-content/src/explain.rs) |
 | 服务端 → HTTP TTS 或命令引擎 | HTTP 发送 model/input/voice/response_format/speed/language 及可选 API key，接收音频或时间戳 JSON。命令引擎的程序/模型/参数由部署配置。 | 本地程序也可能自行联网，运营方核实所有实际接收方/训练/保留事实。默认 `unconfigured` 不调用语音提供方；placeholder 提示音须显式选择，仅供演示或测试。[HTTP 引擎](../../server/crates/memoswish-media/src/tts/http.rs)、[引擎目录](../../server/crates/memoswish-media/src/tts/) |
 | 身份提供者与委托客户端 | 登录浏览器跳转、code/token 交换、JWKS/发现请求、必要上游撤销。被授权客户端获取权限内资料。 | 上游自身保存及客户端另存由各自控制，运营方列明主体/地区/删除机制。无默认 Google/Apple 部署保证。[认证实现](../../server/crates/memoswish-auth/src/) |

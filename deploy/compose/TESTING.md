@@ -21,7 +21,7 @@ Use a clean copy of the published Compose directory on the machine running your 
   cd "$rehearsal"
 
   unset COMPOSE_PROJECT_NAME COMPOSE_FILE COMPOSE_PROFILES COMPOSE_ENV_FILES COMPOSE_DISABLE_ENV_FILE
-  unset MEMOSWISH_VERSION MEMOSWISH_DOMAIN MEMOSWISH_HTTP_PUBLISH MEMOSWISH_HTTPS_PUBLISH
+  unset MEMOSWISH_BASE_PATH MEMOSWISH_VERSION MEMOSWISH_DOMAIN MEMOSWISH_HTTP_PUBLISH MEMOSWISH_HTTPS_PUBLISH
   ./init.sh
   rehearsal_project=memoswish-tls-$(openssl rand -hex 12)
   sed -i \

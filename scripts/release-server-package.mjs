@@ -51,7 +51,7 @@ export function packageIdentity({ sha, tag, candidate }, load) {
   const server = manifest.match(/^version = "([^"]+)"/m)?.[1];
   const app = load('apps/mobile/pubspec.yaml').toString().match(/^version: ([^\s]+)/m)?.[1];
   const protocol = load(`server/crates/${name}-protocol/src/lib.rs`).toString().match(/PROTOCOL_VERSION: &str = "([^"]+)"/)?.[1];
-  requireThat(server && app && protocol && tag.split('-')[0] === `v${server}`, 'PRODUCT_VERSION');
+  requireThat(server && app && protocol && (tag.split('-')[0] === `v${server}` || (candidate && tag === `v${server}`)), 'PRODUCT_VERSION');
   return { schema: 1, source_sha: sha, tag, candidate, server_version: server, app_version: app, protocol_version: protocol, edition: 'community', features: ['default'] };
 }
 // 只支持离线单用户发行示例；完整部署配置仍归 S26 的无副作用验证入口。

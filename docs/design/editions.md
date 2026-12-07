@@ -2,6 +2,8 @@
 
 Memoswish 是持续开发的单一 Apache-2.0 开源产品。1.0.0 固定本次发行制品与支持范围，项目继续接收功能需求。公开仓成为代码上游前，请通过 [贡献指南](../../CONTRIBUTING.md) 中的 Issues 和 Discussions 参与，代码变更由唯一可写的上游合入。
 
+新功能在 `main` 持续开发。1.0 的发布验收和补丁在受保护的 `release/1.0` 上进行，该系列的公开发行标签均来自这条维护线。
+
 1.0.0 Android 发行包使用 `community` flavor 和 `com.memoswish.app`。原生壳提供应用标识、回调 scheme 和存储命名空间；Flutter 在恢复会话前核对身份。用户可连接自己的服务器，也可选择构建时配置的 HTTPS 公共服务器。配置与发现行为见 [Android 指南](../../apps/mobile/docs/ANDROID.md#连接与诊断构建策略)。
 
 服务端可分别启用 `mcp-oauth` 和 `oidc`，编译和配置示例见[服务端说明](../../server/README.md)。源码暂留 `commercial-quota` 和 `commercial-saas` 两项遗留特性，均不在 1.0.0 发行构建中启用。后续将用显式资源限额替换遗留套餐逻辑。Android 的 `commercial` flavor 和旧云端开关也将退役，该 flavor 从未发行。

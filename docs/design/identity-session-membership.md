@@ -15,3 +15,5 @@ App 每次系统浏览器认证使用独立 state/verifier、S256、精确 callb
 App 的 API 和资产请求携带凭据时，远程地址必须使用 HTTPS。本机、私有地址、链路本地地址、共享地址段和 `*.local` 沿用地址分类器的 HTTP 例外。恢复远程 HTTP 会话时清除当前凭据并提示重新连接，快照与队列仍属于原地址。匿名发现及免登请求可继续使用显式远程 HTTP。[客户端传输回归](../../apps/mobile/test/data/credential_transport_test.dart)
 
 本机私有存储由不可变 `AccountScope` 绑定 canonical server/tenant/user；令牌、角色和显示名不参与 namespace。refresh 保留范围，但创建新世代句柄。切换先关闭旧世代准入并等待排空，持久化成功且操作仍有效才安装新 Session。
+
+代理可在共享域名下挂载安装路径。OAuth 发现地址及反向代理配置见[自托管指南](../operations/self-hosted.md#与已有站点共用域名)。
