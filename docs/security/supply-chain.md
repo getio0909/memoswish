@@ -8,6 +8,8 @@
 
 服务端发布工作流按架构执行冒烟测试，并核验容器镜像的 SBOM 和来源证明。镜像属于[二级支持](../design/editions.md#社区版-10-分发与支持)。
 
+服务端锁定 `serde_json` 1.0.157，包含 RUSTSEC-2026-0649 和 RUSTSEC-2026-0650 的修复。完整 Cargo 和 Pub 依赖版本见[许可清单](../licensing/README.md)。
+
 ## 后量子密码 / Post-quantum posture
 
 公开实例的 TLS 1.3 可与支持的对端协商 X25519MLKEM768，将 X25519 与 ML-KEM-768 组合用于密钥交换。服务端出站 HTTPS 首选该组，并保留经典组以连接旧对端。第一方 JWT 用 HS256（HMAC-SHA-256）认证；当前 App 会话使用不透明的随机令牌。OIDC 提供者、Android APK 和 Sigstore 的签名仍取决于各自的签发与验证平台。ML-DSA 的 JOSE 编码已于 2026 年 5 月发布为 RFC 9964。待提供者和 JOSE 库可互操作后，计划通过 AWS-LC 接入并验证密钥轮换。[RFC 9964](https://www.rfc-editor.org/info/rfc9964/)

@@ -1,6 +1,6 @@
 # Contributing to Memoswish
 
-[`getio0909/memoswish`](https://github.com/getio0909/memoswish) is the canonical public repository for issues, discussions of changes, and product security advisories across the server, Flutter app, protocol contracts, and in-repo documentation. Memoswish is developed continuously as one Apache-2.0 open-source product with no commercial edition. Until the single public-upstream cutover (OPEN7), all code changes land through the single writable upstream and are synced out to the public repositories; do not open direct pull requests here until public pull requests are enabled after cutover. The split repositories (`getio0909/memoswish-server` and `getio0909/memoswish-app`) are read-only component mirrors; do not open issues or pull requests there. Website-only issues and pull requests are welcome on [`getio0909/memoswish-website`](https://github.com/getio0909/memoswish-website).
+[`getio0909/memoswish`](https://github.com/getio0909/memoswish) is the canonical public repository for issues, discussions of changes, and product security advisories across the server, Flutter app, protocol contracts, and in-repo documentation. Memoswish is developed continuously as one Apache-2.0 open-source product with no commercial edition. Until the single public-upstream cutover, all code changes land through the single writable upstream and are synced out to the public repositories; do not open direct pull requests here until public pull requests are enabled after cutover. The split repositories (`getio0909/memoswish-server` and `getio0909/memoswish-app`) are read-only component mirrors; do not open issues or pull requests there. Website-only issues and pull requests are welcome on [`getio0909/memoswish-website`](https://github.com/getio0909/memoswish-website).
 
 Follow the [Code of Conduct](CODE_OF_CONDUCT.md) in all issues and reviews. Report security vulnerabilities privately using [SECURITY.md](SECURITY.md)—never in public issues.
 
@@ -19,7 +19,7 @@ Use [GitHub Issues](https://github.com/getio0909/memoswish/issues) for reproduci
 
 ## Proposing changes and local verification
 
-Until the single public-upstream cutover (OPEN7), public code repositories accept issues and discussions while all code changes land through the single writable upstream. Open an [issue](https://github.com/getio0909/memoswish/issues) or start a [discussion](https://github.com/getio0909/memoswish/discussions) in `getio0909/memoswish` to report bugs, request features, or propose design changes; direct pull requests on `getio0909/memoswish` will open after the OPEN7 cutover. Website-only pull requests remain welcome on [`getio0909/memoswish-website`](https://github.com/getio0909/memoswish-website).
+Until the single public-upstream cutover, public code repositories accept issues and discussions while all code changes land through the single writable upstream. Open an [issue](https://github.com/getio0909/memoswish/issues) or start a [discussion](https://github.com/getio0909/memoswish/discussions) in `getio0909/memoswish` to report bugs, request features, or propose design changes; direct pull requests on `getio0909/memoswish` will open after the cutover. Website-only pull requests remain welcome on [`getio0909/memoswish-website`](https://github.com/getio0909/memoswish-website).
 
 To build and verify a local checkout:
 

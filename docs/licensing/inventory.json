@@ -1,7 +1,7 @@
 {
   "generatedBy": "Upstream source: make licenses-generate",
   "locks": {
-    "server/Cargo.lock": "ffc411539473d554242b48ea97810880175d9275994f6fb9dae55c89ca466cb7",
+    "server/Cargo.lock": "59863c30d6f66e795c24d3d4ff7152eeacaa797247e6a8bf5f9e031c7c84e052",
     "apps/mobile/pubspec.lock": "ea045e58811fa162d58b7f740a288c4b308f237e270d223d76df3cafc796ba32",
     "scripts/fitness/pubspec.lock": "916eb3da6ba5213261e908ee1dacca70af3b1e666a011036a0d5c04cd75bb6c7"
   },
@@ -5750,8 +5750,8 @@
     {
       "ecosystem": "cargo",
       "name": "serde_json",
-      "version": "1.0.154",
-      "source": "https://static.crates.io/crates/serde_json/serde_json-1.0.154.crate",
+      "version": "1.0.157",
+      "source": "https://static.crates.io/crates/serde_json/serde_json-1.0.157.crate",
       "upstream": "https://github.com/serde-rs/json",
       "licenseExpression": "MIT OR Apache-2.0",
       "licenses": [

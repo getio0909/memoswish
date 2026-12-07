@@ -145,7 +145,7 @@ feed_preview 通过应用门面的独立预览操作生成原页封套，明确 
 
 ## 便携内容包工具
 
-`deck_export_portable({deck_id})` 返回一个完整 PortableDeckPack structuredContent 和简短文本，包含媒体字节；完整 JSON-RPC 响应受 16 MiB 上限约束。导出要求 content:read，并在释放前复核原凭据。
+`deck_export_portable({deck_id, exclude_archived?})` 返回一个完整 PortableDeckPack structuredContent 和简短文本，包含媒体字节；完整 JSON-RPC 响应受 16 MiB 上限约束。导出要求 content:read，并在释放前复核原凭据。与 HTTP 便携导出一致，默认包含有权读取的归档卡。传入 `exclude_archived: true` 会在计算 500 张卡及字节预算前排除归档卡，并保留所导出卡片的来源署名。服务端的归档卡和学习历史继续保留。
 
 `deck_import_portable({pack,request_id?})` 使用持久幂等标识，返回新 Deck；完整媒体闭包校验先于准入，有媒体要求 content:write 与 media:write，无媒体仅需 content:write。严格拒绝 auto_tts 参数，不自动生成音频。旧 deck_import/deck_export 仍为 1.0 引用交换，不提供媒体便携。格式和组合预算见[便携协议](protocol.md)。
 

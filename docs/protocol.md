@@ -1,4 +1,4 @@
-# Memoswish 前后端通信协议（2.25）
+# Memoswish 前后端通信协议（2.26）
 
 ## 1. 通用约定
 
@@ -8,7 +8,7 @@
 | 时间 | 默认 RFC 3339 UTC 字符串，例如 `2026-09-21T13:33:20Z`；会话 `auth_time` 与隐私证据 `recorded_at` 使用服务端 Unix 秒 |
 | 时长 | 毫秒整数，字段名以 `_ms` 结尾 |
 | ID | 字符串（服务端使用 UUID v7），客户端不得假定格式 |
-| 版本 | `PROTOCOL_VERSION = 2.25.0`，通过 `GET /v1/server-info` 下发；主版本不同时 App 必须提示升级 |
+| 版本 | `PROTOCOL_VERSION = 2.26.0`，通过 `GET /v1/server-info` 下发；主版本不同时 App 必须提示升级 |
 | 认证 | App API 使用 `Authorization: Bearer <lts_at_ 不透明访问令牌、JWT 或 ltk_ API Token>`；MCP OAuth 启用时 `/mcp` 额外接受 `lto_at_` 访问令牌；单用户模式可省略 |
 | 错误 | App REST 非 2xx 返回 [`ApiError`](../protocol/schemas/api-error.schema.json)：`{"code": "...", "message": "..."}`；MCP 与标准 OAuth 端点使用各自错误格式 |
 | 资产 URL | 以 `/` 开头表示相对服务端 base URL；私有资产仅向配置 API 的精确 origin 及资产端点携带 `Authorization` |
@@ -144,6 +144,8 @@ Schema：[feedback-batch.schema.json](../protocol/schemas/feedback-batch.schema.
 | DELETE `v1/community/proposals/{proposal_id}` | 本人拒绝待审提案 | 204 |
 | POST `v1/community/unpublish` | 源工作区 CommunityUnpublish | 204 |
 | POST `v1/community/forks` | 目标工作区 CommunityFork | 200 CommunityForkReceipt，重试返回同一副本 |
+| GET `v1/community/forks/{public_deck_id}` | 第一方当前工作区，对可见作品查询现存私有副本，可用 `deck_id` 匹配正在学习的副本 | 200 CommunityForkReceipt 或 JSON null；省略 deck_id 时选已应用版本最高者，同版按私有卡组 ID 排序 |
+| POST `v1/community/fork-updates` | 第一方目标工作区，[CommunityForkUpdate](../protocol/fixtures/community-fork-update.json) 指定 deck_id、public_deck_id、public_version | 200 [CommunityForkUpdateReceipt](../protocol/fixtures/community-fork-update-receipt.json) |
 | PUT `v1/community/subscription`、`v1/community/hidden-deck`、`v1/community/blocked-author` | 分别为 CommunitySubscription、CommunityHide、CommunityBlock | 204 |
 | GET `v1/community/subscriptions` | 本人账户，CommunityListQuery | 200 [CommunitySubscriptionsPage](../protocol/fixtures/community-subscriptions-page.json)，每项含当前可见的 deck 摘要和 has_new_version |
 | GET `v1/community/author-profile` | 本人在当前源工作区的作者资料 | 200 [CommunityAuthorProfile](../protocol/fixtures/community-author-profile.json)，尚未设置时返回 `{}` |
@@ -152,7 +154,9 @@ Schema：[feedback-batch.schema.json](../protocol/schemas/feedback-batch.schema.
 | GET `v1/community/blocked-authors` | 本人账户，CommunityListQuery | 200 [CommunityBlockedAuthorsPage](../protocol/fixtures/community-blocked-authors-page.json)，从 public_author_ids 取 ID，连同 `blocked: false` 调用上表 PUT 解除屏蔽 |
 | POST `v1/community/reports` | CommunityReport | 204，按本人、作品和版本去重，保留首次举报。reason 可用 copyright、privacy、abuse、spam、unsafe 或 other，冒号后可附最多 500 个 Unicode 字符的单行说明。原有自由文本归入 other |
 
-三个账户列表共用 [CommunityListQuery](../protocol/fixtures/community-list-query.json)。cursor 可省略，服务端对 limit 取缺省值 20，并校验范围 1–50。游标绑定本人及列表类型，每页重查；到末页省略 next_cursor。隐藏和屏蔽清单仅列本人已保存的不透明 ID，撤展或下架后仍可解除。订阅页遵循目录可见性。首次订阅时以当时公开版本为基线；本人主动复制较新版本后推进基线。当前版本高于基线时 has_new_version 为 true。翻页和重复订阅均不清除提示，也不更新私有副本。
+三个账户列表共用 [CommunityListQuery](../protocol/fixtures/community-list-query.json)。cursor 可省略，服务端对 limit 取缺省值 20，并校验范围 1–50。游标绑定本人及列表类型，每页重查；到末页省略 next_cursor。隐藏和屏蔽清单仅列本人已保存的不透明 ID，撤展或下架后仍可解除。订阅页遵循目录可见性。首次订阅时以当时公开版本为基线；本人主动复制或更新到较新版本后推进基线。当前版本高于基线时 has_new_version 为 true。翻页和重复订阅均不清除提示，也不更新私有副本。
+
+从 2.26 开始，更新在指定工作区内原地应用更高且可见的版本。撤展、隐藏、屏蔽、治理与复制采用同一规则。只有当前工作区所有者可更新对应作品的真实副本。旧客户端仍通过确切版本复制接口创建独立副本，已经原地更新的副本不作为复制回执。较旧版本及已复制的起始版本无法作为更新请求。仍可见的已应用目标支持回执重放，重复请求不会再次扣额度。回执中 updated、added、archived 分别统计内容更新、新增及状态变为 archived 的张数，kept_local 统计因本地修改、移动或删除而跳过的已绑定卡片。保持私人卡片 ID、FSRS 和学习历史。归档前实际投递的卡仍接受绑定到原投递的反馈。新投递在卡片属性内提供已验证的旧版署名，供 2.25 客户端读取。若更新结果超过 500 张未归档卡，返回 400 `bad_request` 并提示拆分卡组后重试。具体匹配及归档边界见 [原地更新决定](adr/0083-in-place-community-fork-updates.md)。
 
 2.23 的读取端忽略响应中的新增字段，包括预览动作和公开块内的附加字段。未知字符串形式的 bgm_preset_id 按无配乐处理。固定许可、提案动作和区分学习项与预览的标签必须可识别，公开块只解码支持的类型。写入命令仍校验允许的字段与预设。
 
@@ -170,6 +174,7 @@ Schema：[feedback-batch.schema.json](../protocol/schemas/feedback-batch.schema.
 | 版本 | 变更 |
 | --- | --- |
 | 2.25.0 | 复制署名可携带来源实例配置生成的可选 `source_url`。按原结构字段顺序紧凑编码 attribution，再对 UTF-8 字节取 SHA-256 可核对卡片摘要。旧副本保留原有摘要，缺少来源地址时省略分享入口。 |
+| 2.26.0 | 新增当前工作区副本查询和原地更新回执。DeckPack 新增可选的逐版署名索引 `community_notices`。公开快照和旧复制请求保持兼容。 |
 | 2.24.0 | DeckPack 和便携包的 content 可携带卡组级 `community_notice`，含公开作品版本 origin 与完整 attribution，空卡组也保留。 |
 | 2.23.0 | 持久 TTS 回执新增可选 `error_code`，用于报告工作区媒体额度拒绝；新增社区公开投影、逐版分享、匿名与协商混排及账户刷流偏好 |
 
@@ -198,7 +203,7 @@ Schema：[feedback-batch.schema.json](../protocol/schemas/feedback-batch.schema.
 
 OIDC 方法与路径见 [生成端点参考](generated/http-endpoints.md)。`{provider}` 是已配置的 provider ID。start 接受 `OidcStartRequest` 并返回 `OidcStartResponse`，浏览器 launch 与 callback 使用绑定 Cookie 和固定 App 回调。complete 消费 `OidcCompleteRequest`，原生 exchange 消费 `OidcExchangeRequest`，两者返回 `AuthResponse`。link/start 要求最近交互登录。Apple events 接受签名通知 JSON。载荷校验、期限和身份规则如下。
 
-私有 scheme 返回地址使用无 authority 的绝对路径。官方客户端使用 `com.memoswish.app:/auth/callback`。`oidc.return_uris` 必须包含部署所支持客户端的完整返回地址，服务端逐字匹配请求的 `return_uri`。HTTPS 返回地址仍可为独立客户端配置。
+私有 scheme 返回地址使用无 authority 的绝对路径。Memoswish App 使用 `com.memoswish.app:/auth/callback`。`oidc.return_uris` 必须包含部署所支持客户端的完整返回地址，服务端逐字匹配请求的 `return_uri`。HTTPS 返回地址仍可为独立客户端配置。
 
 start 请求包含严格白名单 `return_uri`、客户端随机 `app_state` 和 43 字符 base64url S256 `code_challenge`；原生另传配置内的 `native_client_id`。浏览器响应含 `attempt_id/expires_in/launch_url`；原生含 `attempt_id/expires_in/nonce`，省略 launch_url。客户端自己保留 verifier/app_state，服务端不返回 verifier。
 
@@ -212,7 +217,7 @@ OIDC 响应 no-store；回调不在 URL 中返回 App JWT/上游 Token。匿名�
 
 微信登录通过支持微信认证的可信 OIDC broker 接入。将 broker 配置为 `kind = "generic"` 的提供者，并在 broker 注册 `oidc.public_base_url` 下的 HTTPS 回调 `/v1/auth/oidc/{provider}/callback`，其中 `{provider}` 为配置的提供者 ID。服务端从配置的 discovery URL 读取元数据，按 `allowed_hosts` 校验端点，并验证身份令牌的 issuer 与签名。参见[服务端配置示例](../server/config/memoswishd.example.toml)。
 
-移动端使用系统认证会话和所属版本的返回地址。系统浏览器 launch 及 App API 均绑定发起登录的服务器。App 验证 state 后兑换 handoff，并将会话凭据保存到 Keychain/Keystore。原生 SDK exchange 暂不接入移动端。
+移动端使用系统认证会话和应用的返回地址。系统浏览器 launch 及 App API 均绑定发起登录的服务器。App 验证 state 后兑换 handoff，并将会话凭据保存到 Keychain/Keystore。原生 SDK exchange 暂不接入移动端。
 
 ## 8. 完整账户导出与擦除
 
@@ -348,8 +353,9 @@ DeckPack 仅支持格式 1.0，完整校验先于入库；导入的 TTS/BGM 继�
 
 ### 便携 DeckPack 2.0
 
-- GET `/v1/decks/{deck_id}/export/portable`：content:read，返回 PortableDeckPack，包含私有图片、视觉图片、TTS 和 BGM 字节；内置 BGM 同样嵌入。读取后复核原凭据，损坏或缺失对象导致整个导出失败。
-- POST `/v1/decks/import/portable`：body 为完整 PortableDeckPack；Idempotency-Key 语义同 内容导入。content:write，有媒体另需 media:write。返回 201 Deck；不合成 TTS、不插入曲库。
+- GET `/v1/decks/{deck_id}/export/portable`：content:read，返回 PortableDeckPack，包含私有图片、视觉图片、TTS 和 BGM 字节；内置 BGM 同样嵌入。读取后复核原凭据，损坏或缺失对象导致整个导出失败。默认包含有权读取的归档卡。2.26 起可传 `?exclude_archived=true`，将归档卡排除在 500 张及字节预算之外。保留导出卡的来源署名，服务端归档卡与学习历史继续保留。
+- POST `/v1/decks/import/portable`：body 为完整 PortableDeckPack；Idempotency-Key 语义同 S18。content:write，有媒体另需 media:write。返回 201 Deck；不合成 TTS、不插入曲库。
+- DeckPack（含便携包的 `content`）以可选 `community_notices` 对象保存 `community_notice` 未覆盖的卡片署名。键为署名正文序列化所得的小写 SHA-256，各值包含 `attribution` 和对应的 `origins`（公开作品 ID 与版本）。相同正文只在索引中出现一次。导入按卡组保存通过校验的通知，保留随卡正文及摘要。旧包中随卡携带且与摘要及来源匹配的正文可用于恢复通知。导入与导出保留无法解析的摘要，能解析时导出继续提供旧读取器需要的随卡正文。跨卡组移动卡片时，服务端随同卡片保存目标卡组可验证的署名通知。
 - 封套 `{version:"2.0", content:{version:"1.0",deck,cards,exported_at}, media:[{id,mime,bytes,sha256,data_base64}]}`。每个类型化附件 key 为媒体 id，url 必须为空；其他附件元数据须与媒体条目一致。
 - 同时限制 500 卡、4096 blob、8 MiB content JSON、8 MiB 解码媒体、12 MiB 紧凑完整包 JSON。精确上限允许，超限拒绝；导出不截断。规范标准填充 base64，摘要/长度/闭包失败先于任何导入预留或 PUT。
 - content 预算在解码前按原始 JSON 值的紧凑 UTF-8 表示计算，不计补出的 revision 等默认字段；包含调用方自带的来源元数据，原始包先验证原有 8 MiB 上限。目标租户键、新身份和时间戳的实际规范化增长另计有界内部额度；服务端追加的导入来源独立计量实际正增长，并受每卡 16 KiB 来源与固定元数据封套约束。导出先恢复包内媒体 id，再检查公开预算；旧 DeckPack/APKG 的输入上限保持不变。

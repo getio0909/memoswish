@@ -2,13 +2,13 @@
 
 [简体中文](README.zh-CN.md)
 
-[![Server CI](https://github.com/getio0909/memoswish/actions/workflows/server.yml/badge.svg)](https://github.com/getio0909/memoswish/actions/workflows/server.yml) [![App CI](https://github.com/getio0909/memoswish/actions/workflows/mobile.yml/badge.svg)](https://github.com/getio0909/memoswish/actions/workflows/mobile.yml) [![Hosts CI](https://github.com/getio0909/memoswish/actions/workflows/hosts.yml/badge.svg)](https://github.com/getio0909/memoswish/actions/workflows/hosts.yml) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![Server CI](https://github.com/getio0909/memoswish/actions/workflows/server.yml/badge.svg)](https://github.com/getio0909/memoswish/actions/workflows/server.yml) [![App CI](https://github.com/getio0909/memoswish/actions/workflows/mobile.yml/badge.svg)](https://github.com/getio0909/memoswish/actions/workflows/mobile.yml) [![Live app CI](https://github.com/getio0909/memoswish/actions/workflows/live.yml/badge.svg)](https://github.com/getio0909/memoswish/actions/workflows/live.yml) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 Website and docs: <https://getio0909.github.io/memoswish-website/>
 
 Memoswish is a single Apache-2.0 open-source flashcard app with a swipeable review feed, currently in its 1.0 release candidate phase and under continuous public development. You can create a deck or import one from Anki, then read or listen to each card. The server schedules reviews based on your feedback. The Flutter app can keep pending feedback on the device until it reconnects. The Rust daemon also exposes an HTTP API and an MCP interface for other clients.
 
-This is the **canonical public repository** for Memoswish published source code, issues, discussions of changes, and product security reports. Until the single public-upstream cutover (OPEN7), all code changes land through the single writable upstream and are synced out to the public repositories—please use [Issues](https://github.com/getio0909/memoswish/issues) or [Discussions](https://github.com/getio0909/memoswish/discussions) here rather than direct pull requests. The split repositories [`getio0909/memoswish-server`](https://github.com/getio0909/memoswish-server) and [`getio0909/memoswish-app`](https://github.com/getio0909/memoswish-app) are read-only component mirrors, while their GitHub Releases are the download locations for prebuilt server and Android packages (currently server `v1.0.0-rc.1` only; the app release list is empty, and final `1.0.0` binaries and the signed Android APK will be published after qualification and promotion).
+This is the **canonical public repository** for Memoswish published source code, issues, discussions of changes, and product security reports. Until the single public-upstream cutover, all code changes land through the single writable upstream and are synced out to the public repositories—please use [Issues](https://github.com/getio0909/memoswish/issues) or [Discussions](https://github.com/getio0909/memoswish/discussions) here rather than direct pull requests. The split repositories [`getio0909/memoswish-server`](https://github.com/getio0909/memoswish-server) and [`getio0909/memoswish-app`](https://github.com/getio0909/memoswish-app) are read-only component mirrors, while their GitHub Releases are the download locations for prebuilt server and Android packages (currently server `v1.0.0-rc.1` only; the app release list is empty, and final `1.0.0` binaries and the signed Android APK will be published after qualification and promotion).
 
 Memoswish is maintained as one Apache-2.0 open-source product. The Flutter app connects to your self-hosted server and can offer a public server when [configured at build time](apps/mobile/docs/ANDROID.md#连接与诊断构建策略). The server runs locally with SQLite and file storage, and you can also configure PostgreSQL, S3-compatible storage, and multi-tenant authentication. See the [website documentation](https://getio0909.github.io/memoswish-website/docs/).
 
@@ -48,14 +48,14 @@ When both programs run on the same machine, enter `http://127.0.0.1:8787` on the
 | [apps/mobile/](apps/mobile/) | Flutter client and native platform shells |
 | [protocol/](protocol/) and [compatibility/](compatibility/) | Wire schemas, examples and frozen regression fixtures |
 | [deploy/](deploy/) | Service, reverse proxy and monitoring configuration |
-| [test/](test/), [scripts/](scripts/) and [brand/](brand/) | Independent daemon host, development utilities and shared brand metadata |
+| [scripts/](scripts/) and [brand/](brand/) | Development utilities and shared brand metadata |
 | [docs/](docs/) | Operator guides, privacy templates and contributor references (mostly zh-CN) |
 
 Run `make help` to see development commands.
 
 ## Contributing, support, and security
 
-- Open product [Issues](https://github.com/getio0909/memoswish/issues) or [Discussions](https://github.com/getio0909/memoswish/discussions) in this repository after reading [CONTRIBUTING.md](CONTRIBUTING.md). Until the single public-upstream cutover (OPEN7), code changes land through the single writable upstream rather than direct pull requests here (website-only pull requests are welcome on [`getio0909/memoswish-website`](https://github.com/getio0909/memoswish-website)). Contributions are accepted under Apache-2.0 with voluntary DCO sign-off and no CLA.
+- Open product [Issues](https://github.com/getio0909/memoswish/issues) or [Discussions](https://github.com/getio0909/memoswish/discussions) in this repository after reading [CONTRIBUTING.md](CONTRIBUTING.md). Until the single public-upstream cutover, code changes land through the single writable upstream rather than direct pull requests here (website-only pull requests are welcome on [`getio0909/memoswish-website`](https://github.com/getio0909/memoswish-website)). Contributions are accepted under Apache-2.0 with voluntary DCO sign-off and no CLA.
 - Read [SUPPORT.md](SUPPORT.md) for where to get help and [MAINTAINERS.md](MAINTAINERS.md) for maintenance scope (single-maintainer best-effort support for the latest `1.x` release).
 - Participate under the [Code of Conduct](CODE_OF_CONDUCT.md).
 - Report security vulnerabilities privately as described in [SECURITY.md](SECURITY.md).

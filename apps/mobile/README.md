@@ -10,15 +10,15 @@ App 的 SQLite FFI 库从随仓库分发的 SQLite 3.53.4 源码构建。上游�
 
 ## 连接与发行配置
 
-App 支持手动输入自托管地址。有有效的构建时公共服务器地址时，连接页也会提供该入口，用户选择后才会发起连接。App 通过 `GET /v1/server-info` 检查协议主版本；单用户模式免登入，开启多租户认证的实例可用邮箱和密码登录，注册取决于实例配置。公共服务器与自托管默认地址使用不同的构建参数，详见 [Android 指南](docs/ANDROID.md#连接与诊断构建策略)。
+连接页支持手动输入自托管地址，并沿用上次保存的地址。`MEMOSWISH_DEFAULT_SERVER_URL` 是唯一的构建期默认服务器参数。有效的 HTTPS 地址使新安装直接进入匿名社区信息流。已有会话优先恢复。未设置有效地址时，可手填地址或选择离线预览。App 通过 `GET /v1/server-info` 检查协议主版本。单用户模式免登录，多租户实例支持邮箱和密码登录，注册取决于实例配置。详见 [Android 指南](docs/ANDROID.md#连接与诊断构建策略)。
 
-Memoswish 是单一 Apache-2.0 开源产品。Android 只有 `community` flavor，应用 ID 为 `com.memoswish.app`。iOS 的 `Runner` 和 `community` scheme 均使用同一应用标识、回调和图标。1.0.0 签名 APK 将在验收和推广后通过 GitHub Releases 分发。App 在读取凭据前校验应用 ID、回调 scheme 和存储命名空间。OIDC 回调为 `com.memoswish.app:/auth/callback`，服务端须配置完整 URI。见[发行身份说明](../../docs/design/editions.md)。
+连接页支持手动输入自托管地址，并沿用上次保存的地址。`MEMOSWISH_DEFAULT_SERVER_URL` 是唯一的构建期默认服务器参数。有效的 HTTPS 地址使新安装直接进入匿名社区信息流。已有会话优先恢复。未设置有效地址时，可手填地址或选择离线预览。App 通过 `GET /v1/server-info` 检查协议主版本。单用户模式免登录，多租户实例支持邮箱和密码登录，注册取决于实例配置。详见 [Android 指南](docs/ANDROID.md#连接与诊断构建策略)。
 
 ## 交互速查
 
 | 手势 | 行为 | 埋点字段 |
 | --- | --- | --- |
-| 上 / 下滑 | 吸附切卡并启动播放，实际延迟待设备测量 | `swipe_direction`、`swipe_velocity`、`dwell_time_ms` |
+| 上 / 下滑 | 相邻卡片显示预览，整页停稳后才开始记录曝光并播放 | `swipe_direction`、`swipe_velocity`、`dwell_time_ms` |
 | 轻点 | 3D 翻转查看背面释义 / 代码 | `flipped` |
 | 双击 | 爱心爆裂 + 加入重点记忆库 | `double_tapped` |
 | 长按 | AI 深度解析抽屉 | `long_pressed` |

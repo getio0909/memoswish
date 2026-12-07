@@ -145,7 +145,10 @@ GET 包含 Axum 自动提供的 HEAD。通配兜底也列入清单。注册不�
 | HEAD | `/v1/community/decks/{id}` | `deck（GET 自动提供）` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
 | GET | `/v1/community/feed` | `feed` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
 | HEAD | `/v1/community/feed` | `feed（GET 自动提供）` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| POST | `/v1/community/fork-updates` | `update_fork` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
 | POST | `/v1/community/forks` | `fork` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| GET | `/v1/community/forks/{id}` | `current_fork` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| HEAD | `/v1/community/forks/{id}` | `current_fork（GET 自动提供）` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
 | PUT | `/v1/community/hidden-deck` | `hide` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
 | GET | `/v1/community/hidden-decks` | `hidden_decks` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
 | HEAD | `/v1/community/hidden-decks` | `hidden_decks（GET 自动提供）` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |

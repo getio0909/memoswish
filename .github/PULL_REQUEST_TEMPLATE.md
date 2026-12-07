@@ -1,4 +1,4 @@
-> **Pre-cutover notice:** Until the single public-upstream cutover (OPEN7), this repository accepts public issues and discussions while all code changes land through the single writable upstream and are synced out. Direct pull requests on this repository are not accepted or merged before cutover—please use [Issues](https://github.com/getio0909/memoswish/issues) or [Discussions](https://github.com/getio0909/memoswish/discussions) instead (website-only pull requests are welcome on [`getio0909/memoswish-website`](https://github.com/getio0909/memoswish-website)).
+> **Pre-cutover notice:** Until the single public-upstream cutover, this repository accepts public issues and discussions while all code changes land through the single writable upstream and are synced out. Direct pull requests on this repository are not accepted or merged before cutover—please use [Issues](https://github.com/getio0909/memoswish/issues) or [Discussions](https://github.com/getio0909/memoswish/discussions) instead (website-only pull requests are welcome on [`getio0909/memoswish-website`](https://github.com/getio0909/memoswish-website)).
 
 ## Summary
 

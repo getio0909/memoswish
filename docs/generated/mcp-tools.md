@@ -2995,11 +2995,16 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
   },
   "description": "Export bounded self-contained DeckPack 2.0 including media.",
   "inputSchema": {
-    "description": "按 ID 引用卡组。",
+    "description": "便携卡组导出参数。",
     "properties": {
       "deck_id": {
         "description": "卡组 ID。",
         "type": "string"
+      },
+      "exclude_archived": {
+        "default": false,
+        "description": "在应用卡数及字节预算前排除归档卡。默认保留归档卡。",
+        "type": "boolean"
       }
     },
     "required": [
@@ -3390,6 +3395,25 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
         "required": [
           "background",
           "accent"
+        ],
+        "type": "object"
+      },
+      "CommunityAttributionNotice": {
+        "description": "相同署名正文可用于多个来源版本，摘要只对正文计算。",
+        "properties": {
+          "attribution": {
+            "$ref": "#/$defs/PublicAttribution"
+          },
+          "origins": {
+            "items": {
+              "$ref": "#/$defs/CommunityFork"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "origins",
+          "attribution"
         ],
         "type": "object"
       },
@@ -3788,6 +3812,13 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
               }
             ],
             "description": "卡组级社区来源；删卡或导出空卡组时仍保留完整署名。"
+          },
+          "community_notices": {
+            "additionalProperties": {
+              "$ref": "#/$defs/CommunityAttributionNotice"
+            },
+            "description": "顶层通知之外的逐版署名，以署名正文的 SHA-256 为键。",
+            "type": "object"
           },
           "deck": {
             "$ref": "#/$defs/Deck",
@@ -4657,6 +4688,25 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
         ],
         "type": "object"
       },
+      "CommunityAttributionNotice": {
+        "description": "相同署名正文可用于多个来源版本，摘要只对正文计算。",
+        "properties": {
+          "attribution": {
+            "$ref": "#/$defs/PublicAttribution"
+          },
+          "origins": {
+            "items": {
+              "$ref": "#/$defs/CommunityFork"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "origins",
+          "attribution"
+        ],
+        "type": "object"
+      },
       "CommunityDeckNotice": {
         "description": "便携卡组独立保存所复制的公开版本和对应署名。",
         "properties": {
@@ -5052,6 +5102,13 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
               }
             ],
             "description": "卡组级社区来源；删卡或导出空卡组时仍保留完整署名。"
+          },
+          "community_notices": {
+            "additionalProperties": {
+              "$ref": "#/$defs/CommunityAttributionNotice"
+            },
+            "description": "顶层通知之外的逐版署名，以署名正文的 SHA-256 为键。",
+            "type": "object"
           },
           "deck": {
             "$ref": "#/$defs/Deck",

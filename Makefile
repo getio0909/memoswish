@@ -9,7 +9,6 @@ help:
 	  'mobile-check     Format check, analyze, test and bundle the app' \
 	  'mobile-android   Build community debug and profile Android APKs' \
 	  'e2e-local        Run Flutter tests against this checkout’s daemon' \
-	  'edition-check    Exercise the independent Rust and Flutter hosts' \
 	  'server-fmt       Format the Rust workspace' \
 	  'server-lint      Check formatting and run Clippy' \
 	  'server-test      Run the workspace tests using SQLite' \
@@ -58,7 +57,7 @@ supply-chain-check:
 	node scripts/supply-chain-policy.mjs --ledger-only
 	cd server && $(CARGO) deny --all-features --locked --config ../deny.toml check advisories bans licenses sources
 
-.PHONY: check mobile-check mobile-android e2e-local edition-check
+.PHONY: check mobile-check mobile-android e2e-local
 FLUTTER ?= flutter
 DART ?= dart
 
@@ -79,7 +78,3 @@ mobile-android:
 e2e-local:
 	cd server && $(CARGO) build --locked -p memoswishd
 	cd server && ../apps/mobile/tool/live-e2e "$${CARGO_TARGET_DIR:-target}/debug/memoswishd"
-
-edition-check:
-	node test/fixtures/daemon-host/verify.mjs
-	node apps/mobile/example/edition_host/tool/verify.mjs
