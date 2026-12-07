@@ -1,4 +1,4 @@
-# Memoswish 前后端通信协议（2.22）
+# Memoswish 前后端通信协议（2.24）
 
 ## 1. 通用约定
 
@@ -8,12 +8,12 @@
 | 时间 | 默认 RFC 3339 UTC 字符串，例如 `2026-09-21T13:33:20Z`；会话 `auth_time` 与隐私证据 `recorded_at` 使用服务端 Unix 秒 |
 | 时长 | 毫秒整数，字段名以 `_ms` 结尾 |
 | ID | 字符串（服务端使用 UUID v7），客户端不得假定格式 |
-| 版本 | `PROTOCOL_VERSION = 2.22.0`，通过 `GET /v1/server-info` 下发；主版本不同时 App 必须提示升级 |
-| 认证 | App API 使用 `Authorization: Bearer <JWT 或 ltk_ API Token>`；MCP OAuth 启用时 `/mcp` 额外接受 `lto_at_` 访问令牌；单用户模式可省略 |
+| 版本 | `PROTOCOL_VERSION = 2.24.0`，通过 `GET /v1/server-info` 下发；主版本不同时 App 必须提示升级 |
+| 认证 | App API 使用 `Authorization: Bearer <lts_at_ 不透明访问令牌、JWT 或 ltk_ API Token>`；MCP OAuth 启用时 `/mcp` 额外接受 `lto_at_` 访问令牌；单用户模式可省略 |
 | 错误 | App REST 非 2xx 返回 [`ApiError`](../protocol/schemas/api-error.schema.json)：`{"code": "...", "message": "..."}`；MCP 与标准 OAuth 端点使用各自错误格式 |
 | 资产 URL | 以 `/` 开头表示相对服务端 base URL；私有资产仅向配置 API 的精确 origin 及资产端点携带 `Authorization` |
 
-错误码包括 `bad_request`(400)、`unauthorized`(401)、`forbidden`(403)、`not_found`(404)、`session_expired`(410)、`conflict`(409)、`use_explicit_command`(409)、`quota_exceeded`(429)、`unsupported`(501)、`internal`(500)、`temporarily_unavailable`(503)。对象 PUT 准入饱和或关闭时返回 503，REST 响应带 `Retry-After: 1`，客户端可稍后重试。
+错误码包括 `bad_request`(400)、`unauthorized`(401)、`forbidden`(403)、`not_found`(404)、`session_expired`(410)、`conflict`(409)、`use_explicit_command`(409)、`quota_exceeded`(429)、`storage_quota_exceeded`(429)、`unsupported`(501)、`internal`(500)、`temporarily_unavailable`(503)。对象 PUT 准入饱和或关闭时返回 503，REST 响应带 `Retry-After: 1`，客户端可稍后重试。
 
 `POST /v1/diagnostics/reports` 接受 `DiagnosticReport`（report_id、privacy_revision、captured_at_ms、purpose_version、build、platform、category、code、frames），返回 `DiagnosticReceipt`（report_id、duplicate）。仅当前本人第一方工作区凭据可提交；重复同内容返回 duplicate，ID 换内容或容量满返回 409，缺/旧用途证据返回 403，无效/超限 JSON 返回标准 400 envelope。body 上限 16 KiB，固定字段白名单，不能提交 tenant_id/user_id。客户端仅在 2.16+ 查询当前隐私用途并采集；旧 App 无须改变行为。保留、撤回、外发和覆盖边界见[诊断设计](design/diagnostics.md)。
 
@@ -115,10 +115,62 @@ Schema：[feedback-batch.schema.json](../protocol/schemas/feedback-batch.schema.
 | `dwell > 120s` | 疑似挂机 | 忽略 |
 | 其它 | 正常学完 | Good |
 
+### 3.4 社区分享与匿名刷流（2.23）
+
+所有社区地址相对实例安装基址解析。目录、详情与分享链接共用 `public_deck_id`；`c/<public_deck_id>` 指向当前可见版本。每次分页、重放和复制都要重新检查撤展、墓碑、逐版下架和作者封禁。分享页收到第一方 Bearer 后按会话账户过滤本人隐藏与屏蔽的内容，凭据无效返回 401；无凭据时按访客读取。
+
+| 使用场景 | 请求与响应 |
+| --- | --- |
+| 访客首刷 | `GET /v1/community/feed` 接受不透明 cursor 和有界 limit，返回 [AnonymousCommunityFeed](../protocol/fixtures/anonymous-community-feed.json)。数组元素均为预览，无学习会话。 |
+| 登录学习 | `GET /v1/feed` 省略 `include_community` 或为 false 时仍返回 FeedPage。显式 true 协商 [MixedFeedPage](../protocol/fixtures/mixed-feed-page.json)，每项由 `item_kind` 标记。learning 保留原卡和回执，community_preview 的 `delivery_id` 必须存在且为 null，`card_index` 从零索引有序快照。仅学习项可进入反馈和预取清单。游标绑定请求者与协商格式。 |
+| 账户偏好 | `GET/PATCH /v1/me/feed-preferences` 由会话确定账户，线名统一为 `only_own_knowledge`（设计稿原名 `only_my_knowledge`）。读缺省 false，PATCH 必须显式传布尔值。开启后所有页、空库及重放均只返回学习项；显式卡组复习也只返回学习项，即使请求了带标签格式。 |
+| 目录与详情 | PublicCatalogQuery 支持 language、tag、difficulty 和分页。摘要包含卡数与 `added_by_count`；详情携带净化的有序快照。总数按成功加入作品的不同账户计算，跨版本及目标工作区去重。 |
+| 发布与更新 | [提案请求](../protocol/fixtures/community-proposal-request.json) 中 target.action 为 publish 或 update，更新必带公开 ID 与 expected_version。发布者选择有序源修订、笔名及权利声明。服务端过滤私有内容、分配不透明作者 ID、存储并返回预览与省略项，代理仅取得提案回执。 |
+| 批准与撤展 | 本人确认 [CommunityApproval](../protocol/fixtures/community-approval.json)，只提交 proposal_id、snapshot_digest 及明确接受的 license。服务端读取原提案，在同一事务复核授权、CAS 和有效期，消费并保存回执。撤展使用公开 ID 和期望版本。 |
+| 复制、订阅与治理 | CommunityFork 选定公开 ID 与版本，目标工作区由认证上下文提供；幂等回执给出目标私有卡组 ID。订阅、隐藏、屏蔽均提交期望布尔状态；举报还需具体版本与原因。学习进度仅属于私有副本。 |
+
+每次发出预览后，同一账户在 24 小时内不会再次收到同一公开版本、同一卡序号的新投放。重放不延长这段时间。页回执保存预览位置、公开卡组 ID、版本、卡序号、混排余额和发页时间，随学习会话的滑动期限保留。服务端不记录预览的跳过或互动事件。
+
+下表列出社区 API 的路径，运行条件见[生成的 HTTP 参考](generated/http-endpoints.md)。下表入口均须认证。工作区来自已验证会话，账户由服务端从本人身份取得。
+
+| 方法与安装基址下的路径 | 输入 | 成功响应 |
+| --- | --- | --- |
+| GET `v1/community/decks` | PublicCatalogQuery 查询参数 | 200 PublicCatalogPage |
+| GET `v1/community/decks/{public_deck_id}` | 当前可见版本 | 200 PublicDeckDetail |
+| POST `v1/community/proposals` | 第一方 CommunityProposalRequest，target 指定首发或更新 | 201 CommunityProposalPreview |
+| GET `v1/community/proposals` | 本人在选定工作区的待审提案 | 200 CommunityProposalPreview 数组 |
+| GET `v1/community/proposals/{proposal_id}` | 本人登录后读取暂存预览 | 200 CommunityProposalPreview |
+| POST `v1/community/approvals` | 本人第一方 CommunityApproval | 200 PublicDeckDetail，同一批准重放返回原回执 |
+| DELETE `v1/community/proposals/{proposal_id}` | 本人拒绝待审提案 | 204 |
+| POST `v1/community/unpublish` | 源工作区 CommunityUnpublish | 204 |
+| POST `v1/community/forks` | 目标工作区 CommunityFork | 200 CommunityForkReceipt，重试返回同一副本 |
+| PUT `v1/community/subscription`、`v1/community/hidden-deck`、`v1/community/blocked-author` | 分别为 CommunitySubscription、CommunityHide、CommunityBlock | 204 |
+| GET `v1/community/subscriptions` | 本人账户，CommunityListQuery | 200 [CommunitySubscriptionsPage](../protocol/fixtures/community-subscriptions-page.json)，每项含当前可见的 deck 摘要和 has_new_version |
+| GET `v1/community/author-profile` | 本人在当前源工作区的作者资料 | 200 [CommunityAuthorProfile](../protocol/fixtures/community-author-profile.json)，尚未设置时返回 `{}` |
+| PATCH `v1/community/author-profile` | 同一身份与工作区，[CommunityAuthorProfileUpdate](../protocol/fixtures/community-author-profile-update.json) 仅含必填 pseudonym | 200 CommunityAuthorProfile，首次设置分配公开作者 ID，后续改名沿用该 ID，仅影响以后确认的版本 |
+| GET `v1/community/hidden-decks` | 本人账户，CommunityListQuery | 200 [CommunityHiddenDecksPage](../protocol/fixtures/community-hidden-decks-page.json)，从 public_deck_ids 取 ID，连同 `hidden: false` 调用上表 PUT 取消隐藏 |
+| GET `v1/community/blocked-authors` | 本人账户，CommunityListQuery | 200 [CommunityBlockedAuthorsPage](../protocol/fixtures/community-blocked-authors-page.json)，从 public_author_ids 取 ID，连同 `blocked: false` 调用上表 PUT 解除屏蔽 |
+| POST `v1/community/reports` | CommunityReport | 204，按本人、作品和版本去重，保留首次举报。reason 可用 copyright、privacy、abuse、spam、unsafe 或 other，冒号后可附最多 500 个 Unicode 字符的单行说明。原有自由文本归入 other |
+
+三个账户列表共用 [CommunityListQuery](../protocol/fixtures/community-list-query.json)。cursor 可省略，服务端对 limit 取缺省值 20，并校验范围 1–50。游标绑定本人及列表类型，每页重查；到末页省略 next_cursor。隐藏和屏蔽清单仅列本人已保存的不透明 ID，撤展或下架后仍可解除。订阅页遵循目录可见性。首次订阅时以当时公开版本为基线；本人主动复制较新版本后推进基线。当前版本高于基线时 has_new_version 为 true。翻页和重复订阅均不清除提示，也不更新私有副本。
+
+2.23 的读取端忽略响应中的新增字段，包括预览动作和公开块内的附加字段。未知字符串形式的 bgm_preset_id 按无配乐处理。固定许可、提案动作和区分学习项与预览的标签必须可识别，公开块只解码支持的类型。写入命令仍校验允许的字段与预设。
+
+[公开快照](../protocol/fixtures/public-deck-snapshot.json) 只含 Text、Code、Math、Quote、List、Table。投影时将卡面标题和副标题按顺序转为 Text 块，再附其余允许的块。按纯文本或受限结构渲染；不执行 HTML、自动链接或远程加载。可选 BGM 只传内置预设 ID。源作者与贡献者、来源、修改说明、已有权利声明、固定许可 `CC-BY-SA-4.0` 随版本及合法副本保存。发布端拒绝空卡组、清洗后无内容的卡和权利不明的来源。
+
+摘要为小写十六进制 SHA-256，输入为服务器 [CanonicalCommunityProposal](../server/crates/memoswish-core/src/community.rs) 的 RFC 8785 UTF-8 字节。源卡顺序以及完整净化后的公开快照均参与摘要；第一方直接发起时 client_id 与 grant_id 同为 null。示例提案的 tenant_id、user_id、client_id、grant_id 依次为 `workspace`、`account`、`client`、`grant`，可与公开夹具复算摘要。私有绑定只在服务端保存，批准链接本身不授予权限。
+
 ## 4. 版本演进规则
 
 1. 新增可选字段 = 次版本号 +1，双端必须容忍未知字段。
 2. 删除 / 重命名字段或改变语义 = 主版本号 +1，必须同时更新 `docs/protocol.md`、重新生成契约、更新 App 解析代码，并说明旧客户端的升级要求。
+
+### 近期协议变更
+
+| 版本 | 变更 |
+| --- | --- |
+| 2.24.0 | DeckPack 和便携包的 content 可携带卡组级 `community_notice`，含公开作品版本 origin 与完整 attribution，空卡组也保留。 |
+| 2.23.0 | 持久 TTS 回执新增可选 `error_code`，用于报告工作区媒体额度拒绝；新增社区公开投影、逐版分享、匿名与协商混排及账户刷流偏好 |
 
 ## 5. Anki 二进制导入
 
@@ -282,6 +334,8 @@ App 使用 opaque 会话端点刷新和撤销会话。迁移旧 JWT 时，运营
 ## 提交回执（2.9.0）
 
 MCP `tts_submit` / `tts_submission_status` 使用 Rust `TtsSubmission`。items 保留首次接受顺序；缺省 receipt 表示 pending。receipt 保存原始 item/card、expected_revision、disposition，成功时记录 resulting_revision；已发布时可包含逻辑 asset_id。未知 disposition 解码为 unknown，未知字段忽略，可选事实缺省省略。complete 表示每项都有终态回执，不能当作所有项成功。没有新 REST 端点；旧同步工具与 Card 响应形状保留。合成提交 使用 2.9.0，接续 2.8.0，契约由 Rust 源再生。
+
+从 2.23.0 起，工作区媒体额度拒绝产生 `disposition: "failed"` 和可选字段 `error_code: "storage_quota_exceeded"`。该回执持久保存并用于轮询和同请求 ID 重放。解码未知错误码时回退到 `unknown`。重试规则见 [MCP 持久 TTS 提交](mcp.md#持久-tts-提交)。
 
 ## 导入重试身份
 

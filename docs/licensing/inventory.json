@@ -1,7 +1,7 @@
 {
   "generatedBy": "Upstream source: make licenses-generate",
   "locks": {
-    "server/Cargo.lock": "723cd9cdf72fdc668e41e2e14e28d2f57d545091ebcd5b1ba47fbbe5ffbaf46d",
+    "server/Cargo.lock": "52f8dd414a7209cd890be5630e3e1da12ba2c64e1d4745f361f6069f4151bdb2",
     "apps/mobile/pubspec.lock": "ea045e58811fa162d58b7f740a288c4b308f237e270d223d76df3cafc796ba32",
     "scripts/fitness/pubspec.lock": "916eb3da6ba5213261e908ee1dacca70af3b1e666a011036a0d5c04cd75bb6c7"
   },

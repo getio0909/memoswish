@@ -10,7 +10,13 @@
 
 | 键 | Rust 类型 | 默认值 | 环境变量 | 使用条件 | 来源 |
 | --- | --- | --- | --- | --- | --- |
+| `community.enabled` | `bool` | `false` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/community.rs) |
+| `community.operator_user_ids` | `Vec < String >` | `[]` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/community.rs) |
+| `community.seed_starters` | `bool` | `false` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/community.rs) |
+| `community.public_base_url` | `Option < String >` | `null` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/community.rs) |
 | `import_staging_limit` | `i64` | `2` | `MEMOSWISH_IMPORT_STAGING_LIMIT` | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
+| `tenant_asset_quota_bytes` | `u64` | `0` | `MEMOSWISH_TENANT_ASSET_QUOTA_BYTES` | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
+| `tenant_import_quota_bytes` | `i64` | `0` | `MEMOSWISH_TENANT_IMPORT_QUOTA_BYTES` | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
 | `profile` | `crate :: deployment :: Profile` | `"embedded"` | `MEMOSWISH_PROFILE` | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
 | `role` | `crate :: deployment :: Role` | `"all_in_one"` | `MEMOSWISH_ROLE` | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
 | `admission.backend` | `String` | `"memory"` | `MEMOSWISH_ADMISSION_BACKEND` | 所有构建 | [源码](../../server/crates/memoswishd/src/admission.rs) |
@@ -18,6 +24,8 @@
 | `admission.namespace` | `String` | `"learntok"` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/admission.rs) |
 | `admission.timeout_ms` | `u64` | `500` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/admission.rs) |
 | `admission.max_keys` | `usize` | `10000` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/admission.rs) |
+| `admission.password_source_burst` | `u32` | `20` | `MEMOSWISH_PASSWORD_SOURCE_BURST` | 所有构建 | [源码](../../server/crates/memoswishd/src/admission.rs) |
+| `admission.password_source_refill_secs` | `u32` | `5` | `MEMOSWISH_PASSWORD_SOURCE_REFILL_SECS` | 所有构建 | [源码](../../server/crates/memoswishd/src/admission.rs) |
 | `admission.work_failure` | `FailureMode` | `"closed"` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/admission.rs) |
 | `admission.auth_failure` | `FailureMode` | `"closed"` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/admission.rs) |
 | `admission.oauth_failure` | `FailureMode` | `"closed"` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/admission.rs) |
@@ -166,6 +174,19 @@
 | `privacy.terms_url` | `String` | `""` | — | 所有构建 | [源码](../../server/crates/memoswish-protocol/src/privacy.rs) |
 | `privacy.allowed_regions` | `Vec < String >` | `[]` | — | 所有构建 | [源码](../../server/crates/memoswish-protocol/src/privacy.rs) |
 | `privacy.purpose_versions` | `BTreeMap < String , String >` | `{}` | — | 所有构建 | [源码](../../server/crates/memoswish-protocol/src/privacy.rs) |
+| `legal.enabled` | `bool` | `false` | `MEMOSWISH_LEGAL_ENABLED` | 所有构建 | [源码](../../server/crates/memoswishd/src/legal.rs) |
+| `legal.public_base_url` | `String` | `""` | `MEMOSWISH_LEGAL_PUBLIC_BASE_URL` | 所有构建 | [源码](../../server/crates/memoswishd/src/legal.rs) |
+| `legal.acceptable_use_version` | `String` | `""` | `MEMOSWISH_LEGAL_ACCEPTABLE_USE_VERSION` | 所有构建 | [源码](../../server/crates/memoswishd/src/legal.rs) |
+| `legal.effective_date` | `String` | `""` | `MEMOSWISH_LEGAL_EFFECTIVE_DATE` | 所有构建 | [源码](../../server/crates/memoswishd/src/legal.rs) |
+| `legal.operator_name` | `String` | `""` | `MEMOSWISH_LEGAL_OPERATOR_NAME` | 所有构建 | [源码](../../server/crates/memoswishd/src/legal.rs) |
+| `legal.operator_contact` | `String` | `""` | `MEMOSWISH_LEGAL_OPERATOR_CONTACT` | 所有构建 | [源码](../../server/crates/memoswishd/src/legal.rs) |
+| `legal.report_contact` | `String` | `""` | `MEMOSWISH_LEGAL_REPORT_CONTACT` | 所有构建 | [源码](../../server/crates/memoswishd/src/legal.rs) |
+| `legal.service_region` | `String` | `""` | `MEMOSWISH_LEGAL_SERVICE_REGION` | 所有构建 | [源码](../../server/crates/memoswishd/src/legal.rs) |
+| `legal.shutdown_notice_days` | `u64` | `0` | `MEMOSWISH_LEGAL_SHUTDOWN_NOTICE_DAYS` | 所有构建 | [源码](../../server/crates/memoswishd/src/legal.rs) |
+| `legal.retention.backup_max_age_days` | `u64` | `0` | `MEMOSWISH_LEGAL_BACKUP_MAX_AGE_DAYS` | 所有构建 | [源码](../../server/crates/memoswishd/src/legal.rs) |
+| `legal.retention.access_log_days` | `u64` | `0` | `MEMOSWISH_LEGAL_ACCESS_LOG_DAYS` | 所有构建 | [源码](../../server/crates/memoswishd/src/legal.rs) |
+| `legal.retention.expired_auth_metadata_days` | `u64` | `0` | `MEMOSWISH_LEGAL_EXPIRED_AUTH_METADATA_DAYS` | 所有构建 | [源码](../../server/crates/memoswishd/src/legal.rs) |
+| `legal.retention.erasure_target_days` | `u64` | `0` | `MEMOSWISH_LEGAL_ERASURE_TARGET_DAYS` | 所有构建 | [源码](../../server/crates/memoswishd/src/legal.rs) |
 | `diagnostic_forwarding.enabled` | `bool` | `false` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/diagnostics.rs) |
 | `diagnostic_forwarding.endpoint` | `String` | `""` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/diagnostics.rs) |
 | `diagnostic_forwarding.public_key` | `String` | `""` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/diagnostics.rs) |
@@ -190,6 +211,19 @@
 | `MEMOSWISH_HEALTH_BIND` | `health_bind` |
 | `MEMOSWISH_IMPORT_STAGING_LIMIT` | `import_staging_limit` |
 | `MEMOSWISH_JWT_SECRET` | `jwt_secret` |
+| `MEMOSWISH_LEGAL_ACCEPTABLE_USE_VERSION` | `legal.acceptable_use_version` |
+| `MEMOSWISH_LEGAL_ACCESS_LOG_DAYS` | `legal.retention.access_log_days` |
+| `MEMOSWISH_LEGAL_BACKUP_MAX_AGE_DAYS` | `legal.retention.backup_max_age_days` |
+| `MEMOSWISH_LEGAL_EFFECTIVE_DATE` | `legal.effective_date` |
+| `MEMOSWISH_LEGAL_ENABLED` | `legal.enabled` |
+| `MEMOSWISH_LEGAL_ERASURE_TARGET_DAYS` | `legal.retention.erasure_target_days` |
+| `MEMOSWISH_LEGAL_EXPIRED_AUTH_METADATA_DAYS` | `legal.retention.expired_auth_metadata_days` |
+| `MEMOSWISH_LEGAL_OPERATOR_CONTACT` | `legal.operator_contact` |
+| `MEMOSWISH_LEGAL_OPERATOR_NAME` | `legal.operator_name` |
+| `MEMOSWISH_LEGAL_PUBLIC_BASE_URL` | `legal.public_base_url` |
+| `MEMOSWISH_LEGAL_REPORT_CONTACT` | `legal.report_contact` |
+| `MEMOSWISH_LEGAL_SERVICE_REGION` | `legal.service_region` |
+| `MEMOSWISH_LEGAL_SHUTDOWN_NOTICE_DAYS` | `legal.shutdown_notice_days` |
 | `MEMOSWISH_MODE` | `mode` |
 | `MEMOSWISH_OAUTH_CLIENTS_JSON` | `oauth.pre_registered_clients` |
 | `MEMOSWISH_OAUTH_DYNAMIC_REGISTRATION` | `oauth.dynamic_registration` |
@@ -204,6 +238,8 @@
 | `MEMOSWISH_OIDC_PUBLIC_BASE_URL` | `oidc.public_base_url` |
 | `MEMOSWISH_OIDC_RETURN_URIS_JSON` | `oidc.return_uris` |
 | `MEMOSWISH_PASSWORD_PROFILE` | `password_profile` |
+| `MEMOSWISH_PASSWORD_SOURCE_BURST` | `admission.password_source_burst` |
+| `MEMOSWISH_PASSWORD_SOURCE_REFILL_SECS` | `admission.password_source_refill_secs` |
 | `MEMOSWISH_PROFILE` | `profile` |
 | `MEMOSWISH_REDIS_URL` | `admission.redis_url` |
 | `MEMOSWISH_REGISTRATION_OPEN` | `registration_open` |
@@ -220,6 +256,8 @@
 | `MEMOSWISH_SMTP_HOST` | `smtp.host` |
 | `MEMOSWISH_SMTP_PASSWORD` | `smtp.password` |
 | `MEMOSWISH_SMTP_USERNAME` | `smtp.username` |
+| `MEMOSWISH_TENANT_ASSET_QUOTA_BYTES` | `tenant_asset_quota_bytes` |
+| `MEMOSWISH_TENANT_IMPORT_QUOTA_BYTES` | `tenant_import_quota_bytes` |
 | `MEMOSWISH_TTS_ENGINE` | `tts.default_engine` |
 
 ## CLI 与日志环境入口

@@ -50,6 +50,23 @@ Expect `ok` internally and **401** from outside once Caddy has obtained a certif
 
 Contributors can run the [local HTTPS rehearsal](TESTING.md).
 
+### Share a hostname with an existing site
+
+Set `MEMOSWISH_BASE_PATH=/memoswish` in `.env` before starting the public overlay. Use a server image that supports path mounts. Leave the variable empty to serve at the hostname root. A nested path is supported, and the startup scripts remove an optional trailing slash.
+
+For root deployments, the daemon keeps the OAuth URLs from the rendered `config/public.toml` and any operator-supplied environment overrides. With a mount path, the entrypoint derives the issuer, base URL and resource from the domain and mount.
+
+Enter `https://learn.example.com/memoswish` in the app and use `https://learn.example.com/memoswish/mcp` for MCP clients. Request `/memoswish/v1/decks` for the external 401 check above. The bundled Caddy strips the mount before proxying the business routes. Check discovery at the two exact hostname-root paths:
+
+```sh
+curl -fsS https://learn.example.com/.well-known/oauth-authorization-server/memoswish
+curl -fsS https://learn.example.com/.well-known/oauth-protected-resource/memoswish/mcp
+```
+
+The first response reports the issuer `https://learn.example.com/memoswish`. The second reports the resource `https://learn.example.com/memoswish/mcp`. Reserve the mount prefix and both discovery paths for Memoswish in every case variant. For example, `/Memoswish` and `/memoswish` match the same Caddy path rules. [Caddy path matching](https://caddyserver.com/docs/caddyfile/matchers#path)
+
+To serve another site through the bundled Caddy, add its fallback `handle` after `import memoswish_routes`. Same-origin applications share a browser trust boundary. The private readiness probe stays on container loopback. For native deployment and OIDC callback settings, see the [single-instance guide (Chinese)](../../docs/operations/self-hosted.md#与已有站点共用域名).
+
 ## Optional PostgreSQL
 
 Run `./init.sh` in the fresh installation, then choose this backend **before bootstrap**. Keep the same manifest selection for bootstrap, startup, backup and upgrades. Adding a PostgreSQL volume to an existing SQLite installation does not migrate its contents. For a local installation:

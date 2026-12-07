@@ -55,7 +55,47 @@ install -m 600 "$LT_PUBLIC_CONFIG" "$LT_INSTALL/memoswishd.toml"
 
 `password_profile = "legacy"` 支持密码登录，无邮件恢复。需要邮箱验证与远程恢复时按[密码生命周期](password-lifecycle.md)配置 `enabled` 和真实 SMTP。OIDC-only 可选择 `disabled` 并配置受支持的 OIDC，单用户路径无需 SMTP。访问清单与撤销参见[凭据与隐私](self-hosted-tasks.md)。
 
+如需允许访客自行创建账户，按[公开注册](#公开注册)设置来源限速、存储额度及运维删除入口。
+
 使用 [public.toml](../../deploy/single-instance/public.toml) 与 [Caddyfile](../../deploy/single-instance/Caddyfile)。该模板启用 MCP OAuth，需要含 `sqlite,mcp-oauth` 编译特性的配套二进制。Caddy 2.11.9 仅代理业务 listener。配置域名实际指向此主机，运营者负责 DNS、外部防火墙、80/443 及证书持久目录。默认自动 HTTPS，无 HTTP 重定向。Caddy 的管理 HTTP 关闭，配置通过受控进程重启生效。内部 `8788`、Prometheus、`/admin` 及其资源不对外映射，管理台从私有回环访问。
+
+### 与已有站点共用域名
+
+本节配置原生单实例。Compose 用法见[与已有站点共用域名](../../deploy/compose/README.zh-CN.md#与已有站点共用域名)。
+
+例如根站点保留在 `https://learn.example.com/`，App 连接 `https://learn.example.com/memoswish/`，MCP 客户端连接 `https://learn.example.com/memoswish/mcp`。在 Caddy 的环境中设置 `MEMOSWISH_BASE_PATH=/memoswish`。留空使用根部署。可使用多段路径，每段由字母、数字或 `-._~` 组成，禁止空段和点路径。随附的启动脚本接受末尾斜杠。daemon 始终监听原有路由。
+
+在 `public.toml` 的 `[oauth]` 下设置以下三项。CORS 和 MCP 的 allowed_origins 仍填 `https://learn.example.com`，allowed_hosts 填 `learn.example.com`。启用 OIDC 时，将 `[oidc].public_base_url` 设为同一安装地址，并在身份提供方登记 `https://learn.example.com/memoswish/v1/auth/oidc/<provider>/callback`。App 的 return URI 和 MCP 客户端自己的回调保留其注册值。
+
+```toml
+[oauth]
+enabled = true
+issuer = "https://learn.example.com/memoswish"
+public_base_url = "https://learn.example.com/memoswish"
+mcp_resource = "https://learn.example.com/memoswish/mcp"
+```
+
+沿用已有 Caddy 时，将模板中的 `(memoswish_routes)` 和 `(memoswish_upstream)` 两个片段复制到站点块外，在已有站点的兜底 `handle` 前导入路由。片段通过 `handle_path` 剥离安装路径并仅代理业务白名单。为忆刷预留下表中的安装前缀和两条授权发现路径，以及它们的所有大小写变体。例如，`/Memoswish` 与 `/memoswish` 会命中同一组 Caddy 路径匹配规则。域名根、其他服务的发现地址及 ACME 挑战仍由已有站点处理。[完整 Caddyfile](../../deploy/single-instance/Caddyfile) · [Caddy 路径匹配](https://caddyserver.com/docs/caddyfile/matchers#path)
+
+```caddyfile
+learn.example.com {
+    import memoswish_routes
+    handle {
+        root * /srv/www
+        file_server
+    }
+}
+```
+
+| 对外 GET 路径 | 转发到业务 listener 的路径 |
+| --- | --- |
+| `/memoswish/v1/server-info` | `/v1/server-info` |
+| `/.well-known/oauth-authorization-server/memoswish` | `/.well-known/oauth-authorization-server` |
+| `/.well-known/oauth-protected-resource/memoswish/mcp` | `/.well-known/oauth-protected-resource/mcp` |
+
+从公网读取第一行应看到本实例的能力，后两行应分别返回带路径的 issuer 和 resource。登录、注册和资产都使用同一安装地址。`/memoswish/readyz` 等探针应返回 404。同源站点共用浏览器的安全边界；OAuth/OIDC 的 `__Host-` 绑定 Cookie 使用 `Path=/`。同一域名下仅放置信任的站点。迁移已有安装后，App 按新地址重新连接，MCP 按新 resource 重新授权。
+
+### 验证并启动 Caddy
 
 在仓库根设置 `LT_TOOLS` 为尚不存在的工具目录绝对路径，`LT_CADDY_HOME` 为私有证书/状态目录，`LT_CADDY_CONFIG` 为部署的 Caddyfile 绝对路径。将 `MEMOSWISH_DOMAIN` 设为实际部署域名（仅主机名，例如 `cards.example.org`）。Caddy 验证和启动必须使用同一域名，并与 daemon 配置中的 MCP hosts/origins 及 OAuth issuer、public_base_url、resource 的主机名一致。使用受控服务账户运行 Caddy，持久保存证书和状态目录。
 
@@ -120,3 +160,42 @@ exec "$LT_TOOLS/prometheus" --config.file="$LT_PROM_CONFIG" --storage.tsdb.path=
 通过本机 Prometheus 的 `/api/v1/alerts` 检查 `state=firing`。本配方在本地评估告警规则，远程通知接收器须单独配置。标签和解释见[指标参考](metrics.md)，规则测试格式见 [Prometheus 官方说明](https://prometheus.io/docs/prometheus/latest/configuration/unit_testing_rules/)。
 
 继续阅读[学习与运维任务](self-hosted-tasks.md)、[升级与排障](self-hosted-recovery.md)。
+
+## 公开注册
+
+小型公网实例可在最终公网配置副本中启用自助注册。保留代理的客户端 IP 头覆盖规则及应用的可信对端配置。将以下值并入相应 TOML 段落，按实例资源调整字节额度，然后重启服务。
+
+```toml
+mode = "multi_tenant"
+password_profile = "legacy"
+registration_open = true
+tenant_asset_quota_bytes = 268435456
+tenant_import_quota_bytes = 134217728
+
+[admission]
+password_source_burst = 5
+password_source_refill_secs = 30
+```
+
+`GET /v1/server-info` 的 `registration_open` 是实际生效值，App 用它决定是否提供注册入口。通过公网 HTTPS 验证一次注册和登录。旧部署缺省关闭注册，两项存储额度缺省为零，表示不限。来源预算默认允许连续 20 次尝试，每 5 秒补回一次。注册和登录共用同一来源预算，IPv6 同一 /64 共用来源。另有按规范化邮箱的账户预算。超过尝试预算返回 429 和 `Retry-After`。进程内来源额度随重启重置。
+
+每个新注册账号有自己的工作区。额度按工作区计量，加入共享工作区的成员共享该工作区的额度。
+
+- `tenant_asset_quota_bytes` 限制本地工作区资产，包括媒体、导入附件、旧文件及残留对象。替换按新文件大小计，移除对象后释放额度。此项适用于 embedded 配置的本地对象存储。
+- `tenant_import_quota_bytes` 在接纳导入时检查工作区现有卡组及卡片正文、保留的导入回执、待处理导入及本次规范化输入。它适用于 SQLite 和 PostgreSQL。提交时重写资产键或 PostgreSQL JSONB 格式化可能增加字节数，因此接近额度时接纳的导入，提交后用量可能略超额度。下一次导入按已提交字节重新检查。日常直接编辑卡组或卡片沿用既有规则。两项额度各自计算，包含的是应用逻辑字节。
+- 超过额度返回 `storage_quota_exceeded`。释放相关存储或调高额度后可再导入。如果请求已有终态额度拒绝回执，重试时使用新的请求 ID。
+
+环境变量分别为 `MEMOSWISH_TENANT_ASSET_QUOTA_BYTES`、`MEMOSWISH_TENANT_IMPORT_QUOTA_BYTES`、`MEMOSWISH_PASSWORD_SOURCE_BURST` 和 `MEMOSWISH_PASSWORD_SOURCE_REFILL_SECS`。完整字段见[配置参考](../generated/configuration.md)。
+
+### 删除滥用账户
+
+`account-delete` 适用于 embedded 多租户安装。App 通过 opaque 会话注册时，服务端在事务提交后向 stderr 写入 INFO 级别的 `tenant registered` 事件，日志目标为 `memoswish::auth::service`。旧 JWT 注册也使用同一事件。开放注册前，确认受保护的服务日志保留此事件。注册事件只记录 `user_id` 和 `tenant_id`，便于从已确认的注册事件提取要删除的账户和初始工作区 ID。
+
+将核对过的 ID 分别设为 `LT_USER_ID`、`LT_TENANT_ID`。用服务账户停止全部写入者，再从原安装目录用生产配置运行下面的命令。[停机配方](self-hosted-recovery.md#协调升级)
+
+```bash
+./memoswishd --config memoswishd.toml account-delete \
+  --user-id "$LT_USER_ID" --confirm-workspace "$LT_TENANT_ID"
+```
+
+每个要随账户删除的独占工作区都须提供一个 `--confirm-workspace`，空集合省略该参数。账户是共享工作区的唯一所有者时，先按现有生命周期规则转移所有权。命令在一个事务内关闭账户及撤销访问，其他成员的共享资料仍归原工作区。重新启动服务后，持久擦除任务继续清理对象和上游凭据。核对任务状态见[擦除运维](erasure-cleanup.md)。该命令按账户 ID 删除，邮箱仍可按当前注册策略重新注册。

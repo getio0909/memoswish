@@ -50,6 +50,23 @@ curl -sS -o /dev/null -w '%{http_code}\n' https://learn.example.com/v1/decks
 
 贡献者可参阅[本地 HTTPS 演练（英文）](TESTING.md)。
 
+### 与已有站点共用域名
+
+启动公网配置前，在 `.env` 设置 `MEMOSWISH_BASE_PATH=/memoswish`，并选择支持子路径部署的服务端镜像。留空则使用域名根路径。支持多段路径，启动脚本会去掉可选的末尾斜杠。
+
+根部署沿用渲染后的 `config/public.toml` 中的 OAuth 地址，运营者仍可用环境变量覆盖。设置安装路径后，启动脚本按域名和安装路径派生 issuer、base URL 和 resource。
+
+App 填写 `https://learn.example.com/memoswish`，MCP 客户端使用 `https://learn.example.com/memoswish/mcp`。上面的外部卡组检查改用 `/memoswish/v1/decks`，匿名请求应返回 401。Caddy 在转发业务请求前剥离前缀。使用域名根下的两条精确路径核验 OAuth 发现。
+
+```sh
+curl -fsS https://learn.example.com/.well-known/oauth-authorization-server/memoswish
+curl -fsS https://learn.example.com/.well-known/oauth-protected-resource/memoswish/mcp
+```
+
+第一个响应应返回 issuer `https://learn.example.com/memoswish`，第二个响应应返回 resource `https://learn.example.com/memoswish/mcp`。为忆刷预留安装前缀和两条发现路径的所有大小写变体。例如，`/Memoswish` 与 `/memoswish` 会命中同一组 Caddy 路径匹配规则。[Caddy 路径匹配](https://caddyserver.com/docs/caddyfile/matchers#path)
+
+若已有站点也由同一 Caddy 提供，在 `import memoswish_routes` 后加入该站点的兜底 `handle`。同源应用共用浏览器信任边界。内部就绪探针仍在容器回环地址访问。原生部署及 OIDC 回调配置见[单实例自托管](../../docs/operations/self-hosted.md#与已有站点共用域名)。
+
 ## 可选 PostgreSQL
 
 在新项目先运行 `./init.sh`，然后在**首次引导前**选择数据库。引导、启动、备份和升级使用相同清单。给现有 SQLite 安装增加 PostgreSQL 卷不会迁移数据。本机模式执行：

@@ -41,12 +41,17 @@
 | 擦除恢复控制。`erasure_tombstone_work`、`erasure_sweep_cursor`、`managed_object_writes` | 租户墓碑与持久任务的关联、扫描游标、对象写入的 store/key/精确版本及结果；0033 在 managed_object_writes 增加 responsibility_at_ms，不包含对象正文。 | SQL；支持不依赖时间窗口的恢复与精确补偿。 | 持久责任和墓碑不能按可选用途 TTL 删除； |
 | 隐私证据。`privacy_accounts`、`privacy_purposes`、`privacy_deployment_policy` | 独立通知/条款/年龄资格、tenant/user 用途版本/决定、服务端时间/自述方法、单调修订；部署政策不含秘密。 | SQL；外部处理只传必要内容，不传这些资格字段。 | 当前记录白名单导出；用途随成员/工作区删除，账户证据随销户删除，不套用正文 TTL。历史同意流水未实现；快照外撤回增量由运营方保留，恢复重放见分类政策/runbook。 |
 | 第一方诊断。`diagnostic_reports` | 本人 tenant/user 范围的随机报告身份、同意修订、用途版本、构建、有限错误/模块枚举、capture/expiry 与一次外发标记；0032 的 forward_authority 捕获原主体、原凭据摘要/世代及同意策略，无 bearer，已开始发送即清空。旧记录缺授权时不自动发送；无原始异常、正文或调用栈。 | SQL；可选自托管 GlitchTip 仅接收最小化报告。 | capture+7 日失效；subject 100 条、安装 10,000 条硬限，满时拒绝。准入及分类保留维护清理；隐私修订清旧报告，成员/工作区/账户删除级联，备份及外部副本单独治理。 |
+| `community_authors`、`community_catalog`、`community_versions` | 不透明作者和作品标识、可见性、去重加入总数、逐版署名和净化内容。 | SQL 公开投影 | 仅发布后公开，撤展、下架或擦除后停止分发。合法副本保留署名。 |
+| `community_author_bindings`、`community_source_decks`、`community_proposals` | 私有作者、源工作区与原稿、绑定 grant 的规范提案和批准回执。 | SQL 私有发布绑定 | 本人在 15 分钟内审批。再次提议时清理该工作区本人过期且未批准的提案。销户或删除源工作区时清除绑定和提案，为作品写墓碑。 |
+| `community_forks`、`community_additions`、`community_subscriptions`、`account_feed_preferences` | 目标工作区副本、署名、账户加入去重键、首次订阅或主动复制的版本基线，以及跨工作区刷流偏好。 | SQL 个人设置和私有副本 | 作者只见聚合人数。销户清除本人订阅、偏好和去重键并更新人数；删除目标工作区时清理该工作区的复制记录。个人设置导出待接入。 |
+| `community_hidden_decks`、`community_blocked_authors`、`community_reports`、`community_bans`、`community_moderation_audit` | 个人可见性选择、逐版举报、禁发与封号、操作者、理由、时间和结果。 | SQL 治理记录 | 个人设置限本人，举报和审计限授权处理；部署须规定保留期及申诉路径。 |
 
 ## 2. 传输与服务端非 SQL 数据
 
 | 路径 | 实际载荷与接收方 | 当前边界及运营方需填事项 |
 | --- | --- | --- |
-| App → 用户所选 REST 服务。Agent → MCP | 凭据、卡片/学习请求、提问及语言。服务端按权限返回资料和资产。 | API/MCP 同源授权不代表独立用途同意，现无隐私准入状态。部署须提供 TLS 与实际服务来源。 |
+| App → 用户所选 REST 服务。Agent → MCP | 凭据、卡片、学习请求、提问及语言。服务端按权限返回资料和资产。 | 启用托管隐私策略后，受覆盖的 REST 业务请求（含私有资产读取）、MCP 工具调用和资源列表及读取均检查账户是否已确认当前隐私通知、接受当前条款并自述达到允许地区的成年门槛。API Token 和 MCP OAuth 凭据沿用账户当前限制。外部 AI、外部 TTS 等可选处理另查当前用途授权。部署须提供 TLS 并说明实际服务来源。[服务端隐私契约](server-enforcement.md) |
+| 访客 → 已启用的社区服务 | `GET /v1/community/feed` 接受无认证头的请求，返回可用游标翻页的公开卡片预览。`GET /c/{id}` 无凭据时返回当前可见的公开分享页。 | 两个匿名入口只读取公开投影，无需账户隐私资格。访客刷流不创建学习会话。目录、详情及个人社区操作仍须认证，适用托管隐私准入。分享页若带认证头，也须经过账户准入。提案确认页的静态外壳可在登录前打开，读取提案及执行确认仍须本人会话。[社区协议](../protocol.md) |
 | 服务端 → 配置的 AI 兼容端点 | 卡片正反面标题、副标题及教学块中的正文和引文文本、代码及其语言、LaTeX 公式、列表项、表头和表格内容、图片替代文本、链接标题。另发送学习者的可选提问、目标 locale（业务入口未收到 locale 时采用卡片语言）、系统提示、配置的模型及请求参数。请求头包含随机 attempt ID 和运营方配置的 Bearer API key。卡片字段中排除 tenant/card 标识、图片文件、媒体路径、链接地址及任意附加属性。 | 外发须配置有效预算、稳定身份及字节和 TTL 上限，并具备当前外部 AI 用途同意。发送前持久登记 attempt，失败回退仍保留可能计费的责任。实际接收方由部署所配置的端点决定。[AI 实现](../../server/crates/memoswish-content/src/explain.rs) |
 | 服务端 → HTTP TTS 或命令引擎 | HTTP 发送 model/input/voice/response_format/speed/language 及可选 API key，接收音频或时间戳 JSON。命令引擎的程序/模型/参数由部署配置。 | 本地程序也可能自行联网，运营方核实所有实际接收方/训练/保留事实。默认 `unconfigured` 不调用语音提供方；placeholder 提示音须显式选择，仅供演示或测试。[HTTP 引擎](../../server/crates/memoswish-media/src/tts/http.rs)、[引擎目录](../../server/crates/memoswish-media/src/tts/) |
 | 身份提供者与委托客户端 | 登录浏览器跳转、code/token 交换、JWKS/发现请求、必要上游撤销。被授权客户端获取权限内资料。 | 上游自身保存及客户端另存由各自控制，运营方列明主体/地区/删除机制。无默认 Google/Apple 部署保证。[认证实现](../../server/crates/memoswish-auth/src/) |

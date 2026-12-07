@@ -2,6 +2,10 @@
 
 使用 Tier 2 尽力支持的 GHCR 镜像请参照 [Compose 快速安装](../../deploy/compose/README.zh-CN.md)。
 
+公网入口可使用根地址或共享域名下的安装路径。业务路由由代理剥离前缀，OAuth 发现使用域名根下的两个精确路径。安装及核验见[原生部署](self-hosted.md#与已有站点共用域名)和 [Compose 部署](../../deploy/compose/README.zh-CN.md#与已有站点共用域名)。
+
+horizontal 的共享部署指纹包含 OAuth 和 OIDC 配置原值。各角色使用完全相同的配置文本值，包括末尾斜杠。迁移已有横向安装的公开地址时，应先核对共享配置身份；直接更改 issuer 会触发现有部署身份校验。[部署身份实现](../../server/crates/memoswishd/src/bootstrap.rs)
+
 ## Embedded
 
 默认 `profile = "embedded"`、`role = "all_in_one"`。沿用 SQLite、本地资产、进程生命周期目录锁、自动规范迁移、本地所有者、安全的演示数据引导、worker 和清理。无需 PostgreSQL、Redis、S3 或 Collector。已擦除的 local 租户不会重新创建。已有命令及配置名保持有效。
@@ -47,3 +51,24 @@ APKG/DeckPack 持久导入已接入角色边界，包括旧同步 REST/MCP 入�
 嵌入 library 的宿主安装 tracing 时须复用公开的 `deployment::diagnostic_target_allowed` 过滤器；CLI 已强制应用该过滤器，`RUST_LOG=trace` 也不能打开传输库的签名诊断。
 
 传输签名绑定 `x-amz-checksum-sha256`，S3 必须验证摘要头；签名 URL、provider 响应体及 reqwest 错误链不进入应用错误。私有 GET URL 的期限仍有界。测试 mock 使用独立 HMAC 验签器和 AWS 固定示例，不以匹配头格式作为密码学验证。
+
+## 社区举报与运营处置
+
+在部署配置的 `[community]` 段设置 `enabled = true` 和 `operator_user_ids = ["OPERATOR_ACCOUNT_ID"]`。账户 ID 可从本人的第一方会话资料中核对。空数组关闭运营入口。部署配置和数据库写权限由主机维护者保管。CLI 直接打开已有 SQLite 库，或经本机 Unix 套接字、回环 TCP 连接 PostgreSQL。反向代理无需添加路由。
+
+1. 先取得维护者本人尚未过期的第一方访问令牌，再停止 embedded 服务以释放安装目录锁。使用该实例同一配置及已有数据库，通过受保护的标准输入交付令牌。PostgreSQL 的 TCP 主机名须只解析到回环地址，IPv4 和 IPv6 均可。CLI 沿用部署的 TLS 参数及证书主机名验证。没有 Unix 套接字支持的平台仅支持回环 IP 直连，启用证书名称验证时证书须覆盖该地址。下例的 `SESSION_FILE` 为本人可读的临时凭据文件，`CONFIG` 指向部署 TOML。
+2. 每次列举报返回 JSON。用最后一条的 `report_id` 传给下一次的 `--after-id`，每页 1–50 条。核对 `report.public_deck_id`、`report.public_version` 和 `publisher_user_id`。后者为被举报发布者，内置起步内容的值为空。举报人另列于 `reporter_user_id`。
+3. 下架与恢复指定一版，撤展要求当前版本匹配并停止整个作品分发。禁发同时撤下该账户各工作区的公开作品，驳回在审提案。封号再阻断日常业务访问与 OAuth 授权。私密申诉沿实例公告的联系渠道处理，用户可继续导出、销户。解禁后须重新提交曾被驳回的提案，已撤销的授权须重新授予。
+4. 完成后删除临时凭据并恢复服务。用访客分享链接和登录账户复核结果。通过运营会话校验的处置及其结果、成功的举报清单读取均写入 `community_moderation_audit`。列出的举报正文、私有账户 ID 和审计记录仅在维护环境保留。
+
+```sh
+memoswishd --config "$CONFIG" moderate list-reports --limit 20 < "$SESSION_FILE"
+memoswishd --config "$CONFIG" moderate hide "$PUBLIC_DECK_ID" "$VERSION" --reason "Pending rights review" < "$SESSION_FILE"
+memoswishd --config "$CONFIG" moderate restore "$PUBLIC_DECK_ID" "$VERSION" --reason "Rights verified" < "$SESSION_FILE"
+memoswishd --config "$CONFIG" moderate unpublish "$PUBLIC_DECK_ID" "$VERSION" --reason "Withdrawn" < "$SESSION_FILE"
+memoswishd --config "$CONFIG" moderate ban-publish "$PUBLISHER_USER_ID" --reason "Repeated violations" < "$SESSION_FILE"
+memoswishd --config "$CONFIG" moderate ban-account "$PUBLISHER_USER_ID" --reason "Account suspended" < "$SESSION_FILE"
+memoswishd --config "$CONFIG" moderate lift-ban "$PUBLISHER_USER_ID" --reason "Appeal accepted" < "$SESSION_FILE"
+```
+
+`ban-account` 拒绝封禁当前运营者本人，审计结果为 `forbidden`。如运营账户已被封禁，请使用另一未被封禁的第一方账户恢复。若没有可用账户，先按实例开户流程创建符合准入条件的账户。主机维护者核验该账户身份，将其 ID 加入部署配置的 `operator_user_ids`，再用该账户自己的有效第一方令牌执行 `moderate lift-ban`，目标为被封禁运营者的账户 ID。随后用恢复账户执行 `list-reports` 确认访问，并按实际授权需要移除临时运营者配置。

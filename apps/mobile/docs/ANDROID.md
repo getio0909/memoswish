@@ -45,7 +45,7 @@ flutter build apk --release --flavor community \
   --dart-define=MEMOSWISH_DEFAULT_SERVER_URL=https://example.com/memoswish
 ```
 
-地址有效时，连接页优先显示公共服务器入口。用户点击后才查找服务器能力和适用的隐私政策。用户也可手动输入服务器地址或主动进入离线预览。设置页显示当前地址，断开后可重新选择。参数为空或无效时，连接页直接显示自托管输入框。
+配置有效公共地址后，首次启动直接展示该实例的匿名社区卡片。保存、关注或连接 MCP 时进入登录流程。已有服务器记录的用户仍从服务器选择页进入，也可选择匿名浏览。也可输入自己的服务器地址或离线预览。设置显示当前地址，断开后可以重新选择服务器。构建参数为空或地址无效时，社区版直接显示自托管地址输入框。
 
 自托管输入框的默认地址按 `MEMOSWISH_SERVER_URL`、已保存地址、开发默认的顺序选择。仅 debug 在未配置时使用模拟器/loopback 地址；profile/release 的未配置字段为空并显示本地化 placeholder。HUD 的导航入口及覆盖层仅在 debug/profile 可用，旧版保存的启用偏好不能在 release 显示它。
 

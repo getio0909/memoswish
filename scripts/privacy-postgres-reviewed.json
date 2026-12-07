@@ -126,5 +126,13 @@
   {
     "file": "0034_personal_library.sql",
     "sha256": "3c32abcbb171b6727bee3b98eeed601b6698c90128dd05bd3f19affe6bdc5f32"
+  },
+  {
+    "file": "0039_community_subscription_baseline.sql",
+    "sha256": "71b372d21e8817b81cdf2b43890f1b9cfe4e0b38285de416d8041aa8c700af34"
+  },
+  {
+    "file": "0041_deck_community_notice.sql",
+    "sha256": "14d69c371e04d7f94757064b4b7a1e799a6cb4dae9d11cbb10b8197a65fba318"
   }
 ]

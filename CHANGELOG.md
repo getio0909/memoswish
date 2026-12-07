@@ -2,13 +2,15 @@
 
 ## [Unreleased]
 
+- 主线服务端进入 `1.1.0-dev`，App 进入 `1.1.0-dev+3`。社区 1.0 的发布与维护在 `release/1.0` 分支继续。
+- 主线新增社区卡组目录、版本分享与复制、匿名及登录刷流和账户刷流偏好。HTTP JSON 线协议为 `2.24.0`。DeckPack 和便携包的 `content` 可携带卡组级 `community_notice`，记录公开作品版本来源和完整署名，空卡组也会保留这些信息。
 - 忆刷采用 Apache-2.0 许可，作为单一开源产品持续开发。1.0.0 固定本次交付的制品与验收范围，后续版本继续接收功能需求。
 - 请通过 [贡献指南](CONTRIBUTING.md) 中的 Issues 和 Discussions 报告问题或提出建议。公开仓成为代码上游前，代码变更统一由唯一可写的上游合入。贡献按 Apache-2.0 接收，DCO 签署自愿。
 - Android 构建可通过 `MEMOSWISH_DEFAULT_SERVER_URL` 提供公共服务器入口。留空或使用无效地址时，应用显示自托管地址输入框。[Android 构建指南](apps/mobile/docs/ANDROID.md#连接与诊断构建策略)
 
 ## [1.0.0]
 
-1.0.0 仍处于发布准备阶段。服务端版本为 `1.0.0`，Android App 版本为 `1.0.0+2`（versionName `1.0.0`、versionCode `2`），HTTP JSON 协议保持 `2.22.0`。
+1.0.0 仍处于发布准备阶段。服务端版本为 `1.0.0`，Android App 版本为 `1.0.0+2`（versionName `1.0.0`、versionCode `2`），HTTP JSON 协议为 `2.23.0`。
 
 ### 支持范围
 

@@ -3182,6 +3182,46 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
         ],
         "type": "object"
       },
+      "CommunityDeckNotice": {
+        "description": "便携卡组独立保存所复制的公开版本和对应署名。",
+        "properties": {
+          "attribution": {
+            "$ref": "#/$defs/PublicAttribution"
+          },
+          "origin": {
+            "$ref": "#/$defs/CommunityFork"
+          }
+        },
+        "required": [
+          "origin",
+          "attribution"
+        ],
+        "type": "object"
+      },
+      "CommunityFork": {
+        "additionalProperties": false,
+        "properties": {
+          "public_deck_id": {
+            "type": "string"
+          },
+          "public_version": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "public_deck_id",
+          "public_version"
+        ],
+        "type": "object"
+      },
+      "CommunityLicense": {
+        "enum": [
+          "CC-BY-SA-4.0"
+        ],
+        "type": "string"
+      },
       "ContentBlock": {
         "description": "卡面内容块。以 `type` 字段区分；客户端必须容忍未知的 `type`（跳过或降级为纯文本）。",
         "oneOf": [
@@ -3527,6 +3567,17 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
             },
             "type": "array"
           },
+          "community_notice": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/CommunityDeckNotice"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "卡组级社区来源；删卡或导出空卡组时仍保留完整署名。"
+          },
           "deck": {
             "$ref": "#/$defs/Deck",
             "description": "卡组定义。"
@@ -3696,6 +3747,55 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
           "bytes",
           "sha256",
           "data_base64"
+        ],
+        "type": "object"
+      },
+      "PublicAttribution": {
+        "properties": {
+          "author": {
+            "$ref": "#/$defs/PublicAuthor"
+          },
+          "credits": {
+            "type": "string"
+          },
+          "license": {
+            "$ref": "#/$defs/CommunityLicense"
+          },
+          "modification_note": {
+            "type": "string"
+          },
+          "rights_statement": {
+            "type": "string"
+          },
+          "sources": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "author",
+          "license",
+          "credits",
+          "sources",
+          "rights_statement",
+          "modification_note"
+        ],
+        "type": "object"
+      },
+      "PublicAuthor": {
+        "properties": {
+          "pseudonym": {
+            "type": "string"
+          },
+          "public_author_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "public_author_id",
+          "pseudonym"
         ],
         "type": "object"
       },
@@ -4339,6 +4439,46 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
         ],
         "type": "object"
       },
+      "CommunityDeckNotice": {
+        "description": "便携卡组独立保存所复制的公开版本和对应署名。",
+        "properties": {
+          "attribution": {
+            "$ref": "#/$defs/PublicAttribution"
+          },
+          "origin": {
+            "$ref": "#/$defs/CommunityFork"
+          }
+        },
+        "required": [
+          "origin",
+          "attribution"
+        ],
+        "type": "object"
+      },
+      "CommunityFork": {
+        "additionalProperties": false,
+        "properties": {
+          "public_deck_id": {
+            "type": "string"
+          },
+          "public_version": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "public_deck_id",
+          "public_version"
+        ],
+        "type": "object"
+      },
+      "CommunityLicense": {
+        "enum": [
+          "CC-BY-SA-4.0"
+        ],
+        "type": "string"
+      },
       "ContentBlock": {
         "description": "卡面内容块。以 `type` 字段区分；客户端必须容忍未知的 `type`（跳过或降级为纯文本）。",
         "oneOf": [
@@ -4684,6 +4824,17 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
             },
             "type": "array"
           },
+          "community_notice": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/CommunityDeckNotice"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "卡组级社区来源；删卡或导出空卡组时仍保留完整署名。"
+          },
           "deck": {
             "$ref": "#/$defs/Deck",
             "description": "卡组定义。"
@@ -4800,6 +4951,55 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
           "source_sha256",
           "source_start_frame",
           "source_end_frame"
+        ],
+        "type": "object"
+      },
+      "PublicAttribution": {
+        "properties": {
+          "author": {
+            "$ref": "#/$defs/PublicAuthor"
+          },
+          "credits": {
+            "type": "string"
+          },
+          "license": {
+            "$ref": "#/$defs/CommunityLicense"
+          },
+          "modification_note": {
+            "type": "string"
+          },
+          "rights_statement": {
+            "type": "string"
+          },
+          "sources": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "author",
+          "license",
+          "credits",
+          "sources",
+          "rights_statement",
+          "modification_note"
+        ],
+        "type": "object"
+      },
+      "PublicAuthor": {
+        "properties": {
+          "pseudonym": {
+            "type": "string"
+          },
+          "public_author_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "public_author_id",
+          "pseudonym"
         ],
         "type": "object"
       },

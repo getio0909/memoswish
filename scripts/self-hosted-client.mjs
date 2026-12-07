@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 export function api(base, token) {
   return async (endpoint, body, options = {}) => {
-    const response = await fetch(new URL(endpoint, base), {
+    const response = await fetch(`${base.replace(/\/+$/, '')}${endpoint}`, {
       method: body === undefined ? 'GET' : 'POST',
       ...options,
       headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}),
@@ -49,7 +49,7 @@ export async function mcpClient(base, token, revision) {
   const client = new Client({ name: 'memoswish-self-hosted', version: '1' }, {
     supportedProtocolVersions: [revision], versionNegotiation: { mode: 'legacy' },
   });
-  await client.connect(new StreamableHTTPClientTransport(new URL('/mcp', base), {
+  await client.connect(new StreamableHTTPClientTransport(new URL(`${base.replace(/\/+$/, '')}/mcp`), {
     requestInit: { headers: token ? { Authorization: `Bearer ${token}` } : {} },
   }));
   assert.equal(client.getNegotiatedProtocolVersion(), revision);
