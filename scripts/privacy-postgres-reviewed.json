@@ -138,5 +138,9 @@
   {
     "file": "0042_community_proposal_usage.sql",
     "sha256": "0f2dea536f03836cc3c8b98270682ba74048b8a2a558578570ee8f33af146c9b"
+  },
+  {
+    "file": "0043_retire_tenant_plans.sql",
+    "sha256": "2b2c4dc09a21f37eddb605a3f84ef9d36fe27e968397dd40ed09aeadd1ca4e60"
   }
 ]

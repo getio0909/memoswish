@@ -115,7 +115,7 @@ WWW-Authenticate: Bearer realm="learntok", resource_metadata="https://learn.exam
 
 浏览器客户端同时将自己的 Origin 加入 `mcp.allowed_origins`（MCP Origin 校验）和 `cors_origins`（CORS）；CORS 允许 MCP-Protocol-Version 与兼容会话请求头，响应暴露 WWW-Authenticate 和版本头。OAuth 端点使用 no-store 与安全页面头，错误采用标准 `error`/`error_description` JSON。授权请求在 client/redirect 校验通过后的错误以 query 回调返回 error、原 state 和 iss；client/redirect 不可信或参数解析失败时返回本地错误。只支持 query 响应，其他 response_mode 返回 invalid_request。authorize/login/consent 不启用 CORS，token/discovery 等机器端点仍按 cors_origins 配置。JWT/API Token 是保留的兼容认证入口，不具备 OAuth 受众保证；OAuth Token 不能用于 `/v1/*` 或 App refresh，stdio 与单用户免登保持原行为。
 
-将 `dynamic_registration=false` 可关闭 DCR 并省略发现中的 registration_endpoint。通过 `[[oauth.pre_registered_clients]]` 配置公开客户端；同 ID 的元数据不可原地更改，应使用新 ID。数据库删除旧客户端会级联撤销其授权，仅从配置移除不会撤销已注册客户端。环境覆盖见 [生成的配置参考](generated/configuration.md)。客户端元数据文档（CIMD）未实现且不会宣告支持。OAuth 可通过独立的 `mcp-oauth` 编译特性启用。源码暂留的 `commercial-saas` 别名未在 1.0.0 发行构建中启用，计划移除。见[服务端构建说明](../server/README.md#认证与编译特性)。
+将 `dynamic_registration=false` 可关闭 DCR 并省略发现中的 registration_endpoint。通过 `[[oauth.pre_registered_clients]]` 配置公开客户端；同 ID 的元数据不可原地更改，应使用新 ID。数据库删除旧客户端会级联撤销其授权，仅从配置移除不会撤销已注册客户端。环境覆盖见 [生成的配置参考](generated/configuration.md)。客户端元数据文档（CIMD）未实现且不会宣告支持。MCP OAuth 由独立的 `mcp-oauth` 编译特性和运行开关启用。见[服务端构建说明](../server/README.md#认证与编译特性)。
 
 匿名端点按固定分类共享进程令牌桶（各突发 60、每秒补充 1），客户端与浏览器会话分别最多 10,000 行；启动和每 60 秒清理到期状态。代理应禁用敏感 URL/表单/认证头/Cookie 的访问日志，配置 HTTPS 与共享限流；不要把 `/oauth/*` 缓存到 CDN。服务端支持账户导出与擦除。owner 删除整个租户，其他成员删除本人。204 表示清理完成，202 表示外部清理仍待重试。
 

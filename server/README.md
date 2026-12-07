@@ -25,7 +25,33 @@ Memoswish 是单一 Apache-2.0 开源产品。默认构建包含 `mcp-oauth` 和
 
 `cargo build --locked -p memoswishd --no-default-features --features self-hosted,sqlite,mcp-oauth`。
 
-默认及 1.0.0 发行构建使用计量型 `Unlimited` 策略，保留本地准入及安全限制。源码暂留的 `commercial-quota` 会为多租户构建选择 `PlanQuota`，遗留的 `commercial-saas` 别名还会启用两种认证、PostgreSQL 和 S3。两项遗留特性均未在默认或 1.0.0 发行构建中启用，后续将移除并以显式资源限额替换套餐逻辑。持久客户端、授权、刷新凭据、身份与撤销任务沿用原 schema 和摘要。请保留 OIDC 配置及密钥，直到待办撤销完成。
+需要 S3 或 Redis 时，分别添加 `--features s3` 或 `--features redis`。持久客户端、授权、刷新凭据、身份与撤销任务沿用原有存储。请保留 OIDC 配置及密钥，直到待办撤销完成。
+
+## 资源策略
+
+每次部署用一套配置，各租户独立累计 TTS 字符、MCP 调用和卡片写入。默认继续计量，月度上限留空。显式配置非负整数时按 UTC 自然月执行，零会阻止新增用量。在途 TTS 和导入预留与已结算用量共用同一账期。全部副本须使用相同的限额配置。
+
+以下 TOML 示例为多租户部署配置上限，请按实际用量调整。环境变量覆盖名见[配置参考](../docs/generated/configuration.md)。
+
+```toml
+mode = "multi_tenant"
+tenant_asset_quota_bytes = 104857600
+tenant_import_quota_bytes = 52428800
+
+[resource_policy]
+monthly_tts_chars = 20000
+monthly_mcp_calls = 1000
+monthly_card_writes = 2000
+agent_proposals_per_15_minutes = 5
+```
+
+两个字节上限沿用原配置键，默认零表示关闭限制。对象配额适用于 embedded 配置的本地对象存储；导入正文和暂存配额在导入受理时检查，适用于 SQLite 和 PostgreSQL。代理提案按账户跨工作区计数，使用滚动十五分钟窗口，上限可设为 0 至 10，默认 10。审批、拒绝或删除工作区均不会提前归还名额。
+
+升级前停止旧进程。曾从源码启用未发布的 `commercial-quota` 特性的安装，须在升级前在 `[resource_policy]` 中配置原先生效的月度限额。旧构建的 `free`、`pro`、`team` 套餐限制 TTS 字符数和 MCP 调用数，`free` 和 `pro` 还限制卡片写入。新上限适用于该部署的每个租户。
+
+双库迁移 0043 把旧套餐归一为 `self_hosted`，保留计量、在途预留和结算。横向部署在提交归一化前固定共享资源策略，若升级中断，重试须使用相同策略。默认构建（包括配置了 `default_plan = "free"` 的安装）可按原配置升级，继续不限额计量。用量响应保留 `plan` 字段供旧客户端读取，未知历史标识仍会限制付费解释，付费解释预算继续由 `[ai.budget]` 配置。
+
+已有 horizontal 安装须保留原 `default_plan` 值。迁移进程或首次启动的副本将生效的月度及提案上限写入共享对象存储，后续副本使用相同限额才能启动。更新策略时，先停止所有副本，更新配置并以迁移凭据运行 `memoswishd --config config.toml migrate --update-resource-policy`，再用相同限额启动所有副本。若要移除已记录的全部月度上限，使用该更新命令并设置 `acknowledge_unlimited = true`。
 
 ## CLI
 

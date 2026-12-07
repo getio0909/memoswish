@@ -2,7 +2,7 @@
 
 ## 当前流程
 
-单用户无 Bearer 时认证成本地 owner。多租户 App 兼容入口使用 JWT 或 `ltk_` API Token，新会话端点使用 `lts_at_` opaque access，MCP OAuth 使用独立的 `lto_at_` 令牌。MCP OAuth 与 OIDC 分别由独立的 `mcp-oauth`、`oidc` 特性提供，默认构建包含两者，运行配置均默认关闭。付费配额由 `commercial-quota` 独立选择，弃用的 `commercial-saas` 别名保留原有认证、付费策略及存储能力。工作区 JWT 验证 profile 及双世代后，从同一成员关系取得当前角色，API Token 与 OAuth 凭据绑定签发时的双世代，权限与当前角色相交。账户 JWT 只用于账户路由，不能进入工作区/MCP 准入。MCP delegated token 还受 grant/scope/audience 约束。
+单用户无 Bearer 时认证成本地 owner。多租户 App 兼容入口使用 JWT 或 `ltk_` API Token，新会话端点使用 `lts_at_` opaque access，MCP OAuth 使用独立的 `lto_at_` 令牌。MCP OAuth 与 OIDC 分别由独立的 `mcp-oauth`、`oidc` 特性提供，默认构建包含两者，运行配置均默认关闭。用量策略由服务端部署决定，与身份验证独立。工作区 JWT 验证 profile 及双世代后，从同一成员关系取得当前角色，API Token 与 OAuth 凭据绑定签发时的双世代，权限与当前角色相交。账户 JWT 只用于账户路由，不能进入工作区/MCP 准入。MCP delegated token 还受 grant/scope/audience 约束。
 
 浏览器 OIDC 经过 start、上游 callback、一次性 PKCE handoff、complete。显式关联在 start 校验无限制 App JWT，并按该 JWT 摘要确认五分钟内的交互认证；callback 只暂存待关联数据。complete 验证原 App JWT 的摘要、目标租户/用户、认证世代及 PKCE 绑定，attempt 期限持久化为 start TTL 与原交互认证期限的较小值；完成持锁后按数据库时钟重新核对，窗口到期后不能完成。native exchange 共用规范身份解析和完成入口。provider ID 只是配置入口，issuer/subject 才是规范身份。普通 OIDC 使用 jsonwebtoken 的 AWS-LC 后端验证 RS256/ES256；网络、密钥轮换、受信 audience 和 nonce 仍由登录服务核验。
 

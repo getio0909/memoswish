@@ -14,6 +14,11 @@
 | `community.operator_user_ids` | `Vec < String >` | `[]` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/community.rs) |
 | `community.seed_starters` | `bool` | `false` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/community.rs) |
 | `community.public_base_url` | `Option < String >` | `null` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/community.rs) |
+| `resource_policy.monthly_tts_chars` | `Option < i64 >` | `null` | `MEMOSWISH_MONTHLY_TTS_CHARS` | 所有构建 | [源码](../../server/crates/memoswish-auth/src/resource_limits.rs) |
+| `resource_policy.monthly_mcp_calls` | `Option < i64 >` | `null` | `MEMOSWISH_MONTHLY_MCP_CALLS` | 所有构建 | [源码](../../server/crates/memoswish-auth/src/resource_limits.rs) |
+| `resource_policy.monthly_card_writes` | `Option < i64 >` | `null` | `MEMOSWISH_MONTHLY_CARD_WRITES` | 所有构建 | [源码](../../server/crates/memoswish-auth/src/resource_limits.rs) |
+| `resource_policy.acknowledge_unlimited` | `bool` | `false` | `MEMOSWISH_ACKNOWLEDGE_UNLIMITED` | 所有构建 | [源码](../../server/crates/memoswish-auth/src/resource_limits.rs) |
+| `resource_policy.agent_proposals_per_15_minutes` | `u32` | `10` | `MEMOSWISH_AGENT_PROPOSALS_PER_15_MINUTES` | 所有构建 | [源码](../../server/crates/memoswish-auth/src/resource_limits.rs) |
 | `import_staging_limit` | `i64` | `2` | `MEMOSWISH_IMPORT_STAGING_LIMIT` | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
 | `tenant_asset_quota_bytes` | `u64` | `0` | `MEMOSWISH_TENANT_ASSET_QUOTA_BYTES` | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
 | `tenant_import_quota_bytes` | `i64` | `0` | `MEMOSWISH_TENANT_IMPORT_QUOTA_BYTES` | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
@@ -53,13 +58,13 @@
 | `object_store.max_concurrent_puts` | `usize` | `32` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
 | `object_store.put_admission_timeout_ms` | `u64` | `250` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
 | `object_store.put_shutdown_timeout_secs` | `u64` | `65` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
-| `object_store.s3.endpoint` | `String` | `"http://127.0.0.1:9000"` | `MEMOSWISH_S3_ENDPOINT` | feature s3（commercial-saas 已包含），object_store.backend = s3 | [源码](../../server/crates/memoswish-storage/src/s3_config.rs) |
-| `object_store.s3.bucket` | `String` | `"learntok"` | `MEMOSWISH_S3_BUCKET` | feature s3（commercial-saas 已包含），object_store.backend = s3 | [源码](../../server/crates/memoswish-storage/src/s3_config.rs) |
-| `object_store.s3.region` | `String` | `"us-east-1"` | `MEMOSWISH_S3_REGION` | feature s3（commercial-saas 已包含），object_store.backend = s3 | [源码](../../server/crates/memoswish-storage/src/s3_config.rs) |
-| `object_store.s3.access_key_id` | `String` | `<secret; never resolved>` | `MEMOSWISH_S3_ACCESS_KEY_ID` | feature s3（commercial-saas 已包含），object_store.backend = s3 | [源码](../../server/crates/memoswish-storage/src/s3_config.rs) |
-| `object_store.s3.secret_access_key` | `String` | `<secret; never resolved>` | `MEMOSWISH_S3_SECRET_ACCESS_KEY` | feature s3（commercial-saas 已包含），object_store.backend = s3 | [源码](../../server/crates/memoswish-storage/src/s3_config.rs) |
-| `object_store.s3.public_base_url` | `Option < String >` | `null` | `MEMOSWISH_S3_PUBLIC_BASE_URL` | feature s3（commercial-saas 已包含），object_store.backend = s3 | [源码](../../server/crates/memoswish-storage/src/s3_config.rs) |
-| `object_store.s3.presign_ttl_secs` | `u64` | `3600` | `MEMOSWISH_S3_PRESIGN_TTL_SECS` | feature s3（commercial-saas 已包含），object_store.backend = s3 | [源码](../../server/crates/memoswish-storage/src/s3_config.rs) |
+| `object_store.s3.endpoint` | `String` | `"http://127.0.0.1:9000"` | `MEMOSWISH_S3_ENDPOINT` | feature s3，object_store.backend = s3 | [源码](../../server/crates/memoswish-storage/src/s3_config.rs) |
+| `object_store.s3.bucket` | `String` | `"learntok"` | `MEMOSWISH_S3_BUCKET` | feature s3，object_store.backend = s3 | [源码](../../server/crates/memoswish-storage/src/s3_config.rs) |
+| `object_store.s3.region` | `String` | `"us-east-1"` | `MEMOSWISH_S3_REGION` | feature s3，object_store.backend = s3 | [源码](../../server/crates/memoswish-storage/src/s3_config.rs) |
+| `object_store.s3.access_key_id` | `String` | `<secret; never resolved>` | `MEMOSWISH_S3_ACCESS_KEY_ID` | feature s3，object_store.backend = s3 | [源码](../../server/crates/memoswish-storage/src/s3_config.rs) |
+| `object_store.s3.secret_access_key` | `String` | `<secret; never resolved>` | `MEMOSWISH_S3_SECRET_ACCESS_KEY` | feature s3，object_store.backend = s3 | [源码](../../server/crates/memoswish-storage/src/s3_config.rs) |
+| `object_store.s3.public_base_url` | `Option < String >` | `null` | `MEMOSWISH_S3_PUBLIC_BASE_URL` | feature s3，object_store.backend = s3 | [源码](../../server/crates/memoswish-storage/src/s3_config.rs) |
+| `object_store.s3.presign_ttl_secs` | `u64` | `3600` | `MEMOSWISH_S3_PRESIGN_TTL_SECS` | feature s3，object_store.backend = s3 | [源码](../../server/crates/memoswish-storage/src/s3_config.rs) |
 | `jwt_secret` | `Option < String >` | `<secret; never resolved>` | `MEMOSWISH_JWT_SECRET` | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
 | `jwt_ttl_secs` | `u64` | `604800` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
 | `jwt_key_id` | `Option < String >` | `null` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
@@ -199,7 +204,9 @@
 | 环境变量 | 目标键 |
 | --- | --- |
 | `DATABASE_URL` | `database_url` |
+| `MEMOSWISH_ACKNOWLEDGE_UNLIMITED` | `resource_policy.acknowledge_unlimited` |
 | `MEMOSWISH_ADMISSION_BACKEND` | `admission.backend` |
+| `MEMOSWISH_AGENT_PROPOSALS_PER_15_MINUTES` | `resource_policy.agent_proposals_per_15_minutes` |
 | `MEMOSWISH_AI_API_KEY` | `ai.api_key` |
 | `MEMOSWISH_AI_BASE_URL` | `ai.base_url` |
 | `MEMOSWISH_AI_MODEL` | `ai.model` |
@@ -225,6 +232,9 @@
 | `MEMOSWISH_LEGAL_SERVICE_REGION` | `legal.service_region` |
 | `MEMOSWISH_LEGAL_SHUTDOWN_NOTICE_DAYS` | `legal.shutdown_notice_days` |
 | `MEMOSWISH_MODE` | `mode` |
+| `MEMOSWISH_MONTHLY_CARD_WRITES` | `resource_policy.monthly_card_writes` |
+| `MEMOSWISH_MONTHLY_MCP_CALLS` | `resource_policy.monthly_mcp_calls` |
+| `MEMOSWISH_MONTHLY_TTS_CHARS` | `resource_policy.monthly_tts_chars` |
 | `MEMOSWISH_OAUTH_CLIENTS_JSON` | `oauth.pre_registered_clients` |
 | `MEMOSWISH_OAUTH_DYNAMIC_REGISTRATION` | `oauth.dynamic_registration` |
 | `MEMOSWISH_OAUTH_ENABLED` | `oauth.enabled` |

@@ -14,6 +14,17 @@ export function manifestPolicy(source) {
   });
 }
 
+export function retiredServerFeatureFailures(metadata) {
+  const retired = new Set(['commercial-saas', 'commercial-quota']);
+  const isRetired = feature => retired.has(feature.split('/').at(-1));
+  return metadata.packages.filter(pkg => pkg.source === null).flatMap(pkg => {
+    const declared = Object.entries(pkg.features ?? {}).flatMap(([name, forwards]) => [name, ...forwards]);
+    const requested = pkg.dependencies.flatMap(dep => dep.path ? dep.features ?? [] : []);
+    return [...new Set([...declared, ...requested].filter(isRetired))]
+      .map(feature => `Retired server Cargo feature: ${pkg.name} -> ${feature}`);
+  });
+}
+
 export function cargoEdition(root, metadata, names = Object.keys(allowed), { host } = {}) {
   const failures = [];
   const manifests = new Map(names.map(name => [name,
@@ -26,6 +37,7 @@ export function cargoEdition(root, metadata, names = Object.keys(allowed), { hos
   if (!metadata?.packages?.length || !metadata.resolve?.nodes?.length || !metadata.workspace_members?.length) {
     return ['Missing Cargo edition dependency graph'];
   }
+  failures.push(...retiredServerFeatureFailures(metadata));
   if (resolve(metadata.workspace_root) !== (host?.path || join(root, 'server'))) failures.push('Unexpected Cargo workspace root');
   const packages = new Map(metadata.packages.map(pkg => [pkg.id, pkg]));
   const nodes = new Map(metadata.resolve.nodes.map(node => [node.id, node]));
