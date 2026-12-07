@@ -47,6 +47,6 @@ flutter build apk --release --flavor community \
 
 配置有效公共地址后，首次启动直接展示该实例的匿名社区卡片。保存、关注或连接 MCP 时进入登录流程。已有服务器记录的用户仍从服务器选择页进入，也可选择匿名浏览。也可输入自己的服务器地址或离线预览。设置显示当前地址，断开后可以重新选择服务器。构建参数为空或地址无效时，社区版直接显示自托管地址输入框。
 
-自托管输入框的默认地址按 `MEMOSWISH_SERVER_URL`、已保存地址、开发默认的顺序选择。仅 debug 在未配置时使用模拟器/loopback 地址；profile/release 的未配置字段为空并显示本地化 placeholder。HUD 的导航入口及覆盖层仅在 debug/profile 可用，旧版保存的启用偏好不能在 release 显示它。
+自托管输入框的默认地址按 `MEMOSWISH_SERVER_URL`、已保存地址、开发默认的顺序选择。仅 debug 在未配置时使用模拟器/loopback 地址；profile/release 的未配置字段为空并显示本地化 placeholder。HUD 的导航入口及覆盖层仅在 debug 可用；profile 和 release 均忽略旧版保存的启用偏好。
 
 政策发现等待期间的本地操作和凭据边界见 [本地启动恢复](LOCAL_STARTUP_RECOVERY.md)。

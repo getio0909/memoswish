@@ -41,7 +41,7 @@ pub use server::*;
 pub use tts::*;
 
 /// 当前线协议版本。破坏性变更时递增主版本，并同步更新 `docs/protocol.md`。
-pub const PROTOCOL_VERSION: &str = "2.24.0";
+pub const PROTOCOL_VERSION: &str = "2.25.0";
 
 /// 返回所有对外公开类型的 JSON Schema，键为文件名（不含扩展名）。
 pub fn all_schemas() -> Vec<(&'static str, schemars::Schema)> {

@@ -6,7 +6,7 @@
 
 MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用无会话管理器，不签发会话 ID，认证后的 GET/HEAD/DELETE 返回 405，传入会话头被忽略。版本、预算及安全边界见 [MCP 接口](../mcp.md#1-传输与认证)。
 
-<!-- OAuth 权限策略 SHA-256 9ecbd6191aa5b0f01904a094c0e36878f4cd0086c0f79b31189c41cb1f6747b8 -->
+<!-- OAuth 权限策略 SHA-256 7240a9f186d7822f7408984b6e703dba9417fdce2392f71b8f0459a724677aa1 -->
 
 工具来自实际 `tools/list`，包含参数 Schema、描述和注解。权限列调用 HTTP OAuth 预检函数，各参数组合保留独立结果。OAuth 还要求当前角色允许这些权限。JWT/API Token/stdio 的领域层权限检查与例外见 [MCP 认证边界](../mcp.md#1-传输与认证)。
 
@@ -14,6 +14,8 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
 
 | 工具 | 说明 | 只读提示 | 破坏性提示 |
 | --- | --- | --- | --- |
+| `community_publish_propose` | Requires explicit community:publish OAuth consent and the workspace owner or admin. Select workspace-published card revisions and the publisher's saved pseudonym. Return the proposal ID, digest and human confirmation URL. Never approves or publishes drafts. | false | false |
+| `community_publication_status` | Look up a proposal created by the same OAuth grant and workspace. Returns its approval status and published version when approved. | true | false |
 | `card_save` | Strict CAS save. Defaults to draft; publish=true atomically saves and publishes. Provenance is an unverified caller claim. No automatic TTS. | false | false |
 | `card_publish` | Require observed expected_revision. Publishing only enables learning inside the tenant. | false | false |
 | `card_report` | Report the observed revision; references are unverified claims. | false | false |
@@ -46,6 +48,215 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
 | `deck_import_apkg` | Import a legacy .apkg (base64, <= 10 MiB) into a fresh deck. Requires content:write and media:write for retained images. Audio is omitted with warnings. Re-export modern packages with Support older Anki versions enabled. | false | false |
 | `deck_import_status` | Read the original credential-owned import disposition without executing work. | true | false |
 | `deck_import` | Import a DeckPack JSON bundle into a new deck and optionally synthesize TTS for all imported cards. | false | false |
+
+## `community_publish_propose`
+
+| 参数组合 | OAuth 预检权限 |
+| --- | --- |
+| `省略可选参数` | community:publish |
+
+```json
+{
+  "annotations": {
+    "destructiveHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": false,
+    "title": "Propose a public community snapshot"
+  },
+  "description": "Requires explicit community:publish OAuth consent and the workspace owner or admin. Select workspace-published card revisions and the publisher's saved pseudonym. Return the proposal ID, digest and human confirmation URL. Never approves or publishes drafts.",
+  "inputSchema": {
+    "$defs": {
+      "CommunityBgmPreset": {
+        "description": "仅引用随实例提供的合成预设，发布时仍须检查再分发资格。",
+        "enum": [
+          "bgm_calm_pad",
+          "bgm_focus_pad",
+          "bgm_upbeat_pulse",
+          "bgm_epic_drone"
+        ],
+        "type": "string"
+      },
+      "CommunitySourceCard": {
+        "additionalProperties": false,
+        "properties": {
+          "card_id": {
+            "type": "string"
+          },
+          "revision": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "card_id",
+          "revision"
+        ],
+        "type": "object"
+      },
+      "PublicationTarget": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "const": "publish",
+                "type": "string"
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "const": "update",
+                "type": "string"
+              },
+              "expected_version": {
+                "format": "uint32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "public_deck_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "action",
+              "public_deck_id",
+              "expected_version"
+            ],
+            "type": "object"
+          }
+        ]
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "bgm_preset_id": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/CommunityBgmPreset"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "cards": {
+        "items": {
+          "$ref": "#/$defs/CommunitySourceCard"
+        },
+        "type": "array"
+      },
+      "credits": {
+        "type": "string"
+      },
+      "description": {
+        "type": "string"
+      },
+      "difficulty": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "language": {
+        "type": "string"
+      },
+      "modification_note": {
+        "type": "string"
+      },
+      "pseudonym": {
+        "type": "string"
+      },
+      "rights_statement": {
+        "type": "string"
+      },
+      "source_deck_id": {
+        "type": "string"
+      },
+      "source_deck_revision": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "sources": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "tags": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "target": {
+        "$ref": "#/$defs/PublicationTarget"
+      },
+      "title": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "target",
+      "source_deck_id",
+      "source_deck_revision",
+      "cards",
+      "title",
+      "description",
+      "tags",
+      "language",
+      "pseudonym",
+      "credits",
+      "sources",
+      "rights_statement",
+      "modification_note"
+    ],
+    "type": "object"
+  },
+  "name": "community_publish_propose",
+  "title": "Propose a public community snapshot"
+}
+```
+
+## `community_publication_status`
+
+| 参数组合 | OAuth 预检权限 |
+| --- | --- |
+| `省略可选参数` | community:publish |
+
+```json
+{
+  "annotations": {
+    "destructiveHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": true,
+    "title": "Check a community proposal"
+  },
+  "description": "Look up a proposal created by the same OAuth grant and workspace. Returns its approval status and published version when approved.",
+  "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "proposal_id": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "proposal_id"
+    ],
+    "type": "object"
+  },
+  "name": "community_publication_status",
+  "title": "Check a community proposal"
+}
+```
 
 ## `card_save`
 
@@ -3767,6 +3978,13 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
           "rights_statement": {
             "type": "string"
           },
+          "source_url": {
+            "description": "复制时由来源实例填入的公开分享页；旧副本可能缺少该字段。",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "sources": {
             "items": {
               "type": "string"
@@ -4970,6 +5188,13 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
           },
           "rights_statement": {
             "type": "string"
+          },
+          "source_url": {
+            "description": "复制时由来源实例填入的公开分享页；旧副本可能缺少该字段。",
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "sources": {
             "items": {

@@ -2,7 +2,7 @@
 
 ## 当前规则
 
-线协议版本由 `PROTOCOL_VERSION` 和 server-info 暴露，当前 2.24.0。HTTP 路径仍使用 `/v1`，路径前缀不等同于能力版本。App 连接检查只接受支持的主版本。新增可选字段提升次版本，破坏性语义提升主版本，同时更新客户端并说明升级要求，步骤以[协议演进](../protocol.md)为准。
+线协议版本由 `PROTOCOL_VERSION` 和 server-info 暴露，当前 2.25.0。HTTP 路径仍使用 `/v1`，路径前缀不等同于能力版本。App 连接检查只接受支持的主版本。新增可选字段提升次版本，破坏性语义提升主版本，同时更新客户端并说明升级要求，步骤以[协议演进](../protocol.md)为准。
 
 `make contracts` 显式重写生成物。`make contracts-check` 不重写，Rust 比较生成内容并拒绝过期多余文件，Dart 双向核对 fixture/codec，只编码请求检查实际编码器，其余模型往返并核对 schema 顶层 required/properties。Rust 类型 codec 全覆盖和离线递归 Schema 验证，固定 Draft 2020-12、启用 format、拒绝外部引用。make 检查入口清除继承的 MEMOSWISH_BLESS，避免校验变成生成。Dart 解码镜像 serde defaults，对约定的未知字段/枚举保留兼容行为。
 

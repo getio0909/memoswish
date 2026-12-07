@@ -42,6 +42,7 @@
 | 隐私证据。`privacy_accounts`、`privacy_purposes`、`privacy_deployment_policy` | 独立通知/条款/年龄资格、tenant/user 用途版本/决定、服务端时间/自述方法、单调修订；部署政策不含秘密。 | SQL；外部处理只传必要内容，不传这些资格字段。 | 当前记录白名单导出；用途随成员/工作区删除，账户证据随销户删除，不套用正文 TTL。历史同意流水未实现；快照外撤回增量由运营方保留，恢复重放见分类政策/runbook。 |
 | 第一方诊断。`diagnostic_reports` | 本人 tenant/user 范围的随机报告身份、同意修订、用途版本、构建、有限错误/模块枚举、capture/expiry 与一次外发标记；0032 的 forward_authority 捕获原主体、原凭据摘要/世代及同意策略，无 bearer，已开始发送即清空。旧记录缺授权时不自动发送；无原始异常、正文或调用栈。 | SQL；可选自托管 GlitchTip 仅接收最小化报告。 | capture+7 日失效；subject 100 条、安装 10,000 条硬限，满时拒绝。准入及分类保留维护清理；隐私修订清旧报告，成员/工作区/账户删除级联，备份及外部副本单独治理。 |
 | `community_authors`、`community_catalog`、`community_versions` | 不透明作者和作品标识、可见性、去重加入总数、逐版署名和净化内容。 | SQL 公开投影 | 仅发布后公开，撤展、下架或擦除后停止分发。合法副本保留署名。 |
+| `community_proposal_usage` | 代理提案限流。仅存独立流水号、账户 ID 和到期时间。 | SQL 账户用量 | 十五分钟后停止计数，由身份维护任务分批清理。删除工作区保留窗口内用量，删除账户时级联清除。 |
 | `community_author_bindings`、`community_source_decks`、`community_proposals` | 私有作者、源工作区与原稿、绑定 grant 的规范提案和批准回执。 | SQL 私有发布绑定 | 本人在 15 分钟内审批。再次提议时清理该工作区本人过期且未批准的提案。销户或删除源工作区时清除绑定和提案，为作品写墓碑。 |
 | `community_forks`、`community_additions`、`community_subscriptions`、`account_feed_preferences` | 目标工作区副本、署名、账户加入去重键、首次订阅或主动复制的版本基线，以及跨工作区刷流偏好。 | SQL 个人设置和私有副本 | 作者只见聚合人数。销户清除本人订阅、偏好和去重键并更新人数；删除目标工作区时清理该工作区的复制记录。个人设置导出待接入。 |
 | `community_hidden_decks`、`community_blocked_authors`、`community_reports`、`community_bans`、`community_moderation_audit` | 个人可见性选择、逐版举报、禁发与封号、操作者、理由、时间和结果。 | SQL 治理记录 | 个人设置限本人，举报和审计限授权处理；部署须规定保留期及申诉路径。 |

@@ -1,4 +1,4 @@
-# Memoswish 前后端通信协议（2.24）
+# Memoswish 前后端通信协议（2.25）
 
 ## 1. 通用约定
 
@@ -8,7 +8,7 @@
 | 时间 | 默认 RFC 3339 UTC 字符串，例如 `2026-09-21T13:33:20Z`；会话 `auth_time` 与隐私证据 `recorded_at` 使用服务端 Unix 秒 |
 | 时长 | 毫秒整数，字段名以 `_ms` 结尾 |
 | ID | 字符串（服务端使用 UUID v7），客户端不得假定格式 |
-| 版本 | `PROTOCOL_VERSION = 2.24.0`，通过 `GET /v1/server-info` 下发；主版本不同时 App 必须提示升级 |
+| 版本 | `PROTOCOL_VERSION = 2.25.0`，通过 `GET /v1/server-info` 下发；主版本不同时 App 必须提示升级 |
 | 认证 | App API 使用 `Authorization: Bearer <lts_at_ 不透明访问令牌、JWT 或 ltk_ API Token>`；MCP OAuth 启用时 `/mcp` 额外接受 `lto_at_` 访问令牌；单用户模式可省略 |
 | 错误 | App REST 非 2xx 返回 [`ApiError`](../protocol/schemas/api-error.schema.json)：`{"code": "...", "message": "..."}`；MCP 与标准 OAuth 端点使用各自错误格式 |
 | 资产 URL | 以 `/` 开头表示相对服务端 base URL；私有资产仅向配置 API 的精确 origin 及资产端点携带 `Authorization` |
@@ -169,6 +169,7 @@ Schema：[feedback-batch.schema.json](../protocol/schemas/feedback-batch.schema.
 
 | 版本 | 变更 |
 | --- | --- |
+| 2.25.0 | 复制署名可携带来源实例配置生成的可选 `source_url`。按原结构字段顺序紧凑编码 attribution，再对 UTF-8 字节取 SHA-256 可核对卡片摘要。旧副本保留原有摘要，缺少来源地址时省略分享入口。 |
 | 2.24.0 | DeckPack 和便携包的 content 可携带卡组级 `community_notice`，含公开作品版本 origin 与完整 attribution，空卡组也保留。 |
 | 2.23.0 | 持久 TTS 回执新增可选 `error_code`，用于报告工作区媒体额度拒绝；新增社区公开投影、逐版分享、匿名与协商混排及账户刷流偏好 |
 

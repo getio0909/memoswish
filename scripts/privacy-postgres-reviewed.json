@@ -134,5 +134,9 @@
   {
     "file": "0041_deck_community_notice.sql",
     "sha256": "14d69c371e04d7f94757064b4b7a1e799a6cb4dae9d11cbb10b8197a65fba318"
+  },
+  {
+    "file": "0042_community_proposal_usage.sql",
+    "sha256": "0f2dea536f03836cc3c8b98270682ba74048b8a2a558578570ee8f33af146c9b"
   }
 ]
