@@ -1,5 +1,7 @@
 # 忆刷 Memoswish — Flutter 客户端（`apps/mobile`）
 
+移动端界面与验收基准见[界面规范](../../docs/design/ui-standards.md)。
+
 安装 Flutter 3.47.9 和目标平台的构建工具。在仓库根目录运行 `make run-server`，再在本目录运行 `flutter pub get` 和 `flutter run -d linux`。同机连接地址为 `http://127.0.0.1:8787`。Android 的构建、签名及版本标识见[Android 指南](docs/ANDROID.md)。
 
 从仓库根目录使用 `make mobile-check` 运行离线测试，使用 `make e2e-local` 连接真实服务端。
