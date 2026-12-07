@@ -4,16 +4,17 @@
 
 ## Flavor 与产物
 
-Memoswish 是单一 Apache-2.0 开源产品。1.0.0 签名 APK 使用 `community` flavor（`com.memoswish.app`），完成验收与推广后通过 GitHub Releases 分发。应用商店不在本次发布范围内。
+Memoswish 是单一 Apache-2.0 开源产品。Android 只有 `community` flavor，应用 ID 为 `com.memoswish.app`。1.0.0 签名 APK 完成验收与推广后通过 GitHub Releases 分发。
 
 在 `apps/mobile/` 构建主包：
 
 ```bash
 flutter build apk --debug --flavor community
+flutter build apk --profile --flavor community
 flutter build apk --release --flavor community
 ```
 
-产物位于 `apps/mobile/build/app/outputs/flutter-apk/app-community-<debug|release>.apk`。源码暂留仅供过渡期 CI 使用的 `commercial` flavor（`com.memoswish.app.commercial`），该包从未发行。debug 使用 Android 调试签名，仅供开发；release 必须提供发行者的签名输入，没有调试签名回退。
+`make mobile-android` 和公开移动端 CI 构建 `community` 的 debug 与 profile APK。产物位于 `apps/mobile/build/app/outputs/flutter-apk/app-community-<debug|profile|release>.apk`。debug 使用 Android 调试签名，仅供开发。release 构建需要发行者的签名材料。
 
 ## 从旧版切换
 
@@ -35,6 +36,8 @@ keyPassword=<key-password>
 每项非空环境变量优先于同名含义的 properties 字段。`storeFile` 的相对路径以 `apps/mobile/android/` 为基准，建议使用绝对路径。密钥和 properties 文件必须留在版本控制外，不把密码放进命令参数或日志。仅向受信任的本地构建进程提供环境变量。缺字段或文件时 release 构建失败并提示补齐；debug 不要求这些字段。不同发行者分别注入自己的材料，仓库不创建生产密钥。
 
 资源开关使用 [AGP 9 官方迁移说明](https://developer.android.com/build/releases/agp-9-0-0-release-notes)，签名输入沿用 [Flutter Android 发布指南](https://docs.flutter.dev/deployment/android) 的 properties 字段；无新增 Gradle 插件或依赖。
+
+安装 JDK 和 Android SDK 并运行 `flutter pub get` 后，可在 `apps/mobile/` 运行 `tool/test_background_picker.sh`，执行图片选择器状态和结果处理的 JVM 测试。
 
 ## 连接与诊断构建策略
 

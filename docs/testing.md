@@ -5,7 +5,7 @@
 | 命令 | 检查内容 |
 | --- | --- |
 | `make contracts-check` | 对比 Rust 生成的协议与仓库中的模式和示例，并运行 Flutter 契约测试 |
-| `make mobile-android` | 用 JDK 21 和 Android SDK 编译两个 debug APK |
+| `make mobile-android` | 用 JDK 21 和 Android SDK 编译 `community` 的 debug 和 profile APK |
 | `make edition-check` | 构建独立 Rust 与 Flutter 宿主，验证公开 API 和版本隔离 |
 | `make e2e-local` | 构建本地 daemon，通过实际 HTTP 连接运行客户端场景 |
 | `make supply-chain-check` | 核对依赖例外、来源、许可和公告 |

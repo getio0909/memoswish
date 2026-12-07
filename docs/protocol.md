@@ -198,7 +198,7 @@ Schema：[feedback-batch.schema.json](../protocol/schemas/feedback-batch.schema.
 
 OIDC 方法与路径见 [生成端点参考](generated/http-endpoints.md)。`{provider}` 是已配置的 provider ID。start 接受 `OidcStartRequest` 并返回 `OidcStartResponse`，浏览器 launch 与 callback 使用绑定 Cookie 和固定 App 回调。complete 消费 `OidcCompleteRequest`，原生 exchange 消费 `OidcExchangeRequest`，两者返回 `AuthResponse`。link/start 要求最近交互登录。Apple events 接受签名通知 JSON。载荷校验、期限和身份规则如下。
 
-私有 scheme 返回地址使用无 authority 的绝对路径。1.0.0 发行客户端使用 `com.memoswish.app:/auth/callback`。源码暂留过渡期 CI 构建使用的 `com.memoswish.app.commercial:/auth/callback`，对应的包从未发行，计划移除。`oidc.return_uris` 必须包含部署所支持客户端的完整返回地址，服务端逐字匹配请求的 `return_uri`。HTTPS 返回地址仍可为独立客户端配置。
+私有 scheme 返回地址使用无 authority 的绝对路径。官方客户端使用 `com.memoswish.app:/auth/callback`。`oidc.return_uris` 必须包含部署所支持客户端的完整返回地址，服务端逐字匹配请求的 `return_uri`。HTTPS 返回地址仍可为独立客户端配置。
 
 start 请求包含严格白名单 `return_uri`、客户端随机 `app_state` 和 43 字符 base64url S256 `code_challenge`；原生另传配置内的 `native_client_id`。浏览器响应含 `attempt_id/expires_in/launch_url`；原生含 `attempt_id/expires_in/nonce`，省略 launch_url。客户端自己保留 verifier/app_state，服务端不返回 verifier。
 

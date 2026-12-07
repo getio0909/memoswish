@@ -50,4 +50,4 @@ Markdown 在递归解析前扫描空格或制表符分隔的引用、列表、�
 
 ## 应用显示名称
 
-基础名与商业名模板统一在 [brand/names.json](../../../brand/names.json) 维护，生成器同步 ARB 的 appName 与 commercialAppName。`node tool/l10n.mjs --generate` 同时生成 Flutter、Android 双 flavor 的 product_name.xml，以及 iOS/macOS 的 InfoPlist.strings、iOS 默认显示名配置和 Linux/Windows 标题头文件，`node tool/l10n.mjs --check` 检查这些输出漂移。
+产品名统一在 [brand/names.json](../../../brand/names.json) 维护。在 `apps/mobile/` 运行 `node tool/l10n.mjs --generate`，同步 ARB 的 `appName` 和 `brand`，并更新 Flutter 本地化、Android 的 `product_name.xml`、iOS 和 macOS 的 `InfoPlist.strings`、iOS 默认显示名配置以及 Linux 和 Windows 的标题头文件。运行 `node tool/l10n.mjs --check` 核对生成文件。

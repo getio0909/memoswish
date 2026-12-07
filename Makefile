@@ -7,7 +7,7 @@ help:
 	@printf '%s\n' \
 	  'check            Run server and mobile checks' \
 	  'mobile-check     Format check, analyze, test and bundle the app' \
-	  'mobile-android   Build both Android debug flavors' \
+	  'mobile-android   Build community debug and profile Android APKs' \
 	  'e2e-local        Run Flutter tests against this checkout’s daemon' \
 	  'edition-check    Exercise the independent Rust and Flutter hosts' \
 	  'server-fmt       Format the Rust workspace' \
@@ -74,7 +74,7 @@ mobile-check:
 mobile-android:
 	cd apps/mobile && $(FLUTTER) pub get
 	cd apps/mobile && $(FLUTTER) build apk --debug --flavor community
-	cd apps/mobile && $(FLUTTER) build apk --debug --flavor commercial
+	cd apps/mobile && $(FLUTTER) build apk --profile --flavor community
 
 e2e-local:
 	cd server && $(CARGO) build --locked -p memoswishd

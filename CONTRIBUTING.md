@@ -28,7 +28,7 @@ To build and verify a local checkout:
    - `make check` — runs server lint/tests and mobile format, analyze, test, and bundle checks
    - `make contracts-check` — runs Rust and Flutter protocol contract tests (after `make contracts` for wire changes)
    - `make e2e-local` — runs live Flutter tests against this checkout's daemon
-   - `cd apps/mobile && flutter build apk --debug --flavor community` — builds the Android debug APK for `com.memoswish.app`
+   - `make mobile-android` — builds the Android debug and profile APKs for `com.memoswish.app`
    - `make supply-chain-check` — validates the exception ledger and locked Cargo dependencies
    - `cargo +1.88.0 check --locked --workspace --all-targets` from `server/` — verifies the minimum supported Rust version
 
