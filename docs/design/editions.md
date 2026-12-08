@@ -20,3 +20,5 @@ App 的 SQLite FFI 库使用固定的 SQLite 3.53.4 源码。构建时由 `sqlit
 - **二级支持（Tier 2）**包括 Linux aarch64 服务端发行包，以及 GHCR 的 linux/amd64、linux/arm64 镜像。CI 按架构构建和执行冒烟测试，维护者尽力提供支持。
 
 [下载入口](../../README.zh-CN.md#下载与镜像仓库)列出服务端和 App 的发行仓库。1.0.0 正式制品将在验收和推广后通过 GitHub Releases 与 GHCR 分发。单维护者为最新 `1.x` 版本提供尽力支持，详见[支持政策](../../SUPPORT.md)。漏洞报告渠道见[安全政策](../../SECURITY.md)。
+
+[ADR 0093](../adr/0093-recut-stable-release.md)将预填公共实例的 Android APK 与自托管服务器纳入同一次 1.0.0 交付。新版 App 也可连接自选服务器。公开制品的支持范围、升级步骤与来源核验见[发行说明](../release/1.0.0.md)。

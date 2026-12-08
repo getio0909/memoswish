@@ -8,6 +8,8 @@
 
 App 的 SQLite FFI 库从随仓库分发的 SQLite 3.53.4 源码构建。上游归档和源码校验值见[来源记录](third_party/sqlite/origin.json)，公有领域声明见 [NOTICE](third_party/sqlite/NOTICE)。
 
+- 配置手机自带服务、例句和句子检查：[AI 助手](docs/AI_ASSISTANT.md)
+
 ## 连接与发行配置
 
 连接页支持手动输入自托管地址，并沿用上次保存的地址。`MEMOSWISH_DEFAULT_SERVER_URL` 是唯一的构建期默认服务器参数。有效的 HTTPS 地址使新安装直接进入匿名社区信息流。已有会话优先恢复。未设置有效地址时，可手填地址或选择离线预览。App 通过 `GET /v1/server-info` 检查协议主版本。单用户模式免登录，多租户实例支持邮箱和密码登录，注册取决于实例配置。详见 [Android 指南](docs/ANDROID.md#连接与诊断构建策略)。

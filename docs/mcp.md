@@ -67,6 +67,8 @@ App 读取 `/v1/server-info` 现有 features 中的 `mcp-oauth-workspace` 来确
 
 ## 3. 工具清单
 
+`card_upsert` 和 `card_save` 可挂载当前工作区已有的发音录音。标题使用 `title_pronunciation_audio`，Text 与 Quote 使用 `pronunciation_audio`，并提供相应语言标签。省略录音沿用符合条件的旧内容，`null` 清除。上传用 [REST 媒体入口](protocol.md#录音发音231)或便携导入。若只编辑录音，可在 `card_upsert` 设置 `auto_tts: false`。
+
 工具名称、描述、参数 Schema、注解及条件权限由实际目录和 OAuth 预检代码生成，见 [MCP 工具参考](generated/mcp-tools.md)。新增工具后运行 `scripts/gen-references --write`，普通快速层测试会拒绝漂移及目录、分发、预检之间的缺项。
 
 ## 4. 推荐的 Agent 工作流
@@ -162,10 +164,12 @@ feed_preview 通过应用门面的独立预览操作生成原页封套，明确 
 ## 社区发布提案
 
 1. 实例须启用社区与 MCP OAuth。工作区 Owner 或 Admin 在 App 的社区发布页保存公开笔名。客户端在注册和授权请求的 `scope` 中显式加入 `community:publish`，本人在浏览器核对工作区及授权。同一账户的既有授权不会扩权。通配符 API Token、旧 JWT、第一方会话和单独的 `content:write` 均不能调用这两个工具。
-2. 调用 `community_publish_propose`。参数使用 [CommunityProposalRequest](../protocol/schemas/community-proposal-request.schema.json)，含源卡组、观察到的卡组修订、有序卡片 ID 与修订、公开文案、已保存的笔名、署名、来源及权利声明。遇到工作区草稿，错误返回所选草稿 ID。先审阅，使用另行授权的 `card_publish` 在工作区发布，再用新修订重试。
+2. 调用 `community_publish_propose`。2.27 起可用每张所选卡片的 `public_tags` 显式选入源卡标签，标签随卡背出现在本人审批预览中。参数使用 [CommunityProposalRequest](../protocol/schemas/community-proposal-request.schema.json)，含源卡组、观察到的卡组修订、有序卡片 ID 与修订、公开文案、已保存的笔名、署名、来源及权利声明。遇到工作区草稿，错误返回所选草稿 ID。先审阅，使用另行授权的 `card_publish` 在工作区发布，再用新修订重试。
 3. 将返回的 `confirmation_url` 交给本人。地址位于配置的社区安装基址，省略社区基址时沿用 OAuth 安装基址。回执还含 `proposal_id`、对服务器保存的规范 JSON 计算的 SHA-256 `snapshot_digest` 和 `expires_at`。`summary` 列出暂存快照的标题、卡数、省略项数、发布目标和许可。每个账户跨客户端、授权和工作区合计每 15 分钟最多创建 10 个代理提案，批准和拒绝均不提前释放名额。
 4. 本人在浏览器登录或在 App 社区发布页打开待审提案，核对客户端、受众、快照、署名和 CC BY-SA 4.0 许可后确认发布。确认链接只打开页面。批准绑定服务端原件、账户、工作区和原授权，并在事务内复查修订与目标版本。改稿后须重新提案。
 5. 用创建提案时的同一授权调用 `community_publication_status({"proposal_id":"…"})`。结果为 `pending`、`approved`、`rejected` 或 `expired`。批准后 `publication` 给出公开卡组 ID 与版本。过期未批准记录清理后返回 `not_found`。
+
+发布者可用 `community_owner_card_reports` 查询当前工作区中本人发布作品的开放逐卡报告。授权须同时含 `content:read` 和显式 `community:publish`，当前角色须为 Owner 或 Admin。参数为可选 `limit` 与 `cursor`，返回按卡聚合的分类计数与报告时的公开卡面，通过 `next_cursor` 翻页。说明和举报者身份只交给实例运营者。
 
 ## 业务取消、进度与恢复
 

@@ -142,5 +142,9 @@
   {
     "file": "0043_retire_tenant_plans.sql",
     "sha256": "2b2c4dc09a21f37eddb605a3f84ef9d36fe27e968397dd40ed09aeadd1ca4e60"
+  },
+  {
+    "file": "0045_community_catalog_search.sql",
+    "sha256": "9e0d3c0e87a795d092b8eb4f57da8f2b006c23cfa6f91a0ede2e84fe682ce411"
   }
 ]

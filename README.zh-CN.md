@@ -10,7 +10,7 @@
 
 本仓库是忆刷公开源码、Issue、变更讨论和产品安全报告的**公开主仓库**。在完成单一公开上游切换前，所有代码变更均经由唯一可写上游合入后再同步至公开仓库；请在本仓库提交 [Issue](https://github.com/getio0909/memoswish/issues) 或参与 [Discussions](https://github.com/getio0909/memoswish/discussions)，暂不接收直接的 Pull Request。拆分的 [`getio0909/memoswish-server`](https://github.com/getio0909/memoswish-server) 和 [`getio0909/memoswish-app`](https://github.com/getio0909/memoswish-app) 是只读组件镜像，其 GitHub Releases 作为服务端和 Android 发行包的下载位置（当前仅服务端已公开 `v1.0.0-rc.1`，客户端发行版列表为空；最终 `1.0.0` 二进制文件与签名 Android APK 将在资格验证并推广后发布）。
 
-忆刷采用 Apache-2.0 许可，作为单一开源产品持续维护。Flutter 客户端可连接自托管服务端，也可通过[构建配置](apps/mobile/docs/ANDROID.md#连接与诊断构建策略)提供公共服务器入口。服务端默认使用 SQLite 和本地文件，也支持 PostgreSQL、兼容 S3 的对象存储和多租户认证。详见[官网文档](https://getio0909.github.io/memoswish-website/zh-cn/)。
+忆刷采用 Apache-2.0 许可，作为单一开源产品持续维护。Flutter 客户端可连接自托管服务端，也可通过[构建配置](apps/mobile/docs/ANDROID.md#连接与诊断构建策略)提供公共服务器入口。服务端默认使用 SQLite 和本地文件，也支持 PostgreSQL、兼容 S3 的对象存储和多租户认证。参见[官网文档](https://getio0909.github.io/memoswish-website/zh-cn/)和[源码文档](docs/README.md)。
 
 ## 下载与镜像仓库
 

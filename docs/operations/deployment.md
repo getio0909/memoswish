@@ -71,4 +71,6 @@ memoswishd --config "$CONFIG" moderate ban-account "$PUBLISHER_USER_ID" --reason
 memoswishd --config "$CONFIG" moderate lift-ban "$PUBLISHER_USER_ID" --reason "Appeal accepted" < "$SESSION_FILE"
 ```
 
+实例运营者可为 `list-reports` 加 `--group-cards`。结果按本页的公开作品、版本和卡 ID 分组，提供原快照、逐条报告和已记录的修订版号。使用返回的 `after_id` 继续翻页，报告较多时同一卡片可跨页。默认输出继续为平铺列表。逐卡说明是运营数据，应按纯文本查看。发布者通过 [第一方 API](../protocol.md#34-社区分享与匿名刷流223) 或 [MCP](../mcp.md) 查看各卡的开放计数和快照。
+
 `ban-account` 拒绝封禁当前运营者本人，审计结果为 `forbidden`。如运营账户已被封禁，请使用另一未被封禁的第一方账户恢复。若没有可用账户，先按实例开户流程创建符合准入条件的账户。主机维护者核验该账户身份，将其 ID 加入部署配置的 `operator_user_ids`，再用该账户自己的有效第一方令牌执行 `moderate lift-ban`，目标为被封禁运营者的账户 ID。随后用恢复账户执行 `list-reports` 确认访问，并按实际授权需要移除临时运营者配置。

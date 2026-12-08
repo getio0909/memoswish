@@ -6,7 +6,7 @@
 
 MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用无会话管理器，不签发会话 ID，认证后的 GET/HEAD/DELETE 返回 405，传入会话头被忽略。版本、预算及安全边界见 [MCP 接口](../mcp.md#1-传输与认证)。
 
-<!-- OAuth 权限策略 SHA-256 7240a9f186d7822f7408984b6e703dba9417fdce2392f71b8f0459a724677aa1 -->
+<!-- OAuth 权限策略 SHA-256 9422e39fef34426487677dd9d730249d741cf29d817cde46d7c2baae9f54591a -->
 
 工具来自实际 `tools/list`，包含参数 Schema、描述和注解。权限列调用 HTTP OAuth 预检函数，各参数组合保留独立结果。OAuth 还要求当前角色允许这些权限。JWT/API Token/stdio 的领域层权限检查与例外见 [MCP 认证边界](../mcp.md#1-传输与认证)。
 
@@ -16,6 +16,7 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
 | --- | --- | --- | --- |
 | `community_publish_propose` | Requires explicit community:publish OAuth consent and the workspace owner or admin. Select workspace-published card revisions and the publisher's saved pseudonym. Return the proposal ID, digest and human confirmation URL. Never approves or publishes drafts. | false | false |
 | `community_publication_status` | Look up a proposal created by the same OAuth grant and workspace. Returns its approval status and published version when approved. | true | false |
+| `community_owner_card_reports` | List grouped reports on your published cards in the current workspace, with the reported snapshot and counts by reason. Requires content:read and explicit community:publish OAuth consent. | true | false |
 | `card_save` | Strict CAS save. Defaults to draft; publish=true atomically saves and publishes. Provenance is an unverified caller claim. No automatic TTS. | false | false |
 | `card_publish` | Require observed expected_revision. Publishing only enables learning inside the tenant. | false | false |
 | `card_report` | Report the observed revision; references are unverified claims. | false | false |
@@ -81,6 +82,14 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
         "properties": {
           "card_id": {
             "type": "string"
+          },
+          "public_tags": {
+            "description": "明确选入公开背面的源卡标签。",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 16,
+            "type": "array"
           },
           "revision": {
             "format": "uint32",
@@ -258,6 +267,46 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
 }
 ```
 
+## `community_owner_card_reports`
+
+| 参数组合 | OAuth 预检权限 |
+| --- | --- |
+| `省略可选参数` | community:publish + content:read |
+
+```json
+{
+  "annotations": {
+    "destructiveHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": true,
+    "title": "List open reports on published cards"
+  },
+  "description": "List grouped reports on your published cards in the current workspace, with the reported snapshot and counts by reason. Requires content:read and explicit community:publish OAuth consent.",
+  "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "cursor": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "limit": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "type": "object"
+  },
+  "name": "community_owner_card_reports",
+  "title": "List open reports on published cards"
+}
+```
+
 ## `card_save`
 
 | 参数组合 | OAuth 预检权限 |
@@ -417,6 +466,25 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
             "default": "",
             "description": "主标题（正面通常是要记住的对象或问题；背面可为空）。",
             "type": "string"
+          },
+          "title_lang": {
+            "description": "主标题的独立发音语言。",
+            "maxLength": 64,
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title_pronunciation_audio": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/AssetRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object"
@@ -455,6 +523,24 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
           {
             "description": "文本，支持轻量 Markdown（粗体、斜体、行内代码、链接）。",
             "properties": {
+              "lang": {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "pronunciation_audio": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/AssetRef"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
               "text": {
                 "type": "string"
               },
@@ -547,6 +633,24 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
           {
             "description": "引用 / 名言。",
             "properties": {
+              "lang": {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "pronunciation_audio": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/AssetRef"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
               "source": {
                 "type": [
                   "string",
@@ -1308,6 +1412,25 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
             "default": "",
             "description": "主标题（正面通常是要记住的对象或问题；背面可为空）。",
             "type": "string"
+          },
+          "title_lang": {
+            "description": "主标题的独立发音语言。",
+            "maxLength": 64,
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title_pronunciation_audio": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/AssetRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object"
@@ -1346,6 +1469,24 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
           {
             "description": "文本，支持轻量 Markdown（粗体、斜体、行内代码、链接）。",
             "properties": {
+              "lang": {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "pronunciation_audio": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/AssetRef"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
               "text": {
                 "type": "string"
               },
@@ -1438,6 +1579,24 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
           {
             "description": "引用 / 名言。",
             "properties": {
+              "lang": {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "pronunciation_audio": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/AssetRef"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
               "source": {
                 "type": [
                   "string",
@@ -3366,6 +3525,25 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
             "default": "",
             "description": "主标题（正面通常是要记住的对象或问题；背面可为空）。",
             "type": "string"
+          },
+          "title_lang": {
+            "description": "主标题的独立发音语言。",
+            "maxLength": 64,
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title_pronunciation_audio": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/AssetRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object"
@@ -3463,6 +3641,24 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
           {
             "description": "文本，支持轻量 Markdown（粗体、斜体、行内代码、链接）。",
             "properties": {
+              "lang": {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "pronunciation_audio": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/AssetRef"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
               "text": {
                 "type": "string"
               },
@@ -3555,6 +3751,24 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
           {
             "description": "引用 / 名言。",
             "properties": {
+              "lang": {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "pronunciation_audio": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/AssetRef"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
               "source": {
                 "type": [
                   "string",
@@ -4656,6 +4870,25 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
             "default": "",
             "description": "主标题（正面通常是要记住的对象或问题；背面可为空）。",
             "type": "string"
+          },
+          "title_lang": {
+            "description": "主标题的独立发音语言。",
+            "maxLength": 64,
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title_pronunciation_audio": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/AssetRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object"
@@ -4753,6 +4986,24 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
           {
             "description": "文本，支持轻量 Markdown（粗体、斜体、行内代码、链接）。",
             "properties": {
+              "lang": {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "pronunciation_audio": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/AssetRef"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
               "text": {
                 "type": "string"
               },
@@ -4845,6 +5096,24 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
           {
             "description": "引用 / 名言。",
             "properties": {
+              "lang": {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "pronunciation_audio": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/AssetRef"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
               "source": {
                 "type": [
                   "string",

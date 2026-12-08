@@ -95,6 +95,15 @@
 | `tts.http[].default_voice` | `String` | `"alloy"` | — | 所有构建 | [源码](../../server/crates/memoswish-media/src/tts/http.rs) |
 | `tts.http[].cost_per_char` | `u32` | `1` | — | 所有构建 | [源码](../../server/crates/memoswish-media/src/tts/http.rs) |
 | `tts.http[].timeout_secs` | `u64` | `30` | — | 所有构建 | [源码](../../server/crates/memoswish-media/src/tts/http.rs) |
+| `tts.elevenlabs.base_url` | `String` | `null` | — | 所有构建 | [源码](../../server/crates/memoswish-media/src/tts/elevenlabs.rs) |
+| `tts.elevenlabs.api_key_file` | `Option < PathBuf >` | `<secret; never resolved>` | — | 所有构建 | [源码](../../server/crates/memoswish-media/src/tts/elevenlabs.rs) |
+| `tts.elevenlabs.api_key_env` | `Option < String >` | `<secret; never resolved>` | — | 所有构建 | [源码](../../server/crates/memoswish-media/src/tts/elevenlabs.rs) |
+| `tts.elevenlabs.model_id` | `String` | `null` | — | 所有构建 | [源码](../../server/crates/memoswish-media/src/tts/elevenlabs.rs) |
+| `tts.elevenlabs.voice_version` | `Option < String >` | `null` | — | 所有构建 | [源码](../../server/crates/memoswish-media/src/tts/elevenlabs.rs) |
+| `tts.elevenlabs.voices` | `BTreeMap < String , String >` | `null` | — | 所有构建 | [源码](../../server/crates/memoswish-media/src/tts/elevenlabs.rs) |
+| `tts.elevenlabs.timeout_secs` | `u64` | `null` | — | 所有构建 | [源码](../../server/crates/memoswish-media/src/tts/elevenlabs.rs) |
+| `tts.elevenlabs.monthly_char_limit` | `i64` | `null` | — | 所有构建 | [源码](../../server/crates/memoswish-media/src/tts/elevenlabs.rs) |
+| `tts.elevenlabs.daily_account_char_limit` | `i64` | `null` | — | 所有构建 | [源码](../../server/crates/memoswish-media/src/tts/elevenlabs.rs) |
 | `mcp.http_enabled` | `bool` | `true` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
 | `mcp.allowed_origins` | `Vec < String >` | `[]` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
 | `mcp.allowed_hosts` | `Vec < String >` | `["localhost","127.0.0.1","::1"]` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |

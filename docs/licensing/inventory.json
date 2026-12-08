@@ -1,7 +1,7 @@
 {
   "generatedBy": "Upstream source: make licenses-generate",
   "locks": {
-    "server/Cargo.lock": "59863c30d6f66e795c24d3d4ff7152eeacaa797247e6a8bf5f9e031c7c84e052",
+    "server/Cargo.lock": "0be49a2de85bcb1f2165ca3526c5ecbd579f5b801576cc9617fc455322530b2a",
     "apps/mobile/pubspec.lock": "ea045e58811fa162d58b7f740a288c4b308f237e270d223d76df3cafc796ba32",
     "scripts/fitness/pubspec.lock": "916eb3da6ba5213261e908ee1dacca70af3b1e666a011036a0d5c04cd75bb6c7"
   },
@@ -344,6 +344,24 @@
     },
     {
       "ecosystem": "cargo",
+      "name": "arrayvec",
+      "version": "0.7.9",
+      "source": "https://static.crates.io/crates/arrayvec/arrayvec-0.7.9.crate",
+      "upstream": "https://github.com/bluss/arrayvec",
+      "licenseExpression": "MIT OR Apache-2.0",
+      "licenses": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "4da95ec4ecb65b738d470b7d762894ad9c97da93e6cbfb18b570fc2c96f4b871"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
       "name": "async-lock",
       "version": "3.5.0",
       "source": "https://static.crates.io/crates/async-lock/async-lock-3.5.0.crate",
@@ -627,6 +645,24 @@
     {
       "ecosystem": "cargo",
       "name": "bitflags",
+      "version": "1.3.2",
+      "source": "https://static.crates.io/crates/bitflags/bitflags-1.3.2.crate",
+      "upstream": "https://github.com/bitflags/bitflags",
+      "licenseExpression": "MIT/Apache-2.0",
+      "licenses": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "bitflags",
       "version": "2.13.2",
       "source": "https://static.crates.io/crates/bitflags/bitflags-2.13.2.crate",
       "upstream": "https://github.com/bitflags/bitflags",
@@ -743,6 +779,28 @@
         {
           "path": "LICENSE.MIT",
           "sha256": "a5dea80c1f383cb5f80a6bb0da5e55a2beb9f24adb123ce6300af2cbaaa3bf65"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "bytemuck",
+      "version": "1.25.2",
+      "source": "https://static.crates.io/crates/bytemuck/bytemuck-1.25.2.crate",
+      "upstream": "https://github.com/Lokathor/bytemuck",
+      "licenseExpression": "Zlib OR Apache-2.0 OR MIT",
+      "licenses": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "e3ba223bb1423f0aad8c3dfce0fe3148db48926d41e6fbc3afbbf5ff9e1c89cb"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "9df9ba60a11af705f2e451b53762686e615d86f76b169cf075c3237730dbd7e2"
+        },
+        {
+          "path": "LICENSE-ZLIB",
+          "sha256": "84b34dd7608f7fb9b17bd588a6bf392bf7de504e2716f024a77d89f1b145a151"
         }
       ]
     },
@@ -1161,6 +1219,24 @@
         {
           "path": "LICENSE-MIT",
           "sha256": "62065228e42caebca7e7d7db1204cbb867033de5982ca4009928915e4095f3a3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "core_detect",
+      "version": "1.0.0",
+      "source": "https://static.crates.io/crates/core_detect/core_detect-1.0.0.crate",
+      "upstream": "https://github.com/thomcc/core_detect",
+      "licenseExpression": "MIT/Apache-2.0",
+      "licenses": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "769f80b5bcb42ed0af4e4d2fd74e1ac9bf843cb80c5a29219d1ef3544428a6bb"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "8569ebf6bf52937b961d9c9c934d8400a2bb6b09651a9afacbb3fc18fe5c09b1"
         }
       ]
     },
@@ -1769,6 +1845,32 @@
         {
           "path": "LICENSE",
           "sha256": "39712155836e5c10ef1b07037b606e4ad2d633e72205d162fdd7e2290aa54f15"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "encoding_rs",
+      "version": "0.8.44",
+      "source": "https://static.crates.io/crates/encoding_rs/encoding_rs-0.8.44.crate",
+      "upstream": "https://github.com/hsivonen/encoding_rs",
+      "licenseExpression": "(Apache-2.0 OR MIT) AND BSD-3-Clause",
+      "licenses": [
+        {
+          "path": "COPYRIGHT",
+          "sha256": "11789f45bb180841cd362a5eee6789c68ddb573a11105e30768c308a6add0190"
+        },
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "3fa4ca83dcc9237839b1bdeb2e6d16bdfb5ec0c5ce42b24694d8bbf0dcbef72c"
+        },
+        {
+          "path": "LICENSE-WHATWG",
+          "sha256": "838118388fe5c2e7f1dbbaeed13e1c7f3ebf88be91319c7c1d77c18e987d1a50"
         }
       ]
     },
@@ -3886,6 +3988,28 @@
     },
     {
       "ecosystem": "cargo",
+      "name": "multiversion_no_op",
+      "version": "1.0.0",
+      "source": "https://static.crates.io/crates/multiversion_no_op/multiversion_no_op-1.0.0.crate",
+      "upstream": "https://github.com/hsivonen/multiversion_no_op",
+      "licenseExpression": "Apache-2.0 OR MIT",
+      "licenses": [
+        {
+          "path": "COPYRIGHT",
+          "sha256": "d2a809eafabba137f508bea16a1b93d8ff24df7da6f38129d830db9bc118bdfe"
+        },
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "3fa4ca83dcc9237839b1bdeb2e6d16bdfb5ec0c5ce42b24694d8bbf0dcbef72c"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
       "name": "ndarray",
       "version": "0.17.2",
       "source": "https://static.crates.io/crates/ndarray/ndarray-0.17.2.crate",
@@ -4195,6 +4319,20 @@
         {
           "path": "LICENSE",
           "sha256": "a00511478c83ebb464ef19d840f061c7444adc4636bb561900e75c5808cfc6cc"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "oxilangtag",
+      "version": "0.1.6",
+      "source": "https://static.crates.io/crates/oxilangtag/oxilangtag-0.1.6.crate",
+      "upstream": "https://github.com/oxigraph/oxilangtag",
+      "licenseExpression": "MIT",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "3fe41c99abc306c2cd34a9365b1810035ae93335ebf4736c0240b469b3f410eb"
         }
       ]
     },
@@ -6018,6 +6156,24 @@
     },
     {
       "ecosystem": "cargo",
+      "name": "simdutf8",
+      "version": "0.1.5",
+      "source": "https://static.crates.io/crates/simdutf8/simdutf8-0.1.5.crate",
+      "upstream": "https://github.com/rusticstuff/simdutf8",
+      "licenseExpression": "MIT OR Apache-2.0",
+      "licenses": [
+        {
+          "path": "LICENSE-Apache",
+          "sha256": "0cec06e0e55fbc3dc5cee4fca9b607f66cb8f4e4dbcf3b3c013594dd156732e9"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "1847e0e0698142ed4347c1441a9fa81c8fbddd44b1d8bbcd5e3647f991759d7f"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
       "name": "siphasher",
       "version": "1.0.4",
       "source": "https://static.crates.io/crates/siphasher/siphasher-1.0.4.crate",
@@ -6461,6 +6617,111 @@
         {
           "path": "LICENSE",
           "sha256": "d1fc1bc0d155df60b2e7705b6b2ae02a05c96f948e1cec6e2fb86360b09f346b"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "symphonia-bundle-mp3",
+      "version": "0.5.5",
+      "source": "https://static.crates.io/crates/symphonia-bundle-mp3/symphonia-bundle-mp3-0.5.5.crate",
+      "upstream": "https://github.com/pdeljanov/Symphonia",
+      "licenseExpression": "MPL-2.0",
+      "licenses": [
+        {
+          "path": "MPL-2.0.txt",
+          "origin": "https://raw.githubusercontent.com/pdeljanov/Symphonia/v0.5.5/LICENSE",
+          "sha256": "c73cc0c27b0f24d5612e76bf83b5845c4fbd0374a1a8483f3d16befe58a60c9a"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "symphonia-codec-vorbis",
+      "version": "0.5.5",
+      "source": "https://static.crates.io/crates/symphonia-codec-vorbis/symphonia-codec-vorbis-0.5.5.crate",
+      "upstream": "https://github.com/pdeljanov/Symphonia",
+      "licenseExpression": "MPL-2.0",
+      "licenses": [
+        {
+          "path": "MPL-2.0.txt",
+          "origin": "https://raw.githubusercontent.com/pdeljanov/Symphonia/v0.5.5/LICENSE",
+          "sha256": "c73cc0c27b0f24d5612e76bf83b5845c4fbd0374a1a8483f3d16befe58a60c9a"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "symphonia-core",
+      "version": "0.5.5",
+      "source": "https://static.crates.io/crates/symphonia-core/symphonia-core-0.5.5.crate",
+      "upstream": "https://github.com/pdeljanov/Symphonia",
+      "licenseExpression": "MPL-2.0",
+      "licenses": [
+        {
+          "path": "MPL-2.0.txt",
+          "origin": "https://raw.githubusercontent.com/pdeljanov/Symphonia/v0.5.5/LICENSE",
+          "sha256": "c73cc0c27b0f24d5612e76bf83b5845c4fbd0374a1a8483f3d16befe58a60c9a"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "symphonia-format-ogg",
+      "version": "0.5.5",
+      "source": "https://static.crates.io/crates/symphonia-format-ogg/symphonia-format-ogg-0.5.5.crate",
+      "upstream": "https://github.com/pdeljanov/Symphonia",
+      "licenseExpression": "MPL-2.0",
+      "licenses": [
+        {
+          "path": "MPL-2.0.txt",
+          "origin": "https://raw.githubusercontent.com/pdeljanov/Symphonia/v0.5.5/LICENSE",
+          "sha256": "c73cc0c27b0f24d5612e76bf83b5845c4fbd0374a1a8483f3d16befe58a60c9a"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "symphonia-metadata",
+      "version": "0.5.5",
+      "source": "https://static.crates.io/crates/symphonia-metadata/symphonia-metadata-0.5.5.crate",
+      "upstream": "https://github.com/pdeljanov/Symphonia",
+      "licenseExpression": "MPL-2.0",
+      "licenses": [
+        {
+          "path": "MPL-2.0.txt",
+          "origin": "https://raw.githubusercontent.com/pdeljanov/Symphonia/v0.5.5/LICENSE",
+          "sha256": "c73cc0c27b0f24d5612e76bf83b5845c4fbd0374a1a8483f3d16befe58a60c9a"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "symphonia-utils-xiph",
+      "version": "0.5.5",
+      "source": "https://static.crates.io/crates/symphonia-utils-xiph/symphonia-utils-xiph-0.5.5.crate",
+      "upstream": "https://github.com/pdeljanov/Symphonia",
+      "licenseExpression": "MPL-2.0",
+      "licenses": [
+        {
+          "path": "MPL-2.0.txt",
+          "origin": "https://raw.githubusercontent.com/pdeljanov/Symphonia/v0.5.5/LICENSE",
+          "sha256": "c73cc0c27b0f24d5612e76bf83b5845c4fbd0374a1a8483f3d16befe58a60c9a"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "symphonia",
+      "version": "0.5.5",
+      "source": "https://static.crates.io/crates/symphonia/symphonia-0.5.5.crate",
+      "upstream": "https://github.com/pdeljanov/Symphonia",
+      "licenseExpression": "MPL-2.0",
+      "licenses": [
+        {
+          "path": "MPL-2.0.txt",
+          "origin": "https://raw.githubusercontent.com/pdeljanov/Symphonia/v0.5.5/LICENSE",
+          "sha256": "c73cc0c27b0f24d5612e76bf83b5845c4fbd0374a1a8483f3d16befe58a60c9a"
         }
       ]
     },

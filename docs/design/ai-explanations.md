@@ -34,3 +34,13 @@ pending 在发送前 CAS 为 unresolved 并永久设置 attempted=1，操作 ID 
 人工核账在同一注册锁事务内按 tenant/user/request_id 查找责任，核验当前有效凭据、成员与 ContentRead/BillingManage 权限后结算并返回纯财务回执；账户或成员世代推进不阻断当前主体核账。此入口不返回或解码正文、不恢复原操作的执行或发布资格，普通 lookup、重放和 begin/publish 仍校验捕获世代。相同证据幂等，冲突证据拒绝。
 
 正文保留有 entry/tenant/deployment 的 SQL 事务字节上限及有限 TTL（最多一天），entry 仍不超过 16 KiB；容量不足拒绝写入，已结算事实不变。字节按完整序列化正文计算，过期文本在分页维护前仍计入物理容量。默认请求可合并 pending/unresolved 工作；任意问题仅原请求身份临时交付，寿命与字节同样有界。到期后保留最小身份/财务回执，旧身份不重新支付。维护使用稳定 tenant/id 游标、有限页，保持现有删除墓碑。
+
+
+## 手机直连与学习入口
+
+[ADR 0089](../adr/0089-phone-direct-ai.md) 的 App 层使用「手机自带服务 → 已获同意的忆刷服务端解释 → 本地要点」顺序。用户触发的一次操作只接入一个外部来源。默认说明与追问使用界面 locale；更多例句和句子检查暂只接入手机直连。服务端为解释使用现有 `request_id`、用途同意和预算，保持其原有协议。
+
+本机请求仅向保存并获同意的协议、主机和端口发送。显式测试可在保存配置前使用，发送的是固定短文本。计数在发送前扣减。正文、问题与输入的句子只在操作期间保留，模型返回只作为纯文本展示。用户主动保存例句后才写入私有卡组的未发布卡片。
+
+- 实现 [来源选择和有界提示](../../apps/mobile/lib/engine/ai/study_ai.dart)、[请求与同意](../../apps/mobile/lib/data/ai/byo_ai_service.dart)、[传输](../../apps/mobile/lib/data/ai/byo_ai_client.dart)。
+- 验证 [直连与安全存储](../../apps/mobile/test/data/byo_ai_test.dart)、[双语组件及保存](../../apps/mobile/test/widget/byo_ai_flow_test.dart)。

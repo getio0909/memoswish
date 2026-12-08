@@ -1,7 +1,7 @@
 ---
 {
   "id": "0083",
-  "status": "Proposed",
+  "status": "Accepted",
   "date": "2026-12-07",
   "subsystem": "community",
   "design": [
@@ -29,3 +29,5 @@
 ## 兼容性
 
 原地更新随协议 2.26 和 SQLite/PostgreSQL 迁移 0044 提供。匿名浏览、发布权限和旧客户端的独立复制仍遵循[社区协议](../protocol.md)。
+
+[ADR 0086](0086-community-update-previews-and-overlap-alerts.md)补充了差异预览、确认令牌与加入前的重叠提示。

@@ -1,4 +1,4 @@
-# Memoswish 前后端通信协议（2.26）
+# Memoswish 前后端通信协议（2.35）
 
 ## 1. 通用约定
 
@@ -8,7 +8,7 @@
 | 时间 | 默认 RFC 3339 UTC 字符串，例如 `2026-09-21T13:33:20Z`；会话 `auth_time` 与隐私证据 `recorded_at` 使用服务端 Unix 秒 |
 | 时长 | 毫秒整数，字段名以 `_ms` 结尾 |
 | ID | 字符串（服务端使用 UUID v7），客户端不得假定格式 |
-| 版本 | `PROTOCOL_VERSION = 2.26.0`，通过 `GET /v1/server-info` 下发；主版本不同时 App 必须提示升级 |
+| 版本 | `PROTOCOL_VERSION = 2.35.0`，通过 `GET /v1/server-info` 下发；主版本不同时 App 必须提示升级 |
 | 认证 | App API 使用 `Authorization: Bearer <lts_at_ 不透明访问令牌、JWT 或 ltk_ API Token>`；MCP OAuth 启用时 `/mcp` 额外接受 `lto_at_` 访问令牌；单用户模式可省略 |
 | 错误 | App REST 非 2xx 返回 [`ApiError`](../protocol/schemas/api-error.schema.json)：`{"code": "...", "message": "..."}`；MCP 与标准 OAuth 端点使用各自错误格式 |
 | 资产 URL | 以 `/` 开头表示相对服务端 base URL；私有资产仅向配置 API 的精确 origin 及资产端点携带 `Authorization` |
@@ -45,7 +45,7 @@
 Card
 ├── id, deck_id, template("basic"|"term"|"code"|"formula"|"qa"|...), language(BCP-47), tags[]
 ├── attributes: Map<String, Value>（自由扩展键值：难度、学科、年份、章节、来源等）
-├── front: CardFace { title, subtitle?(音标/年代/分子式等), blocks: ContentBlock[] }
+├── front: CardFace { title, title_lang?, subtitle?(音标/年代/分子式等), blocks: ContentBlock[] }
 ├── back:  CardFace（翻转后展示的释义 / 代码 / 公式推导 / 表格）
 │          ContentBlock = text | code | math | image | quote | list | table | link
 ├── tts?:  TtsTrack { audio: AssetRef, text, language, voice, engine, duration_ms,
@@ -61,6 +61,36 @@ Card
 - `words` 按 `start_ms` 升序、互不重叠，且 `end_ms <= duration_ms`；`char_start/char_end` 是 `text` 的 Unicode 标量下标。
 - `ducking.attack_ms <= 1000`，默认值满足产品规范“150ms 内压低到 20%~30%”。
 - `revision` 每次内容变化递增，客户端缓存键为 `card_id + revision`，资产缓存键为 `sha256`。
+
+### 卡片发音（2.30）
+
+可选 `front.title_lang` / `back.title_lang` 指定标题的发音语言。可选 `lang` 只用于 Text 和 Quote 的正文。写入与发布校验 RFC 5646 BCP-47 标签语法，长度为 1–64 个 ASCII 字节，拒绝重复变体和扩展单字母。缺省、`und`、其他无确定语言的标签及仅含私用的标签不提供自动发音。Android 缺少录音及设备语音时按服务端发音能力选择回退。填写 `en-US`、`en-GB` 或 `zh-CN` 等可区分读音。将音标、拼音、释义和翻译放在副标题或独立未标记块，引用的 `source` 继续只用于展示。
+
+更新卡片时，缺省的发音语言（包括按缺省解析的 `null`）可沿用该卡在保存事务中已有的标签。标题须在同一卡面上原文完全相等。正文须在同一卡面上块索引、块类型和原文完全相等，引用署名可独立修改。请求携带的标签优先。旁白与逐词时间戳在卡片语言和默认旁白文本都相同时保留。
+
+公开卡照常使用 `front`、`back` 的 `PublicBlock` 数组。已标记的标题以首个 Text 块的 `title_lang` 表示，普通 Text / Quote 保留 `lang`。复制和原地更新将标题标记恢复到 `CardFace.title_lang`，将正文语言保留在原块。标签随卡片的 DeckPack 与便携包往返。旧快照无标记仍可读，旧客户端忽略新增字段。目录搜索证据与服务端音轨合成语义照旧。见 [ADR 0087](adr/0087-on-device-pronunciation.md)。
+
+### 录音发音（2.31）
+
+在有 `title_lang` 的卡面标题挂载可选的 `title_pronunciation_audio`，在有 `lang` 的 Text 和 Quote 正文挂载可选的 `pronunciation_audio`。两者都使用 `AssetRef`。`null` 显式清除录音。更新省略字段时，同一位置与类型的原文和有效语言均一致才沿用录音。
+
+`POST /v1/media/pronunciation` 需要 `media:write`，直接提交音频字节及对应 `Content-Type`。接受 MP3（`audio/mpeg`）和 Ogg Vorbis（`audio/ogg`）。单段非空，最多 200 KiB 和 15 秒。响应返回工作区 `AssetRef`，挂载卡片后通过卡片响应的交付 URL 下载。符合限制的工作区现有素材也可挂载。上传沿用租户存储额度。便携导入可在同一请求中提交卡组与录音。
+
+社区的标题投影与 Text、Quote 统一使用公开 `pronunciation_audio` 字段。经审批后 `GET /v1/community/decks/{id}/versions/{version}/pronunciation/{clip}` 按版次与查看者的可见性提供录音。公开快照使用公开片段标识。发布版内录音累计最多 8 MiB，相同录音只计一次。副本和原地更新使用目标租户自己的媒体。DIFF1 的差异摘要以 `pronunciation audio changed` 表示录音变化。见 [ADR 0091](adr/0091-recorded-pronunciation.md)。
+
+### 服务端词句发音（2.33）
+
+`GET /v1/server-info` 的 `features` 含 `server-pronunciation-v1` 时，部署提供词句发音。`server-pronunciation-config-v1:<sha256>` 公布引擎、模型及音色配置的摘要，用于 App 缓存键。客户端可在音轨 GET 或 POST 请求中发送 `X-Memoswish-Speech-Config`，摘要不匹配时返回 409。缺少此能力时使用录音和设备语音。
+
+| 方法 | 路径 | 结果 |
+| --- | --- | --- |
+| POST、GET | `/v1/cards/{id}/pronunciation/{revision}/{block}` | 当前工作区卡片的 `TtsTrack`，类型见 [Card schema](../protocol/schemas/card.schema.json) |
+| POST、GET | `/v1/community/decks/{id}/versions/{version}/cards/{index}/pronunciation/{block}` | 可见发布版次的 `TtsTrack` |
+| GET | 在上述路径后加 `/{clip}` | `audio/wav`，clip 等于响应 `audio.key` |
+
+`index` 从零起。`block` 为对 `BCP-47 语言标签 + U+0000 + 原始文字` 的 UTF-8 字节计算的小写十六进制 SHA-256。取有语言标签的卡面标题、Text 或 Quote。POST 提交空 JSON 对象，由服务端读取卡片及文本。响应里的 `text` 是实际朗读文本，`words` 使用该文本的 Unicode 标量偏移，`audio.url` 通过当前实例下载。该音轨不回写卡片。
+
+工作区请求和登录者的公开请求均需第一方工作区会话与当前 `external_tts` 同意。游客可 GET 可见快照的缓存音轨与 WAV。仅配置的社区运营账户通过发布确认的可见公开快照可在缓存未命中时通过 POST 生成。工作区路径只读取已有缓存。被封禁的账户 POST 返回 403。内容不可见、修订过期、词句摘要不匹配或无可生成来源与缓存时返回 404。供应商失败与单次尝试尚未发布返回 503。达到 UTC 自然月部署字符上限返回 429 `speech_monthly_cap`，达到 UTC 日账户上限返回 429 `speech_daily_cap`。缓存命中无需新额度。App 遇字符上限时静默结束本次尝试。详见 [ADR 0092](adr/0092-community-server-pronunciation.md)。
 
 ### 内容版本与条件写入
 
@@ -124,18 +154,20 @@ Schema：[feedback-batch.schema.json](../protocol/schemas/feedback-batch.schema.
 | 访客首刷 | `GET /v1/community/feed` 接受不透明 cursor 和有界 limit，返回 [AnonymousCommunityFeed](../protocol/fixtures/anonymous-community-feed.json)。数组元素均为预览，无学习会话。 |
 | 登录学习 | `GET /v1/feed` 省略 `include_community` 或为 false 时仍返回 FeedPage。显式 true 协商 [MixedFeedPage](../protocol/fixtures/mixed-feed-page.json)，每项由 `item_kind` 标记。learning 保留原卡和回执，community_preview 的 `delivery_id` 必须存在且为 null，`card_index` 从零索引有序快照。仅学习项可进入反馈和预取清单。游标绑定请求者与协商格式。 |
 | 账户偏好 | `GET/PATCH /v1/me/feed-preferences` 由会话确定账户，线名统一为 `only_own_knowledge`（设计稿原名 `only_my_knowledge`）。读缺省 false，PATCH 必须显式传布尔值。开启后所有页、空库及重放均只返回学习项；显式卡组复习也只返回学习项，即使请求了带标签格式。 |
-| 目录与详情 | PublicCatalogQuery 支持 language、tag、difficulty 和分页。摘要包含卡数与 `added_by_count`；详情携带净化的有序快照。总数按成功加入作品的不同账户计算，跨版本及目标工作区去重。 |
+| 目录与详情 | PublicCatalogQuery 支持 language、tag、difficulty 和分页，2.27 起接受概念查询 q。摘要包含卡数与 `added_by_count`；详情携带净化的有序快照。总数按成功加入作品的不同账户计算，跨版本及目标工作区去重。 |
 | 发布与更新 | [提案请求](../protocol/fixtures/community-proposal-request.json) 中 target.action 为 publish 或 update，更新必带公开 ID 与 expected_version。发布者选择有序源修订、笔名及权利声明。服务端过滤私有内容、分配不透明作者 ID、存储并返回预览与省略项，代理仅取得提案回执。 |
 | 批准与撤展 | 本人确认 [CommunityApproval](../protocol/fixtures/community-approval.json)，只提交 proposal_id、snapshot_digest 及明确接受的 license。服务端读取原提案，在同一事务复核授权、CAS 和有效期，消费并保存回执。撤展使用公开 ID 和期望版本。 |
 | 复制、订阅与治理 | CommunityFork 选定公开 ID 与版本，目标工作区由认证上下文提供；幂等回执给出目标私有卡组 ID。订阅、隐藏、屏蔽均提交期望布尔状态；举报还需具体版本与原因。学习进度仅属于私有副本。 |
 
+2.34 起，混排查询可选 `preferred_community_language`。App 用当前界面语言发送。新投放按主要语言（如 `zh` 匹配 `zh-Hans`）优先排序，缺省或不匹配时仍可推荐其他符合条件的卡组。已关注作品及其版本提示保持可见，已加入的卡组继续以私有学习副本为准。语言偏好不改变发页回执重放、社区目录过滤或访客刷流。
+
 每次发出预览后，同一账户在 24 小时内不会再次收到同一公开版本、同一卡序号的新投放。重放不延长这段时间。页回执保存预览位置、公开卡组 ID、版本、卡序号、混排余额和发页时间，随学习会话的滑动期限保留。服务端不记录预览的跳过或互动事件。
 
-下表列出社区 API 的路径，运行条件见[生成的 HTTP 参考](generated/http-endpoints.md)。下表入口均须认证。工作区来自已验证会话，账户由服务端从本人身份取得。
+下表列出社区 API 的路径，运行条件见[生成的 HTTP 参考](generated/http-endpoints.md)。带查询的目录搜索允许受限的匿名访问，其余入口须认证。工作区来自已验证会话，账户由服务端从本人身份取得。
 
 | 方法与安装基址下的路径 | 输入 | 成功响应 |
 | --- | --- | --- |
-| GET `v1/community/decks` | PublicCatalogQuery 查询参数 | 200 PublicCatalogPage |
+| GET `v1/community/decks` | [PublicCatalogQuery](../protocol/fixtures/public-catalog-query.json) 查询参数，带 q 时允许访客访问 | 200 [PublicCatalogPage](../protocol/fixtures/public-catalog-page.json) |
 | GET `v1/community/decks/{public_deck_id}` | 当前可见版本 | 200 PublicDeckDetail |
 | POST `v1/community/proposals` | 第一方 CommunityProposalRequest，target 指定首发或更新 | 201 CommunityProposalPreview |
 | GET `v1/community/proposals` | 本人在选定工作区的待审提案 | 200 CommunityProposalPreview 数组 |
@@ -146,13 +178,16 @@ Schema：[feedback-batch.schema.json](../protocol/schemas/feedback-batch.schema.
 | POST `v1/community/forks` | 目标工作区 CommunityFork | 200 CommunityForkReceipt，重试返回同一副本 |
 | GET `v1/community/forks/{public_deck_id}` | 第一方当前工作区，对可见作品查询现存私有副本，可用 `deck_id` 匹配正在学习的副本 | 200 CommunityForkReceipt 或 JSON null；省略 deck_id 时选已应用版本最高者，同版按私有卡组 ID 排序 |
 | POST `v1/community/fork-updates` | 第一方目标工作区，[CommunityForkUpdate](../protocol/fixtures/community-fork-update.json) 指定 deck_id、public_deck_id、public_version | 200 [CommunityForkUpdateReceipt](../protocol/fixtures/community-fork-update-receipt.json) |
+| GET `v1/community/fork-diff` | 第一方工作区所有者，[CommunityForkDiffQuery](../protocol/fixtures/community-fork-diff-query.json) | 200 [CommunityForkDiff](../protocol/fixtures/community-fork-diff.json) |
+| GET `v1/community/fork-overlap` | 第一方目标工作区，CommunityFork 查询参数 | 200 [CommunityForkOverlap](../protocol/fixtures/community-fork-overlap.json) |
 | PUT `v1/community/subscription`、`v1/community/hidden-deck`、`v1/community/blocked-author` | 分别为 CommunitySubscription、CommunityHide、CommunityBlock | 204 |
 | GET `v1/community/subscriptions` | 本人账户，CommunityListQuery | 200 [CommunitySubscriptionsPage](../protocol/fixtures/community-subscriptions-page.json)，每项含当前可见的 deck 摘要和 has_new_version |
 | GET `v1/community/author-profile` | 本人在当前源工作区的作者资料 | 200 [CommunityAuthorProfile](../protocol/fixtures/community-author-profile.json)，尚未设置时返回 `{}` |
 | PATCH `v1/community/author-profile` | 同一身份与工作区，[CommunityAuthorProfileUpdate](../protocol/fixtures/community-author-profile-update.json) 仅含必填 pseudonym | 200 CommunityAuthorProfile，首次设置分配公开作者 ID，后续改名沿用该 ID，仅影响以后确认的版本 |
 | GET `v1/community/hidden-decks` | 本人账户，CommunityListQuery | 200 [CommunityHiddenDecksPage](../protocol/fixtures/community-hidden-decks-page.json)，从 public_deck_ids 取 ID，连同 `hidden: false` 调用上表 PUT 取消隐藏 |
 | GET `v1/community/blocked-authors` | 本人账户，CommunityListQuery | 200 [CommunityBlockedAuthorsPage](../protocol/fixtures/community-blocked-authors-page.json)，从 public_author_ids 取 ID，连同 `blocked: false` 调用上表 PUT 解除屏蔽 |
-| POST `v1/community/reports` | CommunityReport | 204，按本人、作品和版本去重，保留首次举报。reason 可用 copyright、privacy、abuse、spam、unsafe 或 other，冒号后可附最多 500 个 Unicode 字符的单行说明。原有自由文本归入 other |
+| POST `v1/community/reports` | CommunityReport | 第一方账户提交整组或逐卡报告，成功返回 204。按本人、作品、版本及目标去重，保留第一次。 |
+| GET `v1/community/owner/card-reports` | CommunityListQuery | 第一方工作区会话读取本人发布作品的开放逐卡报告。按作品、版本、卡片分页，返回 CommunityCardReportsPage。 |
 
 三个账户列表共用 [CommunityListQuery](../protocol/fixtures/community-list-query.json)。cursor 可省略，服务端对 limit 取缺省值 20，并校验范围 1–50。游标绑定本人及列表类型，每页重查；到末页省略 next_cursor。隐藏和屏蔽清单仅列本人已保存的不透明 ID，撤展或下架后仍可解除。订阅页遵循目录可见性。首次订阅时以当时公开版本为基线；本人主动复制或更新到较新版本后推进基线。当前版本高于基线时 has_new_version 为 true。翻页和重复订阅均不清除提示，也不更新私有副本。
 
@@ -164,6 +199,32 @@ Schema：[feedback-batch.schema.json](../protocol/schemas/feedback-batch.schema.
 
 摘要为小写十六进制 SHA-256，输入为服务器 [CanonicalCommunityProposal](../server/crates/memoswish-core/src/community.rs) 的 RFC 8785 UTF-8 字节。源卡顺序以及完整净化后的公开快照均参与摘要；第一方直接发起时 client_id 与 grant_id 同为 null。示例提案的 tenant_id、user_id、client_id、grant_id 依次为 `workspace`、`account`、`client`、`grant`，可与公开夹具复算摘要。私有绑定只在服务端保存，批准链接本身不授予权限。
 
+#### 更新差异与加入重叠预检（2.29）
+
+`GET /v1/community/fork-diff` 按私有卡组、公开作品及更高的可见目标版本计算操作计划。limit 可在 1–20 之间，默认 10。next_cursor 为 null 时到末页。每页含完整计数，entries 仅列新增、修改、归档及保留本地条目。修改的 changes 是受限的前后片段；保留本地的条目可能没有标题（例如用户已移走或删除对应卡）。旧版无法追踪卡片时，legacy_untracked 为 true，现有卡不改动。页间计划变化时返回 409。App 用 preview_token 提交更新，应用前重查同一计划。已经提交的更新仍支持回执重放。
+
+`GET /v1/community/fork-overlap` 在目标工作区中只检查可验证归属当前账户的卡组，比较同源关系、双面归一文本或 Shell 命令。匹配张数以待加入版本为分母，同源或匹配至少 50% 才返回。最多扫描最近 2,000 张卡且每张最多读取 16 KiB，最多返回 10 组。scan_limited 表示内容计数为下界，more_matches 表示还有合格的重叠卡组。客户端继续使用原复制入口提交。具体范围见 [ADR 0086](adr/0086-community-update-previews-and-overlap-alerts.md)。
+
+#### 目录概念搜索（2.27）
+
+`GET /v1/community/decks?q=find&language=zh&tag=shell` 搜索可见的当前公开版本。匿名搜索和第一方会话搜索共享社区刷流的来源限流，超额返回 429。会话按本人隐藏和作者屏蔽过滤，无效凭据返回 401。省略 q 时继续按公开作品 ID 浏览且要求会话。
+
+q 为 1–120 个 Unicode 字符，去掉首尾空白后须非空，禁止控制字符。匹配忽略 ASCII 大小写，将连续空白视为一个空格。支持中文子串与命令字面短语，如 `git log`、`-n`、`find .`。查询在一个公开字段内匹配，卡组标题、简介、标签及卡片正反面正文、代码、公式、引文正文、列表项目和表格单元均可命中。答案或解释写在卡背时可搜索。language、tag、difficulty 沿用精确过滤，difficulty 只匹配发布者明确给出的值。
+
+每项搜索结果包含 `search_match.matching_card_count` 及最多三条、每条至多 120 字符的纯文本 `snippets`。同卡多次命中只计一张。仅卡组元数据命中时计数为 0，摘要为空。排序依次按代码或命令标签命中的卡数、元数据相关度、所有命中的卡数降序，最后按公开作品 ID 升序。limit 缺省 20，范围 1–50。游标绑定访客或账户、规范化查询和过滤项。翻页重查当前可见性。
+
+提案可在所选卡片的 `public_tags` 中显式选择最多 16 个已有源卡标签。每个标签至多 80 字符，并经现有私有引用检查。所选标签作为纯文本写入卡背，提交审批者可在预览中核对。投影转换为可复制卡片后，每面最多 32 个内容块。超出上限时拒绝提案或批准，并指出源卡 ID。独立的 `cmd:find` 等标签可作为直接卡片命中。命令名以 ASCII 字母、数字或下划线开头，后续也可包含连字符、句点和加号。已发布快照中的正文可立即搜索，未选入公开版本的标签及私人生成的解释不进入索引。[搜索设计](adr/0084-community-concept-search.md)
+
+#### 逐卡报告（2.28）
+
+`GET /v1/server-info` 的可选布尔值 `community_card_reports` 仅在社区已启用且逐卡提交路由已注册时为 true。访客和登录后的客户端只有收到 true 才展示逐卡报告入口。字段缺失或为 false 时隐藏入口。登录后恢复访客报告意图时，重新检查当前实例的能力，能力缺失时提示用户。
+
+逐卡报告同时提交 `public_deck_id`、`public_version` 和 `card_id`。卡 ID 以原版 `snapshot.cards` 的顺序编码为 `card-1`、`card-2` 等。在混排预览中可用 `card_index + 1` 得到编号。Study 的普通和混排学习页通过可选的 `FeedItem.community_report_target` 提供这三个字段。签发与重放均按副本映射核验卡片 ID 和投递修订。没有可信映射时省略字段。旧客户端可忽略该字段，`Card.attributes` 继续保留作者属性，其中的同名字段对报告目标无效。
+
+历史版本仍可报告，前提是提交时该版对本人可见。越界卡或不可见版本返回 404，非法字段返回 400。逐卡 `reason` 接受 `incorrect_content`、`unclear`、`licence_attribution`、`copyright`、`privacy`、`abuse`、`spam`、`unsafe` 或 `other`。可选 `note` 是最多 500 个 Unicode 字符的单行纯文本，拒绝控制字符。整组报告省略两个新增字段，原 `reason` 格式继续接受分类、冒号后说明及归为 `other` 的自由文本。两种报告共用账户限流，超额返回 429。
+
+发布者请求接受 `limit`（1–50）和 `cursor`。每组返回 `target`、所报卡面 `snapshot` 与分类计数 `categories`。后页使用 `next_cursor`，游标绑定发布者及其工作区。账号和说明仅通过实例治理入口读到。公开新版批准时记录可确认的内容或署名修订。具体判定见 [ADR 0085](adr/0085-community-card-reports.md)。
+
 ## 4. 版本演进规则
 
 1. 新增可选字段 = 次版本号 +1，双端必须容忍未知字段。
@@ -173,6 +234,14 @@ Schema：[feedback-batch.schema.json](../protocol/schemas/feedback-batch.schema.
 
 | 版本 | 变更 |
 | --- | --- |
+| 2.35.0 | 密码注册增加可选 consent，托管开户与告知、条款和成年地区声明同事务提交。 |
+| 2.34.0 | 登录 Study 混排接受可选的社区预览优先语言。 |
+| 2.33.0 | 增加服务端词句发音能力、可见卡片定位、缓存音频交付与字符上限错误。 |
+| 2.31.0 | 卡面标题与 Text / Quote 可挂载发音录音，随便携媒体和社区版次往返。 |
+| 2.30.0 | 新增卡面标题和 Text / Quote 的可选发音语言，随公开投影及便携内容往返。 |
+| 2.29.0 | 增加私有社区副本差异、确认令牌及加入重叠预检。 |
+| 2.28.0 | 社区报告可指向公开版本中的单张卡片。发布者可查询开放报告及原快照。 |
+| 2.27.0 | 社区目录支持可选 q 及每组匹配证据，带查询时允许限流的匿名读取。提案允许显式选择公开卡片标签。 |
 | 2.25.0 | 复制署名可携带来源实例配置生成的可选 `source_url`。按原结构字段顺序紧凑编码 attribution，再对 UTF-8 字节取 SHA-256 可核对卡片摘要。旧副本保留原有摘要，缺少来源地址时省略分享入口。 |
 | 2.26.0 | 新增当前工作区副本查询和原地更新回执。DeckPack 新增可选的逐版署名索引 `community_notices`。公开快照和旧复制请求保持兼容。 |
 | 2.24.0 | DeckPack 和便携包的 content 可携带卡组级 `community_notice`，含公开作品版本 origin 与完整 attribution，空卡组也保留。 |
@@ -307,6 +376,14 @@ lts_at_ 与 lts_rt_ 各含 256-bit 随机熵，摘要域与 API Token/MCP OAuth 
 
 关联 deadline 为 min(start+300, 原交互认证时刻+300)，持锁后用数据库时间核验；等于 deadline 拒绝。pending 身份、消费、assurance 和 opaque 签发同事务。部署时通过 `sessions.legacy_verify_until` 设置旧 JWT 的固定截止时间，单位为 UTC Unix 秒。未配置时不启用这项截止检查。重启不会重新计时，达到配置的截止时间即返回 401，客户端需重新登录。[密钥与恢复](operations/session-keys.md)。
 
+## 托管注册（2.35.0）
+
+`POST /v1/auth/register` 和 `POST /v1/auth/sessions/register` 接受同一个 [RegisterRequest](../protocol/fixtures/register-request.json)。多租户部署开放注册时，浏览器也可通过安装前缀下的 `GET/POST /signup` 使用相同的开户服务。网页成功返回 201 HTML，继续通过独立登录取得凭据。关闭时 HTML 返回 403。
+
+托管实例的客户端先读取公开 `GET /v1/privacy/policy`，向本人展示当前告知、条款与允许的地区。本人分别确认告知和条款、选定地区并主动声明成年后，在 `consent` 对象中发送 `notice_version`、`terms_version` 与 `adult_region`。版本缺失或过期时返回 409 `registration_policy_required`。客户端应重新获取政策、清空旧确认，等本人确认后再提交。已知版本下缺少或不支持的资格返回 400 `bad_request`。非托管实例忽略 `consent`，保留原请求及响应。
+
+账户记录分别为 `notice`、`terms`、`age`。`age` 使用告知版本，value 为所声明地区。数据库写当前时间和 `self_assertion`，修订按三项决定递增；不产生可选处理授权。存储同时提交新用户、所有者成员、工作区及 opaque 注册的账户根会话。OIDC 在托管模式不自动开户，MCP OAuth 动态注册仅创建客户端。[ADR 0094](adr/0094-hosted-consent-and-web-signup.md)
+
 ## 用量快照
 
 `GET /v1/usage` 的 metrics 项新增可选 `held`、`uncertain`，缺省为 0。`used` 保留已提交用量；held 是当前自然月未结算预留，uncertain 是 held 中存在未知 provider 调用证据的部分。准入同时比较 used + held，最终结算仍使用首次预留月份。Dart 入口保留开放 Map，历史客户端可忽略新字段。
@@ -353,7 +430,7 @@ DeckPack 仅支持格式 1.0，完整校验先于入库；导入的 TTS/BGM 继�
 
 ### 便携 DeckPack 2.0
 
-- GET `/v1/decks/{deck_id}/export/portable`：content:read，返回 PortableDeckPack，包含私有图片、视觉图片、TTS 和 BGM 字节；内置 BGM 同样嵌入。读取后复核原凭据，损坏或缺失对象导致整个导出失败。默认包含有权读取的归档卡。2.26 起可传 `?exclude_archived=true`，将归档卡排除在 500 张及字节预算之外。保留导出卡的来源署名，服务端归档卡与学习历史继续保留。
+- GET `/v1/decks/{deck_id}/export/portable`：content:read，返回 PortableDeckPack，包含私有图片、视觉图片、发音录音、TTS 和 BGM 字节；内置 BGM 同样嵌入。读取后复核原凭据，损坏或缺失对象导致整个导出失败。默认包含有权读取的归档卡。2.26 起可传 `?exclude_archived=true`，将归档卡排除在 500 张及字节预算之外。保留导出卡的来源署名，服务端归档卡与学习历史继续保留。
 - POST `/v1/decks/import/portable`：body 为完整 PortableDeckPack；Idempotency-Key 语义同 S18。content:write，有媒体另需 media:write。返回 201 Deck；不合成 TTS、不插入曲库。
 - DeckPack（含便携包的 `content`）以可选 `community_notices` 对象保存 `community_notice` 未覆盖的卡片署名。键为署名正文序列化所得的小写 SHA-256，各值包含 `attribution` 和对应的 `origins`（公开作品 ID 与版本）。相同正文只在索引中出现一次。导入按卡组保存通过校验的通知，保留随卡正文及摘要。旧包中随卡携带且与摘要及来源匹配的正文可用于恢复通知。导入与导出保留无法解析的摘要，能解析时导出继续提供旧读取器需要的随卡正文。跨卡组移动卡片时，服务端随同卡片保存目标卡组可验证的署名通知。
 - 封套 `{version:"2.0", content:{version:"1.0",deck,cards,exported_at}, media:[{id,mime,bytes,sha256,data_base64}]}`。每个类型化附件 key 为媒体 id，url 必须为空；其他附件元数据须与媒体条目一致。
