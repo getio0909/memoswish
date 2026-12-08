@@ -15,6 +15,27 @@
   "selectors@0.31.0": [
     { "path": "selectors-0.31.0.txt", "origin": "https://static.crates.io/crates/selectors/selectors-0.31.0.crate#lib.rs-L1-L3; MPL-2.0 text from priority-queue 2.7.0 MPL-2.0.txt" }
   ],
+  "symphonia@0.5.5": [
+    { "path": "MPL-2.0.txt", "origin": "https://raw.githubusercontent.com/pdeljanov/Symphonia/v0.5.5/LICENSE" }
+  ],
+  "symphonia-bundle-mp3@0.5.5": [
+    { "path": "MPL-2.0.txt", "origin": "https://raw.githubusercontent.com/pdeljanov/Symphonia/v0.5.5/LICENSE" }
+  ],
+  "symphonia-codec-vorbis@0.5.5": [
+    { "path": "MPL-2.0.txt", "origin": "https://raw.githubusercontent.com/pdeljanov/Symphonia/v0.5.5/LICENSE" }
+  ],
+  "symphonia-core@0.5.5": [
+    { "path": "MPL-2.0.txt", "origin": "https://raw.githubusercontent.com/pdeljanov/Symphonia/v0.5.5/LICENSE" }
+  ],
+  "symphonia-format-ogg@0.5.5": [
+    { "path": "MPL-2.0.txt", "origin": "https://raw.githubusercontent.com/pdeljanov/Symphonia/v0.5.5/LICENSE" }
+  ],
+  "symphonia-metadata@0.5.5": [
+    { "path": "MPL-2.0.txt", "origin": "https://raw.githubusercontent.com/pdeljanov/Symphonia/v0.5.5/LICENSE" }
+  ],
+  "symphonia-utils-xiph@0.5.5": [
+    { "path": "MPL-2.0.txt", "origin": "https://raw.githubusercontent.com/pdeljanov/Symphonia/v0.5.5/LICENSE" }
+  ],
   "valuable@0.1.1": [
     { "path": "valuable-0.1.1.txt", "origin": "https://raw.githubusercontent.com/tokio-rs/valuable/9efc29b6e58cef28f6566a47aa7e142a55fead77/LICENSE" }
   ],

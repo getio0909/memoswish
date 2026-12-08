@@ -191,25 +191,29 @@ export function postgresTables(files) {
 }
 
 // 仅首列声明表身份；正文中的字段名和其他章节不能替代清单条目。
-export function inventoryTables(document) {
+export function inventoryTables(document, backend) {
   const section = document.match(/^## 1\.[^\n]*\n([\s\S]*?)(?=^## 2\.)/m)?.[1];
   if (!section) throw new Error('Inventory: missing persistent data section');
   const names = new Set();
+  const applicable = new Set();
   for (const row of section.split('\n').filter(line => line.startsWith('|'))) {
-    const cell = row.split('|')[1];
+    const cell = row.split('|')[1].trim();
+    const only = cell.startsWith('SQLite 专用。') ? 'sqlite' : undefined;
     for (const [, name] of cell.matchAll(/`([^`]+)`/g)) {
       if (names.has(name)) throw new Error(`Inventory: duplicate table entry: ${name}`);
       names.add(name);
+      if (!only || !backend || only === backend) applicable.add(name);
     }
   }
   if (!names.size) throw new Error('Inventory: no persistent table entries');
-  return names;
+  return applicable;
 }
 
 export function checkInventory(root = process.cwd()) {
-  const inventory = inventoryTables(readFileSync(join(root, 'docs/privacy/data-inventory.md'), 'utf8'));
+  const document = readFileSync(join(root, 'docs/privacy/data-inventory.md'), 'utf8');
   const errors = [];
   for (const [backend, list] of [['sqlite', sqliteTables], ['postgres', postgresTables]]) {
+    const inventory = inventoryTables(document, backend);
     const tables = list(migrations(root, backend));
     const missing = tables.filter(name => !inventory.has(name));
     const stale = [...inventory].filter(name => !tables.includes(name)).sort();
@@ -222,7 +226,10 @@ export function checkInventory(root = process.cwd()) {
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   try {
     if (process.argv[2] === '--inventory-json') {
-      console.log(JSON.stringify([...inventoryTables(readFileSync(join(process.cwd(), 'docs/privacy/data-inventory.md'), 'utf8'))].sort()));
+      const backend = process.argv[3];
+      if (backend !== undefined && !['sqlite', 'postgres'].includes(backend)) throw new Error('Invalid inventory backend');
+      const document = readFileSync(join(process.cwd(), 'docs/privacy/data-inventory.md'), 'utf8');
+      console.log(JSON.stringify([...inventoryTables(document, backend)].sort()));
     } else {
       checkInventory();
       console.log('Privacy inventory coverage passed: SQLite and PostgreSQL (offline).');

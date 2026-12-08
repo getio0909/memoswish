@@ -51,3 +51,26 @@ APKG/DeckPack 持久导入已接入角色边界，包括旧同步 REST/MCP 入�
 嵌入 library 的宿主安装 tracing 时须复用公开的 `deployment::diagnostic_target_allowed` 过滤器；CLI 已强制应用该过滤器，`RUST_LOG=trace` 也不能打开传输库的签名诊断。
 
 传输签名绑定 `x-amz-checksum-sha256`，S3 必须验证摘要头；签名 URL、provider 响应体及 reqwest 错误链不进入应用错误。私有 GET URL 的期限仍有界。测试 mock 使用独立 HMAC 验签器和 AWS 固定示例，不以匹配头格式作为密码学验证。
+
+## 社区举报与运营处置
+
+在部署配置的 `[community]` 段设置 `enabled = true` 和 `operator_user_ids = ["OPERATOR_ACCOUNT_ID"]`。账户 ID 可从本人的第一方会话资料中核对。空数组关闭运营入口。部署配置和数据库写权限由主机维护者保管。CLI 直接打开已有 SQLite 库，或经本机 Unix 套接字、回环 TCP 连接 PostgreSQL。反向代理无需添加路由。
+
+1. 先取得维护者本人尚未过期的第一方访问令牌，再停止 embedded 服务以释放安装目录锁。使用该实例同一配置及已有数据库，通过受保护的标准输入交付令牌。PostgreSQL 的 TCP 主机名须只解析到回环地址，IPv4 和 IPv6 均可。CLI 沿用部署的 TLS 参数及证书主机名验证。没有 Unix 套接字支持的平台仅支持回环 IP 直连，启用证书名称验证时证书须覆盖该地址。下例的 `SESSION_FILE` 为本人可读的临时凭据文件，`CONFIG` 指向部署 TOML。
+2. 每次列举报返回 JSON。用最后一条的 `report_id` 传给下一次的 `--after-id`，每页 1–50 条。核对 `report.public_deck_id`、`report.public_version` 和 `publisher_user_id`。后者为被举报发布者，内置起步内容的值为空。举报人另列于 `reporter_user_id`。
+3. 下架与恢复指定一版，撤展要求当前版本匹配并停止整个作品分发。禁发同时撤下该账户各工作区的公开作品，驳回在审提案。封号再阻断日常业务访问与 OAuth 授权。私密申诉沿实例公告的联系渠道处理，用户可继续导出、销户。解禁后须重新提交曾被驳回的提案，已撤销的授权须重新授予。
+4. 完成后删除临时凭据并恢复服务。用访客分享链接和登录账户复核结果。通过运营会话校验的处置及其结果、成功的举报清单读取均写入 `community_moderation_audit`。列出的举报正文、私有账户 ID 和审计记录仅在维护环境保留。
+
+```sh
+memoswishd --config "$CONFIG" moderate list-reports --limit 20 < "$SESSION_FILE"
+memoswishd --config "$CONFIG" moderate hide "$PUBLIC_DECK_ID" "$VERSION" --reason "Pending rights review" < "$SESSION_FILE"
+memoswishd --config "$CONFIG" moderate restore "$PUBLIC_DECK_ID" "$VERSION" --reason "Rights verified" < "$SESSION_FILE"
+memoswishd --config "$CONFIG" moderate unpublish "$PUBLIC_DECK_ID" "$VERSION" --reason "Withdrawn" < "$SESSION_FILE"
+memoswishd --config "$CONFIG" moderate ban-publish "$PUBLISHER_USER_ID" --reason "Repeated violations" < "$SESSION_FILE"
+memoswishd --config "$CONFIG" moderate ban-account "$PUBLISHER_USER_ID" --reason "Account suspended" < "$SESSION_FILE"
+memoswishd --config "$CONFIG" moderate lift-ban "$PUBLISHER_USER_ID" --reason "Appeal accepted" < "$SESSION_FILE"
+```
+
+实例运营者可为 `list-reports` 加 `--group-cards`。结果按本页的公开作品、版本和卡 ID 分组，提供原快照、逐条报告和已记录的修订版号。使用返回的 `after_id` 继续翻页，报告较多时同一卡片可跨页。默认输出继续为平铺列表。逐卡说明是运营数据，应按纯文本查看。发布者通过 [第一方 API](../protocol.md#34-社区分享与匿名刷流223) 或 [MCP](../mcp.md) 查看各卡的开放计数和快照。
+
+`ban-account` 拒绝封禁当前运营者本人，审计结果为 `forbidden`。如运营账户已被封禁，请使用另一未被封禁的第一方账户恢复。若没有可用账户，先按实例开户流程创建符合准入条件的账户。主机维护者核验该账户身份，将其 ID 加入部署配置的 `operator_user_ids`，再用该账户自己的有效第一方令牌执行 `moderate lift-ban`，目标为被封禁运营者的账户 ID。随后用恢复账户执行 `list-reports` 确认访问，并按实际授权需要移除临时运营者配置。

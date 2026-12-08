@@ -7,6 +7,8 @@
 - 实现 [领域转换](../../server/crates/memoswish-core/src/privacy.rs)、[双库事务](../../server/crates/memoswish-storage/src/privacy.rs)、[REST](../../server/crates/memoswishd/src/privacy.rs)。
 - 测试 [双库 conformance](../../server/crates/memoswish-storage/src/privacy_conformance.rs)、[REST/MCP](../../server/crates/memoswishd/src/privacy_tests.rs)。
 
+托管密码开户复用这三项本人记录的转换。网页与 App 先展示政策，账户、资格记录及适用的根会话同事务提交。[ADR 0094](../adr/0094-hosted-consent-and-web-signup.md)
+
 ### 撤回后重新授权不复活旧结果
 
 准入和撤回复用 SQL 注册锁及现有凭据复核。单调账户修订跨工作区保守作废在途结果；用途记录本身不能跨工作区读取。撤回保持幂等。提供者 attempt 提交后已准入的传输可能完成，但晚到结果不得重新发布。TTS 不新增调度器、租约或时间常量；外部计量与精确对象清理责任继续保留。

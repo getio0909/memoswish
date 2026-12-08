@@ -16,7 +16,7 @@ Windows 通信 duck 是进程级原生记忆，跨 endpoint/session 重注册与
 
 ## 准备和预算
 
-`downloaded` 不暴露路径，`verified` 来自完整性校验，`preparing` 已预留，`prepared` 必须后端就绪，`playing` 是后端播放状态，均不等同物理首音。候选身份含 feed 世代、delivery/slot、card/revision、角色、摘要及播放参数，并由账户/edition 绑定池隔离。
+`downloaded` 不暴露路径，`verified` 来自完整性校验，`preparing` 已预留，`prepared` 必须后端就绪，`playing` 是后端播放状态，均不等同物理首音。候选身份含 feed 世代、delivery/slot、card/revision、角色、摘要及播放参数，并由账户绑定池隔离。
 
 仅准备下一卡 TTS 与策略确需的新 BGM，最多两个候选；当前 TTS、两个 BGM 槽及候选/退休资源合计 ≤5，只有一个准备者。PCM 载荷预留合计 ≤64 MiB、单源 ≤32 MiB，释放完成前不归还。超限不旁路加载，优先逐出候选。旧移动格式仍可由 just_audio 播放，无法得知内部解码尺寸时预留完整 32 MiB，可能因总预算明确拒绝后续音轨；不将该额度宣称为其不透明原生分配的实测硬界。
 

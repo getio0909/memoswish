@@ -103,6 +103,7 @@ stateDiagram-v2
 sequenceDiagram
     participant U as 用户手指
     participant V as TikTokViewport
+    participant S as FeedScreen
     participant C as FeedController
     participant L as reduceFeed
     participant R as PrefetchRingBuffer
@@ -114,19 +115,31 @@ sequenceDiagram
     V->>C: onSwipeStarted
     C->>L: SwipeStarted → Settling
     U->>V: 抬手（VelocityTracker 记录 px/s）
-    V->>C: ScrollEnd → onSwipeSettled(j, 视口高度/秒)
+    V->>C: 帧结束确认空闲整页 → onSwipeSettled(j, 视口高度/秒)
     C->>L: SwipeSettled(j)
     L-->>C: Ready(j) + [EndExposure, BeginExposure, MoveWindow, CheckPrefetch]
-    C->>T: end(next, v) → ImplicitFeedback
-    C->>Q: enqueue（持久化；满 20 条立即上报）
-    C->>T: begin(card j)
+    C->>T: end(next, v)
+    opt 停留时间大于零
+        C->>Q: enqueue（持久化，满 20 条立即上报）
+    end
     C->>R: setCurrentIndex(j)（重排下载、逐出窗口外、必要时翻页）
     C->>R: recordArrival(j)
     R-->>C: hit
     C->>L: PrefetchHit → Playing(j) + [StartPlayback]
     C->>M: enterCard(card j)：停旧 TTS → BGM 策略 → 本地文件加载 TTS → play
+    V->>S: onIdlePage(j)
+    opt 当前路由和标签都是学习页
+        S->>C: onStudyPageVisible(j, 当前渲染项, generation)
+        C->>T: 核对下标、世代与渲染项后开始曝光
+    end
     M-->>C: TtsSpeechStarted
     C->>L: SpeechStarted → Playing(speaking)
     M->>M: 每 16ms tick：BGM 音量 = base × 用户音量 × 闪避增益 × 淡入淡出
     M-->>V: ttsPositionStream → KaraokeText 二分定位当前词并弹跳高亮
 ```
+
+## 原生身份与升级兼容
+
+[启动入口](../lib/memoswish.dart)统一准备依赖。[启动核验](../lib/bootstrap.dart)在 Android 和 iOS 读取偏好、凭据或访问网络前核对安装身份及系统回调。应用沿用现有的偏好键、Keychain service、资产根、学习数据库、背景和导出文件命名。学习数据库按完整 `AccountScope` 在行级隔离账户和工作区。[升级回归](../test/data/storage_upgrade_test.dart)覆盖原生桥接、旧会话、快照和待发队列。
+
+[本地启动恢复](LOCAL_STARTUP_RECOVERY.md)说明 Study 如何从缓存过渡到实时信息流。

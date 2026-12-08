@@ -67,6 +67,8 @@ App 读取 `/v1/server-info` 现有 features 中的 `mcp-oauth-workspace` 来确
 
 ## 3. 工具清单
 
+`card_upsert` 和 `card_save` 可挂载当前工作区已有的发音录音。标题使用 `title_pronunciation_audio`，Text 与 Quote 使用 `pronunciation_audio`，并提供相应语言标签。省略录音沿用符合条件的旧内容，`null` 清除。上传用 [REST 媒体入口](protocol.md#录音发音231)或便携导入。若只编辑录音，可在 `card_upsert` 设置 `auto_tts: false`。
+
 工具名称、描述、参数 Schema、注解及条件权限由实际目录和 OAuth 预检代码生成，见 [MCP 工具参考](generated/mcp-tools.md)。新增工具后运行 `scripts/gen-references --write`，普通快速层测试会拒绝漂移及目录、分发、预检之间的缺项。
 
 ## 4. 推荐的 Agent 工作流
@@ -99,13 +101,13 @@ URI、资源模板、提示名称与参数见 [生成参考](generated/mcp-tools
 
 OAuth 发现与授权端点、HTTP 方法和注册条件见 [生成的 HTTP 端点参考](generated/http-endpoints.md)。
 
-注册字段：`client_name`（1–128 字节）、`redirect_uris`（1–8 个、每个 ≤2048 字节）、`token_endpoint_auth_method`（默认 none）、`grant_types`（默认 authorization_code，可再含 refresh_token）、`response_types`（仅 code）、`scope`（默认七个允许项）。JSON/表单/查询上限 16 KiB。回调只接受 HTTPS 和数字 loopback HTTP；拒绝通配符、用户信息、fragment 及自定义 scheme。HTTP 回调拒绝 localhost，仅允许数字 loopback 地址；HTTPS 回调允许 localhost。授权阶段除规范 loopback HTTP 的端口例外外精确匹配；兑换时若提供回调，须与本次授权回调完整匹配。机密只返回一次并以摘要存储，客户端 90 天到期。
+注册字段：`client_name`（1–128 字节）、`redirect_uris`（1–8 个、每个 ≤2048 字节）、`token_endpoint_auth_method`（默认 none）、`grant_types`（默认 authorization_code，可再含 refresh_token）、`response_types`（仅 code）、`scope`（省略时仅注册常规工作区权限）。JSON/表单/查询上限 16 KiB。回调只接受 HTTPS 和数字 loopback HTTP；拒绝通配符、用户信息、fragment 及自定义 scheme。HTTP 回调拒绝 localhost，仅允许数字 loopback 地址；HTTPS 回调允许 localhost。授权阶段除规范 loopback HTTP 的端口例外外精确匹配；兑换时若提供回调，须与本次授权回调完整匹配。机密只返回一次并以摘要存储，客户端 90 天到期。
 
 授权请求必须有 `response_type=code`、`client_id`、`redirect_uri`、明确 `scope`、`code_challenge_method=S256`、`code_challenge` 和唯一 `resource`；可带 ≤1024 字节的 state。兑换码时提供客户端身份、resource 和 43–128 个 RFC 7636 字符的 code_verifier；redirect_uri 可省略，包括授权请求显式指定回调的多回调客户端，传入时仍精确匹配。refresh 必须绑定同一客户端/resource，可为访问令牌请求较小 scope，替换 refresh token 保留父 refresh scope。公开客户端不传机密；机密客户端严格使用注册的 client_secret_basic（client ID/secret 按表单转义后再 base64）或 client_secret_post（表单中的 client_id/client_secret）；混用方式返回 400 invalid_request。
 
 访问令牌 `lto_at_` 为随机不透明凭据，默认 600 秒；refresh `lto_rt_` 每次旋转，授权家族最多 30 天、不滑动续期；授权码 120 秒。数据库只保留摘要及绑定元数据。授权码重放、已消费 refresh 重用和主动撤销会使整个家族失效，包括仍未过期的访问令牌。Cookie 会话 10 分钟，登录/同意页面显示账户和租户以及实际客户端权限，每次授权都再次交互确认。
 
-允许的 OAuth scope：`feed:read feedback:write content:read content:write media:read media:write tts:generate`。`*`、Token/成员/计费管理不允许。当前用户角色与 scope 共同决定权限。缺少权限的 OAuth 请求在工具计量和内容写入前返回 HTTP 403，并在 WWW-Authenticate 中提供 `error="insufficient_scope"` 和该操作完整 scope 集合。自动 TTS 需要 content:read/content:write/tts:generate；挂载 BGM 还需读取卡片；OAuth APKG 导入保守要求 content:write + media:write；OAuth `tts_engines` 要求 media:read。原有 API/JWT 工具错误格式保留。
+OAuth 发现元数据和省略 scope 的客户端注册均使用普通权限 `feed:read feedback:write content:read content:write media:read media:write tts:generate`。客户端可在注册及授权时显式申请额外的 `community:publish`，经本人同意后使用。`*`、Token/成员/计费管理不允许。当前用户角色与 scope 共同决定权限。缺少权限的 OAuth 请求在工具计量和内容写入前返回 HTTP 403，并在 WWW-Authenticate 中提供 `error="insufficient_scope"` 和该操作完整 scope 集合。自动 TTS 需要 content:read/content:write/tts:generate；挂载 BGM 还需读取卡片；OAuth APKG 导入保守要求 content:write + media:write；OAuth `tts_engines` 要求 media:read。原有 API/JWT 工具错误格式保留。
 
 未认证的 MCP POST/GET/HEAD/DELETE 返回 401，包含：
 
@@ -115,7 +117,7 @@ WWW-Authenticate: Bearer realm="learntok", resource_metadata="https://learn.exam
 
 浏览器客户端同时将自己的 Origin 加入 `mcp.allowed_origins`（MCP Origin 校验）和 `cors_origins`（CORS）；CORS 允许 MCP-Protocol-Version 与兼容会话请求头，响应暴露 WWW-Authenticate 和版本头。OAuth 端点使用 no-store 与安全页面头，错误采用标准 `error`/`error_description` JSON。授权请求在 client/redirect 校验通过后的错误以 query 回调返回 error、原 state 和 iss；client/redirect 不可信或参数解析失败时返回本地错误。只支持 query 响应，其他 response_mode 返回 invalid_request。authorize/login/consent 不启用 CORS，token/discovery 等机器端点仍按 cors_origins 配置。JWT/API Token 是保留的兼容认证入口，不具备 OAuth 受众保证；OAuth Token 不能用于 `/v1/*` 或 App refresh，stdio 与单用户免登保持原行为。
 
-将 `dynamic_registration=false` 可关闭 DCR 并省略发现中的 registration_endpoint。通过 `[[oauth.pre_registered_clients]]` 配置公开客户端；同 ID 的元数据不可原地更改，应使用新 ID。数据库删除旧客户端会级联撤销其授权，仅从配置移除不会撤销已注册客户端。环境覆盖见 [生成的配置参考](generated/configuration.md)。客户端元数据文档（CIMD）未实现且不会宣告支持。OAuth 可通过独立的 `mcp-oauth` 编译特性启用。源码暂留的 `commercial-saas` 别名未在 1.0.0 发行构建中启用，计划移除。见[服务端构建说明](../server/README.md#认证与编译特性)。
+将 `dynamic_registration=false` 可关闭 DCR 并省略发现中的 registration_endpoint。通过 `[[oauth.pre_registered_clients]]` 配置公开客户端；同 ID 的元数据不可原地更改，应使用新 ID。数据库删除旧客户端会级联撤销其授权，仅从配置移除不会撤销已注册客户端。环境覆盖见 [生成的配置参考](generated/configuration.md)。客户端元数据文档（CIMD）未实现且不会宣告支持。MCP OAuth 由独立的 `mcp-oauth` 编译特性和运行开关启用。见[服务端构建说明](../server/README.md#认证与编译特性)。
 
 匿名端点按固定分类共享进程令牌桶（各突发 60、每秒补充 1），客户端与浏览器会话分别最多 10,000 行；启动和每 60 秒清理到期状态。代理应禁用敏感 URL/表单/认证头/Cookie 的访问日志，配置 HTTPS 与共享限流；不要把 `/oauth/*` 缓存到 CDN。服务端支持账户导出与擦除。owner 删除整个租户，其他成员删除本人。204 表示清理完成，202 表示外部清理仍待重试。
 
@@ -145,7 +147,7 @@ feed_preview 通过应用门面的独立预览操作生成原页封套，明确 
 
 ## 便携内容包工具
 
-`deck_export_portable({deck_id})` 返回一个完整 PortableDeckPack structuredContent 和简短文本，包含媒体字节；完整 JSON-RPC 响应受 16 MiB 上限约束。导出要求 content:read，并在释放前复核原凭据。
+`deck_export_portable({deck_id, exclude_archived?})` 返回一个完整 PortableDeckPack structuredContent 和简短文本，包含媒体字节；完整 JSON-RPC 响应受 16 MiB 上限约束。导出要求 content:read，并在释放前复核原凭据。与 HTTP 便携导出一致，默认包含有权读取的归档卡。传入 `exclude_archived: true` 会在计算 500 张卡及字节预算前排除归档卡，并保留所导出卡片的来源署名。服务端的归档卡和学习历史继续保留。
 
 `deck_import_portable({pack,request_id?})` 使用持久幂等标识，返回新 Deck；完整媒体闭包校验先于准入，有媒体要求 content:write 与 media:write，无媒体仅需 content:write。严格拒绝 auto_tts 参数，不自动生成音频。旧 deck_import/deck_export 仍为 1.0 引用交换，不提供媒体便携。格式和组合预算见[便携协议](protocol.md)。
 
@@ -158,6 +160,16 @@ feed_preview 通过应用门面的独立预览操作生成原页封套，明确 
 既有 `card_upsert` / `material_slice` 的新增 `content_lifecycle`、`publish` 均为可选布尔字段，缺失/null 解析为 None，显式 false 保留。执行命令时才将 None 按 false 处理；只有 content_lifecycle=true 选择严格路径，严格路径内只有 publish=true 才发布。旧路径继续创建即发布，不受 publish 的缺失/null/false 影响。
 
 服务端能力 `content_lifecycle` 与协议 2.17 对应。新增 `card_save`（严格 CardSave，默认草稿）、`card_publish`（card_id、expected_revision、publish）及 `card_report`（card_id、observed_revision、text、sources）。旧 `card_upsert` / `material_slice` 未传 content_lifecycle 时行为不变；传 true 后生成内容默认草稿，publish=true 才发布，更新须提交读取到的 revision，媒体使用现有独立 TTS/BGM 命令。`material_slice` 的服务端启发式记录与 Agent 自报来源分开，均不表示事实已核实。先 draft → card_get 检查 → card_publish，不在 recipe 中放凭据。
+
+## 社区发布提案
+
+1. 实例须启用社区与 MCP OAuth。工作区 Owner 或 Admin 在 App 的社区发布页保存公开笔名。客户端在注册和授权请求的 `scope` 中显式加入 `community:publish`，本人在浏览器核对工作区及授权。同一账户的既有授权不会扩权。通配符 API Token、旧 JWT、第一方会话和单独的 `content:write` 均不能调用这两个工具。
+2. 调用 `community_publish_propose`。2.27 起可用每张所选卡片的 `public_tags` 显式选入源卡标签，标签随卡背出现在本人审批预览中。参数使用 [CommunityProposalRequest](../protocol/schemas/community-proposal-request.schema.json)，含源卡组、观察到的卡组修订、有序卡片 ID 与修订、公开文案、已保存的笔名、署名、来源及权利声明。遇到工作区草稿，错误返回所选草稿 ID。先审阅，使用另行授权的 `card_publish` 在工作区发布，再用新修订重试。
+3. 将返回的 `confirmation_url` 交给本人。地址位于配置的社区安装基址，省略社区基址时沿用 OAuth 安装基址。回执还含 `proposal_id`、对服务器保存的规范 JSON 计算的 SHA-256 `snapshot_digest` 和 `expires_at`。`summary` 列出暂存快照的标题、卡数、省略项数、发布目标和许可。每个账户跨客户端、授权和工作区合计每 15 分钟最多创建 10 个代理提案，批准和拒绝均不提前释放名额。
+4. 本人在浏览器登录或在 App 社区发布页打开待审提案，核对客户端、受众、快照、署名和 CC BY-SA 4.0 许可后确认发布。确认链接只打开页面。批准绑定服务端原件、账户、工作区和原授权，并在事务内复查修订与目标版本。改稿后须重新提案。
+5. 用创建提案时的同一授权调用 `community_publication_status({"proposal_id":"…"})`。结果为 `pending`、`approved`、`rejected` 或 `expired`。批准后 `publication` 给出公开卡组 ID 与版本。过期未批准记录清理后返回 `not_found`。
+
+发布者可用 `community_owner_card_reports` 查询当前工作区中本人发布作品的开放逐卡报告。授权须同时含 `content:read` 和显式 `community:publish`，当前角色须为 Owner 或 Admin。参数为可选 `limit` 与 `cursor`，返回按卡聚合的分类计数与报告时的公开卡面，通过 `next_cursor` 翻页。说明和举报者身份只交给实例运营者。
 
 ## 业务取消、进度与恢复
 

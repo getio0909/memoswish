@@ -1,5 +1,7 @@
 # 共享本地化、阅读与操作基础设施
 
+移动端界面与验收基准见[界面规范](../../../docs/design/ui-standards.md)。
+
 ## 文案与生成
 
 [中文目录](../lib/presentation/l10n/app_zh.arb)与[英文目录](../lib/presentation/l10n/app_en.arb)是已迁移文案的事实来源。目录覆盖现有 S 文案库存，包含占位符、用途选择、数量、日期和百分比格式。卡片正文、提供者名称及服务端诊断消息保持原始含义。
@@ -50,4 +52,12 @@ Markdown 在递归解析前扫描空格或制表符分隔的引用、列表、�
 
 ## 应用显示名称
 
-基础名与商业名模板统一在 [brand/names.json](../../../brand/names.json) 维护，生成器同步 ARB 的 appName 与 commercialAppName。`node tool/l10n.mjs --generate` 同时生成 Flutter、Android 双 flavor 的 product_name.xml，以及 iOS/macOS 的 InfoPlist.strings、iOS 默认显示名配置和 Linux/Windows 标题头文件，`node tool/l10n.mjs --check` 检查这些输出漂移。
+产品名统一在 [brand/names.json](../../../brand/names.json) 维护。在 `apps/mobile/` 运行 `node tool/l10n.mjs --generate`，同步 ARB 的 `appName` 和 `brand`，并更新 Flutter 本地化、Android 的 `product_name.xml`、iOS 和 macOS 的 `InfoPlist.strings`、iOS 默认显示名配置以及 Linux 和 Windows 的标题头文件。运行 `node tool/l10n.mjs --check` 核对生成文件。
+
+## 社区卡组试学
+
+目录的发现和关注使用独立标签页。搜索和语言、话题筛选保留在列表错误上方，重试保留当前搜索条件。点卡片标题或正文可打开预览，加入、继续和更新仍使用各自的按钮。“只看自己的知识”由设置的学习偏好同步到账户。
+
+卡组预览按标题、学习简介、作者与语言及张数、样卡、开始学习和查看全部的顺序排布。试学使用公开快照的前至多三张卡。横向滑动和上一张、下一张共用页码，点卡面或按钮可查看答案。命令可原样复制。仍可在 200% 字号下纵向滚动长卡面，减少动态效果时用按钮翻页或翻面会直接切换。完整简介、来源、署名、权利声明及修改说明可在“来源与许可”展开。
+
+已登录用户读取目录详情接口，访客直接使用匿名首刷已提供的公开快照。试学的翻面和翻页保存在界面内，不创建学习会话、反馈或 FSRS 记录。访客点“开始学习”才保存带卡组版本的登录意图。加入后从新进度开始。更多菜单保留关注、复制链接和既有的账户审核操作。

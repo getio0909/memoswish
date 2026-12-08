@@ -28,8 +28,24 @@ GET 包含 Axum 自动提供的 HEAD。通配兜底也列入清单。注册不�
 | HEAD | `/admin/{*rest}` | `&#124; &#124; async { axum :: http :: StatusCode :: NOT_FOUND }（GET 自动提供）` | 所有构建 | [源码](../../server/crates/memoswishd/src/admin.rs) |
 | GET | `/assets/{*key}` | `asset` | 所有构建 | [源码](../../server/crates/memoswishd/src/api.rs) |
 | HEAD | `/assets/{*key}` | `asset（GET 自动提供）` | 所有构建 | [源码](../../server/crates/memoswishd/src/api.rs) |
+| GET | `/c/{id}` | `share` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| HEAD | `/c/{id}` | `share（GET 自动提供）` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| GET | `/community/confirm.js` | `confirm_script` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| HEAD | `/community/confirm.js` | `confirm_script（GET 自动提供）` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| GET | `/community/confirm/{id}` | `confirm` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| HEAD | `/community/confirm/{id}` | `confirm（GET 自动提供）` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
 | GET | `/healthz` | `&#124; &#124; async { "ok" }` | 所有构建 | [源码](../../server/crates/memoswishd/src/health.rs) |
 | HEAD | `/healthz` | `&#124; &#124; async { "ok" }（GET 自动提供）` | 所有构建 | [源码](../../server/crates/memoswishd/src/health.rs) |
+| GET | `/legal/acceptable-use` | `acceptable_use` | 所有构建 | [源码](../../server/crates/memoswishd/src/legal.rs) |
+| HEAD | `/legal/acceptable-use` | `acceptable_use（GET 自动提供）` | 所有构建 | [源码](../../server/crates/memoswishd/src/legal.rs) |
+| GET | `/legal/policy.json` | `policy_metadata` | 所有构建 | [源码](../../server/crates/memoswishd/src/legal.rs) |
+| HEAD | `/legal/policy.json` | `policy_metadata（GET 自动提供）` | 所有构建 | [源码](../../server/crates/memoswishd/src/legal.rs) |
+| GET | `/legal/privacy` | `privacy` | 所有构建 | [源码](../../server/crates/memoswishd/src/legal.rs) |
+| HEAD | `/legal/privacy` | `privacy（GET 自动提供）` | 所有构建 | [源码](../../server/crates/memoswishd/src/legal.rs) |
+| GET | `/legal/style.css` | `style` | 所有构建 | [源码](../../server/crates/memoswishd/src/legal.rs) |
+| HEAD | `/legal/style.css` | `style（GET 自动提供）` | 所有构建 | [源码](../../server/crates/memoswishd/src/legal.rs) |
+| GET | `/legal/terms` | `terms` | 所有构建 | [源码](../../server/crates/memoswishd/src/legal.rs) |
+| HEAD | `/legal/terms` | `terms（GET 自动提供）` | 所有构建 | [源码](../../server/crates/memoswishd/src/legal.rs) |
 | GET | `/livez` | `live` | 所有构建 | [源码](../../server/crates/memoswishd/src/health.rs) |
 | HEAD | `/livez` | `live（GET 自动提供）` | 所有构建 | [源码](../../server/crates/memoswishd/src/health.rs) |
 | DELETE | `/mcp` | `handle` | 所有构建，mcp.http_enabled = true | [源码](../../server/crates/memoswish-mcp/src/http.rs) |
@@ -49,6 +65,9 @@ GET 包含 Axum 自动提供的 HEAD。通配兜底也列入清单。注册不�
 | POST | `/oauth/token` | `token` | # [cfg (feature = "mcp-oauth")]，feature mcp-oauth，mode = multi_tenant，oauth.enabled = true，mcp.http_enabled = true | [源码](../../server/crates/memoswishd/src/oauth.rs) |
 | GET | `/readyz` | `ready` | 所有构建 | [源码](../../server/crates/memoswishd/src/health.rs) |
 | HEAD | `/readyz` | `ready（GET 自动提供）` | 所有构建 | [源码](../../server/crates/memoswishd/src/health.rs) |
+| GET | `/signup` | `show` | 所有构建 | [源码](../../server/crates/memoswishd/src/signup.rs) |
+| HEAD | `/signup` | `show（GET 自动提供）` | 所有构建 | [源码](../../server/crates/memoswishd/src/signup.rs) |
+| POST | `/signup` | `submit` | 所有构建 | [源码](../../server/crates/memoswishd/src/signup.rs) |
 | GET | `/startupz` | `startup` | 所有构建 | [源码](../../server/crates/memoswishd/src/health.rs) |
 | HEAD | `/startupz` | `startup（GET 自动提供）` | 所有构建 | [源码](../../server/crates/memoswishd/src/health.rs) |
 | DELETE | `/v1/account` | `delete_account` | 所有构建 | [源码](../../server/crates/memoswishd/src/api.rs) |
@@ -116,6 +135,55 @@ GET 包含 Axum 自动提供的 HEAD。通配兜底也列入清单。注册不�
 | GET | `/v1/cards/{card_id}` | `get_card` | 所有构建 | [源码](../../server/crates/memoswishd/src/api.rs) |
 | HEAD | `/v1/cards/{card_id}` | `get_card（GET 自动提供）` | 所有构建 | [源码](../../server/crates/memoswishd/src/api.rs) |
 | POST | `/v1/cards/{card_id}/explain` | `explain_card` | 所有构建 | [源码](../../server/crates/memoswishd/src/api.rs) |
+| GET | `/v1/cards/{id}/pronunciation/{revision}/{block}` | `crate :: server_speech :: workspace_track` | 所有构建 | [源码](../../server/crates/memoswishd/src/api.rs) |
+| HEAD | `/v1/cards/{id}/pronunciation/{revision}/{block}` | `crate :: server_speech :: workspace_track（GET 自动提供）` | 所有构建 | [源码](../../server/crates/memoswishd/src/api.rs) |
+| POST | `/v1/cards/{id}/pronunciation/{revision}/{block}` | `crate :: server_speech :: workspace_track` | 所有构建 | [源码](../../server/crates/memoswishd/src/api.rs) |
+| GET | `/v1/cards/{id}/pronunciation/{revision}/{block}/{clip}` | `crate :: server_speech :: workspace_clip` | 所有构建 | [源码](../../server/crates/memoswishd/src/api.rs) |
+| HEAD | `/v1/cards/{id}/pronunciation/{revision}/{block}/{clip}` | `crate :: server_speech :: workspace_clip（GET 自动提供）` | 所有构建 | [源码](../../server/crates/memoswishd/src/api.rs) |
+| POST | `/v1/community/approvals` | `approve` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| GET | `/v1/community/author-profile` | `profile` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| HEAD | `/v1/community/author-profile` | `profile（GET 自动提供）` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| PATCH | `/v1/community/author-profile` | `set_profile` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| PUT | `/v1/community/blocked-author` | `block` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| GET | `/v1/community/blocked-authors` | `blocked_authors` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| HEAD | `/v1/community/blocked-authors` | `blocked_authors（GET 自动提供）` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| GET | `/v1/community/decks` | `decks` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| HEAD | `/v1/community/decks` | `decks（GET 自动提供）` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| GET | `/v1/community/decks/{id}` | `deck` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| HEAD | `/v1/community/decks/{id}` | `deck（GET 自动提供）` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| GET | `/v1/community/decks/{id}/versions/{version}/cards/{index}/pronunciation/{block}` | `crate :: server_speech :: public_track` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| HEAD | `/v1/community/decks/{id}/versions/{version}/cards/{index}/pronunciation/{block}` | `crate :: server_speech :: public_track（GET 自动提供）` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| POST | `/v1/community/decks/{id}/versions/{version}/cards/{index}/pronunciation/{block}` | `crate :: server_speech :: public_track` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| GET | `/v1/community/decks/{id}/versions/{version}/cards/{index}/pronunciation/{block}/{clip}` | `crate :: server_speech :: public_clip` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| HEAD | `/v1/community/decks/{id}/versions/{version}/cards/{index}/pronunciation/{block}/{clip}` | `crate :: server_speech :: public_clip（GET 自动提供）` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| GET | `/v1/community/decks/{id}/versions/{version}/pronunciation/{clip}` | `public_pronunciation` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| HEAD | `/v1/community/decks/{id}/versions/{version}/pronunciation/{clip}` | `public_pronunciation（GET 自动提供）` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| GET | `/v1/community/feed` | `feed` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| HEAD | `/v1/community/feed` | `feed（GET 自动提供）` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| GET | `/v1/community/fork-diff` | `fork_diff` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| HEAD | `/v1/community/fork-diff` | `fork_diff（GET 自动提供）` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| GET | `/v1/community/fork-overlap` | `fork_overlap` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| HEAD | `/v1/community/fork-overlap` | `fork_overlap（GET 自动提供）` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| POST | `/v1/community/fork-updates` | `update_fork` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| POST | `/v1/community/forks` | `fork` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| GET | `/v1/community/forks/{id}` | `current_fork` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| HEAD | `/v1/community/forks/{id}` | `current_fork（GET 自动提供）` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| PUT | `/v1/community/hidden-deck` | `hide` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| GET | `/v1/community/hidden-decks` | `hidden_decks` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| HEAD | `/v1/community/hidden-decks` | `hidden_decks（GET 自动提供）` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| GET | `/v1/community/owner/card-reports` | `owner_card_reports` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| HEAD | `/v1/community/owner/card-reports` | `owner_card_reports（GET 自动提供）` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| GET | `/v1/community/proposals` | `pending` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| HEAD | `/v1/community/proposals` | `pending（GET 自动提供）` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| POST | `/v1/community/proposals` | `propose` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| DELETE | `/v1/community/proposals/{id}` | `reject` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| GET | `/v1/community/proposals/{id}` | `proposal` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| HEAD | `/v1/community/proposals/{id}` | `proposal（GET 自动提供）` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| POST | `/v1/community/reports` | `report` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| PUT | `/v1/community/subscription` | `subscribe` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| GET | `/v1/community/subscriptions` | `subscriptions` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| HEAD | `/v1/community/subscriptions` | `subscriptions（GET 自动提供）` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| POST | `/v1/community/unpublish` | `unpublish` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
 | POST | `/v1/content/cards` | `save` | 所有构建 | [源码](../../server/crates/memoswishd/src/content_lifecycle.rs) |
 | POST | `/v1/content/cards/{id}/publication` | `publication` | 所有构建 | [源码](../../server/crates/memoswishd/src/content_lifecycle.rs) |
 | GET | `/v1/content/cards/{id}/reports` | `reports` | 所有构建 | [源码](../../server/crates/memoswishd/src/content_lifecycle.rs) |
@@ -164,6 +232,10 @@ GET 包含 Axum 自动提供的 HEAD。通配兜底也列入清单。注册不�
 | POST | `/v1/library/{card_id}/favorite` | `favorite` | 所有构建 | [源码](../../server/crates/memoswishd/src/library.rs) |
 | GET | `/v1/me` | `me` | 所有构建 | [源码](../../server/crates/memoswishd/src/api.rs) |
 | HEAD | `/v1/me` | `me（GET 自动提供）` | 所有构建 | [源码](../../server/crates/memoswishd/src/api.rs) |
+| GET | `/v1/me/feed-preferences` | `preferences` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| HEAD | `/v1/me/feed-preferences` | `preferences（GET 自动提供）` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| PATCH | `/v1/me/feed-preferences` | `set_preferences` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| POST | `/v1/media/pronunciation` | `upload_pronunciation` | 所有构建 | [源码](../../server/crates/memoswishd/src/api.rs) |
 | GET | `/v1/privacy/policy` | `policy` | 所有构建 | [源码](../../server/crates/memoswishd/src/privacy.rs) |
 | HEAD | `/v1/privacy/policy` | `policy（GET 自动提供）` | 所有构建 | [源码](../../server/crates/memoswishd/src/privacy.rs) |
 | GET | `/v1/privacy/state` | `state` | 所有构建 | [源码](../../server/crates/memoswishd/src/privacy.rs) |

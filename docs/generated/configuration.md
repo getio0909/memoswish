@@ -10,6 +10,15 @@
 
 | 键 | Rust 类型 | 默认值 | 环境变量 | 使用条件 | 来源 |
 | --- | --- | --- | --- | --- | --- |
+| `community.enabled` | `bool` | `false` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/community.rs) |
+| `community.operator_user_ids` | `Vec < String >` | `[]` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/community.rs) |
+| `community.seed_starters` | `bool` | `false` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/community.rs) |
+| `community.public_base_url` | `Option < String >` | `null` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/community.rs) |
+| `resource_policy.monthly_tts_chars` | `Option < i64 >` | `null` | `MEMOSWISH_MONTHLY_TTS_CHARS` | 所有构建 | [源码](../../server/crates/memoswish-auth/src/resource_limits.rs) |
+| `resource_policy.monthly_mcp_calls` | `Option < i64 >` | `null` | `MEMOSWISH_MONTHLY_MCP_CALLS` | 所有构建 | [源码](../../server/crates/memoswish-auth/src/resource_limits.rs) |
+| `resource_policy.monthly_card_writes` | `Option < i64 >` | `null` | `MEMOSWISH_MONTHLY_CARD_WRITES` | 所有构建 | [源码](../../server/crates/memoswish-auth/src/resource_limits.rs) |
+| `resource_policy.acknowledge_unlimited` | `bool` | `false` | `MEMOSWISH_ACKNOWLEDGE_UNLIMITED` | 所有构建 | [源码](../../server/crates/memoswish-auth/src/resource_limits.rs) |
+| `resource_policy.agent_proposals_per_15_minutes` | `u32` | `10` | `MEMOSWISH_AGENT_PROPOSALS_PER_15_MINUTES` | 所有构建 | [源码](../../server/crates/memoswish-auth/src/resource_limits.rs) |
 | `import_staging_limit` | `i64` | `2` | `MEMOSWISH_IMPORT_STAGING_LIMIT` | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
 | `tenant_asset_quota_bytes` | `u64` | `0` | `MEMOSWISH_TENANT_ASSET_QUOTA_BYTES` | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
 | `tenant_import_quota_bytes` | `i64` | `0` | `MEMOSWISH_TENANT_IMPORT_QUOTA_BYTES` | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
@@ -49,13 +58,13 @@
 | `object_store.max_concurrent_puts` | `usize` | `32` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
 | `object_store.put_admission_timeout_ms` | `u64` | `250` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
 | `object_store.put_shutdown_timeout_secs` | `u64` | `65` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
-| `object_store.s3.endpoint` | `String` | `"http://127.0.0.1:9000"` | `MEMOSWISH_S3_ENDPOINT` | feature s3（commercial-saas 已包含），object_store.backend = s3 | [源码](../../server/crates/memoswish-storage/src/s3_config.rs) |
-| `object_store.s3.bucket` | `String` | `"learntok"` | `MEMOSWISH_S3_BUCKET` | feature s3（commercial-saas 已包含），object_store.backend = s3 | [源码](../../server/crates/memoswish-storage/src/s3_config.rs) |
-| `object_store.s3.region` | `String` | `"us-east-1"` | `MEMOSWISH_S3_REGION` | feature s3（commercial-saas 已包含），object_store.backend = s3 | [源码](../../server/crates/memoswish-storage/src/s3_config.rs) |
-| `object_store.s3.access_key_id` | `String` | `<secret; never resolved>` | `MEMOSWISH_S3_ACCESS_KEY_ID` | feature s3（commercial-saas 已包含），object_store.backend = s3 | [源码](../../server/crates/memoswish-storage/src/s3_config.rs) |
-| `object_store.s3.secret_access_key` | `String` | `<secret; never resolved>` | `MEMOSWISH_S3_SECRET_ACCESS_KEY` | feature s3（commercial-saas 已包含），object_store.backend = s3 | [源码](../../server/crates/memoswish-storage/src/s3_config.rs) |
-| `object_store.s3.public_base_url` | `Option < String >` | `null` | `MEMOSWISH_S3_PUBLIC_BASE_URL` | feature s3（commercial-saas 已包含），object_store.backend = s3 | [源码](../../server/crates/memoswish-storage/src/s3_config.rs) |
-| `object_store.s3.presign_ttl_secs` | `u64` | `3600` | `MEMOSWISH_S3_PRESIGN_TTL_SECS` | feature s3（commercial-saas 已包含），object_store.backend = s3 | [源码](../../server/crates/memoswish-storage/src/s3_config.rs) |
+| `object_store.s3.endpoint` | `String` | `"http://127.0.0.1:9000"` | `MEMOSWISH_S3_ENDPOINT` | feature s3，object_store.backend = s3 | [源码](../../server/crates/memoswish-storage/src/s3_config.rs) |
+| `object_store.s3.bucket` | `String` | `"learntok"` | `MEMOSWISH_S3_BUCKET` | feature s3，object_store.backend = s3 | [源码](../../server/crates/memoswish-storage/src/s3_config.rs) |
+| `object_store.s3.region` | `String` | `"us-east-1"` | `MEMOSWISH_S3_REGION` | feature s3，object_store.backend = s3 | [源码](../../server/crates/memoswish-storage/src/s3_config.rs) |
+| `object_store.s3.access_key_id` | `String` | `<secret; never resolved>` | `MEMOSWISH_S3_ACCESS_KEY_ID` | feature s3，object_store.backend = s3 | [源码](../../server/crates/memoswish-storage/src/s3_config.rs) |
+| `object_store.s3.secret_access_key` | `String` | `<secret; never resolved>` | `MEMOSWISH_S3_SECRET_ACCESS_KEY` | feature s3，object_store.backend = s3 | [源码](../../server/crates/memoswish-storage/src/s3_config.rs) |
+| `object_store.s3.public_base_url` | `Option < String >` | `null` | `MEMOSWISH_S3_PUBLIC_BASE_URL` | feature s3，object_store.backend = s3 | [源码](../../server/crates/memoswish-storage/src/s3_config.rs) |
+| `object_store.s3.presign_ttl_secs` | `u64` | `3600` | `MEMOSWISH_S3_PRESIGN_TTL_SECS` | feature s3，object_store.backend = s3 | [源码](../../server/crates/memoswish-storage/src/s3_config.rs) |
 | `jwt_secret` | `Option < String >` | `<secret; never resolved>` | `MEMOSWISH_JWT_SECRET` | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
 | `jwt_ttl_secs` | `u64` | `604800` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
 | `jwt_key_id` | `Option < String >` | `null` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
@@ -86,6 +95,15 @@
 | `tts.http[].default_voice` | `String` | `"alloy"` | — | 所有构建 | [源码](../../server/crates/memoswish-media/src/tts/http.rs) |
 | `tts.http[].cost_per_char` | `u32` | `1` | — | 所有构建 | [源码](../../server/crates/memoswish-media/src/tts/http.rs) |
 | `tts.http[].timeout_secs` | `u64` | `30` | — | 所有构建 | [源码](../../server/crates/memoswish-media/src/tts/http.rs) |
+| `tts.elevenlabs.base_url` | `String` | `null` | — | 所有构建 | [源码](../../server/crates/memoswish-media/src/tts/elevenlabs.rs) |
+| `tts.elevenlabs.api_key_file` | `Option < PathBuf >` | `<secret; never resolved>` | — | 所有构建 | [源码](../../server/crates/memoswish-media/src/tts/elevenlabs.rs) |
+| `tts.elevenlabs.api_key_env` | `Option < String >` | `<secret; never resolved>` | — | 所有构建 | [源码](../../server/crates/memoswish-media/src/tts/elevenlabs.rs) |
+| `tts.elevenlabs.model_id` | `String` | `null` | — | 所有构建 | [源码](../../server/crates/memoswish-media/src/tts/elevenlabs.rs) |
+| `tts.elevenlabs.voice_version` | `Option < String >` | `null` | — | 所有构建 | [源码](../../server/crates/memoswish-media/src/tts/elevenlabs.rs) |
+| `tts.elevenlabs.voices` | `BTreeMap < String , String >` | `null` | — | 所有构建 | [源码](../../server/crates/memoswish-media/src/tts/elevenlabs.rs) |
+| `tts.elevenlabs.timeout_secs` | `u64` | `null` | — | 所有构建 | [源码](../../server/crates/memoswish-media/src/tts/elevenlabs.rs) |
+| `tts.elevenlabs.monthly_char_limit` | `i64` | `null` | — | 所有构建 | [源码](../../server/crates/memoswish-media/src/tts/elevenlabs.rs) |
+| `tts.elevenlabs.daily_account_char_limit` | `i64` | `null` | — | 所有构建 | [源码](../../server/crates/memoswish-media/src/tts/elevenlabs.rs) |
 | `mcp.http_enabled` | `bool` | `true` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
 | `mcp.allowed_origins` | `Vec < String >` | `[]` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
 | `mcp.allowed_hosts` | `Vec < String >` | `["localhost","127.0.0.1","::1"]` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
@@ -170,6 +188,19 @@
 | `privacy.terms_url` | `String` | `""` | — | 所有构建 | [源码](../../server/crates/memoswish-protocol/src/privacy.rs) |
 | `privacy.allowed_regions` | `Vec < String >` | `[]` | — | 所有构建 | [源码](../../server/crates/memoswish-protocol/src/privacy.rs) |
 | `privacy.purpose_versions` | `BTreeMap < String , String >` | `{}` | — | 所有构建 | [源码](../../server/crates/memoswish-protocol/src/privacy.rs) |
+| `legal.enabled` | `bool` | `false` | `MEMOSWISH_LEGAL_ENABLED` | 所有构建 | [源码](../../server/crates/memoswishd/src/legal.rs) |
+| `legal.public_base_url` | `String` | `""` | `MEMOSWISH_LEGAL_PUBLIC_BASE_URL` | 所有构建 | [源码](../../server/crates/memoswishd/src/legal.rs) |
+| `legal.acceptable_use_version` | `String` | `""` | `MEMOSWISH_LEGAL_ACCEPTABLE_USE_VERSION` | 所有构建 | [源码](../../server/crates/memoswishd/src/legal.rs) |
+| `legal.effective_date` | `String` | `""` | `MEMOSWISH_LEGAL_EFFECTIVE_DATE` | 所有构建 | [源码](../../server/crates/memoswishd/src/legal.rs) |
+| `legal.operator_name` | `String` | `""` | `MEMOSWISH_LEGAL_OPERATOR_NAME` | 所有构建 | [源码](../../server/crates/memoswishd/src/legal.rs) |
+| `legal.operator_contact` | `String` | `""` | `MEMOSWISH_LEGAL_OPERATOR_CONTACT` | 所有构建 | [源码](../../server/crates/memoswishd/src/legal.rs) |
+| `legal.report_contact` | `String` | `""` | `MEMOSWISH_LEGAL_REPORT_CONTACT` | 所有构建 | [源码](../../server/crates/memoswishd/src/legal.rs) |
+| `legal.service_region` | `String` | `""` | `MEMOSWISH_LEGAL_SERVICE_REGION` | 所有构建 | [源码](../../server/crates/memoswishd/src/legal.rs) |
+| `legal.shutdown_notice_days` | `u64` | `0` | `MEMOSWISH_LEGAL_SHUTDOWN_NOTICE_DAYS` | 所有构建 | [源码](../../server/crates/memoswishd/src/legal.rs) |
+| `legal.retention.backup_max_age_days` | `u64` | `0` | `MEMOSWISH_LEGAL_BACKUP_MAX_AGE_DAYS` | 所有构建 | [源码](../../server/crates/memoswishd/src/legal.rs) |
+| `legal.retention.access_log_days` | `u64` | `0` | `MEMOSWISH_LEGAL_ACCESS_LOG_DAYS` | 所有构建 | [源码](../../server/crates/memoswishd/src/legal.rs) |
+| `legal.retention.expired_auth_metadata_days` | `u64` | `0` | `MEMOSWISH_LEGAL_EXPIRED_AUTH_METADATA_DAYS` | 所有构建 | [源码](../../server/crates/memoswishd/src/legal.rs) |
+| `legal.retention.erasure_target_days` | `u64` | `0` | `MEMOSWISH_LEGAL_ERASURE_TARGET_DAYS` | 所有构建 | [源码](../../server/crates/memoswishd/src/legal.rs) |
 | `diagnostic_forwarding.enabled` | `bool` | `false` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/diagnostics.rs) |
 | `diagnostic_forwarding.endpoint` | `String` | `""` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/diagnostics.rs) |
 | `diagnostic_forwarding.public_key` | `String` | `""` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/diagnostics.rs) |
@@ -182,7 +213,9 @@
 | 环境变量 | 目标键 |
 | --- | --- |
 | `DATABASE_URL` | `database_url` |
+| `MEMOSWISH_ACKNOWLEDGE_UNLIMITED` | `resource_policy.acknowledge_unlimited` |
 | `MEMOSWISH_ADMISSION_BACKEND` | `admission.backend` |
+| `MEMOSWISH_AGENT_PROPOSALS_PER_15_MINUTES` | `resource_policy.agent_proposals_per_15_minutes` |
 | `MEMOSWISH_AI_API_KEY` | `ai.api_key` |
 | `MEMOSWISH_AI_BASE_URL` | `ai.base_url` |
 | `MEMOSWISH_AI_MODEL` | `ai.model` |
@@ -194,7 +227,23 @@
 | `MEMOSWISH_HEALTH_BIND` | `health_bind` |
 | `MEMOSWISH_IMPORT_STAGING_LIMIT` | `import_staging_limit` |
 | `MEMOSWISH_JWT_SECRET` | `jwt_secret` |
+| `MEMOSWISH_LEGAL_ACCEPTABLE_USE_VERSION` | `legal.acceptable_use_version` |
+| `MEMOSWISH_LEGAL_ACCESS_LOG_DAYS` | `legal.retention.access_log_days` |
+| `MEMOSWISH_LEGAL_BACKUP_MAX_AGE_DAYS` | `legal.retention.backup_max_age_days` |
+| `MEMOSWISH_LEGAL_EFFECTIVE_DATE` | `legal.effective_date` |
+| `MEMOSWISH_LEGAL_ENABLED` | `legal.enabled` |
+| `MEMOSWISH_LEGAL_ERASURE_TARGET_DAYS` | `legal.retention.erasure_target_days` |
+| `MEMOSWISH_LEGAL_EXPIRED_AUTH_METADATA_DAYS` | `legal.retention.expired_auth_metadata_days` |
+| `MEMOSWISH_LEGAL_OPERATOR_CONTACT` | `legal.operator_contact` |
+| `MEMOSWISH_LEGAL_OPERATOR_NAME` | `legal.operator_name` |
+| `MEMOSWISH_LEGAL_PUBLIC_BASE_URL` | `legal.public_base_url` |
+| `MEMOSWISH_LEGAL_REPORT_CONTACT` | `legal.report_contact` |
+| `MEMOSWISH_LEGAL_SERVICE_REGION` | `legal.service_region` |
+| `MEMOSWISH_LEGAL_SHUTDOWN_NOTICE_DAYS` | `legal.shutdown_notice_days` |
 | `MEMOSWISH_MODE` | `mode` |
+| `MEMOSWISH_MONTHLY_CARD_WRITES` | `resource_policy.monthly_card_writes` |
+| `MEMOSWISH_MONTHLY_MCP_CALLS` | `resource_policy.monthly_mcp_calls` |
+| `MEMOSWISH_MONTHLY_TTS_CHARS` | `resource_policy.monthly_tts_chars` |
 | `MEMOSWISH_OAUTH_CLIENTS_JSON` | `oauth.pre_registered_clients` |
 | `MEMOSWISH_OAUTH_DYNAMIC_REGISTRATION` | `oauth.dynamic_registration` |
 | `MEMOSWISH_OAUTH_ENABLED` | `oauth.enabled` |
