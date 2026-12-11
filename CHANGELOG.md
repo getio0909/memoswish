@@ -2,15 +2,15 @@
 
 ## [Unreleased]
 
-## [1.0.0]
+## [1.0.1]
 
-1.0.0 正在准备发行。正式发布日期、下载和制品摘要将在验收后公布。[双语发行说明](docs/release/1.0.0.md)
+首个正式版本为 1.0.1（Android 1.0.1+5）。旧候选与正式标签已归档，对应草稿从未公开。[双语发行说明](docs/release/1.0.1.md)
 
 ### 支持范围
 
 - **Tier 1（待最终验证）**。Linux x86_64 服务端 tarball、使用 SQLite 或 PostgreSQL 与本地磁盘的单实例部署、配置后的 `espeak-ng` 本地合成，以及预填公共实例的签名 Android APK。
 - **Tier 2（尽力支持）**。Linux aarch64 服务端 tarball 和 GHCR 多架构 OCI 镜像（`linux/amd64`、`linux/arm64`），由 CI 构建并逐架构进行冒烟测试。
-- 1.0.0 的支持范围之外包括支付、应用商店分发、iOS、桌面 App、macOS 和 Windows 服务端归档、水平扩展与高可用、S3、Redis profile、特定身份提供者、多设备草稿合并和额外的物理音频场景。
+- 1.0.1 的支持范围之外包括支付、应用商店分发、iOS、桌面 App、macOS 和 Windows 服务端归档、水平扩展与高可用、S3、Redis profile、特定身份提供者、多设备草稿合并和额外的物理音频场景。
 
 ### 新增
 
@@ -28,7 +28,7 @@
 
 ### 变更
 
-- 服务端为 `1.0.0`，App 为 `1.0.0+4`（Android versionCode 4），HTTP JSON 协议为 `2.35.0`。
+- 服务端为 `1.0.1`，App 为 `1.0.1+5`（Android versionCode 5），HTTP JSON 协议为 `2.35.0`。
 - 忆刷采用 Apache-2.0 许可，作为单一开源产品持续开发。运行时资源策略见[开源与支持范围](docs/design/editions.md)。
 - App 新安装默认跟随系统语言，可改选中文或英文。升级保留可识别的旧选择。诊断等低频项目移至折叠的「高级」设置，「关于」显示当前服务器版本，离线时标注缓存时间。
 - 社区、我的、设置和卡组预览采用更紧凑的布局。学习偏好可独立调整卡片文字大小。内置解释入口显示「要点整理」，模型响应显示 AI 来源。
@@ -40,10 +40,12 @@
 - Linux x86_64 原生服务端使用固定摘要的 Rust 1.100.0 Debian 12 Bookworm 镜像构建，预检允许的最高 glibc 符号版本为 2.36。公开候选版和发布演练中的 x86_64 归档实际最高符号需求为 `GLIBC_2.34`，已在 Debian 12 Bookworm 做冒烟测试、在 Ubuntu 22.04 验证加载。最终 tarball 仍需逐架构复测。
 - Android 发行包的应用 ID 为 `com.memoswish.app`。不同 ID 的会话、缓存和待同步数据不会自动迁移。同一 ID 的后续覆盖升级需要保留签名证书并递增 versionCode。完成验收与推广后，[正式发行](README.md#downloads-and-mirrors)将通过 GitHub Releases 提供签名 APK、校验和与构建来源证明。签名证书的 SHA-256 指纹为 `02d225adfd0e613904aa73a0838c281b535e87e288c7aa31575fc76a6c5a331b`。
 - Flutter App 的 SQLite 原生资产改用固定的上游 SQLite 3.53.4 amalgamation 源码编译。构建校验源码的 SHA3-256，许可清单与 APK 发布材料记录相应散列。
-- 更新首批兼容的 Flutter 和 Rust 依赖。Chrono 的供应链例外移除了 `rmcp` 父依赖。`flutter_web_auth_2`、`base64`、`prost`、`quick-xml` 和 `http-range-header` 的下一轮不兼容升级延至 1.0.0 之后。
+- 更新首批兼容的 Flutter 和 Rust 依赖。Chrono 的供应链例外移除了 `rmcp` 父依赖。`flutter_web_auth_2`、`base64`、`prost`、`quick-xml` 和 `http-range-header` 的下一轮不兼容升级延至 1.0.1 之后。
 
 ### 安全
 
+- 将服务端邮件依赖 `lettre` 升级至 `0.11.26`，纳入 RUSTSEC-2026-0665 至 RUSTSEC-2026-0669 的上游修复。
+- 更新服务端锁文件中的 `ecdsa` 至 `0.17.1`，并将 `serde`、`serde_core` 和 `serde_derive` 同步更新至 `1.0.230`，替换 crates.io 已撤回的版本。
 - OIDC 验签使用 AWS-LC，出站 TLS 优先混合密钥交换。[供应链与 TLS](docs/security/supply-chain.md)
 - 将 `serde_json` 升级到 `1.0.157` 以修复安全公告涉及的问题。完善公共注册防滥用与相关资源控制。
 
@@ -55,3 +57,7 @@
 ### 维护与安全
 
 项目由一位维护者为最新 `1.x` 版本提供尽力支持。支持随最新次版本推进，旧次版本没有回补承诺，响应时间和支持期限见[支持政策](SUPPORT.md)。请通过[安全政策](SECURITY.md)列出的 GitHub 私密漏洞报告渠道提交安全问题。
+
+## [1.0.0]
+
+归档，草稿未公开。[发行说明](docs/release/1.0.0.md)
