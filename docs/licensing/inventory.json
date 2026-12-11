@@ -1,7 +1,7 @@
 {
   "generatedBy": "Upstream source: make licenses-generate",
   "locks": {
-    "server/Cargo.lock": "0be49a2de85bcb1f2165ca3526c5ecbd579f5b801576cc9617fc455322530b2a",
+    "server/Cargo.lock": "28f140c0b1434ce37e285be3f76b4f4c4709ce146e8e7e6f0133375564c1f9e7",
     "apps/mobile/pubspec.lock": "ea045e58811fa162d58b7f740a288c4b308f237e270d223d76df3cafc796ba32",
     "scripts/fitness/pubspec.lock": "916eb3da6ba5213261e908ee1dacca70af3b1e666a011036a0d5c04cd75bb6c7"
   },
@@ -1751,8 +1751,8 @@
     {
       "ecosystem": "cargo",
       "name": "ecdsa",
-      "version": "0.17.0",
-      "source": "https://static.crates.io/crates/ecdsa/ecdsa-0.17.0.crate",
+      "version": "0.17.1",
+      "source": "https://static.crates.io/crates/ecdsa/ecdsa-0.17.1.crate",
       "upstream": "https://github.com/RustCrypto/signatures",
       "licenseExpression": "Apache-2.0 OR MIT",
       "licenses": [
@@ -1819,8 +1819,8 @@
     {
       "ecosystem": "cargo",
       "name": "email-encoding",
-      "version": "0.4.3",
-      "source": "https://static.crates.io/crates/email-encoding/email-encoding-0.4.3.crate",
+      "version": "0.4.4",
+      "source": "https://static.crates.io/crates/email-encoding/email-encoding-0.4.4.crate",
       "upstream": "https://github.com/lettre/email-encoding",
       "licenseExpression": "MIT OR Apache-2.0",
       "licenses": [
@@ -3570,13 +3570,13 @@
     {
       "ecosystem": "cargo",
       "name": "lettre",
-      "version": "0.11.24",
-      "source": "https://static.crates.io/crates/lettre/lettre-0.11.24.crate",
+      "version": "0.11.26",
+      "source": "https://static.crates.io/crates/lettre/lettre-0.11.26.crate",
       "upstream": "https://github.com/lettre/lettre",
       "licenseExpression": "MIT",
       "selectedLicense": "MIT",
       "licenseScope": "Crate code; bounded SMTP/TLS delivery and MIME construction, without spool transport.",
-      "licenseEvidence": "Reviewed the exact 0.11.24 Cargo package LICENSE: MIT grant with upstream copyright notices. Compatible with Apache-2.0 distribution; retain the complete license and notices. Version or license-byte changes require re-review. Source: https://static.crates.io/crates/lettre/lettre-0.11.24.crate",
+      "licenseEvidence": "Reviewed the exact 0.11.26 Cargo package LICENSE: MIT grant with upstream copyright notices. Compatible with Apache-2.0 distribution; retain the complete license and notices. Version or license-byte changes require re-review. Source: https://static.crates.io/crates/lettre/lettre-0.11.26.crate",
       "licenses": [
         {
           "path": "LICENSE",
@@ -5798,8 +5798,8 @@
     {
       "ecosystem": "cargo",
       "name": "serde",
-      "version": "1.0.229",
-      "source": "https://static.crates.io/crates/serde/serde-1.0.229.crate",
+      "version": "1.0.230",
+      "source": "https://static.crates.io/crates/serde/serde-1.0.230.crate",
       "upstream": "https://github.com/serde-rs/serde",
       "licenseExpression": "MIT OR Apache-2.0",
       "licenses": [
@@ -5816,8 +5816,8 @@
     {
       "ecosystem": "cargo",
       "name": "serde_core",
-      "version": "1.0.229",
-      "source": "https://static.crates.io/crates/serde_core/serde_core-1.0.229.crate",
+      "version": "1.0.230",
+      "source": "https://static.crates.io/crates/serde_core/serde_core-1.0.230.crate",
       "upstream": "https://github.com/serde-rs/serde",
       "licenseExpression": "MIT OR Apache-2.0",
       "licenses": [
@@ -5834,8 +5834,8 @@
     {
       "ecosystem": "cargo",
       "name": "serde_derive",
-      "version": "1.0.229",
-      "source": "https://static.crates.io/crates/serde_derive/serde_derive-1.0.229.crate",
+      "version": "1.0.230",
+      "source": "https://static.crates.io/crates/serde_derive/serde_derive-1.0.230.crate",
       "upstream": "https://github.com/serde-rs/serde",
       "licenseExpression": "MIT OR Apache-2.0",
       "licenses": [
