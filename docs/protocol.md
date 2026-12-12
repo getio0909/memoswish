@@ -1,4 +1,4 @@
-# Memoswish 前后端通信协议（2.35）
+# Memoswish 前后端通信协议（2.36）
 
 ## 1. 通用约定
 
@@ -8,7 +8,7 @@
 | 时间 | 默认 RFC 3339 UTC 字符串，例如 `2026-09-21T13:33:20Z`；会话 `auth_time` 与隐私证据 `recorded_at` 使用服务端 Unix 秒 |
 | 时长 | 毫秒整数，字段名以 `_ms` 结尾 |
 | ID | 字符串（服务端使用 UUID v7），客户端不得假定格式 |
-| 版本 | `PROTOCOL_VERSION = 2.35.0`，通过 `GET /v1/server-info` 下发；主版本不同时 App 必须提示升级 |
+| 版本 | `PROTOCOL_VERSION = 2.36.0`，通过 `GET /v1/server-info` 下发；主版本不同时 App 必须提示升级 |
 | 认证 | App API 使用 `Authorization: Bearer <lts_at_ 不透明访问令牌、JWT 或 ltk_ API Token>`；MCP OAuth 启用时 `/mcp` 额外接受 `lto_at_` 访问令牌；单用户模式可省略 |
 | 错误 | App REST 非 2xx 返回 [`ApiError`](../protocol/schemas/api-error.schema.json)：`{"code": "...", "message": "..."}`；MCP 与标准 OAuth 端点使用各自错误格式 |
 | 资产 URL | 以 `/` 开头表示相对服务端 base URL；私有资产仅向配置 API 的精确 origin 及资产端点携带 `Authorization` |
@@ -159,7 +159,7 @@ Schema：[feedback-batch.schema.json](../protocol/schemas/feedback-batch.schema.
 | 批准与撤展 | 本人确认 [CommunityApproval](../protocol/fixtures/community-approval.json)，只提交 proposal_id、snapshot_digest 及明确接受的 license。服务端读取原提案，在同一事务复核授权、CAS 和有效期，消费并保存回执。撤展使用公开 ID 和期望版本。 |
 | 复制、订阅与治理 | CommunityFork 选定公开 ID 与版本，目标工作区由认证上下文提供；幂等回执给出目标私有卡组 ID。订阅、隐藏、屏蔽均提交期望布尔状态；举报还需具体版本与原因。学习进度仅属于私有副本。 |
 
-2.34 起，混排查询可选 `preferred_community_language`。App 用当前界面语言发送。新投放按主要语言（如 `zh` 匹配 `zh-Hans`）优先排序，缺省或不匹配时仍可推荐其他符合条件的卡组。已关注作品及其版本提示保持可见，已加入的卡组继续以私有学习副本为准。语言偏好不改变发页回执重放、社区目录过滤或访客刷流。
+2.34 起，混排查询可选 `preferred_community_language`。App 用当前界面语言发送。新投放按主要语言（如 `zh` 匹配 `zh-Hans`）优先排序，缺省或不匹配时仍可推荐其他符合条件的卡组。已关注作品及其版本提示保持可见，已加入的卡组继续以私有学习副本为准。语言偏好不改变发页回执重放或社区目录过滤。2.36 起访客刷流也接受同名可选参数：服务端先按卡组顺序返回主要语言匹配的卡组，再返回其余卡组，分页不重复不遗漏；游标绑定所选语言，换语言须从头加载。App 首页请求直接带上界面语言，不为探测协议多等一次往返；旧服务端以 400 拒绝未知参数时，本次会话改为不带语言重试。后续分页沿用首页所用的语言。
 
 每次发出预览后，同一账户在 24 小时内不会再次收到同一公开版本、同一卡序号的新投放。重放不延长这段时间。页回执保存预览位置、公开卡组 ID、版本、卡序号、混排余额和发页时间，随学习会话的滑动期限保留。服务端不记录预览的跳过或互动事件。
 
@@ -234,6 +234,7 @@ q 为 1–120 个 Unicode 字符，去掉首尾空白后须非空，禁止控制
 
 | 版本 | 变更 |
 | --- | --- |
+| 2.36.0 | 访客刷流 `GET v1/community/feed` 接受可选 `preferred_community_language`，同主要语言的卡组排在前面，其余随后。 |
 | 2.35.0 | 密码注册增加可选 consent，托管开户与告知、条款和成年地区声明同事务提交。 |
 | 2.34.0 | 登录 Study 混排接受可选的社区预览优先语言。 |
 | 2.33.0 | 增加服务端词句发音能力、可见卡片定位、缓存音频交付与字符上限错误。 |
