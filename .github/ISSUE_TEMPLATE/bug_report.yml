@@ -11,8 +11,8 @@ body:
     id: version
     attributes:
       label: Version
-      description: Release tag (for example, `1.0.0-rc.1`) or commit SHA.
-      placeholder: 1.0.0-rc.1
+      description: Release tag (for example, `1.0.3`) or commit SHA.
+      placeholder: 1.0.3
     validations:
       required: true
   - type: dropdown
