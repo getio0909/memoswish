@@ -64,6 +64,10 @@ class ApiContentRepository implements ContentRepository {
     mutation: true,
   );
   @override
+  Future<void> delete(LearnCard card) => _run(() async {
+    await api.deleteCard(card);
+  }, mutation: true);
+  @override
   Future<List<StarterDeck>> starters() => _run(api.contentStarters);
   @override
   Future<Deck> install(String id, String key) => _run(() => api.installContentStarter(id, key), mutation: true);

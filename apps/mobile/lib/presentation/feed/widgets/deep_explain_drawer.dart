@@ -5,10 +5,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:uuid/uuid.dart';
 
 import '../../../domain/domain.dart';
 import '../../../domain/local_card_explanation.dart';
+import '../../../engine/ai/explanation_request_ids.dart';
 import '../../../engine/ai/study_ai.dart';
 import '../../accessibility/motion.dart';
 import '../../ai/ai_providers.dart';
@@ -64,6 +64,7 @@ class _DeepExplainDrawerState extends ConsumerState<DeepExplainDrawer> {
   String? _byoText;
   StudyAiAction _action = StudyAiAction.explain;
   int _requestGeneration = 0;
+  final _requestIds = ExplanationRequestIds();
 
   Session? _session;
   bool get _current => mounted && identical(_session, ref.read(sessionProvider));
@@ -93,7 +94,11 @@ class _DeepExplainDrawerState extends ConsumerState<DeepExplainDrawer> {
     super.dispose();
   }
 
-  Future<void> _loadExplanation({String? question, StudyAiAction action = StudyAiAction.explain}) async {
+  Future<void> _loadExplanation({
+    String? question,
+    StudyAiAction action = StudyAiAction.explain,
+    bool retry = false,
+  }) async {
     if (!_current || _saving) return;
     final generation = ++_requestGeneration;
     final request = StudyAiRequest(
@@ -127,7 +132,12 @@ class _DeepExplainDrawerState extends ConsumerState<DeepExplainDrawer> {
       complete: (messages) => ref.read(byoAiServiceProvider).complete(messages, current: current),
       serverExplain: (request) => ref
           .read(feedRepositoryProvider)
-          .explainCard(request.card, question: request.input, locale: request.locale, requestId: const Uuid().v4()),
+          .explainCard(
+            request.card,
+            question: request.input,
+            locale: request.locale,
+            requestId: _requestIds.next(request, retry: retry),
+          ),
       current: current,
     );
     if (!current() || result == null) return;
@@ -383,7 +393,7 @@ class _DeepExplainDrawerState extends ConsumerState<DeepExplainDrawer> {
                     ),
                     TextButton(
                       style: ReadingLayout.buttonStyle,
-                      onPressed: () => _loadExplanation(question: _askedQuestion, action: _action),
+                      onPressed: () => _loadExplanation(question: _askedQuestion, action: _action, retry: true),
                       child: Text(s.retry),
                     ),
                   ],

@@ -17,7 +17,7 @@
 - 错误处理按入口区分。未知工具 / 参数错误返回 JSON-RPC `-32602`；兼容认证及领域分发阶段的业务错误（权限、配额、不存在等）返回 `result.isError = true`，文本形如 `[forbidden] ...`。OAuth 认证失败返回 HTTP 401，OAuth 权限预检失败在分发前返回 HTTP 403，均携带 Bearer challenge。
 - REST/MCP 领域失败使用 `CoreError::public_message` 的受控英文文本，SDK 拒绝也统一安全 envelope。daemon 在所有日志级别过滤 rmcp target，RUST_LOG 无法解除。嵌入库需使用 `diagnostic_target_allowed` 应用相同过滤，避免 SDK verbose 诊断泄露原始负载。未知工具与 serde/提供者/SQL 的原文不回显。
 - 结果：`content[0].text` 为美化 JSON；`structuredContent` 为对象（数组结果包装为 `{"result": [...]}`）。
-- 计量按已知工具判定、异步准入、调用扣额、领域参数解析的顺序执行。未知工具和非法 envelope 不计量，已知工具的领域参数错误仍消耗 1 个 `mcp_calls` 并经过每租户令牌桶限流；TTS 另按字符消耗 `tts_chars`；写卡消耗 `card_writes`。
+- 计量按已知工具判定、异步准入、调用扣额、领域参数解析的顺序执行。未知工具和非法 envelope 不计量，已知工具的领域参数错误仍消耗 1 个 `mcp_calls` 并经过每租户令牌桶限流；`resources/list` 和 `resources/read` 在确认资源 URI 形状后走同一准入，每次读取消耗 1 个 `mcp_calls`，未知 URI 不计量；TTS 另按字符消耗 `tts_chars`；写卡消耗 `card_writes`。
 
 生成参考中的权限列描述 OAuth HTTP 预检。兼容 JWT/API Token/stdio 继续由领域服务校验权限，`tts_engines` 没有操作专属权限检查。APKG 导入基础要求 content:write，保留图片时追加 media:write。自动 TTS 涉及 content:read、content:write 和 tts:generate，挂载 BGM 涉及 content:read 与 content:write。
 

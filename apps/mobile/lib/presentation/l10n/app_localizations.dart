@@ -3895,6 +3895,191 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'服务器繁忙或暂时不可用，请稍后重试。'**
   String get authServiceUnavailable;
+  /// Community controls: settings entry for hidden decks and blocked authors
+  ///
+  /// In zh, this message translates to:
+  /// **'已隐藏的卡组和已屏蔽的作者'**
+  String get communityHiddenBlocked;
+
+  /// Community controls: settings entry subtitle
+  ///
+  /// In zh, this message translates to:
+  /// **'重新显示隐藏的社区卡组，或取消屏蔽作者。'**
+  String get communityHiddenBlockedHint;
+
+  /// Community controls: hidden decks heading
+  ///
+  /// In zh, this message translates to:
+  /// **'已隐藏的卡组'**
+  String get communityHiddenDecks;
+
+  /// Community controls: no hidden decks
+  ///
+  /// In zh, this message translates to:
+  /// **'你还没有隐藏社区卡组。'**
+  String get communityHiddenDecksEmpty;
+
+  /// Community controls: unhide a deck
+  ///
+  /// In zh, this message translates to:
+  /// **'重新显示'**
+  String get communityUnhide;
+
+  /// Community controls: blocked authors heading
+  ///
+  /// In zh, this message translates to:
+  /// **'已屏蔽的作者'**
+  String get communityBlockedAuthors;
+
+  /// Community controls: no blocked authors
+  ///
+  /// In zh, this message translates to:
+  /// **'你还没有屏蔽作者。'**
+  String get communityBlockedAuthorsEmpty;
+
+  /// Community controls: unblock an author
+  ///
+  /// In zh, this message translates to:
+  /// **'取消屏蔽'**
+  String get communityUnblock;
+
+  /// Community lists: load the next page
+  ///
+  /// In zh, this message translates to:
+  /// **'加载更多'**
+  String get communityLoadMore;
+
+  /// Community controls: hidden deck whose details can no longer be read
+  ///
+  /// In zh, this message translates to:
+  /// **'已不在社区目录中'**
+  String get communityUnavailableDeck;
+
+  /// Publish sheet: discard a pending proposal
+  ///
+  /// In zh, this message translates to:
+  /// **'放弃'**
+  String get communityDiscardProposal;
+
+  /// Publish sheet: proposal discarded notice
+  ///
+  /// In zh, this message translates to:
+  /// **'已放弃此提案。'**
+  String get communityProposalDiscarded;
+
+  /// Community: author removes a published deck
+  ///
+  /// In zh, this message translates to:
+  /// **'撤回发布'**
+  String get communityUnpublish;
+
+  /// Community: unpublish confirmation
+  ///
+  /// In zh, this message translates to:
+  /// **'要从社区目录撤下此卡组吗？新的学习者将无法找到或加入它。'**
+  String get communityUnpublishConfirm;
+
+  /// Community: unpublish done
+  ///
+  /// In zh, this message translates to:
+  /// **'卡组已撤回发布。'**
+  String get communityUnpublished;
+
+  /// Community: open card reports on the author’s published decks
+  ///
+  /// In zh, this message translates to:
+  /// **'我发布的卡片收到的报告'**
+  String get communityOwnerReports;
+
+  /// Community: no open card reports
+  ///
+  /// In zh, this message translates to:
+  /// **'你发布的卡片暂无待处理报告。'**
+  String get communityOwnerReportsEmpty;
+
+  /// Community: reported card position and version
+  ///
+  /// In zh, this message translates to:
+  /// **'第 {position} 张卡 · 版本 {version}'**
+  String communityReportedCard(int position, int version);
+
+  /// Content editor: delete card action
+  ///
+  /// In zh, this message translates to:
+  /// **'删除卡片'**
+  String get contentDeleteCard;
+
+  /// Content editor: delete card confirmation
+  ///
+  /// In zh, this message translates to:
+  /// **'要永久删除这张卡片吗？此操作无法撤销。'**
+  String get contentDeleteCardConfirm;
+
+  /// Content editor: card deleted notice
+  ///
+  /// In zh, this message translates to:
+  /// **'卡片已删除。'**
+  String get contentCardDeleted;
+
+  /// Settings: plan usage screen title
+  ///
+  /// In zh, this message translates to:
+  /// **'本月用量'**
+  String get usageTitle;
+
+  /// Settings: plan usage entry subtitle
+  ///
+  /// In zh, this message translates to:
+  /// **'查看此工作区本月额度的使用情况。'**
+  String get usageHint;
+
+  /// Usage: billing period label
+  ///
+  /// In zh, this message translates to:
+  /// **'统计周期：{period}'**
+  String usagePeriod(String period);
+
+  /// Usage: TTS characters metric
+  ///
+  /// In zh, this message translates to:
+  /// **'语音合成字符'**
+  String get usageTtsChars;
+
+  /// Usage: MCP calls metric
+  ///
+  /// In zh, this message translates to:
+  /// **'智能体（MCP）调用'**
+  String get usageMcpCalls;
+
+  /// Usage: card writes metric
+  ///
+  /// In zh, this message translates to:
+  /// **'卡片写入'**
+  String get usageCardWrites;
+
+  /// Usage: used of a monthly limit
+  ///
+  /// In zh, this message translates to:
+  /// **'已用 {used} / {limit}'**
+  String usageOf(String used, String limit);
+
+  /// Usage: used without a limit
+  ///
+  /// In zh, this message translates to:
+  /// **'已用 {used} · 不限额'**
+  String usageNoLimit(String used);
+
+  /// Usage: reserved but not yet settled amount
+  ///
+  /// In zh, this message translates to:
+  /// **'{held} 为进行中的任务预留'**
+  String usageHeld(String held);
+
+  /// Usage: load failed
+  ///
+  /// In zh, this message translates to:
+  /// **'暂时无法读取用量。'**
+  String get usageUnavailable;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

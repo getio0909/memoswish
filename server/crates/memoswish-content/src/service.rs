@@ -125,8 +125,10 @@ impl ContentService {
         p.require(Permission::ContentRead)?;
         let mut decks = self.repo.list_decks(&p.tenant_id).await?;
         if !p.can(Permission::ContentWrite) {
+            // 只读成员只看到已发布卡；一次分组聚合代替逐卡组统计。
+            let counts = self.repo.published_card_counts(&p.tenant_id).await?;
             for deck in &mut decks {
-                deck.card_count = self.repo.feed_summary(&p.tenant_id, &p.user_id, Some(&deck.id)).await?.total_cards;
+                deck.card_count = counts.get(&deck.id).copied().unwrap_or(0);
             }
         }
         Ok(decks)

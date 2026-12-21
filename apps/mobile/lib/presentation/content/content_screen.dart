@@ -10,6 +10,7 @@ import 'package:uuid/uuid.dart';
 import '../../core/json.dart';
 import '../../domain/domain.dart';
 import '../../domain/repositories/content_repository.dart';
+import '../accessibility/motion.dart';
 import '../l10n/localization.dart';
 import '../layout/reading_layout.dart';
 import '../layout/screen_list.dart';
@@ -83,7 +84,7 @@ class _WorkspaceState extends State<_Workspace> {
   Deck? deckConflict;
   LearnCard? selected;
   String mode = 'home';
-  bool busy = false, failed = false;
+  bool busy = false, failed = false, cardsHaveMore = false;
   int offset = 0, _generation = 0;
   final title = TextEditingController(),
       description = TextEditingController(),
@@ -137,16 +138,27 @@ class _WorkspaceState extends State<_Workspace> {
 
   Future<void> _openDeck(Deck value, {int start = 0}) => _run(() => _readDeckCards(value, start));
 
+  /// 首页替换清单；后续页追加到已读卡片之后，与报告和历史清单的分页一致。
   Future<void> _readDeckCards(Deck value, int start) async {
     final result = await widget.repository.cards(value.id, offset: start);
     if (mounted) {
       setState(() {
         deck = value;
-        cards = result;
+        cards = start == 0 ? result : [...cards, ...result.where((card) => !cards.any((seen) => seen.id == card.id))];
         offset = start;
+        cardsHaveMore = result.length == 50;
         mode = 'deck';
       });
     }
+  }
+
+  void _deleted(LearnCard card) {
+    setState(() {
+      cards = cards.where((item) => item.id != card.id).toList();
+      selected = null;
+      mode = 'deck';
+    });
+    ScaffoldMessenger.of(context).showMotionSnackBar(SnackBar(content: Text(stringsOf(context).contentCardDeleted)));
   }
 
   void _back() {
@@ -180,6 +192,7 @@ class _WorkspaceState extends State<_Workspace> {
           deckId: selected?.deckId ?? deck!.id,
           initial: selected,
           canEdit: widget.canEdit,
+          onDeleted: _deleted,
         ),
       );
     }
@@ -274,7 +287,7 @@ class _WorkspaceState extends State<_Workspace> {
             spacing: 8,
             children: [
               _button(s.contentFirst, () => _openDeck(deck!)),
-              if (cards.length == 50) _button(s.contentMore, () => _openDeck(deck!, start: offset + 50)),
+              if (cardsHaveMore) _button(s.contentMore, () => _openDeck(deck!, start: offset + 50)),
             ],
           ),
         ]);
@@ -502,11 +515,15 @@ class CardEditorPanel extends StatefulWidget {
     required this.deckId,
     required this.canEdit,
     this.initial,
+    this.onDeleted,
   });
   final ContentRepository repository;
   final String deckId;
   final bool canEdit;
   final LearnCard? initial;
+
+  /// 删除成功后由所在工作区移除卡片并返回卡组清单。
+  final ValueChanged<LearnCard>? onDeleted;
   @override
   State<CardEditorPanel> createState() => _CardEditorPanelState();
 }
@@ -599,6 +616,30 @@ class _CardEditorPanelState extends State<CardEditorPanel> {
         _sync();
       }
     });
+  }
+
+  /// 删除前确认；冲突时沿用保存冲突的最新版本对照，不自动重试删除。
+  Future<void> _delete(LearnCard card) async {
+    final s = stringsOf(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      animationStyle: motionStyleOf(context),
+      builder: (dialog) => AlertDialog(
+        title: Text(s.contentDeleteCard),
+        content: Text(s.contentDeleteCardConfirm),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dialog, false), child: Text(s.cancelAction)),
+          FilledButton(onPressed: () => Navigator.pop(dialog, true), child: Text(s.contentDeleteCard)),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    var deleted = false;
+    await _run(() async {
+      final ok = await editor.delete(card);
+      if (mounted) deleted = ok;
+    });
+    if (deleted && mounted) widget.onDeleted?.call(card);
   }
 
   @override
@@ -729,6 +770,15 @@ class _CardEditorPanelState extends State<CardEditorPanel> {
                   }
                 }),
           child: Text(s.contentWithdraw),
+        ),
+      if (widget.canEdit && c != null && widget.onDeleted != null)
+        OutlinedButton(
+          key: const ValueKey('delete-card'),
+          style: const ButtonStyle(
+            minimumSize: WidgetStatePropertyAll(Size(ReadingLayout.touchTarget, ReadingLayout.touchTarget)),
+          ),
+          onPressed: busy ? null : () => _delete(c),
+          child: Text(s.contentDeleteCard),
         ),
       if (c != null) ...[
         TextField(
