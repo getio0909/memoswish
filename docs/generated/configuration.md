@@ -93,6 +93,7 @@
 | `tts.http[].api_key` | `Option < String >` | `<secret; never resolved>` | — | 所有构建 | [源码](../../server/crates/memoswish-media/src/tts/http.rs) |
 | `tts.http[].model` | `String` | `"tts-1"` | — | 所有构建 | [源码](../../server/crates/memoswish-media/src/tts/http.rs) |
 | `tts.http[].default_voice` | `String` | `"alloy"` | — | 所有构建 | [源码](../../server/crates/memoswish-media/src/tts/http.rs) |
+| `tts.http[].voices` | `Vec < String >` | `[]` | — | 所有构建 | [源码](../../server/crates/memoswish-media/src/tts/http.rs) |
 | `tts.http[].cost_per_char` | `u32` | `1` | — | 所有构建 | [源码](../../server/crates/memoswish-media/src/tts/http.rs) |
 | `tts.http[].timeout_secs` | `u64` | `30` | — | 所有构建 | [源码](../../server/crates/memoswish-media/src/tts/http.rs) |
 | `tts.elevenlabs.base_url` | `String` | `null` | — | 所有构建 | [源码](../../server/crates/memoswish-media/src/tts/elevenlabs.rs) |
