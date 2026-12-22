@@ -2,7 +2,7 @@
   "generatedBy": "Upstream source: make licenses-generate",
   "locks": {
     "server/Cargo.lock": "28f140c0b1434ce37e285be3f76b4f4c4709ce146e8e7e6f0133375564c1f9e7",
-    "apps/mobile/pubspec.lock": "ea045e58811fa162d58b7f740a288c4b308f237e270d223d76df3cafc796ba32",
+    "apps/mobile/pubspec.lock": "4d9d05bd7cdfd7f159b684c10e80208c7c5903b9faccc73aa2859ea96331e9c3",
     "scripts/fitness/pubspec.lock": "916eb3da6ba5213261e908ee1dacca70af3b1e666a011036a0d5c04cd75bb6c7"
   },
   "packages": [
@@ -9029,6 +9029,60 @@
     },
     {
       "ecosystem": "pub-mobile",
+      "name": "file_selector",
+      "version": "1.1.0",
+      "source": "https://pub.dev",
+      "checksum": "bd15e43e9268db636b53eeaca9f56324d1622af30e5c34d6e267649758c84d9a",
+      "upstream": "https://github.com/flutter/packages/tree/main/packages/file_selector/file_selector",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "208661baf0d9f60311ed78bf9500393681f9b2b5c39d2838cd737b15850de354"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "file_selector_android",
+      "version": "0.5.2+13",
+      "source": "https://pub.dev",
+      "checksum": "944cc90a64dff8198abf280d96efb79ef1ebc634a4f8b7f23ed6e3b1c26faded",
+      "upstream": "https://github.com/flutter/packages/tree/main/packages/file_selector/file_selector_android",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "695ff5aa8ddb46be748426859d8b77603bd4c31b94a4284cb60067d8ffaf8098"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "8e139d4c7faa5e7a76752e743a745113f46e658071733bfae4914a04da12ae0e"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "file_selector_ios",
+      "version": "0.5.3+7",
+      "source": "https://pub.dev",
+      "checksum": "5b42ec0ef7626124b4624ea244341e9df780406793c204e89fa68a2e71af115c",
+      "upstream": "https://github.com/flutter/packages/tree/main/packages/file_selector/file_selector_ios",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "695ff5aa8ddb46be748426859d8b77603bd4c31b94a4284cb60067d8ffaf8098"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub-mobile",
       "name": "file_selector_linux",
       "version": "0.9.4+1",
       "source": "https://pub.dev",
@@ -9070,6 +9124,24 @@
       "source": "https://pub.dev",
       "checksum": "35e0bd61ebcdb91a3505813b055b09b79dfdc7d0aee9c09a7ba59ae4bb13dc85",
       "upstream": "https://github.com/flutter/packages/tree/main/packages/file_selector/file_selector_platform_interface",
+      "licenses": [
+        {
+          "path": "AUTHORS",
+          "sha256": "627ef55e50a523bb3de7a19a02e9710465e51c8d0a85988660f9f9b66b300718"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub-mobile",
+      "name": "file_selector_web",
+      "version": "0.9.5",
+      "source": "https://pub.dev",
+      "checksum": "73181fbc5257776d8ecaa6a94ab3c8e920ad143b9132a6d984a9271dfc6928d3",
+      "upstream": "https://github.com/flutter/packages/tree/main/packages/file_selector/file_selector_web",
       "licenses": [
         {
           "path": "AUTHORS",

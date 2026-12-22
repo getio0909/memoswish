@@ -1415,7 +1415,7 @@ abstract class AppLocalizations {
   /// 私有内容管理：importHint
   ///
   /// In zh, this message translates to:
-  /// **'粘贴 DeckPack、包含媒体的 PortableDeckPack，或带 apkg_base64 的 APKG 请求 JSON（内容包最多 12 MiB，APKG 原文件最多 10 MiB）。导入默认为草稿；同一输入重试保留请求身份。'**
+  /// **'选择 .apkg 文件或 .json 卡组包，也可粘贴 DeckPack、包含媒体的 PortableDeckPack，或带 apkg_base64 的 APKG 请求 JSON（内容包最多 12 MiB，APKG 原文件最多 10 MiB）。导入默认为草稿；同一输入重试保留请求身份。'**
   String get contentImportHint;
 
   /// 私有内容管理：importDraft
@@ -4081,6 +4081,54 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'暂时无法读取用量。'**
   String get usageUnavailable;
+
+  /// Button that opens the system file picker for a deck file to import.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择文件'**
+  String get contentChooseFile;
+
+  /// Subtitle under the chosen deck file name.
+  ///
+  /// In zh, this message translates to:
+  /// **'可以导入，请在下方选择导入为草稿或直接发布。'**
+  String get contentFileChosen;
+
+  /// Tooltip of the button that removes the chosen import file.
+  ///
+  /// In zh, this message translates to:
+  /// **'移除文件，改为粘贴'**
+  String get contentClearFile;
+
+  /// Shown when the chosen import file exceeds the size limit.
+  ///
+  /// In zh, this message translates to:
+  /// **'文件超过 {megabytes} MiB，无法导入。'**
+  String contentFileTooLarge(int megabytes);
+
+  /// Shown when the chosen import file has an unsupported extension.
+  ///
+  /// In zh, this message translates to:
+  /// **'请选择 .apkg 文件或 .json 卡组包。'**
+  String get contentFileUnsupported;
+
+  /// Shown when the chosen import file could not be read.
+  ///
+  /// In zh, this message translates to:
+  /// **'无法读取该文件，请重新选择。'**
+  String get contentFileUnreadable;
+
+  /// Button that exports the open deck as a portable JSON file and opens the share sheet.
+  ///
+  /// In zh, this message translates to:
+  /// **'导出为文件'**
+  String get contentExportFile;
+
+  /// Confirmation after the deck export file was handed to the share sheet.
+  ///
+  /// In zh, this message translates to:
+  /// **'卡组文件已准备好分享'**
+  String get contentExported;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

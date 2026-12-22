@@ -923,7 +923,7 @@
   "@contentInstall": {
     "description": "私有内容管理：install"
   },
-  "contentImportHint": "Paste DeckPack, PortableDeckPack, or an APKG request JSON with apkg_base64 (packs up to 12 MiB; original APKG up to 10 MiB). Imports default to drafts; retries retain the request identity.",
+  "contentImportHint": "Choose an .apkg file or a .json deck pack, or paste DeckPack, PortableDeckPack, or an APKG request JSON with apkg_base64 (packs up to 12 MiB; original APKG up to 10 MiB). Imports default to drafts; retries retain the request identity.",
   "@contentImportHint": {
     "description": "私有内容管理：importHint"
   },
@@ -3032,5 +3032,42 @@
   "usageUnavailable": "Usage isn’t available right now.",
   "@usageUnavailable": {
     "description": "Usage: load failed"
+  },
+  "contentChooseFile": "Choose file",
+  "@contentChooseFile": {
+    "description": "Button that opens the system file picker for a deck file to import."
+  },
+  "contentFileChosen": "Ready to import. Choose drafts or publish below.",
+  "@contentFileChosen": {
+    "description": "Subtitle under the chosen deck file name."
+  },
+  "contentClearFile": "Remove file and paste instead",
+  "@contentClearFile": {
+    "description": "Tooltip of the button that removes the chosen import file."
+  },
+  "contentFileTooLarge": "This file is larger than {megabytes} MiB, so it can’t be imported.",
+  "@contentFileTooLarge": {
+    "description": "Shown when the chosen import file exceeds the size limit.",
+    "placeholders": {
+      "megabytes": {
+        "type": "int"
+      }
+    }
+  },
+  "contentFileUnsupported": "Choose an .apkg file or a .json deck pack.",
+  "@contentFileUnsupported": {
+    "description": "Shown when the chosen import file has an unsupported extension."
+  },
+  "contentFileUnreadable": "The file couldn’t be read. Try choosing it again.",
+  "@contentFileUnreadable": {
+    "description": "Shown when the chosen import file could not be read."
+  },
+  "contentExportFile": "Export as file",
+  "@contentExportFile": {
+    "description": "Button that exports the open deck as a portable JSON file and opens the share sheet."
+  },
+  "contentExported": "Deck file ready to share",
+  "@contentExported": {
+    "description": "Confirmation after the deck export file was handed to the share sheet."
   }
 }

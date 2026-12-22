@@ -708,7 +708,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get contentImportHint =>
-      '粘贴 DeckPack、包含媒体的 PortableDeckPack，或带 apkg_base64 的 APKG 请求 JSON（内容包最多 12 MiB，APKG 原文件最多 10 MiB）。导入默认为草稿；同一输入重试保留请求身份。';
+      '选择 .apkg 文件或 .json 卡组包，也可粘贴 DeckPack、包含媒体的 PortableDeckPack，或带 apkg_base64 的 APKG 请求 JSON（内容包最多 12 MiB，APKG 原文件最多 10 MiB）。导入默认为草稿；同一输入重试保留请求身份。';
 
   @override
   String get contentImportDraft => '导入为草稿';
@@ -2186,4 +2186,30 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get usageUnavailable => '暂时无法读取用量。';
+
+  @override
+  String get contentChooseFile => '选择文件';
+
+  @override
+  String get contentFileChosen => '可以导入，请在下方选择导入为草稿或直接发布。';
+
+  @override
+  String get contentClearFile => '移除文件，改为粘贴';
+
+  @override
+  String contentFileTooLarge(int megabytes) {
+    return '文件超过 $megabytes MiB，无法导入。';
+  }
+
+  @override
+  String get contentFileUnsupported => '请选择 .apkg 文件或 .json 卡组包。';
+
+  @override
+  String get contentFileUnreadable => '无法读取该文件，请重新选择。';
+
+  @override
+  String get contentExportFile => '导出为文件';
+
+  @override
+  String get contentExported => '卡组文件已准备好分享';
 }

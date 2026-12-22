@@ -923,7 +923,7 @@
   "@contentInstall": {
     "description": "私有内容管理：install"
   },
-  "contentImportHint": "粘贴 DeckPack、包含媒体的 PortableDeckPack，或带 apkg_base64 的 APKG 请求 JSON（内容包最多 12 MiB，APKG 原文件最多 10 MiB）。导入默认为草稿；同一输入重试保留请求身份。",
+  "contentImportHint": "选择 .apkg 文件或 .json 卡组包，也可粘贴 DeckPack、包含媒体的 PortableDeckPack，或带 apkg_base64 的 APKG 请求 JSON（内容包最多 12 MiB，APKG 原文件最多 10 MiB）。导入默认为草稿；同一输入重试保留请求身份。",
   "@contentImportHint": {
     "description": "私有内容管理：importHint"
   },
@@ -3032,5 +3032,42 @@
   "usageUnavailable": "暂时无法读取用量。",
   "@usageUnavailable": {
     "description": "Usage: load failed"
+  },
+  "contentChooseFile": "选择文件",
+  "@contentChooseFile": {
+    "description": "Button that opens the system file picker for a deck file to import."
+  },
+  "contentFileChosen": "可以导入，请在下方选择导入为草稿或直接发布。",
+  "@contentFileChosen": {
+    "description": "Subtitle under the chosen deck file name."
+  },
+  "contentClearFile": "移除文件，改为粘贴",
+  "@contentClearFile": {
+    "description": "Tooltip of the button that removes the chosen import file."
+  },
+  "contentFileTooLarge": "文件超过 {megabytes} MiB，无法导入。",
+  "@contentFileTooLarge": {
+    "description": "Shown when the chosen import file exceeds the size limit.",
+    "placeholders": {
+      "megabytes": {
+        "type": "int"
+      }
+    }
+  },
+  "contentFileUnsupported": "请选择 .apkg 文件或 .json 卡组包。",
+  "@contentFileUnsupported": {
+    "description": "Shown when the chosen import file has an unsupported extension."
+  },
+  "contentFileUnreadable": "无法读取该文件，请重新选择。",
+  "@contentFileUnreadable": {
+    "description": "Shown when the chosen import file could not be read."
+  },
+  "contentExportFile": "导出为文件",
+  "@contentExportFile": {
+    "description": "Button that exports the open deck as a portable JSON file and opens the share sheet."
+  },
+  "contentExported": "卡组文件已准备好分享",
+  "@contentExported": {
+    "description": "Confirmation after the deck export file was handed to the share sheet."
   }
 }

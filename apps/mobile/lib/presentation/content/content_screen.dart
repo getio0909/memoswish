@@ -3,11 +3,13 @@ library;
 
 import 'dart:convert';
 
+import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../core/json.dart';
+import '../../data/storage/deck_files.dart';
 import '../../domain/domain.dart';
 import '../../domain/repositories/content_repository.dart';
 import '../accessibility/motion.dart';
@@ -50,6 +52,7 @@ class _ContentScreenState extends ConsumerState<ContentScreen> {
     return _Workspace(
       key: ObjectKey(session),
       repository: ref.watch(contentRepositoryProvider),
+      files: ref.watch(deckFileTransferProvider),
       canEdit: session.user?.role != 'learner',
       initialCard: widget.initialCard,
       initialDeckId: widget.initialDeckId,
@@ -62,12 +65,14 @@ class _Workspace extends StatefulWidget {
   const _Workspace({
     super.key,
     required this.repository,
+    required this.files,
     required this.canEdit,
     required this.scopeIdentity,
     this.initialCard,
     this.initialDeckId,
   });
   final ContentRepository repository;
+  final DeckFileTransfer files;
   final bool canEdit;
   final Object scopeIdentity;
   final LearnCard? initialCard;
@@ -92,6 +97,8 @@ class _WorkspaceState extends State<_Workspace> {
       packText = TextEditingController();
   final Map<String, String> installKeys = {};
   String? importKey, importIdentity;
+  DeckFile? importFile;
+  String? fileNotice;
   @override
   void initState() {
     super.initState();
@@ -161,6 +168,84 @@ class _WorkspaceState extends State<_Workspace> {
     ScaffoldMessenger.of(context).showMotionSnackBar(SnackBar(content: Text(stringsOf(context).contentCardDeleted)));
   }
 
+  /// 选中文件取代粘贴文本；本机拒绝的文件只显示原因，不发起请求。
+  Future<void> _pickFile() async {
+    final s = stringsOf(context);
+    try {
+      final file = await widget.files.pick();
+      if (!mounted || file == null) return;
+      setState(() {
+        importFile = file;
+        fileNotice = null;
+      });
+    } on DeckFileTooLarge catch (error) {
+      if (mounted) setState(() => fileNotice = s.contentFileTooLarge(error.limit ~/ (1024 * 1024)));
+    } on DeckFileUnsupported {
+      if (mounted) setState(() => fileNotice = s.contentFileUnsupported);
+    } catch (_) {
+      if (mounted) setState(() => fileNotice = s.contentFileUnreadable);
+    }
+  }
+
+  /// 导出服务端可移植包并交给系统分享；同一份 JSON 可在任何工作区重新导入。
+  Future<void> _exportFile() => _run(() async {
+    final current = deck!;
+    final pack = await widget.repository.exportPortable(current.id);
+    await widget.files.share(deckExportFileName(current.title), encodeDeckExport(pack.toJson()));
+    if (mounted) {
+      ScaffoldMessenger.of(context).showMotionSnackBar(SnackBar(content: Text(stringsOf(context).contentExported)));
+    }
+  });
+
+  /// 文件导入的重试身份绑定文件内容与发布选择；粘贴导入沿用原文本身份。
+  Future<Deck> _importSource(bool publish) async {
+    final file = importFile;
+    final String identity;
+    if (file != null) {
+      identity = '$publish:file:${file.name}:${sha256.convert(file.bytes)}';
+    } else {
+      if (utf8.encode(packText.text).length > 15 * 1024 * 1024) {
+        throw const FormatException('Import exceeds 15 MiB');
+      }
+      identity = '$publish:${packText.text}';
+    }
+    if (importIdentity != identity) {
+      importIdentity = identity;
+      importKey = const Uuid().v4();
+    }
+    if (file != null && file.isApkg) {
+      return widget.repository.importApkg(
+        ContentApkgImport(
+          apkg: ApkgImportRequest(apkgBase64: base64Encode(file.bytes), title: file.stem, requestId: importKey),
+          publish: publish,
+        ),
+      );
+    }
+    final json = asJsonMap(jsonDecode(file != null ? utf8.decode(file.bytes) : packText.text));
+    if (json.containsKey('apkg_base64')) {
+      final source = ApkgImportRequest.fromJson(json);
+      return widget.repository.importApkg(
+        ContentApkgImport(
+          apkg: ApkgImportRequest(
+            apkgBase64: source.apkgBase64,
+            title: source.title,
+            language: source.language,
+            requestId: importKey,
+          ),
+          publish: publish,
+        ),
+      );
+    }
+    final pack = json.containsKey('content')
+        ? PortableDeckPack.fromJson(json)
+        : PortableDeckPack(
+            version: json['version'] == '1.1' ? '2.1' : '2.0',
+            content: DeckPack.fromJson(json),
+            media: const [],
+          );
+    return widget.repository.importPack(ContentImport(pack: pack, idempotencyKey: importKey!, publish: publish));
+  }
+
   void _back() {
     setState(() {
       selected = null;
@@ -228,7 +313,13 @@ class _WorkspaceState extends State<_Workspace> {
                     }
                   }),
                 ),
-                _button(s.contentImport, () => setState(() => mode = 'import')),
+                _button(
+                  s.contentImport,
+                  () => setState(() {
+                    mode = 'import';
+                    fileNotice = null;
+                  }),
+                ),
                 _button(s.contentAgent, () => setState(() => mode = 'agent')),
               ],
             ),
@@ -272,6 +363,7 @@ class _WorkspaceState extends State<_Workspace> {
                 }),
               ],
             ),
+          _button(s.contentExportFile, _exportFile),
           for (final item in cards)
             ListTile(
               title: Text(item.front.title),
@@ -408,13 +500,29 @@ class _WorkspaceState extends State<_Workspace> {
             ),
         ]);
       case 'import':
+        final file = importFile;
         children.addAll([
           Text(s.contentImportHint),
-          TextField(
-            controller: packText,
-            maxLines: 12,
-            decoration: InputDecoration(labelText: s.contentImport),
-          ),
+          Wrap(spacing: 8, runSpacing: 8, children: [_button(s.contentChooseFile, _pickFile)]),
+          if (fileNotice != null) Semantics(liveRegion: true, child: Text(fileNotice!)),
+          if (file != null)
+            ListTile(
+              key: const ValueKey('import-file'),
+              leading: const Icon(Icons.description_outlined),
+              title: Text(file.name),
+              subtitle: Text(s.contentFileChosen),
+              trailing: IconButton(
+                tooltip: s.contentClearFile,
+                icon: const Icon(Icons.close),
+                onPressed: busy ? null : () => setState(() => importFile = null),
+              ),
+            )
+          else
+            TextField(
+              controller: packText,
+              maxLines: 12,
+              decoration: InputDecoration(labelText: s.contentImport),
+            ),
           Wrap(
             spacing: 8,
             runSpacing: 8,
@@ -423,45 +531,12 @@ class _WorkspaceState extends State<_Workspace> {
                 _button(
                   publish ? s.contentImportPublish : s.contentImportDraft,
                   () => _run(() async {
-                    if (utf8.encode(packText.text).length > 15 * 1024 * 1024) {
-                      throw const FormatException('Import exceeds 15 MiB');
-                    }
-                    final json = asJsonMap(jsonDecode(packText.text));
-                    final identity = '${publish.toString()}:${packText.text}';
-                    if (importIdentity != identity) {
-                      importIdentity = identity;
-                      importKey = const Uuid().v4();
-                    }
-                    final Deck result;
-                    if (json.containsKey('apkg_base64')) {
-                      final source = ApkgImportRequest.fromJson(json);
-                      result = await widget.repository.importApkg(
-                        ContentApkgImport(
-                          apkg: ApkgImportRequest(
-                            apkgBase64: source.apkgBase64,
-                            title: source.title,
-                            language: source.language,
-                            requestId: importKey,
-                          ),
-                          publish: publish,
-                        ),
-                      );
-                    } else {
-                      final pack = json.containsKey('content')
-                          ? PortableDeckPack.fromJson(json)
-                          : PortableDeckPack(
-                              version: json['version'] == '1.1' ? '2.1' : '2.0',
-                              content: DeckPack.fromJson(json),
-                              media: const [],
-                            );
-                      result = await widget.repository.importPack(
-                        ContentImport(pack: pack, idempotencyKey: importKey!, publish: publish),
-                      );
-                    }
+                    final result = await _importSource(publish);
                     if (!mounted) return;
                     // 导入已成功，接下来的读取失败只允许重试卡片请求。
                     setState(() {
                       deck = result;
+                      importFile = null;
                       mode = 'import-result';
                     });
                     await _readDeckCards(result, 0);

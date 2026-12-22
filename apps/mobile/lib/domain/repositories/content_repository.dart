@@ -18,6 +18,9 @@ abstract interface class ContentRepository {
   Future<Deck> install(String id, String key);
   Future<Deck> importPack(ContentImport input);
   Future<Deck> importApkg(ContentApkgImport input);
+
+  /// 自包含媒体的可移植卡组包，可写成文件再导入。
+  Future<PortableDeckPack> exportPortable(String deckId);
   Future<List<ContentReport>> reports(String id, {int offset = 0});
   Future<ContentReport> report(LearnCard card, String text, List<String> sources);
   Future<List<CardRevision>> revisions(String id, {int before = 4294967296});

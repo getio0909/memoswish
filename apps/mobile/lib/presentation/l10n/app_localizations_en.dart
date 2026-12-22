@@ -735,7 +735,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get contentImportHint =>
-      'Paste DeckPack, PortableDeckPack, or an APKG request JSON with apkg_base64 (packs up to 12 MiB; original APKG up to 10 MiB). Imports default to drafts; retries retain the request identity.';
+      'Choose an .apkg file or a .json deck pack, or paste DeckPack, PortableDeckPack, or an APKG request JSON with apkg_base64 (packs up to 12 MiB; original APKG up to 10 MiB). Imports default to drafts; retries retain the request identity.';
 
   @override
   String get contentImportDraft => 'Import as drafts';
@@ -2263,4 +2263,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get usageUnavailable => 'Usage isn’t available right now.';
+
+  @override
+  String get contentChooseFile => 'Choose file';
+
+  @override
+  String get contentFileChosen => 'Ready to import. Choose drafts or publish below.';
+
+  @override
+  String get contentClearFile => 'Remove file and paste instead';
+
+  @override
+  String contentFileTooLarge(int megabytes) {
+    return 'This file is larger than $megabytes MiB, so it can’t be imported.';
+  }
+
+  @override
+  String get contentFileUnsupported => 'Choose an .apkg file or a .json deck pack.';
+
+  @override
+  String get contentFileUnreadable => 'The file couldn’t be read. Try choosing it again.';
+
+  @override
+  String get contentExportFile => 'Export as file';
+
+  @override
+  String get contentExported => 'Deck file ready to share';
 }
