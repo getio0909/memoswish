@@ -2,7 +2,7 @@
 
 Memoswish 是持续开发的单一 Apache-2.0 开源产品。1.0.0 固定本次发行制品与支持范围，项目继续接收功能需求。公开仓成为代码上游前，请通过 [贡献指南](../../CONTRIBUTING.md) 中的 Issues 和 Discussions 参与，代码变更由唯一可写的上游合入。
 
-新功能在 `main` 持续开发。1.0 的发布验收和补丁在受保护的 `release/1.0` 上进行，该系列的公开发行标签均来自这条维护线。
+新功能在 `main` 持续开发。每个次版本的发布验收和补丁在各自的维护线 `release/1.x` 上进行，例如 1.1 使用 `release/1.1`，该系列的公开发行标签均来自这条维护线。支持随最新次版本推进，1.0 线停在 1.0.4。
 
 Android 只保留 `community` flavor，沿用发行构建任务和 APK 文件名。iOS 的 `Runner` 和 `community` scheme 构建同一个应用。两端沿用应用标识 `com.memoswish.app`、OIDC 回调 `com.memoswish.app:/auth/callback` 和空存储命名空间。Flutter 在恢复会话前核对原生身份。同一 Android 应用可用相同签名和更高的 versionCode 覆盖升级。用户可连接自己的服务器，也可通过 `MEMOSWISH_DEFAULT_SERVER_URL` 为新安装配置 HTTPS 公共服务器。配置与发现行为见 [Android 指南](../../apps/mobile/docs/ANDROID.md#连接与诊断构建策略)。
 
