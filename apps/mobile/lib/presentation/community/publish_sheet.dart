@@ -139,9 +139,7 @@ class _PublishSheetState extends ConsumerState<PublishSheet> {
     if (!await confirmCommunityUnpublish(context) || !mounted) return;
     await ref
         .read(communityRepositoryProvider)
-        .unpublish(
-          CommunityUnpublish(publicDeckId: published.publicDeckId, expectedVersion: published.publicVersion),
-        );
+        .unpublish(CommunityUnpublish(publicDeckId: published.publicDeckId, expectedVersion: published.publicVersion));
     if (!mounted) return;
     _published = null;
     _preview = null;

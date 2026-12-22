@@ -238,9 +238,9 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
           if (ref.watch(communityAccountProvider))
             OutlinedButton(
               key: const ValueKey('community-controls'),
-              onPressed: () => Navigator.of(
-                context,
-              ).push(motionPageRoute<void>(context, builder: (_) => const CommunityControlsScreen())),
+              onPressed: () =>
+                  Navigator.of(context)
+                      .push(motionPageRoute<void>(context, builder: (_) => const CommunityControlsScreen())),
               child: Text(stringsOf(context).communityHiddenBlocked),
             ),
           if (ref.watch(sessionProvider) case final session?

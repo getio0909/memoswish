@@ -97,10 +97,7 @@ class _CommunityControlsPanelState extends State<CommunityControlsPanel> {
   }
 
   Future<void> _reload() => _guard((current) async {
-    final results = await Future.wait([
-      widget.repository.hiddenDecks(),
-      widget.repository.blockedAuthors(),
-    ]);
+    final results = await Future.wait([widget.repository.hiddenDecks(), widget.repository.blockedAuthors()]);
     if (!current()) return;
     final hidden = results[0] as CommunityHiddenDecksPage;
     final blocked = results[1] as CommunityBlockedAuthorsPage;

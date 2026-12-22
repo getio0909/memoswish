@@ -3895,6 +3895,7 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'服务器繁忙或暂时不可用，请稍后重试。'**
   String get authServiceUnavailable;
+
   /// Community controls: settings entry for hidden decks and blocked authors
   ///
   /// In zh, this message translates to:

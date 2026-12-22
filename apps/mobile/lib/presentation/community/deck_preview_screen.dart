@@ -152,8 +152,7 @@ class _CommunityDeckState extends ConsumerState<CommunityDeckScreen> {
     final guest = widget.onGuestAction != null;
     // 作者看到自己的作品时额外提供撤展。
     final own =
-        !guest &&
-        ref.read(ownCommunityAuthorProvider).asData?.value == deck.snapshot.attribution.author.publicAuthorId;
+        !guest && ref.read(ownCommunityAuthorProvider).asData?.value == deck.snapshot.attribution.author.publicAuthorId;
     final options = [
       if (guest || followed != null)
         (_DeckAction.follow, followed == true ? s.communityUnfollow : s.communityFollow, Icons.bookmark_outline),

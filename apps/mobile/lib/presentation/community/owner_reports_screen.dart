@@ -165,5 +165,4 @@ class _OwnerCardReportsPanelState extends State<OwnerCardReportsPanel> {
 }
 
 /// 公开卡片 ID 形如 `card-N`（从 1 开始）；无法解析时按 0 显示，不猜测其他格式。
-int _position(String cardId) =>
-    cardId.startsWith('card-') ? int.tryParse(cardId.substring('card-'.length)) ?? 0 : 0;
+int _position(String cardId) => cardId.startsWith('card-') ? int.tryParse(cardId.substring('card-'.length)) ?? 0 : 0;
