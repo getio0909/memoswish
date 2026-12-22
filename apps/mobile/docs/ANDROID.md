@@ -4,7 +4,7 @@
 
 ## Flavor 与产物
 
-Memoswish 是单一 Apache-2.0 开源产品。Android 只有 `community` flavor，应用 ID 为 `com.memoswish.app`。签名 APK 通过 GitHub Releases 分发，当前正式版本为 1.0.3（`memoswish-1.0.3-community.apk`）。
+Memoswish 是单一 Apache-2.0 开源产品。Android 只有 `community` flavor，应用 ID 为 `com.memoswish.app`。签名 APK 通过 GitHub Releases 分发，当前正式版本为 1.1.0（`memoswish-1.1.0-community.apk`）。
 
 在 `apps/mobile/` 构建主包：
 

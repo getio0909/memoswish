@@ -2066,6 +2066,80 @@ async fn explanation_handoff_expires_into_cancellation() {
 }
 
 #[tokio::test]
+async fn explanation_handoff_waits_for_the_result_published_after_settlement() {
+    use memoswish_core::explanations::{ExplanationEvidence, ExplanationRepo, ExplanationUsage};
+    use memoswish_protocol::ExplainRequest;
+    let mut f = fixture(None, None).await;
+    let card = explanation_card(&mut f).await;
+    f.services.content = ContentService::new(f.repo.clone()).with_ai_config(memoswish_content::AiExplainConfig {
+        base_url: Some("http://127.0.0.1:9".into()),
+        api_key: Some("synthetic".into()),
+        budget: Some(explanation_policy()),
+        ..Default::default()
+    });
+    let mut api = f.services.clone();
+    api.media = api.media.clone().with_execution(false);
+    let card_id = card.id.clone();
+    let caller = tokio::spawn(async move {
+        let request = ExplainRequest { request_id: Some("gap".into()), ..Default::default() };
+        api.explain_card(&Principal::local_owner("single_user"), &card_id, &request).await.unwrap()
+    });
+    let handoff = loop {
+        if let Some(handoff) = f.repo.handed_off_explanations(1).await.unwrap().pop() {
+            break handoff;
+        }
+        tokio::time::sleep(std::time::Duration::from_millis(5)).await;
+    };
+    let worker = handoff.authority.principal();
+    assert!(f.repo.begin_explanation_attempt(&worker, "gap").await.unwrap());
+    let usage = ExplanationEvidence::Usage(ExplanationUsage { input_tokens: 20, output_tokens: 10 });
+    f.repo.settle_explanation(&handoff.tenant_id, &handoff.operation_id, &usage).await.unwrap();
+    // 覆盖一次轮询间隔：API 此时只能看到已结算、尚无正文的状态。
+    tokio::time::sleep(std::time::Duration::from_millis(300)).await;
+    let mut text = memoswish_protocol::examples::sample_card_explanation();
+    text.card_id = card.id.clone();
+    assert!(f.repo.publish_explanation(&worker, "gap", &text).await.unwrap());
+    assert_eq!(caller.await.unwrap().summary, text.summary);
+}
+
+#[tokio::test]
+async fn expired_explanation_handoffs_do_not_fill_the_worker_page() {
+    use memoswish_core::explanations::ExplanationRepo;
+    use memoswish_protocol::ExplainRequest;
+    let mut f = fixture(None, None).await;
+    let card = explanation_card(&mut f).await;
+    let p = Principal::local_owner("single_user");
+    f.services.content = ContentService::new(f.repo.clone()).with_ai_config(memoswish_content::AiExplainConfig {
+        base_url: Some("http://127.0.0.1:9".into()),
+        api_key: Some("synthetic".into()),
+        budget: Some(explanation_policy()),
+        ..Default::default()
+    });
+    let mut api = f.services.clone();
+    api.media = api.media.clone().with_execution(false);
+    let hand_off = async |id: &str| {
+        let request =
+            ExplainRequest { request_id: Some(id.into()), question: Some(format!("{id}?")), ..Default::default() };
+        api.explain_card(&p, &card.id, &request).await.unwrap();
+    };
+    hand_off("older").await;
+    let payload: String = sqlx::query_scalar("SELECT payload FROM background_jobs WHERE kind='explanation'")
+        .fetch_one(f.repo.pool())
+        .await
+        .unwrap();
+    let mut payload: serde_json::Value = serde_json::from_str(&payload).unwrap();
+    payload["handoff"]["until_ms"] = serde_json::json!(0);
+    sqlx::query("UPDATE background_jobs SET payload=$1 WHERE kind='explanation'")
+        .bind(payload.to_string())
+        .execute(f.repo.pool())
+        .await
+        .unwrap();
+    hand_off("newer").await;
+    let page = f.repo.handed_off_explanations(1).await.unwrap();
+    assert_eq!(page.iter().map(|handoff| handoff.request_id.as_str()).collect::<Vec<_>>(), ["newer"]);
+}
+
+#[tokio::test]
 async fn explanation_handoff_that_cannot_run_is_withdrawn_so_it_cannot_block_others() {
     use memoswish_core::explanations::ExplanationRepo;
     use memoswish_protocol::ExplainRequest;
