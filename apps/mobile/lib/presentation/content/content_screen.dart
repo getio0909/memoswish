@@ -160,11 +160,16 @@ class _WorkspaceState extends State<_Workspace> {
   }
 
   void _deleted(LearnCard card) {
+    final loaded = cards.any((item) => item.id == card.id);
     setState(() {
       cards = cards.where((item) => item.id != card.id).toList();
+      // 服务端之后的卡片前移一位，下一页的起点随之后退，不跳过首张未读卡片。
+      if (loaded) offset -= 1;
       selected = null;
-      mode = 'deck';
+      // 从学习流直接打开的编辑器没有已读卡组，删除后回到卡组列表。
+      mode = deck == null ? 'home' : 'deck';
     });
+    if (deck == null) _load();
     ScaffoldMessenger.of(context).showMotionSnackBar(SnackBar(content: Text(stringsOf(context).contentCardDeleted)));
   }
 
@@ -191,8 +196,8 @@ class _WorkspaceState extends State<_Workspace> {
   Future<void> _exportFile() => _run(() async {
     final current = deck!;
     final pack = await widget.repository.exportPortable(current.id);
-    await widget.files.share(deckExportFileName(current.title), encodeDeckExport(pack.toJson()));
-    if (mounted) {
+    final delivered = await widget.files.share(deckExportFileName(current.title), encodeDeckExport(pack.toJson()));
+    if (delivered && mounted) {
       ScaffoldMessenger.of(context).showMotionSnackBar(SnackBar(content: Text(stringsOf(context).contentExported)));
     }
   });

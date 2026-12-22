@@ -94,6 +94,16 @@ class _DeepExplainDrawerState extends ConsumerState<DeepExplainDrawer> {
     super.dispose();
   }
 
+  /// 服务端返回本地解释和未结回执：外部结果可能稍后由执行角色发布。
+  bool get _awaitingServerResult {
+    final explanation = _explanation;
+    if (explanation == null || explanation.usesAi || _byoText != null) return false;
+    return switch (explanation.operation?.disposition) {
+      ExplainDisposition.pending || ExplainDisposition.unresolved => true,
+      _ => false,
+    };
+  }
+
   Future<void> _loadExplanation({
     String? question,
     StudyAiAction action = StudyAiAction.explain,
@@ -395,6 +405,18 @@ class _DeepExplainDrawerState extends ConsumerState<DeepExplainDrawer> {
                       style: ReadingLayout.buttonStyle,
                       onPressed: () => _loadExplanation(question: _askedQuestion, action: _action, retry: true),
                       child: Text(s.retry),
+                    ),
+                  ],
+                  // 付费请求仍在执行角色处理时，用同一请求 ID 取回结果，不会再次计费。
+                  if (_error == null && _awaitingServerResult) ...[
+                    Semantics(
+                      liveRegion: true,
+                      child: Text(s.explainStillPreparing, key: const ValueKey('explanation-pending')),
+                    ),
+                    TextButton(
+                      style: ReadingLayout.buttonStyle,
+                      onPressed: () => _loadExplanation(question: _askedQuestion, action: _action, retry: true),
+                      child: Text(s.explainCheckAgain),
                     ),
                   ],
                   if (usesAi) Text(_byoText != null ? s.byoAiPhoneSource : s.byoAiServerSource),

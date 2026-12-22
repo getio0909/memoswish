@@ -1,4 +1,4 @@
-/// 卡组文件经系统选择器读入、经系统分享导出；内容只在内存和本应用临时目录中停留。
+/// 卡组文件经系统选择器读入、经系统分享（Linux 为保存对话框）导出；内容只在内存和本应用临时目录中停留。
 library;
 
 import 'dart:convert';
@@ -43,8 +43,8 @@ abstract interface class DeckFileTransfer {
   /// 用户取消选择时返回 null。
   Future<DeckFile?> pick();
 
-  /// 把导出内容写成文件并交给系统分享。
-  Future<void> share(String fileName, List<int> bytes);
+  /// 把导出内容写成文件并交给系统分享或保存；用户取消保存时返回 false。
+  Future<bool> share(String fileName, List<int> bytes);
 }
 
 /// 导出文件名只保留可移植字符，避免标题中的路径分隔符或控制字符进入文件系统。
@@ -65,7 +65,8 @@ class SystemDeckFileTransfer implements DeckFileTransfer {
     this.temporaryDirectory = getTemporaryDirectory,
   });
 
-  final Future<void> Function(String path) shareFile;
+  /// 交出文件后返回 true；桌面保存对话框被取消时返回 false。
+  final Future<bool> Function(String path) shareFile;
   final Future<XFile?> Function() open;
   final Future<Directory> Function() cacheDirectory;
   final Future<Directory> Function() temporaryDirectory;
@@ -119,14 +120,14 @@ class SystemDeckFileTransfer implements DeckFileTransfer {
   }
 
   @override
-  Future<void> share(String fileName, List<int> bytes) async {
+  Future<bool> share(String fileName, List<int> bytes) async {
     final root = await temporaryDirectory();
     final directory = Directory('${root.path}/$exportFolder');
     if (await directory.exists()) await directory.delete(recursive: true);
     await directory.create(recursive: true);
     final file = File('${directory.path}/$fileName');
     await file.writeAsBytes(bytes, flush: true);
-    await shareFile(file.path);
+    return shareFile(file.path);
   }
 
   /// 会话结束时删除留在分享目录中的导出副本。
@@ -135,4 +136,13 @@ class SystemDeckFileTransfer implements DeckFileTransfer {
     final directory = Directory('${root.path}/$exportFolder');
     if (await directory.exists()) await directory.delete(recursive: true);
   }
+}
+
+/// Linux 没有系统分享面板：经保存对话框把导出副本复制到用户选择的位置。
+Future<bool> saveDeckExportCopy(String path, {Future<FileSaveLocation?> Function(String name)? choose}) async {
+  final name = path.split(Platform.pathSeparator).last;
+  final location = await (choose ?? (name) => getSaveLocation(suggestedName: name))(name);
+  if (location == null) return false;
+  await File(path).copy(location.path);
+  return true;
 }

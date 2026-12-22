@@ -18,7 +18,10 @@ void main() {
   tearDown(() => root.delete(recursive: true));
 
   SystemDeckFileTransfer transfer({XFile? picked, List<String>? shared}) => SystemDeckFileTransfer(
-    shareFile: (path) async => shared?.add(path),
+    shareFile: (path) async {
+      shared?.add(path);
+      return true;
+    },
     open: () async => picked,
     cacheDirectory: () async => cache,
     temporaryDirectory: () async => temporary,
@@ -74,5 +77,24 @@ void main() {
     expect(await File(shared.last).readAsBytes(), [2]);
     await files.erase();
     expect(await Directory('${temporary.path}/${SystemDeckFileTransfer.exportFolder}').exists(), isFalse);
+  });
+
+  test('the Linux save copy goes where the user chose and a cancel reports nothing saved', () async {
+    final source = await File('${temporary.path}/deck.memoswish.json').writeAsBytes([7]);
+    final target = '${root.path}/chosen.json';
+    final names = <String>[];
+    expect(
+      await saveDeckExportCopy(
+        source.path,
+        choose: (name) async {
+          names.add(name);
+          return FileSaveLocation(target);
+        },
+      ),
+      isTrue,
+    );
+    expect(names, ['deck.memoswish.json']);
+    expect(await File(target).readAsBytes(), [7]);
+    expect(await saveDeckExportCopy(source.path, choose: (_) async => null), isFalse);
   });
 }

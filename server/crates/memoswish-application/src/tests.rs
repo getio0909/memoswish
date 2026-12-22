@@ -2066,6 +2066,45 @@ async fn explanation_handoff_expires_into_cancellation() {
 }
 
 #[tokio::test]
+async fn explanation_handoff_that_cannot_run_is_withdrawn_so_it_cannot_block_others() {
+    use memoswish_core::explanations::ExplanationRepo;
+    use memoswish_protocol::ExplainRequest;
+    let mut f = fixture(None, None).await;
+    let card = explanation_card(&mut f).await;
+    let p = Principal::local_owner("single_user");
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    f.services.content = ContentService::new(f.repo.clone()).with_ai_config(memoswish_content::AiExplainConfig {
+        base_url: Some(format!("http://{}", listener.local_addr().unwrap())),
+        api_key: Some("synthetic".into()),
+        budget: Some(explanation_policy()),
+        ..Default::default()
+    });
+    let mut api = f.services.clone();
+    api.media = api.media.clone().with_execution(false);
+    let request = ExplainRequest { request_id: Some("api-deleted".into()), ..Default::default() };
+    api.explain_card(&p, &card.id, &request).await.unwrap();
+    assert_eq!(f.repo.handed_off_explanations(8).await.unwrap().len(), 1);
+    // 卡片删除后执行确定失败：交接被撤下，不再占用领取页，也不发请求。
+    f.repo.delete_card(&p.tenant_id, &card.id).await.unwrap();
+    assert_eq!(f.services.execute_explanation_handoffs(8).await.unwrap(), 0);
+    assert!(f.repo.handed_off_explanations(8).await.unwrap().is_empty());
+    tokio::select! {biased; _=listener.accept()=>panic!("withdrawn handoff sent a request"),_=tokio::task::yield_now()=>{}}
+    // 撤下后维护收尾未尝试责任（删除已将其标为不可发布），并释放预留。
+    ExplanationRepo::maintain_explanations(f.repo.as_ref(), None).await.unwrap();
+    let state: String =
+        sqlx::query_scalar("SELECT state FROM explanation_operations").fetch_one(f.repo.pool()).await.unwrap();
+    assert_eq!(state, "suppressed");
+    let attempted: i64 =
+        sqlx::query_scalar("SELECT attempted FROM explanation_operations").fetch_one(f.repo.pool()).await.unwrap();
+    assert_eq!(attempted, 0);
+    let held: i64 = sqlx::query_scalar("SELECT CAST(COALESCE(SUM(held),0) AS BIGINT) FROM explanation_accounts")
+        .fetch_one(f.repo.pool())
+        .await
+        .unwrap();
+    assert_eq!(held, 0, "a withdrawn handoff releases its reservation");
+}
+
+#[tokio::test]
 async fn explicit_cancellation_at_tts_admission_barrier_prevents_reservation() {
     let mut f = fixture(None, None).await;
     let gate = Arc::new(Gate::new());

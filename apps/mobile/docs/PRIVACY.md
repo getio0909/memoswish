@@ -22,4 +22,4 @@
 
 ## 卡组文件
 
-内容页的「选择文件」经系统文件选择器读入一个 `.apkg` 或 `.json` 卡组文件，在本机按服务端上限（内容包 12 MiB、APKG 10 MiB）拒绝过大或其他格式的文件。Android 选择器会把所选文件复制到本应用缓存目录，读入内存后删除这份副本，原文件不受影响。「导出为文件」读取服务端可移植卡组包，写入本应用临时目录的 `deck-export` 后交给系统分享；每次导出前清空该目录，会话结束时删除。实现：[文件传输](../lib/data/storage/deck_files.dart)。回归：[文件边界](../test/data/deck_files_test.dart)、[导入导出界面](../test/content/import_result_test.dart)。
+内容页的「选择文件」经系统文件选择器读入一个 `.apkg` 或 `.json` 卡组文件，在本机按服务端上限（内容包 12 MiB、APKG 10 MiB）拒绝过大或其他格式的文件。Android 选择器会把所选文件复制到本应用缓存目录，读入内存后删除这份副本，原文件不受影响。「导出为文件」读取服务端可移植卡组包，写入本应用临时目录的 `deck-export` 后交给系统分享（Linux 改用保存对话框复制到用户选择的位置，取消时不提示已导出）；每次导出前清空该目录，会话结束时删除。实现：[文件传输](../lib/data/storage/deck_files.dart)。回归：[文件边界](../test/data/deck_files_test.dart)、[导入导出界面](../test/content/import_result_test.dart)。

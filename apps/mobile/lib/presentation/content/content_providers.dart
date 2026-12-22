@@ -44,11 +44,11 @@ final deckFileTransferProvider = Provider<DeckFileTransfer>((ref) {
   ref.watch(accountScopeProvider);
   final transfer = SystemDeckFileTransfer(
     shareFile: (path) async {
-      if (!Platform.isLinux) {
-        await SharePlus.instance.share(
-          ShareParams(files: [XFile(path)], sharePositionOrigin: const Rect.fromLTWH(0, 0, 1, 1)),
-        );
-      }
+      if (Platform.isLinux) return saveDeckExportCopy(path);
+      await SharePlus.instance.share(
+        ShareParams(files: [XFile(path)], sharePositionOrigin: const Rect.fromLTWH(0, 0, 1, 1)),
+      );
+      return true;
     },
   );
   final resources = ref.read(sessionResourcesProvider);

@@ -4129,6 +4129,18 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'卡组文件已准备好分享'**
   String get contentExported;
+
+  /// Shown when the server accepted a paid explanation that is still running.
+  ///
+  /// In zh, this message translates to:
+  /// **'完整解释仍在生成，先显示要点整理。'**
+  String get explainStillPreparing;
+
+  /// Button that fetches a still-running server explanation with the same request ID, without a new charge.
+  ///
+  /// In zh, this message translates to:
+  /// **'再次查看'**
+  String get explainCheckAgain;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

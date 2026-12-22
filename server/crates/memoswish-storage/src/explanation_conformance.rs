@@ -148,6 +148,13 @@ async fn handoff(repo: &impl Repository, other: &impl Repository) {
     assert_eq!(u8::from(first.unwrap()) + u8::from(second.unwrap()), 1);
     assert!(mine(other.handed_off_explanations(100).await.unwrap()).is_empty());
     assert!(!repo.hand_off_explanation(&p, "handoff", None, None).await.unwrap());
+    // 确定无法执行的交接被撤下后不再出现在领取页。
+    repo.admit_explanation(&p, &admission(&card, "withdrawn", &policy, None)).await.unwrap();
+    assert!(repo.hand_off_explanation(&p, "withdrawn", None, None).await.unwrap());
+    let queued = mine(other.handed_off_explanations(100).await.unwrap());
+    assert_eq!(queued.len(), 1);
+    other.withdraw_explanation_handoff(&p.tenant_id, &queued[0].operation_id).await.unwrap();
+    assert!(mine(repo.handed_off_explanations(100).await.unwrap()).is_empty());
 }
 async fn shared(repo: &impl Repository, other: &impl Repository) {
     let (p, card, token) = seed(repo).await;

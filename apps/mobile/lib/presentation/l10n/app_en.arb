@@ -3069,5 +3069,13 @@
   "contentExported": "Deck file ready to share",
   "@contentExported": {
     "description": "Confirmation after the deck export file was handed to the share sheet."
+  },
+  "explainStillPreparing": "The full explanation is still being prepared. This is a quick summary for now.",
+  "@explainStillPreparing": {
+    "description": "Shown when the server accepted a paid explanation that is still running."
+  },
+  "explainCheckAgain": "Check again",
+  "@explainCheckAgain": {
+    "description": "Button that fetches a still-running server explanation with the same request ID, without a new charge."
   }
 }

@@ -3069,5 +3069,13 @@
   "contentExported": "卡组文件已准备好分享",
   "@contentExported": {
     "description": "Confirmation after the deck export file was handed to the share sheet."
+  },
+  "explainStillPreparing": "完整解释仍在生成，先显示要点整理。",
+  "@explainStillPreparing": {
+    "description": "Shown when the server accepted a paid explanation that is still running."
+  },
+  "explainCheckAgain": "再次查看",
+  "@explainCheckAgain": {
+    "description": "Button that fetches a still-running server explanation with the same request ID, without a new charge."
   }
 }

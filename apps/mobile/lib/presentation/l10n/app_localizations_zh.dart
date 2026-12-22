@@ -2212,4 +2212,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get contentExported => '卡组文件已准备好分享';
+
+  @override
+  String get explainStillPreparing => '完整解释仍在生成，先显示要点整理。';
+
+  @override
+  String get explainCheckAgain => '再次查看';
 }

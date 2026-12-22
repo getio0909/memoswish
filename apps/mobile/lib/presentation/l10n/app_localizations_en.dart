@@ -2289,4 +2289,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get contentExported => 'Deck file ready to share';
+
+  @override
+  String get explainStillPreparing => 'The full explanation is still being prepared. This is a quick summary for now.';
+
+  @override
+  String get explainCheckAgain => 'Check again';
 }

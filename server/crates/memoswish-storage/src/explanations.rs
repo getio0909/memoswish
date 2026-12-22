@@ -383,6 +383,11 @@ macro_rules! explanations_impl {
                     sqlx::query("UPDATE background_jobs SET payload=$3 WHERE tenant_id=$1 AND id=$2").bind(&p.tenant_id).bind(&record.id).bind(Json(payload)).execute(&mut *tx).await.map_err(db_error)?;
                     tx.commit().await.map_err(db_error)?;Ok(true)
                 }
+                async fn withdraw_explanation_handoff(&self,tenant_id:&str,operation_id:&str)->CoreResult<()> {
+                    let mut tx=self.asset_tx().await?;
+                    Self::explanation_clear_handoff(&mut tx,tenant_id,operation_id).await?;
+                    tx.commit().await.map_err(db_error)
+                }
                 async fn handed_off_explanations(&self,limit:i64)->CoreResult<Vec<ExplanationHandoff>> {
                     let mut tx=self.asset_tx().await?;
                     let now=Self::asset_now(&mut tx).await?;

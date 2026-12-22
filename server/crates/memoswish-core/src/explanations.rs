@@ -189,6 +189,8 @@ pub trait ExplanationRepo: Send + Sync {
     ) -> CoreResult<bool>;
     /// 执行角色读取仍有效的交接；领取由 `begin_explanation_attempt` 的单次 CAS 保证。
     async fn handed_off_explanations(&self, limit: i64) -> CoreResult<Vec<ExplanationHandoff>>;
+    /// 交接确定无法执行时撤下：不再占用领取页，由维护按未尝试责任取消并释放预留。
+    async fn withdraw_explanation_handoff(&self, tenant_id: &str, operation_id: &str) -> CoreResult<()>;
 }
 
 #[cfg(test)]

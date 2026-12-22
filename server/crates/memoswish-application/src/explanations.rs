@@ -230,13 +230,15 @@ impl Services {
         if !self.media.executes_work() {
             return Err(CoreError::Unavailable("explanation execution is not available in this role".into()));
         }
-        let handoffs = self.content.explanation_repository().handed_off_explanations(limit).await?;
+        let repo = self.content.explanation_repository();
+        let handoffs = repo.handed_off_explanations(limit).await?;
         // 先全部受理再等待，慢供应商不会拖住同批其他交接。
         let mut tasks = Vec::with_capacity(handoffs.len());
         for handoff in handoffs {
             let services = self.clone();
             let p = handoff.authority.principal();
             if p.tenant_id != handoff.tenant_id {
+                repo.withdraw_explanation_handoff(&handoff.tenant_id, &handoff.operation_id).await?;
                 continue;
             }
             let request = ExplainRequest {
@@ -245,13 +247,19 @@ impl Services {
                 locale: handoff.locale.clone(),
             };
             let card_id = handoff.card_id.clone();
-            tasks.push(self.operations.spawn(async move { services.explain_owned(&p, &card_id, &request).await })?);
+            let task = self.operations.spawn(async move { services.explain_owned(&p, &card_id, &request).await })?;
+            tasks.push((handoff, task));
         }
         let mut attempted = 0;
-        for task in tasks {
-            // 单项失败（凭据撤销、卡片修订）保留原责任，由过期取消释放预留。
-            if let Ok(Ok(_)) = task.await {
-                attempted += 1;
+        for (handoff, task) in tasks {
+            match task.await {
+                Ok(Ok(_)) => attempted += 1,
+                // 凭据撤销、卡片删除或修订等确定失败不会自行恢复：撤下交接，避免占住领取页阻塞其他请求。
+                Ok(Err(error)) if handoff_is_final(&error) => {
+                    repo.withdraw_explanation_handoff(&handoff.tenant_id, &handoff.operation_id).await?;
+                }
+                // 暂时失败保留交接，下一轮重试；过期后由维护取消。
+                _ => {}
             }
         }
         Ok(attempted)
@@ -272,4 +280,17 @@ impl Services {
         }
         self.recover_scheduled(memoswish_core::maintenance::TaskKind::ExplanationRecovery)
     }
+}
+
+/// 交接后不会因重试而成功的错误：授权、内容或输入已不再满足受理条件。
+fn handoff_is_final(error: &CoreError) -> bool {
+    matches!(
+        error,
+        CoreError::NotFound(_)
+            | CoreError::Unauthorized(_)
+            | CoreError::Forbidden(_)
+            | CoreError::Invalid(_)
+            | CoreError::Conflict(_)
+            | CoreError::Unsupported(_)
+    )
 }
