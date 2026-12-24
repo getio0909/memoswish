@@ -62,7 +62,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
   bool _started = false;
   bool _openingLive = false;
   bool _onlineStarted = false;
-  bool _adding = false;
+  bool _studyStale = false;
   bool _acting = false;
   bool _showBackTopBar = false;
   MainDestination _destination = MainDestination.study;
@@ -78,6 +78,11 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
     if (destination == MainDestination.study) {
       _resumeStudy?.call();
       _resumeStudy = null;
+    }
+    if (destination == MainDestination.study && _studyStale) {
+      _studyStale = false;
+      // 在其他页面加入的卡组留到回来时一次更新，连续加入多个不必反复拉取。
+      if (!ref.read(feedControllerProvider).discovering) ref.read(feedControllerProvider.notifier).retry();
     }
     setState(() {
       _destination = destination;
@@ -135,14 +140,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
   }
 
   Future<void> _act(CommunityAction action, {String? id, int? version, CommunityPreview? preview}) =>
-      _holdStudy(() async {
-        _adding = action == CommunityAction.add || action == CommunityAction.save;
-        try {
-          await communityAction(context, ref, action, id: id, version: version, preview: preview);
-        } finally {
-          _adding = false;
-        }
-      });
+      _holdStudy(() => communityAction(context, ref, action, id: id, version: version, preview: preview));
 
   /// 旧服务端没有单独的社区浏览页，改为打开社区目录。
   void _browseCommunity() {
@@ -221,7 +219,15 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
 
   Future<void> _openDeckPicker(BuildContext context, FeedController controller) async {
     final release = controller.openReader();
+    var open = true;
     var studyListChanged = false;
+    void refreshStudyList() {
+      if (!mounted) return;
+      final state = ref.read(feedControllerProvider);
+      // 选择其他卡组时已经重新拉取，只有仍停留在全部卡组时需要更新。
+      if (state.selectedDeckId == null && !state.discovering) controller.retry();
+    }
+
     try {
       await showModalBottomSheet<void>(
         context: context,
@@ -230,15 +236,19 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
         isScrollControlled: true,
         useSafeArea: true,
-        builder: (_) => DeckPicker(controller: controller, onStudyListChanged: () => studyListChanged = true),
+        builder: (_) => DeckPicker(
+          controller: controller,
+          onStudyListChanged: () {
+            studyListChanged = true;
+            if (!open) refreshStudyList();
+          },
+        ),
       );
     } finally {
+      open = false;
       release();
     }
-    if (!studyListChanged || !mounted) return;
-    final state = ref.read(feedControllerProvider);
-    // 选择其他卡组时已经重新拉取，只有仍停留在全部卡组时需要更新。
-    if (state.selectedDeckId == null && !state.discovering) controller.retry();
+    if (studyListChanged) refreshStudyList();
   }
 
   Future<void> _openContent({LearnCard? card}) async {
@@ -493,9 +503,19 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
     });
     ref.listen(communityRevisionProvider, (_, _) {
       if (canRefresh()) {
-        // 浏览时加入卡组不打断当前位置；隐藏卡组等变化仍需重新拉取。
-        if (!_adding || !ref.read(feedControllerProvider).discovering) controller.retry();
+        controller.retry();
         controller.loadDecks();
+      }
+    });
+    ref.listen(communityCopyRevisionProvider, (_, _) {
+      if (!canRefresh()) return;
+      controller.loadDecks();
+      // 浏览时加入卡组不打断当前位置，回到学习时再拉取。
+      if (ref.read(feedControllerProvider).discovering) return;
+      if (_destination == MainDestination.study) {
+        controller.retry();
+      } else {
+        _studyStale = true;
       }
     });
     final viewportGeneration = controller.viewportGeneration;
@@ -1067,7 +1087,11 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
     return PopScope<void>(
       canPop: _destination == MainDestination.study,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) _selectDestination(MainDestination.study);
+        if (didPop) return;
+        if (_destination == MainDestination.community && ref.read(catalogSelectionProvider) != null) {
+          return ref.read(catalogSelectionProvider.notifier).clear();
+        }
+        _selectDestination(MainDestination.study);
       },
       child: Scaffold(
         resizeToAvoidBottomInset: false,
@@ -1084,6 +1108,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
                 observedCopies: observedCopies,
                 onBrowse: session?.serverInfo.supportsStudyList == true ? _browseCommunity : null,
                 onContinue: (deckId) {
+                  if (deckId != ref.read(feedControllerProvider).selectedDeckId) _studyStale = false;
                   controller.selectDeck(deckId);
                   _selectDestination(MainDestination.study);
                 },

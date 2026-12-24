@@ -267,6 +267,9 @@ class FeedController extends Notifier<FeedViewState> {
   AnswerUndo? _undoCandidate;
   ImplicitFeedback? _undone;
   Cancelable? _undoTimer;
+
+  /// 走到末尾时答案没能上传，还不能算学完。
+  bool _endUploadFailed = false;
   Live<FeedPage>? _settledStartupRefresh;
   String? _nextCursor;
   String? _firstRequestId;
@@ -621,19 +624,39 @@ class FeedController extends Notifier<FeedViewState> {
   /// 最后几张的答案上传后再问一次，让刚才没记住的卡片有机会回来。
   Future<void> _confirmEnd() async {
     final finite = !state.discovering && state.progress != null && state.provenance is Live<FeedPage>;
-    if (_endChecked || !finite || state.error != null || state.prefetchHasMore || state.loadingMore) return;
+    final failed = state.error != null && !_endUploadFailed;
+    if (_endChecked || !finite || failed || state.prefetchHasMore || state.loadingMore) return;
     _endChecked = true;
+    _endUploadFailed = false;
     final generation = _generation;
-    state = state.copyWith(loadingMore: true);
-    try {
-      await _uploader.flush(force: true);
-    } catch (error, stack) {
-      _log.warning('Failed to upload answers before finishing', error, stack);
-    }
+    state = state.copyWith(loadingMore: true, clearError: true);
+    final error = await _uploadAnswers();
     if (_disposed || generation != _generation) return;
+    if (error != null) {
+      // 服务器还不知道哪些卡片没记住，不能宣布学完；由用户重试。
+      _endChecked = false;
+      _endUploadFailed = true;
+      state = state.copyWith(loadingMore: false, error: error);
+      return;
+    }
     _ring.resetHasMore();
     state = state.copyWith(prefetchHasMore: true, loadingMore: false);
     await _loadMore();
+  }
+
+  /// 上传全部待交答案，返回失败原因。
+  Future<Object?> _uploadAnswers() async {
+    try {
+      // 正在进行的上传可能不含最后一条答案，最多再传一次。
+      for (var attempt = 0; attempt < 2; attempt++) {
+        final result = await _uploader.flush(force: true);
+        if (result.error != null || _uploader.pendingCount == 0) return result.error;
+      }
+      return const NetworkException('Answers are still waiting to upload');
+    } catch (error, stack) {
+      _log.warning('Failed to upload answers', error, stack);
+      return error;
+    }
   }
 
   /// 只有可见视口报告实际吸附的卡片后，才开始反馈计时。
@@ -1162,14 +1185,11 @@ class FeedController extends Notifier<FeedViewState> {
 
   Future<void> _fetchFirstPage() async {
     final generation = _generation;
+    _endUploadFailed = false;
     try {
       // 先交上一轮的答案，否则刚答过的卡片会在新一轮开头再次出现。
       if (!_awaitingStartupPage && !state.discovering && _uploader.pendingCount > 0) {
-        try {
-          await _uploader.flush(force: true);
-        } catch (error, stack) {
-          _log.warning('Failed to upload answers before studying', error, stack);
-        }
+        await _uploadAnswers();
         if (_disposed || generation != _generation) return;
       }
       final result = await _fetchPage(requestId: _firstRequestId);
@@ -1243,8 +1263,10 @@ class FeedController extends Notifier<FeedViewState> {
       return;
     }
     _awaitingStartupPage = false;
-    // 缓存卡已经不在待学队列里时，这次浏览只是等待加载，不再多记一次复习。
-    if (page.progress != null && visible != null && page.items.every((item) => item.card.id != visible.card.id)) {
+    // 首页已包含全部待学卡片却没有这张缓存卡时，这次浏览只是等待加载，不再多记一次复习。
+    final progress = page.progress;
+    final complete = progress != null && progress.due + progress.fresh == 0;
+    if (complete && visible != null && page.items.every((item) => item.card.id != visible.card.id)) {
       _finishedStartupCard = visible.card.id;
     }
     _sessionId = page.sessionId;
@@ -1277,6 +1299,10 @@ class FeedController extends Notifier<FeedViewState> {
 
   /// 分页失败后重试原游标，终止的会话通过显式操作开始新上下文。
   void retryMore() {
+    if (_endUploadFailed) {
+      unawaited(_confirmEnd());
+      return;
+    }
     if (!state.prefetchHasMore) {
       retry();
       return;
@@ -1316,6 +1342,8 @@ class FeedController extends Notifier<FeedViewState> {
         prefetchHasMore: _ring.hasMore,
         clearError: true,
       );
+      // 续页返回前就已走到末尾时，由这里补上最后一次确认。
+      if (state.lifecycle is FeedEnd && !arrived) unawaited(_confirmEnd());
     } catch (e, st) {
       _log.warning('Failed to load next feed page', e, st);
       if (_disposed || generation != _generation) return;

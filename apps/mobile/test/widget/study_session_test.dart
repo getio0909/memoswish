@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -29,6 +31,25 @@ FeedPage _page(int count, {int firstSlot = 0, int due = 0, int fresh = 0, int pr
     generatedAt: page.generatedAt,
     progress: StudyProgress(due: due, fresh: fresh, practice: practice, nextDueAt: nextDueAt),
   );
+}
+
+/// 续页在放行前一直不返回。
+class _SlowFeed extends FakeFeedRepository {
+  _SlowFeed(super.pages);
+
+  final gate = Completer<void>();
+
+  @override
+  Future<RepositoryResult<FeedPage>> fetchPage({
+    String? sessionId,
+    String? cursor,
+    String? requestId,
+    int? limit,
+    String? deckId,
+  }) async {
+    if (cursor != null) await gate.future;
+    return super.fetchPage(sessionId: sessionId, cursor: cursor, requestId: requestId, limit: limit, deckId: deckId);
+  }
 }
 
 Future<(ProviderContainer, FakeFeedbackRepository)> _open(WidgetTester tester, FakeFeedRepository feed) async {
@@ -155,6 +176,34 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('answers that fail to upload keep the session open until a retry succeeds', (tester) async {
+    final feed = FakeFeedRepository([_page(1), _page(0), _page(1, firstSlot: 1), _page(0), _page(0, practice: 2)]);
+    final (container, feedback) = await _open(tester, feed);
+    feedback.failuresRemaining = 1;
+    await _swipe(tester);
+    expect(find.text('All done for now'), findsNothing);
+    expect(feed.requests, hasLength(2));
+    await tester.tap(find.byKey(const ValueKey('reshuffle-feed-button')).hitTestable());
+    await tester.pumpAndSettle();
+    // 重试成功后，刚才没记住的卡片仍会回来。
+    expect(feedback.batches.expand((batch) => batch.events), hasLength(1));
+    expect(container.read(feedControllerProvider).entries, hasLength(2));
+    await _swipe(tester);
+    expect(find.text('All done for now').hitTestable(), findsOneWidget);
+  });
+
+  testWidgets('reaching the end before the last page arrives still checks for forgotten cards', (tester) async {
+    final feed = _SlowFeed([_page(1), _page(0), _page(1, firstSlot: 1), _page(0), _page(0, practice: 2)]);
+    final (container, feedback) = await _open(tester, feed);
+    await _swipe(tester);
+    expect(feed.requests, hasLength(1));
+    feed.gate.complete();
+    await tester.pumpAndSettle();
+    expect(feedback.batches.expand((batch) => batch.events), hasLength(1));
+    expect(container.read(feedControllerProvider).entries, hasLength(2));
+    expect(find.text('All done for now'), findsNothing);
+  });
 
   testWidgets('coming back after the next review is due starts studying again', (tester) async {
     final due = _clock.nowUtc().add(const Duration(hours: 8));

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -33,12 +35,16 @@ class DeckPicker extends ConsumerStatefulWidget {
 
 class _DeckPickerState extends ConsumerState<DeckPicker> {
   final _optionKeys = <_Option, GlobalKey>{};
+  final _scroll = ScrollController();
   String _query = '';
   bool _saving = false;
   bool _failed = false;
 
   Future<void> _setInStudyList(StudyDeck deck) async {
     if (_saving) return;
+    // 保存期间选择器可能已关闭，结果仍须生效。
+    final snapshots = ref.read(feedSnapshotStoreProvider);
+    final onChanged = widget.onStudyListChanged;
     setState(() {
       _saving = true;
       _failed = false;
@@ -46,7 +52,9 @@ class _DeckPickerState extends ConsumerState<DeckPicker> {
     try {
       final command = StudyDeckCommand(expectedRevision: deck.revision, inStudyList: !deck.inStudyList);
       await ref.read(apiProvider)?.setStudyDeck(deck.deckId, command);
-      widget.onStudyListChanged?.call();
+      // 离线快照可能仍含刚移出的卡组；删除失败时快照保持禁读。
+      snapshots.invalidateCachedPages().ignore();
+      onChanged?.call();
     } catch (_) {
       _failed = true;
     } finally {
@@ -61,6 +69,12 @@ class _DeckPickerState extends ConsumerState<DeckPicker> {
   /// 键盘高亮的选项；null 表示还没用过方向键，回车取第一个匹配。
   int? _highlighted;
 
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
   void _select(_Option option) {
     Navigator.of(context).pop();
     option.discover ? widget.controller.browseCommunity() : widget.controller.selectDeck(option.id);
@@ -70,8 +84,28 @@ class _DeckPickerState extends ConsumerState<DeckPicker> {
     if (options.isEmpty) return;
     final next = _highlighted == null ? (step > 0 ? 0 : options.length - 1) : (_highlighted! + step) % options.length;
     setState(() => _highlighted = next);
-    final target = _optionKeys[options[next]]?.currentContext;
-    if (target != null) Scrollable.ensureVisible(target, alignment: 0.5);
+    unawaited(_reveal(next, options));
+  }
+
+  /// 长列表只构建可见的选项：从头绕到末尾时，逐屏滚动到目标出现，回车前总能看到它。
+  Future<void> _reveal(int index, List<_Option> options) async {
+    while (mounted && _highlighted == index && _scroll.hasClients) {
+      final target = _optionKeys[options[index]]?.currentContext;
+      if (target != null && target.mounted) return Scrollable.ensureVisible(target, alignment: 0.5);
+      final position = _scroll.position;
+      final shown = options.indexWhere((option) => _optionKeys[option]?.currentContext != null);
+      final next = index == 0
+          ? 0.0
+          : index == options.length - 1
+          ? position.maxScrollExtent
+          : (position.pixels + (index > shown ? 1 : -1) * position.viewportDimension).clamp(
+              0.0,
+              position.maxScrollExtent,
+            );
+      if (next == position.pixels) return;
+      position.jumpTo(next);
+      await WidgetsBinding.instance.endOfFrame;
+    }
   }
 
   @override
@@ -169,6 +203,7 @@ class _DeckPickerState extends ConsumerState<DeckPicker> {
         padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
         child: ListView(
           key: const ValueKey('deck-picker'),
+          controller: _scroll,
           shrinkWrap: true,
           padding: const EdgeInsets.fromLTRB(12, 8, 12, 16),
           children: [

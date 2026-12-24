@@ -160,14 +160,34 @@ pub(crate) fn days_between(a: DateTime<Utc>, b: DateTime<Utc>) -> f64 {
 /// 单精度遗忘曲线的误差余量，避免卡片在到期时刻前后来回变化。
 const RETENTION_MARGIN: f64 = 1e-4;
 
-/// 投放、统计和学习清单共用的到期口径。学习者提高目标保持率后，低于新目标的卡片也算到期。
+/// 卡片何时到期：排定的时间，或可提取率降到学习者目标以下的时间，取较早者。
+pub(crate) fn due_at(memory: &MemoryState, fsrs: &Fsrs) -> Option<DateTime<Utc>> {
+    let days = fsrs.days_until(fsrs.desired_retention - RETENTION_MARGIN, memory.stability);
+    let faded = memory
+        .last_review
+        .zip(Duration::try_milliseconds((days * 86_400_000.0).ceil() as i64))
+        .and_then(|(last, rest)| last.checked_add_signed(rest));
+    memory.due.into_iter().chain(faded).min()
+}
+
+/// 按记忆模型判断是否到期。学习者提高目标保持率后，低于新目标的卡片也算到期。
 pub(crate) fn is_due(memory: &MemoryState, now: DateTime<Utc>, fsrs: &Fsrs) -> bool {
+    memory.reps > 0 && (memory.last_review.is_none() || due_at(memory, fsrs).is_some_and(|due| due <= now))
+}
+
+/// 超过这段时间后只按记忆模型的到期时间安排，避免升级后突然涌入旧的失误卡。
+const RELEARN_WINDOW_HOURS: i64 = 12;
+
+/// 不久前没记住、还要在学习队列里再出现的卡片。
+pub(crate) fn needs_relearning(memory: &MemoryState, now: DateTime<Utc>) -> bool {
     memory.reps > 0
-        && (memory.due.is_some_and(|due| due <= now)
-            || memory.last_review.is_none_or(|last| {
-                let retrievability = fsrs.retrievability(days_between(last, now), memory.stability);
-                retrievability < fsrs.desired_retention - RETENTION_MARGIN
-            }))
+        && memory.last_rating == Some(1)
+        && memory.last_review.is_some_and(|last| now - last < Duration::hours(RELEARN_WINDOW_HOURS))
+}
+
+/// 统计、学习清单和未来到期的计数口径，与学习队列现在会给出的复习卡一致。
+pub(crate) fn awaits_review(memory: &MemoryState, now: DateTime<Utc>, fsrs: &Fsrs) -> bool {
+    needs_relearning(memory, now) || is_due(memory, now, fsrs)
 }
 
 /// 计算候选卡片与上一张卡片的主题连续性得分：
@@ -900,7 +920,7 @@ impl FeedService {
                     }
                     stats.seen_cards += 1;
                     retrievability += self.retrievability(&memory, now);
-                    stats.due_cards += u32::from(studyable && is_due(&memory, now, &learner.fsrs));
+                    stats.due_cards += u32::from(studyable && awaits_review(&memory, now, &learner.fsrs));
                 }
                 Ok(())
             })
@@ -941,7 +961,8 @@ impl FeedService {
                     return Ok(());
                 }
                 let Some(memory) = metadata.memory.filter(|m| m.reps > 0) else { return Ok(()) };
-                let due = if is_due(&memory, now, &learner.fsrs) { Some(now) } else { memory.due };
+                let due =
+                    if awaits_review(&memory, now, &learner.fsrs) { Some(now) } else { due_at(&memory, &learner.fsrs) };
                 let Some(due) = due else { return Ok(()) };
                 let ahead = ((due + offset_duration).date_naive() - today).num_days().max(0);
                 if let Some(count) = usize::try_from(ahead).ok().and_then(|day| upcoming.get_mut(day)) {

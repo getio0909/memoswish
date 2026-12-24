@@ -2403,17 +2403,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String get practiceBack => 'Back to study';
 
   @override
+<<<<<<< HEAD
   String studyTodayReviews(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: '$count reviews today',
       one: '1 review today',
+=======
+  String get catalogAdded => 'Added';
+
+  @override
+  String get catalogSelect => 'Select several decks';
+
+  @override
+  String get catalogPick => 'Select';
+
+  @override
+  String catalogSelected(int count) {
+    return '$count selected';
+  }
+
+  @override
+  String catalogAddSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Add $count decks',
+      one: 'Add 1 deck',
+      zero: 'Add decks',
+>>>>>>> feat/ui-refresh
     );
     return '$_temp0';
   }
 
   @override
+<<<<<<< HEAD
   String studyLeft(int count) {
     return '$count left';
   }
@@ -2425,11 +2450,28 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: '$count cards left to study',
       one: '1 card left to study',
+=======
+  String get catalogAdding => 'Adding…';
+
+  @override
+  String catalogSelectLimit(int count) {
+    return 'You can add up to $count decks at a time.';
+  }
+
+  @override
+  String catalogBatchAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Added $count decks to your learning',
+      one: 'Added 1 deck to your learning',
+>>>>>>> feat/ui-refresh
     );
     return '$_temp0';
   }
 
   @override
+<<<<<<< HEAD
   String get swipeReleaseNext => 'Release for the next card';
 
   @override
@@ -2440,4 +2482,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studyCreateOrImport => 'Create or import cards';
+=======
+  String catalogBatchPartial(int added, int total) {
+    return 'Added $added of $total. The others are still selected.';
+  }
+
+  @override
+  String get catalogBatchNone => 'No decks were added. They’re still selected.';
+
+  @override
+  String get catalogBatchOverlap => 'Has cards you already have. Add it on its own to decide.';
+>>>>>>> feat/ui-refresh
 }
