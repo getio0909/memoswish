@@ -113,6 +113,7 @@ class DeferredFeedRepository extends FakeFeedRepository {
     String? question,
     String? locale,
     String? requestId,
+    ExplainTask? task,
   }) => explanation.future.then(liveResult);
 }
 

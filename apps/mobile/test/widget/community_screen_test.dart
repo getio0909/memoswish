@@ -369,6 +369,7 @@ class _Feed extends FakeFeedRepository {
     String? question,
     String? locale,
     String? requestId,
+    ExplainTask? task,
   }) async {
     final result = explanation;
     if (result == null) return super.explainCard(card, question: question, locale: locale);
