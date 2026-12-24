@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/clock.dart';
 import '../../core/errors.dart';
+import '../../core/logging.dart';
 import '../../domain/domain.dart';
 import '../accessibility/motion.dart';
 import '../l10n/localization.dart';
@@ -47,6 +48,7 @@ class CommunityCatalogScreen extends ConsumerStatefulWidget {
 }
 
 class _CommunityCatalogState extends ConsumerState<CommunityCatalogScreen> {
+  static const _log = Logger('community');
   static const _searchDelay = Duration(milliseconds: 300);
   static const _filteredPageBudget = 4;
   static const _chipPadding = EdgeInsets.symmetric(horizontal: 8, vertical: 3);
@@ -67,7 +69,11 @@ class _CommunityCatalogState extends ConsumerState<CommunityCatalogScreen> {
   List<PublicDeckSummary> _items = [];
   String? _cursor;
   Object? _error;
-  bool _busy = false, _following = false, _joining = false;
+  bool _busy = false, _following = false;
+
+  /// 正在后台加入或更新的卡组；其他卡组仍可操作。
+  final _saving = <String>{};
+  Future<void> _saves = Future.value();
 
   bool get _guest => widget.onGuestPreview != null;
   bool get _conceptSearch => _guest || ref.read(sessionProvider)?.serverInfo.supportsCommunityConceptSearch == true;
@@ -224,9 +230,57 @@ class _CommunityCatalogState extends ConsumerState<CommunityCatalogScreen> {
     }
   }
 
-  Future<void> _join(PublicDeckSummary deck, {required bool update, String? updateDeckId}) async {
-    if (_joining || !ref.read(communityVisibleProvider)) return;
-    setState(() => _joining = true);
+  /// 目录内容变化后原地换新：读取到原来的长度再一次替换，保留滚动位置和筛选。
+  Future<void> _refresh() async {
+    if (_items.isEmpty || _error != null) return _load();
+    if (!_allowed || (_conceptSearch && (_debounce != null || _resumeDebounce || _invalid))) return;
+    final term = _conceptSearch ? _term : null;
+    _cancelRequest();
+    final request = _request = CancelToken();
+    final repo = ref.read(communityRepositoryProvider);
+    final fresh = <PublicDeckSummary>[];
+    String? cursor;
+    try {
+      do {
+        final page = term == null
+            ? await repo.catalog(
+                PublicCatalogQuery(tag: _tag, difficulty: _difficulty, cursor: cursor),
+                cancelToken: request,
+              )
+            : await repo.search(term.query, tag: _tag, difficulty: _difficulty, cursor: cursor, cancelToken: request);
+        if (!mounted || _request != request) return;
+        if (cursor != null && cursor == page.nextCursor) throw const FormatException('Repeated catalog cursor');
+        fresh.addAll(page.items);
+        cursor = page.nextCursor;
+      } while (cursor != null && fresh.length < _items.length);
+      setState(() {
+        _items = fresh;
+        _cursor = cursor;
+      });
+    } catch (error, stack) {
+      // 已显示的内容仍可使用，下次变化或手动筛选时再更新。
+      if (_request == request) _log.warning('Failed to refresh the community list in place', error, stack);
+    } finally {
+      if (mounted && _request == request) setState(() => _request = null);
+    }
+  }
+
+  void _remove(CommunityRemoval removal) => setState(
+    () => _items = [
+      for (final deck in _items)
+        if (deck.publicDeckId != removal.publicDeckId && deck.author.publicAuthorId != removal.publicAuthorId) deck,
+    ],
+  );
+
+  /// 只更新这一个卡组：按钮立即显示结果，保存依次在后台进行，失败时恢复并说明原因。
+  void _join(PublicDeckSummary deck, {required bool update, String? updateDeckId}) {
+    if (!ref.read(communityVisibleProvider) || !_saving.add(deck.publicDeckId)) return;
+    setState(() {});
+    _saves = _saves.then((_) => _save(deck, update: update, updateDeckId: updateDeckId));
+  }
+
+  Future<void> _save(PublicDeckSummary deck, {required bool update, String? updateDeckId}) async {
+    if (!mounted) return;
     try {
       final command = CommunityFork(publicDeckId: deck.publicDeckId, publicVersion: deck.publicVersion);
       if (update) {
@@ -243,7 +297,7 @@ class _CommunityCatalogState extends ConsumerState<CommunityCatalogScreen> {
     } catch (error) {
       if (mounted) communityToast(context, communityError(context, error));
     } finally {
-      if (mounted) setState(() => _joining = false);
+      if (mounted) setState(() => _saving.remove(deck.publicDeckId));
     }
   }
 
@@ -282,7 +336,10 @@ class _CommunityCatalogState extends ConsumerState<CommunityCatalogScreen> {
         }
       });
       if (!ref.watch(communityVisibleProvider)) return Scaffold(appBar: AppBar(title: Text(s.communityTitle)));
-      ref.listen(communityRevisionProvider, (_, _) => _load());
+      ref.listen(communityRemovalsProvider, (_, removal) {
+        if (removal != null) _remove(removal);
+      });
+      ref.listen(communityRevisionProvider, (_, _) => unawaited(_refresh()));
     }
     final subs = _guest ? null : ref.watch(subscriptionsProvider);
     final receipts = _guest ? const <String, CommunityCopy>{} : ref.watch(communityCopiesProvider);
@@ -509,25 +566,36 @@ class _CommunityCatalogState extends ConsumerState<CommunityCatalogScreen> {
       return Consumer(
         builder: (context, ref, _) {
           final lookup = canLookup ? ref.watch(currentCommunityForkProvider((publicDeckId: id, deckId: null))) : null;
-          final found = lookup?.asData?.value;
-          final copy = canLookup
-              ? (found == null ? null : (deckId: found.deckId, version: found.publicVersion))
-              : cachedCopy;
+          final found = lookup?.value;
+          final confirmed = found == null ? null : (deckId: found.deckId, version: found.publicVersion);
+          // 刚加入时先用本机回执，服务端确认前后按钮都不变。
+          final pendingCopy = lookup?.isLoading == true || lookup?.hasError == true ? receipt : null;
+          final copy = !canLookup
+              ? cachedCopy
+              : (pendingCopy?.version ?? 0) > (confirmed?.version ?? 0)
+              ? pendingCopy
+              : confirmed;
           final update = copy != null
               ? latest.publicVersion > copy.version
               : !canLookup && subscription?.hasNewVersion == true;
           final resume = widget.onContinue;
           final canContinue = copy != null && !update && resume != null;
-          final failed = lookup?.hasError == true;
+          final failed = lookup?.hasError == true && copy == null;
+          final saving = _saving.contains(id);
+          // 没有「继续学习」入口的目录在保存后也停在已加入，不再显示可重复加入。
+          final added = !update && !canContinue && (saving || copy != null);
           return _CatalogDeckCard(
             deck: deck,
             actionName: uniqueName,
             search: search,
             onPreview: () => openCommunityDetail(context, id, observedCopy: cachedCopy, search: search),
-            primaryLabel: failed
+            added: added,
+            primaryLabel: added
+                ? s.catalogAdded
+                : failed
                 ? s.retry
                 : (update ? s.catalogUpdate : (canContinue ? s.catalogContinue : s.catalogJoin)),
-            onPrimary: _joining || lookup?.isLoading == true
+            onPrimary: saving || added || (lookup?.isLoading == true && lookup?.hasValue != true && copy == null)
                 ? null
                 : failed
                 ? () => ref.invalidate(currentCommunityForkProvider((publicDeckId: id, deckId: null)))
@@ -554,39 +622,44 @@ class _CommunityCatalogState extends ConsumerState<CommunityCatalogScreen> {
             : s.communityEmpty,
       _ => null,
     };
+    // 列表已有内容时，进度和错误放在末尾，不把正在看的卡组推走。
+    final keepsPlace = list.isNotEmpty && _debounce == null && !_resumeDebounce;
+    final message = status == null
+        ? null
+        : Column(
+            key: error == null ? null : const ValueKey('catalog-error'),
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Semantics(liveRegion: true, child: Text(status)),
+              if (error != null && error is! _ConceptSearchUnavailable)
+                TextButton(
+                  style: ReadingLayout.buttonStyle,
+                  onPressed: _error == null
+                      ? () => ref.invalidate(subscriptionsProvider)
+                      : () => _load(more: canLoadMore),
+                  child: Text(s.retry),
+                ),
+            ],
+          );
     final results = SliverPadding(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
       sliver: SliverList.list(
         children: [
-          if (preparing)
+          if (preparing && !keepsPlace)
             Semantics(
               liveRegion: true,
               label: s.loading,
               excludeSemantics: true,
               child: reduceMotionOf(context) ? Text(s.loading) : const LinearProgressIndicator(),
             ),
-          if (status != null)
-            Column(
-              key: error == null ? null : const ValueKey('catalog-error'),
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Semantics(liveRegion: true, child: Text(status)),
-                if (error != null && error is! _ConceptSearchUnavailable)
-                  TextButton(
-                    style: ReadingLayout.buttonStyle,
-                    onPressed: _error == null
-                        ? () => ref.invalidate(subscriptionsProvider)
-                        : () => _load(more: canLoadMore),
-                    child: Text(s.retry),
-                  ),
-              ],
-            ),
+          if (!keepsPlace) ?message,
           for (final deck in list) deckCard(deck),
+          if (keepsPlace) ?message,
           if (canLoadMore && error == null)
             TextButton(
               style: ReadingLayout.buttonStyle,
               onPressed: preparing ? null : () => _load(more: true),
-              child: Text(s.communityMore),
+              child: Text(preparing ? s.loading : s.communityMore),
             ),
         ],
       ),
@@ -647,6 +720,7 @@ class _CatalogDeckCard extends StatelessWidget {
     required this.deck,
     required this.actionName,
     this.primaryLabel,
+    this.added = false,
     this.onPrimary,
     this.search,
     required this.onPreview,
@@ -655,6 +729,9 @@ class _CatalogDeckCard extends StatelessWidget {
   final PublicDeckSummary deck;
   final String actionName;
   final String? primaryLabel;
+
+  /// 正在保存的加入操作：先显示已加入，失败时恢复。
+  final bool added;
   final CatalogSearch? search;
   final VoidCallback? onPrimary;
   final VoidCallback onPreview;
@@ -729,10 +806,11 @@ class _CatalogDeckCard extends StatelessWidget {
                   final details = ExcludeSemantics(child: metadata);
                   final action = _CatalogFocusTarget(
                     onActivate: onPrimary,
-                    child: FilledButton.tonal(
+                    child: FilledButton.tonalIcon(
                       style: ReadingLayout.compactButtonStyle,
                       onPressed: onPrimary,
-                      child: Text(
+                      icon: added ? const Icon(Icons.check, size: 18) : null,
+                      label: Text(
                         label,
                         textAlign: TextAlign.center,
                         semanticsLabel: s.catalogDeckAction(label, actionName),

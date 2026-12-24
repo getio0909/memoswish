@@ -169,6 +169,27 @@ class CommunityRevision extends Notifier<int> {
   void changed() => state++;
 }
 
+/// 本人加入或更新的副本变化时递增；公开目录没有变化，列表不必重新加载。
+final communityCopyRevisionProvider = NotifierProvider<CommunityRevision, int>(CommunityRevision.new);
+
+typedef CommunityRemoval = ({String? publicDeckId, String? publicAuthorId});
+
+/// 刚隐藏、屏蔽或撤展的内容；已打开的列表原地移除，不等待重新读取。
+class CommunityRemovals extends Notifier<CommunityRemoval?> {
+  @override
+  CommunityRemoval? build() => null;
+
+  void deck(String publicDeckId) => _notify((publicDeckId: publicDeckId, publicAuthorId: null));
+  void author(String publicAuthorId) => _notify((publicDeckId: null, publicAuthorId: publicAuthorId));
+
+  void _notify(CommunityRemoval removal) {
+    state = removal;
+    state = null;
+  }
+}
+
+final communityRemovalsProvider = NotifierProvider<CommunityRemovals, CommunityRemoval?>(CommunityRemovals.new);
+
 final communityRevisionProvider = NotifierProvider<CommunityRevision, int>(CommunityRevision.new);
 
 final subscriptionsProvider = FutureProvider.autoDispose<Map<String, CommunitySubscriptionEntry>>((ref) async {

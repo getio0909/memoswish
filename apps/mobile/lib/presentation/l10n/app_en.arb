@@ -3209,5 +3209,9 @@
   "practiceBack": "Back to study",
   "@practiceBack": {
     "description": "Leaves practice for the normal study queue."
+  },
+  "catalogAdded": "Added",
+  "@catalogAdded": {
+    "description": "Shown on the community button right after adding a deck, while it is being saved."
   }
 }

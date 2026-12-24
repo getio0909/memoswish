@@ -41,6 +41,16 @@ Future<void> showAgentEndpoint(BuildContext context, Session session) async {
   await Navigator.of(context).push(motionPageRoute<void>(context, builder: (_) => McpHelpScreen(session: session)));
 }
 
+/// 加入或更新只影响这一个卡组：刷新它的状态和学习内容，不动目录的其余部分。
+void _copyChanged(ProviderContainer container, CommunityForkReceipt receipt) {
+  container.read(communityCopiesProvider.notifier).remember(receipt);
+  for (final deckId in [null, receipt.deckId]) {
+    container.invalidate(currentCommunityForkProvider((publicDeckId: receipt.publicDeckId, deckId: deckId)));
+  }
+  container.invalidate(subscriptionsProvider);
+  container.read(communityCopyRevisionProvider.notifier).changed();
+}
+
 Future<void> addCommunityDeck(
   BuildContext context,
   WidgetRef ref,
@@ -109,7 +119,7 @@ Future<void> addCommunityDeck(
     }
     final receipt = await repository.fork(command);
     if (!identical(current, container.read(sessionProvider))) return;
-    container.read(communityCopiesProvider.notifier).remember(receipt);
+    _copyChanged(container, receipt);
     if (acknowledgeVersion) {
       unawaited(
         container
@@ -117,8 +127,6 @@ Future<void> addCommunityDeck(
             .acknowledge(container.read(accountScopeProvider), receipt.publicDeckId, receipt.publicVersion),
       );
     }
-    container.invalidate(subscriptionsProvider);
-    container.read(communityRevisionProvider.notifier).changed();
     if (messenger.mounted) messenger.showMotionSnackBar(SnackBar(content: Text(s.communityAdded)));
   } catch (error) {
     if (messenger.mounted && identical(current, container.read(sessionProvider))) {
@@ -207,9 +215,7 @@ Future<void> offerCommunityVersion(
           ),
         );
     if (!messenger.mounted || !identical(session, container.read(sessionProvider))) return;
-    container.read(communityCopiesProvider.notifier).remember(result.copy);
-    container.invalidate(subscriptionsProvider);
-    container.read(communityRevisionProvider.notifier).changed();
+    _copyChanged(container, result.copy);
     messenger.showMotionSnackBar(
       SnackBar(content: Text(s.catalogUpdateSummary(result.updated, result.added, result.archived, result.keptLocal))),
     );

@@ -119,6 +119,10 @@ void main() {
     expect(api.actions.single.action, 'resume');
     expect(api.actions.single.expectedRevision, 3);
     expect(confirmed, 1);
+    // 只移除恢复的这一张，不从第一页重新读取。
+    expect(api.cursors, [null, 'hidden-first']);
+    expect(find.text('hidden-first'), findsOneWidget);
+    expect(find.text('hidden-last'), findsNothing);
     expect(tester.takeException(), isNull);
     semantics.dispose();
   });

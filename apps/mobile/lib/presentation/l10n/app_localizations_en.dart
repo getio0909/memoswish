@@ -2401,4 +2401,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get practiceBack => 'Back to study';
+
+  @override
+  String get catalogAdded => 'Added';
 }

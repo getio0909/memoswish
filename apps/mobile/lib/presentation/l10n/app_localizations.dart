@@ -4255,6 +4255,12 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'回到学习'**
   String get practiceBack;
+
+  /// Shown on the community button right after adding a deck, while it is being saved.
+  ///
+  /// In zh, this message translates to:
+  /// **'已加入'**
+  String get catalogAdded;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

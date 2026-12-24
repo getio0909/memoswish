@@ -2297,4 +2297,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get practiceBack => '回到学习';
+
+  @override
+  String get catalogAdded => '已加入';
 }

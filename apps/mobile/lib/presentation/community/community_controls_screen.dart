@@ -50,7 +50,7 @@ class _CommunityControlsScreenState extends ConsumerState<CommunityControlsScree
   }
 }
 
-/// 两个清单各自按游标分页；解除后从首页重新读取，避免沿用失效游标。
+/// 两个清单各自按标识顺序分页；解除后原地移除，已读的页和游标继续有效。
 class CommunityControlsPanel extends StatefulWidget {
   const CommunityControlsPanel({super.key, required this.repository, this.onChanged});
 
@@ -68,6 +68,7 @@ class _CommunityControlsPanelState extends State<CommunityControlsPanel> {
   Map<String, String> names = {};
   String? deckCursor, authorCursor;
   bool busy = false, loaded = false;
+  final restoring = <String>{};
   Object? error;
   int generation = 0;
 
@@ -134,16 +135,24 @@ class _CommunityControlsPanelState extends State<CommunityControlsPanel> {
     });
   });
 
-  Future<void> _restore(Future<void> Function() command) async {
-    var done = false;
-    await _guard((current) async {
+  Future<void> _restore(String id, Future<void> Function() command) async {
+    if (!restoring.add(id)) return;
+    setState(() {});
+    try {
       await command();
-      done = current();
-    });
-    if (!mounted || !done) return;
-    widget.onChanged?.call();
-    communityToast(context, stringsOf(context).communityDone);
-    await _reload();
+      if (!mounted) return;
+      setState(() {
+        decks = decks.where((deck) => deck != id).toList();
+        authors = authors.where((author) => author != id).toList();
+      });
+      widget.onChanged?.call();
+      communityToast(context, stringsOf(context).communityDone);
+    } catch (e) {
+      // 列表可能已滚动，原因直接显示在屏幕上，不只放在页首。
+      if (mounted) communityToast(context, communityError(context, e));
+    } finally {
+      if (mounted) setState(() => restoring.remove(id));
+    }
   }
 
   Widget _entry(String id, String action, VoidCallback onPressed) => Padding(
@@ -156,7 +165,7 @@ class _CommunityControlsPanelState extends State<CommunityControlsPanel> {
           message: names[id] ?? id,
           child: OutlinedButton(
             style: ReadingLayout.buttonStyle,
-            onPressed: busy ? null : onPressed,
+            onPressed: busy || restoring.contains(id) ? null : onPressed,
             child: Text(action),
           ),
         ),
@@ -182,7 +191,7 @@ class _CommunityControlsPanelState extends State<CommunityControlsPanel> {
           _entry(
             id,
             s.communityUnhide,
-            () => _restore(() => widget.repository.hide(CommunityHide(publicDeckId: id, hidden: false))),
+            () => _restore(id, () => widget.repository.hide(CommunityHide(publicDeckId: id, hidden: false))),
           ),
         if (deckCursor != null)
           TextButton(
@@ -198,7 +207,7 @@ class _CommunityControlsPanelState extends State<CommunityControlsPanel> {
           _entry(
             id,
             s.communityUnblock,
-            () => _restore(() => widget.repository.block(CommunityBlock(publicAuthorId: id, blocked: false))),
+            () => _restore(id, () => widget.repository.block(CommunityBlock(publicAuthorId: id, blocked: false))),
           ),
         if (authorCursor != null)
           TextButton(
