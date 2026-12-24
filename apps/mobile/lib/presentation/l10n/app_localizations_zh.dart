@@ -2299,7 +2299,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get practiceBack => '回到学习';
 
   @override
-<<<<<<< HEAD
   String studyTodayReviews(int count) {
     return '今天复习了 $count 次';
   }
@@ -2325,7 +2324,8 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get studyCreateOrImport => '创建或导入卡片';
-=======
+
+  @override
   String get catalogAdded => '已加入';
 
   @override
@@ -2368,5 +2368,4 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get catalogBatchOverlap => '和你已有的卡片重复，请单独加入再决定。';
->>>>>>> feat/ui-refresh
 }

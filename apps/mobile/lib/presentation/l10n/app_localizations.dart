@@ -4256,7 +4256,6 @@ abstract class AppLocalizations {
   /// **'回到学习'**
   String get practiceBack;
 
-<<<<<<< HEAD
   /// Today's result on the finished screen.
   ///
   /// In zh, this message translates to:
@@ -4298,7 +4297,7 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'创建或导入卡片'**
   String get studyCreateOrImport;
-=======
+
   /// Shown on the community button right after adding a deck, while it is being saved.
   ///
   /// In zh, this message translates to:
@@ -4364,7 +4363,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'和你已有的卡片重复，请单独加入再决定。'**
   String get catalogBatchOverlap;
->>>>>>> feat/ui-refresh
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
