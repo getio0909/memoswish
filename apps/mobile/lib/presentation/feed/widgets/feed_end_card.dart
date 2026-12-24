@@ -23,6 +23,7 @@ class FeedEndCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = stringsOf(context);
+    final colors = Theme.of(context).colorScheme;
     final active = onPrevious != null || onRefresh != null;
     return ExcludeFocus(
       excluding: !active,
@@ -34,12 +35,26 @@ class FeedEndCard extends StatelessWidget {
             padding: const EdgeInsets.all(ReadingLayout.faceInset),
             child: Column(
               mainAxisSize: MainAxisSize.min,
-              spacing: ReadingLayout.gap,
+              spacing: 16,
               children: [
+                if (error == null && !loading && !hasMore)
+                  ExcludeSemantics(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(color: colors.tertiaryContainer, shape: BoxShape.circle),
+                      child: Padding(
+                        padding: const EdgeInsets.all(18),
+                        child: Icon(Icons.done_all, size: 36, color: colors.onTertiaryContainer),
+                      ),
+                    ),
+                  ),
                 Semantics(
                   header: true,
                   liveRegion: loading,
-                  child: Text(error ?? (loading || hasMore ? s.loading : s.feedEnd), textAlign: TextAlign.center),
+                  child: Text(
+                    error ?? (loading || hasMore ? s.loading : s.feedEnd),
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
                 ),
                 Wrap(
                   alignment: WrapAlignment.center,

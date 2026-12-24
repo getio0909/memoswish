@@ -119,10 +119,15 @@ Future<void> addCommunityDeck(
     }
     container.invalidate(subscriptionsProvider);
     container.read(communityRevisionProvider.notifier).changed();
-    if (messenger.mounted) messenger.showMotionSnackBar(SnackBar(content: Text(s.communityAdded)));
+    if (messenger.mounted) {
+      messenger.showMotionSnackBar(SnackBar(content: Text(s.communityAdded)), tone: MessageTone.success);
+    }
   } catch (error) {
     if (messenger.mounted && identical(current, container.read(sessionProvider))) {
-      messenger.showMotionSnackBar(SnackBar(content: Text(communityError(messenger.context, error))));
+      messenger.showMotionSnackBar(
+        SnackBar(content: Text(communityError(messenger.context, error))),
+        tone: MessageTone.error,
+      );
     }
   }
 }
@@ -212,10 +217,14 @@ Future<void> offerCommunityVersion(
     container.read(communityRevisionProvider.notifier).changed();
     messenger.showMotionSnackBar(
       SnackBar(content: Text(s.catalogUpdateSummary(result.updated, result.added, result.archived, result.keptLocal))),
+      tone: MessageTone.success,
     );
   } catch (error) {
     if (messenger.mounted && identical(session, container.read(sessionProvider))) {
-      messenger.showMotionSnackBar(SnackBar(content: Text(communityError(messenger.context, error))));
+      messenger.showMotionSnackBar(
+        SnackBar(content: Text(communityError(messenger.context, error))),
+        tone: MessageTone.error,
+      );
     }
   }
 }
