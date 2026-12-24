@@ -160,9 +160,7 @@ class _DeepExplainDrawerState extends ConsumerState<DeepExplainDrawer> {
       null => false,
     };
     final taskUnavailable =
-        action != StudyAiAction.explain &&
-        !result.demo &&
-        (builtin || result.source == StudyAiProvider.keyPoints);
+        action != StudyAiAction.explain && !result.demo && (builtin || result.source == StudyAiProvider.keyPoints);
     setState(() {
       _loading = false;
       _demo = result.demo || _session?.mode == ConnectionMode.demo;
