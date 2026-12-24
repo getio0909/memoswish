@@ -1,4 +1,4 @@
-# memoswishd — 忆刷服务端
+# memoswishd — Memoswish 服务端
 
 Rust（Tokio + Axum）实现的 Memoswish 服务端：为 App 提供 HTTP API，并内嵌 MCP Server 供 AI Agent 管理学习资料、BGM 与发音。
 

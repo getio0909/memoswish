@@ -1,4 +1,4 @@
-# Memoswish mobile UI standard · 忆刷移动端界面规范
+# Memoswish mobile UI standard · 移动端界面规范
 
 On a commute, a learner should be able to identify the prompt in under two seconds, turn it over with either hand, and read an example without accidentally advancing. The feed presents one card per page. Full explanations, complete source and attribution are available at deliberate stops. BGM, TTS, synchronized captions and private/offline study remain part of the experience.
 

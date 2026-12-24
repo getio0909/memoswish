@@ -75,7 +75,7 @@ public_base_url = "https://learn.example.com/memoswish"
 mcp_resource = "https://learn.example.com/memoswish/mcp"
 ```
 
-沿用已有 Caddy 时，将模板中的 `(memoswish_routes)` 和 `(memoswish_upstream)` 两个片段复制到站点块外，在已有站点的兜底 `handle` 前导入路由。片段通过 `handle_path` 剥离安装路径并仅代理业务白名单。为忆刷预留下表中的安装前缀和两条授权发现路径，以及它们的所有大小写变体。例如，`/Memoswish` 与 `/memoswish` 会命中同一组 Caddy 路径匹配规则。域名根、其他服务的发现地址及 ACME 挑战仍由已有站点处理。[完整 Caddyfile](../../deploy/single-instance/Caddyfile) · [Caddy 路径匹配](https://caddyserver.com/docs/caddyfile/matchers#path)
+沿用已有 Caddy 时，将模板中的 `(memoswish_routes)` 和 `(memoswish_upstream)` 两个片段复制到站点块外，在已有站点的兜底 `handle` 前导入路由。片段通过 `handle_path` 剥离安装路径并仅代理业务白名单。为 Memoswish 预留下表中的安装前缀和两条授权发现路径，以及它们的所有大小写变体。例如，`/Memoswish` 与 `/memoswish` 会命中同一组 Caddy 路径匹配规则。域名根、其他服务的发现地址及 ACME 挑战仍由已有站点处理。[完整 Caddyfile](../../deploy/single-instance/Caddyfile) · [Caddy 路径匹配](https://caddyserver.com/docs/caddyfile/matchers#path)
 
 ```caddyfile
 learn.example.com {

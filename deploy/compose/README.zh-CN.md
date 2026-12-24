@@ -1,4 +1,4 @@
-# 用 Compose 运行忆刷
+# 用 Compose 运行 Memoswish
 
 [English](README.md)
 
@@ -63,7 +63,7 @@ curl -fsS https://learn.example.com/.well-known/oauth-authorization-server/memos
 curl -fsS https://learn.example.com/.well-known/oauth-protected-resource/memoswish/mcp
 ```
 
-第一个响应应返回 issuer `https://learn.example.com/memoswish`，第二个响应应返回 resource `https://learn.example.com/memoswish/mcp`。为忆刷预留安装前缀和两条发现路径的所有大小写变体。例如，`/Memoswish` 与 `/memoswish` 会命中同一组 Caddy 路径匹配规则。[Caddy 路径匹配](https://caddyserver.com/docs/caddyfile/matchers#path)
+第一个响应应返回 issuer `https://learn.example.com/memoswish`，第二个响应应返回 resource `https://learn.example.com/memoswish/mcp`。为 Memoswish 预留安装前缀和两条发现路径的所有大小写变体。例如，`/Memoswish` 与 `/memoswish` 会命中同一组 Caddy 路径匹配规则。[Caddy 路径匹配](https://caddyserver.com/docs/caddyfile/matchers#path)
 
 若已有站点也由同一 Caddy 提供，在 `import memoswish_routes` 后加入该站点的兜底 `handle`。同源应用共用浏览器信任边界。内部就绪探针仍在容器回环地址访问。原生部署及 OIDC 回调配置见[单实例自托管](../../docs/operations/self-hosted.md#与已有站点共用域名)。
 
