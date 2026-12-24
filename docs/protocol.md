@@ -138,7 +138,7 @@ Schema：[feedback-batch.schema.json](../protocol/schemas/feedback-batch.schema.
 | 信号 | 解释 | FSRS 评分 |
 | --- | --- | --- |
 | `recall_failed`（2.37） | 学习者在背面标记「没记住」，优先于其余信号 | Again |
-| `dwell < 1500ms` 且上滑且未翻转 | 已掌握 / 无感 | Easy |
+| `dwell < 1500ms` 且上滑且未翻转 | 学过的卡片：已掌握。没学过的卡片：还没看，约 16 小时后再出现；届时再次快划才算已掌握 | Easy；没学过的卡片第一次不评分 |
 | `loop_count >= 2`（非静音） | 重点记忆，加入强化池 | Hard + 标星 |
 | `long_pressed` | 求助 AI 解析，掌握不牢，但未必没记住 | Hard |
 | `flipped` 且 `dwell >= 8s` | 需要看答案 | Hard |
@@ -146,7 +146,7 @@ Schema：[feedback-batch.schema.json](../protocol/schemas/feedback-batch.schema.
 | `dwell > 120s` | 疑似挂机 | 忽略 |
 | 其它 | 正常学完 | Good |
 
-2.37 之前签发的投递按签发时的规则解释：长按仍判为 Again，补传时间不影响结果。
+2.37 之前签发的投递按签发时的规则解释：长按仍判为 Again，补传时间不影响结果。2.39 之前签发的投递中，第一次快划没学过的卡片仍判为 Easy；已经这样排期的卡片保留原来的日期。
 
 ### 3.4 社区分享与匿名刷流（2.23）
 
