@@ -25,6 +25,18 @@ import '../privacy/local_recovery_access.dart';
 import '../privacy/privacy_controller.dart';
 import '../providers.dart';
 
+/// 当前信息流的来源。
+enum FeedSource {
+  /// 到期的卡片和新卡，学完即止。
+  study,
+
+  /// 提前练习还没到期的卡片。
+  practice,
+
+  /// 浏览社区预览，不产生学习记录。
+  discover,
+}
+
 /// 信息流页面状态。
 class FeedViewState {
   /// 构造。
@@ -32,6 +44,8 @@ class FeedViewState {
     this.entries = const [],
     this.decks = const [],
     this.selectedDeckId,
+    this.source = FeedSource.study,
+    this.progress,
     this.provenance,
     this.decksError,
     this.decksLoading = false,
@@ -56,6 +70,13 @@ class FeedViewState {
 
   /// 当前过滤的卡组 ID（为空表示全部卡组）。
   final String? selectedDeckId;
+
+  /// 正在浏览社区预览，而不是学习自己的卡片。
+  bool get discovering => source == FeedSource.discover;
+  final FeedSource source;
+
+  /// 最近一页之后还剩多少可学；旧服务端没有终点，始终为空。
+  final StudyProgress? progress;
 
   /// 是否处于离线缓存恢复模式。
   final RepositoryData<FeedPage>? provenance;
@@ -128,6 +149,8 @@ class FeedViewState {
     List<Deck>? decks,
     String? selectedDeckId,
     bool clearSelectedDeck = false,
+    FeedSource? source,
+    StudyProgress? progress,
     RepositoryData<FeedPage>? provenance,
     bool clearProvenance = false,
     Object? decksError,
@@ -148,6 +171,8 @@ class FeedViewState {
     entries: entries ?? this.entries,
     decks: decks ?? this.decks,
     selectedDeckId: clearSelectedDeck ? null : (selectedDeckId ?? this.selectedDeckId),
+    source: source ?? this.source,
+    progress: clearProvenance ? null : (progress ?? this.progress),
     provenance: clearProvenance ? null : (provenance ?? this.provenance),
     decksError: clearDecksError ? null : (decksError ?? this.decksError),
     decksLoading: decksLoading ?? this.decksLoading,
@@ -212,6 +237,11 @@ class FeedController extends Notifier<FeedViewState> {
   bool _awaitingStartupPage = false;
   bool _fetchingStartupPage = false;
   int _lastSeenStartupIndex = 0;
+  String? _finishedStartupCard;
+  bool _endChecked = false;
+
+  /// 走到末尾时答案没能上传，还不能算学完。
+  bool _endUploadFailed = false;
   Live<FeedPage>? _settledStartupRefresh;
   String? _nextCursor;
   String? _firstRequestId;
@@ -422,6 +452,7 @@ class FeedController extends Notifier<FeedViewState> {
   }
 
   void _resetStartup() {
+    _finishedStartupCard = null;
     _exposureSessionId = null;
     _startupSnapshot = null;
     _awaitingStartupPage = false;
@@ -546,6 +577,45 @@ class FeedController extends Notifier<FeedViewState> {
     if ((!_hasEntry(toIndex) && !atEnd) || !_readingAllowed()) return;
     dispatch(SwipeSettled(toIndex: toIndex, velocity: velocity, atEnd: atEnd));
     _commitStartupRefresh();
+    if (state.lifecycle is FeedEnd) unawaited(_confirmEnd());
+  }
+
+  /// 最后几张的答案上传后再问一次，让刚才没记住的卡片有机会回来。
+  Future<void> _confirmEnd() async {
+    final finite = !state.discovering && state.progress != null && state.provenance is Live<FeedPage>;
+    final failed = state.error != null && !_endUploadFailed;
+    if (_endChecked || !finite || failed || state.prefetchHasMore || state.loadingMore) return;
+    _endChecked = true;
+    _endUploadFailed = false;
+    final generation = _generation;
+    state = state.copyWith(loadingMore: true, clearError: true);
+    final error = await _uploadAnswers();
+    if (_disposed || generation != _generation) return;
+    if (error != null) {
+      // 服务器还不知道哪些卡片没记住，不能宣布学完；由用户重试。
+      _endChecked = false;
+      _endUploadFailed = true;
+      state = state.copyWith(loadingMore: false, error: error);
+      return;
+    }
+    _ring.resetHasMore();
+    state = state.copyWith(prefetchHasMore: true, loadingMore: false);
+    await _loadMore();
+  }
+
+  /// 上传全部待交答案，返回失败原因。
+  Future<Object?> _uploadAnswers() async {
+    try {
+      // 正在进行的上传可能不含最后一条答案，最多再传一次。
+      for (var attempt = 0; attempt < 2; attempt++) {
+        final result = await _uploader.flush(force: true);
+        if (result.error != null || _uploader.pendingCount == 0) return result.error;
+      }
+      return const NetworkException('Answers are still waiting to upload');
+    } catch (error, stack) {
+      _log.warning('Failed to upload answers', error, stack);
+      return error;
+    }
   }
 
   /// 只有可见视口报告实际吸附的卡片后，才开始反馈计时。
@@ -681,7 +751,14 @@ class FeedController extends Notifier<FeedViewState> {
   }
 
   /// App 生命周期：回到前台。
-  void onAppResumed() => _audio.setBackground(false);
+  void onAppResumed() {
+    _audio.setBackground(false);
+    final finished = state.lifecycle is FeedEmpty || (state.hasEndCard && state.currentIndex == state.endIndex);
+    final due = state.progress?.nextDueAt;
+    if (!finished || state.source != FeedSource.study || due == null || !_workspaceConfirmed()) return;
+    // 停在“已学完”时离开，回来后已有卡片到期就直接开始新一轮。
+    if (!due.isAfter(ref.read(clockProvider).nowUtc())) retry();
+  }
 
   /// 离开信息流（登出前调用）。
   void stop() {
@@ -699,8 +776,16 @@ class FeedController extends Notifier<FeedViewState> {
   }
 
   /// 切换卡组过滤并重新拉取首屏信息流（[deckId] 为 null 表示全部卡组）。
-  void selectDeck(String? deckId) {
-    if (deckId == state.selectedDeckId) {
+  void selectDeck(String? deckId) => _selectSource(deckId: deckId);
+
+  /// 逐张浏览社区预览；加入卡组前不产生任何学习记录。
+  void browseCommunity() => _selectSource(source: FeedSource.discover);
+
+  /// 学完后提前练习当前范围内未到期的卡片，每张只出现一遍。
+  void practise() => _selectSource(deckId: state.selectedDeckId, source: FeedSource.practice);
+
+  void _selectSource({String? deckId, FeedSource source = FeedSource.study}) {
+    if (deckId == state.selectedDeckId && source == state.source) {
       return;
     }
     _generation++;
@@ -716,6 +801,7 @@ class FeedController extends Notifier<FeedViewState> {
     state = state.copyWith(
       selectedDeckId: deckId,
       clearSelectedDeck: deckId == null,
+      source: source,
       entries: const [],
       clearProvenance: true,
       loadingMore: false,
@@ -920,6 +1006,13 @@ class FeedController extends Notifier<FeedViewState> {
     if (fb == null || sessionId == null) {
       return;
     }
+    _endChecked = false;
+    if (fb.cardId == _finishedStartupCard &&
+        sessionId == _startupSnapshot?.page.sessionId &&
+        !fb.recallFailed &&
+        !fb.doubleTapped) {
+      return;
+    }
     final generation = _generation;
     unawaited(
       _enqueueFeedback(sessionId, fb).catchError((Object error, StackTrace stack) {
@@ -971,15 +1064,31 @@ class FeedController extends Notifier<FeedViewState> {
     }
   }
 
+  Future<RepositoryResult<FeedPage>> _fetchPage({String? sessionId, String? cursor, String? requestId}) {
+    const limit = AppConfig.feedPageLimit;
+    if (state.discovering) {
+      return _feedRepo.fetchDiscover(sessionId: sessionId, cursor: cursor, requestId: requestId, limit: limit);
+    }
+    final fetch = state.source == FeedSource.practice ? _feedRepo.fetchPractice : _feedRepo.fetchPage;
+    return fetch(
+      sessionId: sessionId,
+      cursor: cursor,
+      requestId: requestId,
+      limit: limit,
+      deckId: state.selectedDeckId,
+    );
+  }
+
   Future<void> _fetchFirstPage() async {
-    final deckId = state.selectedDeckId;
     final generation = _generation;
+    _endUploadFailed = false;
     try {
-      final result = await _feedRepo.fetchPage(
-        requestId: _firstRequestId,
-        limit: AppConfig.feedPageLimit,
-        deckId: deckId,
-      );
+      // 先交上一轮的答案，否则刚答过的卡片会在新一轮开头再次出现。
+      if (!_awaitingStartupPage && !state.discovering && _uploader.pendingCount > 0) {
+        await _uploadAnswers();
+        if (_disposed || generation != _generation) return;
+      }
+      final result = await _fetchPage(requestId: _firstRequestId);
       final page = result.requireValue();
       if (_disposed || generation != _generation) {
         return;
@@ -1010,6 +1119,7 @@ class FeedController extends Notifier<FeedViewState> {
         currentIndex: 0,
         baseOffset: 0,
         provenance: result as RepositoryData<FeedPage>,
+        progress: result is Live<FeedPage> ? page.progress : null,
         prefetchHasMore: result is Live<FeedPage> && _ring.hasMore,
         clearError: true,
       );
@@ -1049,12 +1159,19 @@ class FeedController extends Notifier<FeedViewState> {
       return;
     }
     _awaitingStartupPage = false;
+    // 首页已包含全部待学卡片却没有这张缓存卡时，这次浏览只是等待加载，不再多记一次复习。
+    final progress = page.progress;
+    final complete = progress != null && progress.due + progress.fresh == 0;
+    if (complete && visible != null && page.items.every((item) => item.card.id != visible.card.id)) {
+      _finishedStartupCard = visible.card.id;
+    }
     _sessionId = page.sessionId;
     _nextCursor = page.nextCursor;
     _ring.setCurrentIndex(state.currentIndex);
     state = state.copyWith(
       entries: _ring.entries,
       provenance: result,
+      progress: page.progress,
       prefetchHasMore: _ring.hasMore,
       clearError: true,
     );
@@ -1078,6 +1195,10 @@ class FeedController extends Notifier<FeedViewState> {
 
   /// 分页失败后重试原游标，终止的会话通过显式操作开始新上下文。
   void retryMore() {
+    if (_endUploadFailed) {
+      unawaited(_confirmEnd());
+      return;
+    }
     if (!state.prefetchHasMore) {
       retry();
       return;
@@ -1093,12 +1214,7 @@ class FeedController extends Notifier<FeedViewState> {
     _ring.markNextPageRequested();
     state = state.copyWith(loadingMore: true);
     try {
-      final result = await _feedRepo.fetchPage(
-        sessionId: _sessionId,
-        cursor: _nextCursor,
-        limit: AppConfig.feedPageLimit,
-        deckId: state.selectedDeckId,
-      );
+      final result = await _fetchPage(sessionId: _sessionId, cursor: _nextCursor);
       if (_disposed || generation != _generation) {
         return;
       }
@@ -1118,9 +1234,12 @@ class FeedController extends Notifier<FeedViewState> {
       state = state.copyWith(
         entries: _ring.entries,
         loadingMore: false,
+        progress: page.progress,
         prefetchHasMore: _ring.hasMore,
         clearError: true,
       );
+      // 续页返回前就已走到末尾时，由这里补上最后一次确认。
+      if (state.lifecycle is FeedEnd && !arrived) unawaited(_confirmEnd());
     } catch (e, st) {
       _log.warning('Failed to load next feed page', e, st);
       if (_disposed || generation != _generation) return;

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:memoswish/presentation/accessibility/motion.dart';
+import 'package:memoswish/presentation/feed/widgets/feed_end_card.dart';
+import 'package:memoswish/presentation/l10n/app_localizations.dart';
 import 'package:memoswish/presentation/layout/rolling_number.dart';
 import 'package:memoswish/presentation/theme.dart';
 
@@ -67,6 +69,34 @@ void main() {
     messenger.showMotionSnackBar(const SnackBar(content: Text('Offline')), tone: MessageTone.error);
     await tester.pumpAndSettle();
     expect(find.byIcon(Icons.error), findsOneWidget);
+  });
+
+  testWidgets('the end card scrolls to its actions in short landscape at 200%', (tester) async {
+    var reloads = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: MediaQuery(
+          data: const MediaQueryData(textScaler: TextScaler.linear(2)),
+          child: Center(
+            child: SizedBox(
+              width: 568,
+              height: 180,
+              child: Material(
+                child: FeedEndCard(onRefresh: () => reloads++, onPrevious: () {}),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(tester.takeException(), isNull);
+    final reload = find.byKey(const ValueKey('reshuffle-feed-button'));
+    await tester.ensureVisible(reload);
+    await tester.pumpAndSettle();
+    await tester.tap(reload);
+    expect(reloads, 1);
   });
 
   for (final brightness in Brightness.values) {

@@ -240,7 +240,12 @@ void main() {
     final scheduler = ManualScheduler(clock);
     final players = FakePlayerFactory();
     final demoPage = buildDemoFeedPage();
-    final feedRepo = FakeFeedRepository([demoPage, demoPage], decks: demoDecks);
+    final manyDecks = [
+      ...demoDecks,
+      for (var i = 0; i < 60; i++)
+        Deck(id: 'extra-$i', title: 'Extra $i', language: 'en', cardCount: 1, createdAt: DateTime.utc(2026)),
+    ];
+    final feedRepo = FakeFeedRepository([demoPage, demoPage], decks: manyDecks);
 
     await tester.pumpWidget(
       ProviderScope(
@@ -339,6 +344,17 @@ void main() {
     await tester.testTextInput.receiveAction(TextInputAction.search);
     await tester.pumpAndSettle();
     expect(feedRepo.requests.last.deckId, 'deck-zh-idiom');
+
+    // 向上绕到还没构建的最后一项时滚动过去，选中前能看到它
+    await openPicker();
+    final last = find.byKey(const ValueKey('deck-option-extra-59'));
+    expect(last, findsNothing);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+    await tester.pumpAndSettle();
+    expect(last.hitTestable(), findsOneWidget);
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.pumpAndSettle();
+    expect(feedRepo.requests.last.deckId, 'extra-59');
   });
 
   testWidgets('connect screen: multi-tenant server supports switching to registration mode', (tester) async {
@@ -398,7 +414,7 @@ void main() {
     final clock = FakeClock();
     final scheduler = ManualScheduler(clock);
     final players = FakePlayerFactory();
-    final page = FeedPage.fromJson(loadFixture('feed-page.json'));
+    final page = FeedPage.fromJson({...loadFixture('feed-page.json'), 'progress': null});
     final emptyPage = FeedPage(
       sessionId: page.sessionId,
       items: const [],

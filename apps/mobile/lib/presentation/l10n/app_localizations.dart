@@ -2198,10 +2198,10 @@ abstract class AppLocalizations {
   /// **'登录或注册'**
   String get communitySignIn;
 
-  /// 只看自己的知识
+  /// 隐藏社区
   ///
   /// In zh, this message translates to:
-  /// **'只看自己的知识'**
+  /// **'隐藏社区'**
   String get communityOwn;
 
   /// 已加入我的学习
@@ -2507,7 +2507,7 @@ abstract class AppLocalizations {
   /// Community feed, settings, and attribution
   ///
   /// In zh, this message translates to:
-  /// **'在学习信息流中隐藏社区预览。'**
+  /// **'不再显示社区卡组和卡片。已加入的卡组仍在学习中。'**
   String get communityOwnHint;
 
   /// Community feed, settings, and attribution
@@ -4171,6 +4171,90 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'此服务器的 AI 暂时无法完成这项任务。请稍后重试，或在“设置 › AI 助手”中使用自己的 AI 服务。'**
   String get aiTaskUnavailable;
+
+  /// Opens swiping through community cards without studying them.
+  ///
+  /// In zh, this message translates to:
+  /// **'浏览社区卡片'**
+  String get communityBrowse;
+
+  /// Shown when there are no more community cards to browse.
+  ///
+  /// In zh, this message translates to:
+  /// **'社区卡片都看过了，过些时候再来看看。'**
+  String get communityBrowseEmpty;
+
+  /// Leaves community browsing for the learner’s own cards.
+  ///
+  /// In zh, this message translates to:
+  /// **'回到我的卡片'**
+  String get communityBrowseBack;
+
+  /// Shown on the study screen of a learner without any cards.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有可学的卡片。去社区挑一个喜欢的卡组加入，或创建自己的卡片。'**
+  String get studyListEmpty;
+
+  /// Due and new cards of one deck in the deck picker.
+  ///
+  /// In zh, this message translates to:
+  /// **'到期 {due} · 新卡 {fresh}'**
+  String studyListCounts(int due, int fresh);
+
+  /// Button that keeps a deck but leaves it out of All decks.
+  ///
+  /// In zh, this message translates to:
+  /// **'移出全部卡组'**
+  String get studyListLeaveOut;
+
+  /// Button that puts a deck back into All decks.
+  ///
+  /// In zh, this message translates to:
+  /// **'加回全部卡组'**
+  String get studyListInclude;
+
+  /// Marks a deck that is left out of All decks.
+  ///
+  /// In zh, this message translates to:
+  /// **'不在全部卡组中'**
+  String get studyListExcluded;
+
+  /// Title when no due or new cards are left to study.
+  ///
+  /// In zh, this message translates to:
+  /// **'现在都学完了'**
+  String get studyDone;
+
+  /// When the next card is due, already formatted for the locale.
+  ///
+  /// In zh, this message translates to:
+  /// **'下次复习：{when}'**
+  String studyNextDue(String when);
+
+  /// Practises cards that are not due yet. Each answer still counts as a review.
+  ///
+  /// In zh, this message translates to:
+  /// **'继续练习'**
+  String get studyPractice;
+
+  /// Explains practice below the finished state.
+  ///
+  /// In zh, this message translates to:
+  /// **'练习的是还没到期的卡片，作答仍会计入复习。'**
+  String get studyPracticeHint;
+
+  /// Title when every card has been practised once.
+  ///
+  /// In zh, this message translates to:
+  /// **'每张卡片都练过了'**
+  String get practiceDone;
+
+  /// Leaves practice for the normal study queue.
+  ///
+  /// In zh, this message translates to:
+  /// **'回到学习'**
+  String get practiceBack;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
