@@ -43,7 +43,7 @@ futures = "0.3"
 tokio-util = { version = "0.7", features = ["codec"] }
 governor = { version = "=0.10.4", default-features = false, features = ["std"] }
 redis = { version = "=1.8.3", default-features = false, features = ["tokio-comp", "connection-manager", "script"] }
-aes-gcm = "0.10"
+aes-gcm = "0.11"
 quick-xml = { version = "0.41", features = ["serialize"] }
 getrandom = "0.4"
 url = "2.5.9"
