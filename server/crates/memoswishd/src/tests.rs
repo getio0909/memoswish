@@ -2003,6 +2003,7 @@ async fn personal_library_http_commands_and_wire_ack() {
 
 #[path = "tests/asset_streaming.rs"]
 mod asset_streaming;
+mod small_bodies;
 
 mod community;
 mod community_mix;

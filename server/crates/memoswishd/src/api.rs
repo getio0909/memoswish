@@ -173,6 +173,7 @@ pub fn router(state: AppState) -> Router {
         .with_state(state.clone());
 
     let mut app = api
+        .layer(middleware::from_fn(receive_small_body))
         .layer(middleware::from_fn_with_state(state.clone(), crate::auth_defenses::guard))
         .merge(state.health.router());
     if state.config.community.enabled {
@@ -208,6 +209,21 @@ pub fn router(state: AppState) -> Router {
         );
     }
     instrument(app, state)
+}
+
+/// 先收完小请求体再交给处理器。提前拒绝而不读请求体会使连接被重置，客户端收不到 401 等响应。
+async fn receive_small_body(req: Request, next: Next) -> Response {
+    const LIMIT: usize = 64 * 1024;
+    let length =
+        req.headers().get(header::CONTENT_LENGTH).and_then(|v| v.to_str().ok()).and_then(|v| v.parse::<usize>().ok());
+    if !length.is_some_and(|length| (1..=LIMIT).contains(&length)) {
+        return next.run(req).await;
+    }
+    let (parts, body) = req.into_parts();
+    match axum::body::to_bytes(body, LIMIT).await {
+        Ok(bytes) => next.run(Request::from_parts(parts, Body::from(bytes))).await,
+        Err(_) => ApiErr(CoreError::invalid("request body is incomplete")).into_response(),
+    }
 }
 
 pub(crate) fn instrument(app: Router, state: AppState) -> Router {
