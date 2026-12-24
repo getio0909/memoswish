@@ -130,15 +130,18 @@ class FeedbackUploader {
   /// 可撤回的事件被放行上报时发出其 ID，界面随即收起撤销入口。
   Stream<String> get releasedStream => _released.stream;
 
-  /// 放行可撤回的事件；此后它随下一批上报，不能再撤回。
+  /// 放行可撤回的事件；此后它随下一批上报，不能再撤回。还在写入的事件也不再留下。
   void release() {
+    _holdEpoch++;
     final id = _heldId;
     _heldId = null;
     if (id != null && !_released.isClosed) _released.add(id);
   }
 
   /// 撤回一条从未上传的答案；已经放行时返回 false，不做任何改动。
-  Future<bool> retract(String eventId) {
+  ///
+  /// 写入存储期间 [stillWanted] 变为 false 时放回原答案并返回 false，不会丢失作答。
+  Future<bool> retract(String eventId, {bool Function()? stillWanted}) {
     if (_disposed || _heldId != eventId) return Future.value(false);
     final item = _queue.firstWhere((q) => q.eventId == eventId);
     // 先从上报候选中移出，存储完成前即使开始上报也不会带上它。
@@ -147,10 +150,15 @@ class FeedbackUploader {
     final task = _pending.then((_) async {
       try {
         final store = _store;
+        if (stillWanted?.call() == false) return false;
         if (store is LearningOutbox) {
           if (!await store.retract(item)) return false;
         } else {
           await _persistSnapshot(_queue.where((q) => q.eventId != eventId).toList());
+        }
+        if (stillWanted?.call() == false) {
+          store is LearningOutbox ? await store.enqueue(item) : await _persistSnapshot(List.of(_queue));
+          return false;
         }
         _remove([item]);
         return true;
@@ -217,7 +225,7 @@ class FeedbackUploader {
   Future<void> enqueue(String sessionId, ImplicitFeedback event, {bool undoable = false}) {
     if (_disposed) return Future.value();
     release();
-    // 入队期间发生强制上报时，不再留下这一条。
+    // 写入期间有下一条答案、放行或强制上报时，不再留下这一条。
     final epoch = _holdEpoch;
     final task = _pending.then((_) async {
       await start();
@@ -267,10 +275,7 @@ class FeedbackUploader {
   ///
   /// 同一时刻只有一个 flush 在执行；并发调用会复用进行中的结果。
   Future<FlushResult> flush({bool force = false}) {
-    if (force) {
-      _holdEpoch++;
-      release();
-    }
+    if (force) release();
     final running = _inFlight;
     if (running != null) {
       return running;

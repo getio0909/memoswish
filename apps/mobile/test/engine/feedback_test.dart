@@ -250,6 +250,27 @@ void main() {
         expect(store.saved, hasLength(1));
       });
 
+      test('answers given faster than storage never stay held back', () async {
+        final first = uploader.enqueue('s1', _event('a'), undoable: true);
+        final second = uploader.enqueue('s1', _event('b'));
+        await Future.wait([first, second]);
+        expect(uploader.heldEventId, isNull);
+        scheduler.advance(const Duration(seconds: 10));
+        await pumpEventQueue();
+        expect(repo.batches.single.events.map((e) => e.eventId), ['a', 'b']);
+      });
+
+      test('an undo abandoned while storage is busy keeps the answer', () async {
+        await uploader.enqueue('s1', _event('a'), undoable: true);
+        // 开始时还要撤回，写入存储后学习者已经滑走。
+        final wanted = [true, false].iterator;
+        expect(await uploader.retract('a', stillWanted: () => wanted.moveNext() && wanted.current), isFalse);
+        expect(uploader.heldEventId, isNull);
+        expect(store.saved.map((q) => q.eventId), ['a']);
+        await uploader.flush();
+        expect(repo.batches.single.events.single.eventId, 'a');
+      });
+
       test('the next answer ends the undo for the previous one', () async {
         await uploader.enqueue('s1', _event('a'), undoable: true);
         await uploader.enqueue('s1', _event('b'));

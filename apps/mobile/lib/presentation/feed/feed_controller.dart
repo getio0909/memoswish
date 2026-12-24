@@ -723,7 +723,7 @@ class FeedController extends Notifier<FeedViewState> {
     return index == state.currentIndex && _tracker.markRecallFailed(failed);
   }
 
-  /// 撤回刚才的作答，返回要回到的卡片；答案已经开始上传时返回 null。
+  /// 撤回刚才的作答，返回要回到的卡片；答案已经开始上传，或撤回期间又滑动了时返回 null。
   Future<int?> undoAnswer({required int generation}) async {
     final undo = state.undo;
     if (undo == null ||
@@ -734,15 +734,21 @@ class FeedController extends Notifier<FeedViewState> {
       return null;
     }
     _clearUndo(release: false);
+    // 撤回和返回要么都完成，要么都不发生：期间滑走或刷新时保留原来的作答。
+    bool canReturn() =>
+        !_disposed &&
+        generation == _generation &&
+        state.currentIndex == undo.index + 1 &&
+        state.lifecycle is! FeedSettling;
     final bool retracted;
     try {
-      retracted = await _uploader.retract(undo.eventId);
+      retracted = await _uploader.retract(undo.eventId, stillWanted: canReturn);
     } catch (error, stack) {
       _log.warning('Failed to retract the last answer', error, stack);
       if (!_disposed && generation == _generation) state = state.copyWith(error: error);
       return null;
     }
-    if (!retracted || _disposed || generation != _generation || state.currentIndex != undo.index + 1) return null;
+    if (!retracted || !canReturn()) return null;
     // 误滑到的这张还没有作答，回去时不为它记录一次复习。
     _tracker.discard();
     _undone = undo.answer;

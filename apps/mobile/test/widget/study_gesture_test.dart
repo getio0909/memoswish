@@ -517,6 +517,24 @@ void main() {
     expect(undo, findsNothing);
   });
 
+  testWidgets('swiping on while an undo is being saved keeps the answer', (tester) async {
+    final clock = FakeClock();
+    final container = await _study(tester, clock, longIndex: 2);
+    await _flip(tester);
+    clock.advance(const Duration(seconds: 3));
+    await tester.fling(_pager, const Offset(0, -300), 1500);
+    await tester.pumpAndSettle();
+    final uploader = container.read(feedbackUploaderProvider);
+    final answer = uploader.pending.single.eventId;
+
+    final controller = container.read(feedControllerProvider.notifier);
+    final undone = controller.undoAnswer(generation: controller.viewportGeneration);
+    controller.onSwipeStarted(generation: controller.viewportGeneration);
+    expect(await undone, isNull);
+    expect(uploader.pending.single.eventId, answer);
+    expect(uploader.heldEventId, isNull);
+  });
+
   testWidgets('snap follows easeOutCubic and reaches the exact target at 275 ms', (tester) async {
     final container = await _study(tester, FakeClock());
     final states = <int>[];
