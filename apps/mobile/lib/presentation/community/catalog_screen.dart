@@ -337,10 +337,15 @@ class _CommunityCatalogState extends ConsumerState<CommunityCatalogScreen> {
             _pickNote = added == 0 ? s.catalogBatchNone : s.catalogBatchPartial(added, picked.length);
           }
         });
-        // 没加入的留在选择中，可以直接再试一次。
+        // 没加入的，以及保存期间又选上的卡组都留在选择中，可以直接继续加入。
         if (problems?.isEmpty ?? false) {
-          selection.clear();
-          communityToast(context, stringsOf(context).catalogBatchAdded(picked.length));
+          final done = stringsOf(context).catalogBatchAdded(picked.length);
+          if (ref.read(catalogSelectionProvider)?.isNotEmpty ?? false) {
+            setState(() => _pickNote = done);
+          } else {
+            selection.clear();
+            communityToast(context, done);
+          }
         }
       }
     }
