@@ -146,7 +146,9 @@ macro_rules! feed_issuance_impl {
                 validate_request(request)?;
                 let q = &request.query;
                 let mixed = q.include_community == Some(true);
-                let context = if mixed {
+                let context = if q.is_discover() {
+                    serde_json::to_string(&("community", &q.deck_id, q.limit, "discover"))
+                } else if mixed {
                     serde_json::to_string(&("community", &q.deck_id, q.limit))
                 } else {
                     serde_json::to_string(&(&q.deck_id, q.limit))
