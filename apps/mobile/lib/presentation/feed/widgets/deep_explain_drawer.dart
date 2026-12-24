@@ -147,26 +147,32 @@ class _DeepExplainDrawerState extends ConsumerState<DeepExplainDrawer> {
             question: request.input,
             locale: request.locale,
             requestId: _requestIds.next(request, retry: retry),
+            task: request.task,
           ),
       current: current,
+      serverTasks: _session?.serverInfo.supportsStudyInsights == true,
     );
     if (!current() || result == null) return;
+    // 内置规则写不出例句，也查不了句子；未结回执除外，稍后仍可取回 AI 结果。
+    final builtin = result.explanation?.usesAi == false && result.explanation?.operation == null;
+    final taskUnavailable = action != StudyAiAction.explain && !result.demo && builtin;
     setState(() {
       _loading = false;
       _demo = result.demo || _session?.mode == ConnectionMode.demo;
-      _error = result.failure;
+      _error = result.failure ?? (taskUnavailable ? const _TaskUnavailable() : null);
       _byoFailed = result.source == StudyAiProvider.byo;
       _byoText = result.text;
-      _explanation =
-          result.explanation ??
-          (result.text == null && action == StudyAiAction.explain
-              ? buildLocalCardExplanation(
-                  request.card,
-                  question: request.input,
-                  locale: request.locale,
-                  generatedAt: ref.read(clockProvider).nowUtc(),
-                )
-              : null);
+      _explanation = taskUnavailable
+          ? null
+          : result.explanation ??
+                (result.text == null && action == StudyAiAction.explain
+                    ? buildLocalCardExplanation(
+                        request.card,
+                        question: request.input,
+                        locale: request.locale,
+                        generatedAt: ref.read(clockProvider).nowUtc(),
+                      )
+                    : null);
       _serverFallback = result.source == StudyAiProvider.server && !_demo && _explanation?.usesAi == false;
     });
   }
@@ -257,6 +263,7 @@ class _DeepExplainDrawerState extends ConsumerState<DeepExplainDrawer> {
     final explanation = _explanation;
     final usesAi = _byoText != null || (explanation?.usesAi ?? false);
     final byo = ref.watch(byoAiSettingsProvider).asData?.value.ready == true;
+    final studyTasks = byo || ref.watch(serverStudyTasksProvider);
     final s = stringsOf(context);
     final points = explanation?.keyPoints.map((point) => visibleExplanationPoint(point, card)).nonNulls.toList();
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
@@ -325,7 +332,7 @@ class _DeepExplainDrawerState extends ConsumerState<DeepExplainDrawer> {
                   child: CardCommunityCredit(card: card),
                 ),
                 const SizedBox(height: 20),
-                if (byo)
+                if (studyTasks)
                   Wrap(
                     spacing: 8,
                     runSpacing: 8,
@@ -397,7 +404,10 @@ class _DeepExplainDrawerState extends ConsumerState<DeepExplainDrawer> {
                     Semantics(
                       liveRegion: true,
                       child: Text(
-                        _byoFailed ? byoAiError(s, _error) : localizedError(s, _error!),
+                        switch (_error) {
+                          _TaskUnavailable() => s.aiTaskUnavailable,
+                          final error => _byoFailed ? byoAiError(s, error) : localizedError(s, error!),
+                        },
                         key: const ValueKey('explanation-error'),
                       ),
                     ),
@@ -469,12 +479,13 @@ class _DeepExplainDrawerState extends ConsumerState<DeepExplainDrawer> {
                     ),
                     const SizedBox(height: 12),
                   ],
-                  _SectionCard(
-                    icon: Icons.lightbulb_outline,
-                    title: stringsOf(context).explainAnalogy,
-                    accent: Theme.of(context).colorScheme.secondary,
-                    child: Text(explanation.analogy, style: const TextStyle(height: 1.45)),
-                  ),
+                  if (explanation.analogy.isNotEmpty)
+                    _SectionCard(
+                      icon: Icons.lightbulb_outline,
+                      title: stringsOf(context).explainAnalogy,
+                      accent: Theme.of(context).colorScheme.secondary,
+                      child: Text(explanation.analogy, style: const TextStyle(height: 1.45)),
+                    ),
                   if (explanation.followUpQuestions.isNotEmpty) ...[
                     const SizedBox(height: 16),
                     Text(
@@ -534,6 +545,11 @@ class _DeepExplainDrawerState extends ConsumerState<DeepExplainDrawer> {
       ),
     );
   }
+}
+
+/// 服务端只返回了内置要点，没有完成例句或句子检查。
+class _TaskUnavailable implements Exception {
+  const _TaskUnavailable();
 }
 
 class _SentenceDialog extends StatefulWidget {
