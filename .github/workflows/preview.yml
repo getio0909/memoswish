@@ -1,0 +1,33 @@
+name: preview
+on:
+  push:
+    branches: [preview/study-ui]
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: apps/mobile
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-flutter
+      - run: |
+          mkdir -p /tmp/out && flutter pub get
+      - run: |
+          dart format lib test e2e > /tmp/out/format.txt; git diff > /tmp/out/format.patch; cat /tmp/out/format.patch
+      - run: |
+          flutter analyze > /tmp/out/analyze.txt 2>&1 || true; cat /tmp/out/analyze.txt
+      - run: |
+          flutter test --update-goldens --reporter expanded > /tmp/out/test.txt 2>&1 || true; grep -vE '^[0-9:]+ [+][0-9]+[^\[]*$' /tmp/out/test.txt | tail -c 200000; grep -E '\[E\]' /tmp/out/test.txt || true
+      - run: |
+          git add -A
+          git diff --cached --stat | tail -80
+          git diff --cached --name-only --relative | grep '\.png$' > /tmp/out/pngs || true
+          echo BEGIN_GOLDENS
+          if [ -s /tmp/out/pngs ]; then tar -cJf - -T /tmp/out/pngs | base64 -w 400; fi
+          echo END_GOLDENS
