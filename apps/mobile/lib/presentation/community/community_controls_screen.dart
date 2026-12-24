@@ -69,6 +69,9 @@ class _CommunityControlsPanelState extends State<CommunityControlsPanel> {
   String? deckCursor, authorCursor;
   bool busy = false, loaded = false;
   final restoring = <String>{};
+
+  /// 读取期间恢复的内容；较早的响应里可能还有它们。
+  final _restored = <String>{};
   Object? error;
   int generation = 0;
 
@@ -87,6 +90,7 @@ class _CommunityControlsPanelState extends State<CommunityControlsPanel> {
   Future<void> _guard(Future<void> Function(bool Function() current) work) async {
     final own = ++generation;
     bool current() => mounted && own == generation;
+    _restored.clear();
     setState(() {
       busy = true;
       error = null;
@@ -106,9 +110,9 @@ class _CommunityControlsPanelState extends State<CommunityControlsPanel> {
     final hidden = results[0] as CommunityHiddenDecksPage;
     final blocked = results[1] as CommunityBlockedAuthorsPage;
     setState(() {
-      decks = hidden.publicDeckIds;
+      decks = [...hidden.publicDeckIds.where((id) => !_restored.contains(id))];
       deckCursor = hidden.nextCursor;
-      authors = blocked.publicAuthorIds;
+      authors = [...blocked.publicAuthorIds.where((id) => !_restored.contains(id))];
       authorCursor = blocked.nextCursor;
       names = {...hidden.titles, ...blocked.pseudonyms};
       loaded = true;
@@ -119,7 +123,7 @@ class _CommunityControlsPanelState extends State<CommunityControlsPanel> {
     final page = await widget.repository.hiddenDecks(cursor: deckCursor);
     if (!current()) return;
     setState(() {
-      decks = [...decks, ...page.publicDeckIds.where((id) => !decks.contains(id))];
+      decks = [...decks, ...page.publicDeckIds.where((id) => !decks.contains(id) && !_restored.contains(id))];
       deckCursor = page.nextCursor;
       names = {...names, ...page.titles};
     });
@@ -129,7 +133,7 @@ class _CommunityControlsPanelState extends State<CommunityControlsPanel> {
     final page = await widget.repository.blockedAuthors(cursor: authorCursor);
     if (!current()) return;
     setState(() {
-      authors = [...authors, ...page.publicAuthorIds.where((id) => !authors.contains(id))];
+      authors = [...authors, ...page.publicAuthorIds.where((id) => !authors.contains(id) && !_restored.contains(id))];
       authorCursor = page.nextCursor;
       names = {...names, ...page.pseudonyms};
     });
@@ -141,6 +145,7 @@ class _CommunityControlsPanelState extends State<CommunityControlsPanel> {
     try {
       await command();
       if (!mounted) return;
+      _restored.add(id);
       setState(() {
         decks = decks.where((deck) => deck != id).toList();
         authors = authors.where((author) => author != id).toList();
