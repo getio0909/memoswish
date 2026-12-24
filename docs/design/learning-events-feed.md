@@ -4,6 +4,8 @@
 
 学习清单决定「全部卡组」包含哪些卡组。`learner_deck_controls` 按 tenant/user/deck 保存移出状态和 revision，没有记录即视为在清单中，所以升级不会改变任何人的队列。移出只影响不带 `deck_id` 的学习流、到期数和未来到期统计，不改动 memory；指定该卡组时照常学习。`mode=discover` 只推进社区预览位置，不读取候选卡片，也不写入个人投递。
 
+`mode=study` 由 [study.rs](../../server/crates/memoswish-feed/src/study.rs) 生成有终点的队列，不使用分桶权重和惊喜卡。顺序为满 10 分钟的失误卡、到期卡（可提取率低的在前）、当天名额内的新卡，最后是提前给出的失误卡。最后一次投递还没有反馈的卡片不参与本会话的选取。`mode=practice` 只取已学过且未到期的卡片，各出现一次。App 到达末尾时先上传答案，再请求一次，确认没有失误卡后才显示学完。没有 `mode` 的旧请求沿用原来的无尽队列。
+
 ## 当前提交和发页规则
 
 `record_feedback` 校验权限、批次和事件字段，按 (shown_at,event_id) 排序本批事件。每次尝试读取内部 `VersionedMemory`，用既有 SignalPolicy/FSRS 计算后继投影，再调用携带 Principal 捕获双世代的 `try_apply_learning_event_authorized`。每条事件独立事务内先取得注册锁，再锁定父租户、用户/成员边界，插入带规范载荷 hash 的事件，再检查卡片并条件创建或更新 memory 与 projection_version。CAS 失败回滚事件；数据库序列化、死锁与 SQLite BUSY/LOCKED 只重试整个尝试。一个八次预算覆盖重读、重算和提交，耗尽走 503 临时不可用路径；永久 SQL 错误立即终止，不掩盖为 duplicate。
