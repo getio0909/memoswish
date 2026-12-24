@@ -440,14 +440,15 @@ class _WorkspaceState extends State<_Workspace> {
                   language.text = deck!.language;
                   setState(() => mode = 'edit-deck');
                 }),
-                if (widget.canDeleteDecks) _button(s.contentDeleteDeck, _deleteDeck),
               ],
             ),
           _button(s.contentExportFile, _exportFile),
           for (final item in cards)
             ListTile(
               title: Text(item.front.title),
-              subtitle: Text('${item.published ? s.contentPublished : s.contentDraft} · ${s.communityVersion(item.revision)}'),
+              subtitle: Text(
+                '${item.published ? s.contentPublished : s.contentDraft} · ${s.communityVersion(item.revision)}',
+              ),
               onTap: busy
                   ? null
                   : () => setState(() {
@@ -462,6 +463,16 @@ class _WorkspaceState extends State<_Workspace> {
               if (cardsHaveMore) _button(s.contentMore, () => _openDeck(deck!, start: offset + 50)),
             ],
           ),
+          if (widget.canEdit && widget.canDeleteDecks)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton(
+                key: const ValueKey('delete-deck'),
+                style: ReadingLayout.buttonStyle,
+                onPressed: busy ? null : _deleteDeck,
+                child: Text(s.contentDeleteDeck),
+              ),
+            ),
         ]);
       case 'create':
       case 'edit-deck':

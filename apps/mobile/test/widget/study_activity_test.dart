@@ -49,7 +49,9 @@ void main() {
               data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(scale)),
               child: child!,
             ),
-            home: const Scaffold(body: SingleChildScrollView(child: StudyActivitySection(deckId: 'deck'))),
+            home: const Scaffold(
+              body: SingleChildScrollView(child: StudyActivitySection(deckId: 'deck')),
+            ),
           ),
         ),
       );

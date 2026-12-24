@@ -20,7 +20,9 @@ void main() {
   });
 
   test('question and answer pairs keep several lines and end at a blank line', () {
-    final list = parseWordList('Q: What does FSRS stand for?\n\nA: Free Spaced\nRepetition Scheduler\n\n问：一\n答：二\nQ: open');
+    final list = parseWordList(
+      'Q: What does FSRS stand for?\n\nA: Free Spaced\nRepetition Scheduler\n\n问：一\n答：二\nQ: open',
+    );
     expect(list.entries, [
       (front: 'What does FSRS stand for?', back: 'Free Spaced\nRepetition Scheduler'),
       (front: '一', back: '二'),
@@ -32,7 +34,9 @@ void main() {
     final list = parseWordList('Chapter 1\nterm ::\n:: meaning\nwell-known');
     expect(list.entries, isEmpty);
     expect(list.skipped, 4);
-    expect(parseWordList(' \n\n'), (entries: <WordListEntry>[], skipped: 0));
+    final blank = parseWordList(' \n\n');
+    expect(blank.entries, isEmpty);
+    expect(blank.skipped, 0);
   });
 
   test('the pack matches the portable import contract', () {

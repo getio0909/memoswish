@@ -438,13 +438,20 @@ void main() {
     expect(find.text('Renamed'), findsOneWidget);
     expect(find.text(repository.importedCard.front.title), findsOneWidget);
 
-    await _tap(tester, strings.contentDeleteDeck);
+    Future<void> requestDelete() async {
+      final action = find.byKey(const ValueKey('delete-deck'));
+      await tester.scrollUntilVisible(action, 200, scrollable: find.byType(Scrollable).first);
+      await tester.tap(action);
+      await tester.pumpAndSettle();
+    }
+
+    await requestDelete();
     expect(find.text(strings.contentDeleteDeckConfirm('Renamed')), findsOneWidget);
     await tester.tap(find.text(strings.cancelAction));
     await tester.pumpAndSettle();
     expect(repository.deckDeletes, isEmpty);
-    await _tap(tester, strings.contentDeleteDeck);
-    await tester.tap(find.widgetWithText(FilledButton, strings.contentDeleteDeck).last);
+    await requestDelete();
+    await tester.tap(find.widgetWithText(FilledButton, strings.contentDeleteDeck));
     await tester.pumpAndSettle();
     expect(repository.deckDeletes, [repository.imported.id]);
     expect(find.text(strings.contentDeckDeleted), findsOneWidget);

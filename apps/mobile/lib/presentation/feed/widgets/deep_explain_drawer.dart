@@ -403,13 +403,10 @@ class _DeepExplainDrawerState extends ConsumerState<DeepExplainDrawer> {
                   if (_error != null) ...[
                     Semantics(
                       liveRegion: true,
-                      child: Text(
-                        switch (_error) {
-                          _TaskUnavailable() => s.aiTaskUnavailable,
-                          final error => _byoFailed ? byoAiError(s, error) : localizedError(s, error!),
-                        },
-                        key: const ValueKey('explanation-error'),
-                      ),
+                      child: Text(switch (_error) {
+                        _TaskUnavailable() => s.aiTaskUnavailable,
+                        final error => _byoFailed ? byoAiError(s, error) : localizedError(s, error!),
+                      }, key: const ValueKey('explanation-error')),
                     ),
                     TextButton(
                       style: ReadingLayout.buttonStyle,

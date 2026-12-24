@@ -103,5 +103,8 @@ CardFace _face(String text) {
   final title = first.runes.length <= _titleLimit
       ? first
       : '${String.fromCharCodes(first.runes.take(_titleLimit - 1))}…';
-  return CardFace(title: title, blocks: [TextBlock(text: text)]);
+  return CardFace(
+    title: title,
+    blocks: [TextBlock(text: text)],
+  );
 }

@@ -408,6 +408,10 @@
   "@prefetchHitRate": {
     "description": "界面文案 prefetchHitRate"
   },
+  "languageLabel": "Language",
+  "@languageLabel": {
+    "description": "界面文案 languageLabel"
+  },
   "localeZh": "中文",
   "@localeZh": {
     "description": "界面文案 localeZh"

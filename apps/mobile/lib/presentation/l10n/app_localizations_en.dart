@@ -325,6 +325,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get prefetchHitRate => 'Prefetch hit rate';
 
   @override
+  String get languageLabel => 'Language';
+
+  @override
   String get localeZh => '中文';
 
   @override
@@ -2238,8 +2241,8 @@ class AppLocalizationsEn extends AppLocalizations {
       days,
       locale: localeName,
       other: '$days-day streak',
-      zero: 'Review a card to start a streak',
       one: '$days-day streak',
+      zero: 'Review a card to start a streak',
     );
     return '$_temp0';
   }
@@ -2323,8 +2326,8 @@ class AppLocalizationsEn extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count cards found',
-      zero: 'No cards found yet',
       one: '$count card found',
+      zero: 'No cards found yet',
     );
     return '$_temp0';
   }

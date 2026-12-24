@@ -381,12 +381,12 @@ void main() {
     expect(repo.calls.single.card.front.title, 'My retained question');
     expect(tester.takeException(), isNull);
     await tester.scrollUntilVisible(
-      find.textContaining('Revision conflict.'),
+      find.textContaining('This was changed somewhere else'),
       -400,
       scrollable: find.byType(Scrollable).first,
       maxScrolls: 30,
     );
-    expect(find.textContaining('Revision conflict.'), findsOneWidget);
+    expect(find.textContaining('This was changed somewhere else'), findsOneWidget);
   });
   testWidgets('read-only learners have report access without authoring actions', (tester) async {
     final repo = EditorRepository();

@@ -318,6 +318,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get prefetchHitRate => '预加载命中率';
 
   @override
+  String get languageLabel => '界面语言';
+
+  @override
   String get localeZh => '中文';
 
   @override

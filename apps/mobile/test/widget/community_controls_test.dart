@@ -21,10 +21,7 @@ class _Repository extends Fake implements CommunityRepository {
     final ids = hidden.toList()..sort();
     return cursor == null
         ? CommunityHiddenDecksPage(publicDeckIds: ids.take(1).toList(), nextCursor: ids.length > 1 ? 'next' : null)
-        : CommunityHiddenDecksPage(
-            publicDeckIds: ids.skip(1).toList(),
-            titles: const {'deck-b': 'Kitchen Italian'},
-          );
+        : CommunityHiddenDecksPage(publicDeckIds: ids.skip(1).toList(), titles: const {'deck-b': 'Kitchen Italian'});
   }
 
   @override

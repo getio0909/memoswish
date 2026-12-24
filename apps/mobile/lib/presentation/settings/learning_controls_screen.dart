@@ -155,8 +155,7 @@ class _LearningControlsPanelState extends State<LearningControlsPanel> {
   }
 
   Future<void> _setRetention(LearnerPreferences current, double? retention) => _mutate(
-    () =>
-        widget.api.setRetention(RetentionCommand(expectedRevision: current.revision, desiredRetention: retention)),
+    () => widget.api.setRetention(RetentionCommand(expectedRevision: current.revision, desiredRetention: retention)),
   );
 
   Future<void> _setDailyLimit(LearnerPreferences current, int? limit) => _mutate(
@@ -228,14 +227,8 @@ class _LearningControlsPanelState extends State<LearningControlsPanel> {
               child: Text(s.retentionUseSuggested),
             ),
           ],
-          FilledButton(
-            onPressed: busy || failed ? null : () => _setRetention(p, value),
-            child: Text(s.controlsSave),
-          ),
-          TextButton(
-            onPressed: busy || failed ? null : () => _setRetention(p, null),
-            child: Text(s.controlsDefault),
-          ),
+          FilledButton(onPressed: busy || failed ? null : () => _setRetention(p, value), child: Text(s.controlsSave)),
+          TextButton(onPressed: busy || failed ? null : () => _setRetention(p, null), child: Text(s.controlsDefault)),
         ],
         const Divider(),
         Text(s.hiddenCards, style: Theme.of(context).textTheme.titleLarge),

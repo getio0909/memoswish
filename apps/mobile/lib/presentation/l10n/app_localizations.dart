@@ -704,6 +704,12 @@ abstract class AppLocalizations {
   /// **'预加载命中率'**
   String get prefetchHitRate;
 
+  /// 界面文案 languageLabel
+  ///
+  /// In zh, this message translates to:
+  /// **'界面语言'**
+  String get languageLabel;
+
   /// 界面文案 localeZh
   ///
   /// In zh, this message translates to:

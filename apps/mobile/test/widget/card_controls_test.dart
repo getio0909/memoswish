@@ -112,13 +112,12 @@ void main() {
       ),
     );
     bool selected() => tester
-        .widget<Semantics>(
-          find
-              .descendant(of: find.byKey(const ValueKey('recall-failed')), matching: find.byType(Semantics))
-              .first,
+        .widgetList<Semantics>(
+          find.descendant(of: find.byKey(const ValueKey('recall-failed')), matching: find.byType(Semantics)),
         )
-        .properties
-        .selected!;
+        .map((widget) => widget.properties.selected)
+        .nonNulls
+        .single;
 
     await tester.pumpWidget(view(active: true));
     expect(find.byKey(const ValueKey('recall-failed')), findsNothing);
