@@ -125,7 +125,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('没记住'));
     await tester.pumpAndSettle();
-    expect((marks, selected()), ([true], true));
+    expect(marks, [true]);
+    expect(selected(), isTrue);
     await tester.tap(find.byTooltip('撤销“没记住”'));
     await tester.pumpAndSettle();
     expect(selected(), isFalse);
@@ -134,7 +135,8 @@ void main() {
     accepted = false;
     await tester.tap(find.text('没记住'));
     await tester.pumpAndSettle();
-    expect((marks, selected()), ([true, false, true], false));
+    expect(marks, [true, false, true]);
+    expect(selected(), isFalse);
 
     accepted = true;
     await tester.tap(find.text('没记住'));

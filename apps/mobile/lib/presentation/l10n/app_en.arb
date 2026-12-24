@@ -340,7 +340,7 @@
   "@explainSummary": {
     "description": "界面文案 explainSummary"
   },
-  "explainKeyPoints": "Key points",
+  "explainKeyPoints": "Point by point",
   "@explainKeyPoints": {
     "description": "界面文案 explainKeyPoints"
   },

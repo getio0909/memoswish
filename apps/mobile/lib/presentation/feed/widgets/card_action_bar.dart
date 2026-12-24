@@ -84,6 +84,7 @@ class CardActionBar extends StatelessWidget {
     );
     final favorite = _RailButton(
       docked: docked,
+      stacked: recall != null,
       iconOnly: iconOnly,
       width: width,
       label: docked ? (isFavorite ? s.studyDockSaved : s.studyDockSave) : (favoriteLabel ?? s.favorite),
@@ -110,6 +111,7 @@ class CardActionBar extends StatelessWidget {
         : _RailButton(
             key: const ValueKey('recall-failed'),
             docked: docked,
+            stacked: true,
             iconOnly: iconOnly,
             width: width,
             label: s.recallFailedShort,
@@ -205,7 +207,18 @@ class CardActionBar extends StatelessWidget {
               child: Row(
                 spacing: ReadingLayout.gap,
                 children: [
-                  for (final action in [?forgot, primary, flip, more]) Expanded(child: action),
+                  // 「没记住」与收藏共用左侧一格，翻转在正反面保持居中。
+                  Expanded(
+                    child: forgot == null
+                        ? primary
+                        : Row(
+                            spacing: ReadingLayout.gap,
+                            children: [
+                              for (final action in [primary, forgot]) Expanded(child: action),
+                            ],
+                          ),
+                  ),
+                  for (final action in [flip, more]) Expanded(child: action),
                 ],
               ),
             ),
@@ -292,6 +305,7 @@ class _RailButton extends StatelessWidget {
     this.tooltip,
     this.emphasized = false,
     this.docked = false,
+    this.stacked = false,
   });
 
   final String label;
@@ -304,6 +318,9 @@ class _RailButton extends StatelessWidget {
   final double? width;
   final bool emphasized;
   final bool docked;
+
+  /// 停靠栏内把图标放在标签上方，供窄按钮使用；大字号下所有按钮都如此。
+  final bool stacked;
 
   @override
   Widget build(BuildContext context) {
@@ -416,14 +433,14 @@ class _RailButton extends StatelessWidget {
               ),
               onPressed: onPressed,
               child: Flex(
-                direction: stackLabels ? Axis.vertical : Axis.horizontal,
+                direction: stackLabels || stacked ? Axis.vertical : Axis.horizontal,
                 mainAxisSize: MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.center,
-                spacing: stackLabels ? 2 : 6,
+                spacing: stackLabels || stacked ? 2 : 6,
                 children: [
                   Icon(icon, size: 20),
                   Flexible(
-                    // 四个操作并排时，窄屏上的较长标签缩小而不截断。
+                    // 窄按钮上的较长标签缩小而不截断。
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
                       child: Text(

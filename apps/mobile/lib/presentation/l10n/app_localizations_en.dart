@@ -274,7 +274,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get explainSummary => 'In a nutshell';
 
   @override
-  String get explainKeyPoints => 'Key points';
+  String get explainKeyPoints => 'Point by point';
 
   @override
   String get explainAnalogy => 'Memory analogy';

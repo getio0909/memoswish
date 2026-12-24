@@ -97,12 +97,13 @@ class _DeepExplainDrawerState extends ConsumerState<DeepExplainDrawer> {
   /// 服务端返回本地解释和未结回执：外部结果可能稍后由执行角色发布。
   bool get _awaitingServerResult {
     final explanation = _explanation;
-    if (explanation == null || explanation.usesAi || _byoText != null) return false;
-    return switch (explanation.operation?.disposition) {
-      ExplainDisposition.pending || ExplainDisposition.unresolved => true,
-      _ => false,
-    };
+    return explanation != null && !explanation.usesAi && _byoText == null && _unsettled(explanation);
   }
+
+  static bool _unsettled(CardExplanation explanation) => switch (explanation.operation?.disposition) {
+    ExplainDisposition.pending || ExplainDisposition.unresolved => true,
+    _ => false,
+  };
 
   Future<void> _loadExplanation({
     String? question,
@@ -154,8 +155,14 @@ class _DeepExplainDrawerState extends ConsumerState<DeepExplainDrawer> {
     );
     if (!current() || result == null) return;
     // 内置规则写不出例句，也查不了句子；未结回执除外，稍后仍可取回 AI 结果。
-    final builtin = result.explanation?.usesAi == false && result.explanation?.operation == null;
-    final taskUnavailable = action != StudyAiAction.explain && !result.demo && builtin;
+    final builtin = switch (result.explanation) {
+      final explanation? => !explanation.usesAi && !_unsettled(explanation),
+      null => false,
+    };
+    final taskUnavailable =
+        action != StudyAiAction.explain &&
+        !result.demo &&
+        (builtin || result.source == StudyAiProvider.keyPoints);
     setState(() {
       _loading = false;
       _demo = result.demo || _session?.mode == ConnectionMode.demo;
