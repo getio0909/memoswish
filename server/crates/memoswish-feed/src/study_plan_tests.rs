@@ -265,3 +265,180 @@ async fn study_mode_finishes_due_cards_before_anything_else() {
         assert!(matches!(feed.next_page(&p, &restart).await, Err(CoreError::Invalid(_))));
     }
 }
+
+/// 以可调时钟学习：取下一页，或按给定结果回答一张卡片。
+struct Study {
+    feed: FeedService,
+    repo: Arc<dyn Repository>,
+    p: Principal,
+    time: Arc<Mutex<DateTime<Utc>>>,
+}
+
+impl Study {
+    async fn new(cards: usize) -> Self {
+        let (_, repo, p) = seeded(cards).await;
+        let time = Arc::new(Mutex::new(test_now()));
+        let clock = time.clone();
+        let feed =
+            FeedService::new(repo.clone(), FeedConfig::default(), Arc::new(move || *clock.lock().unwrap())).unwrap();
+        Self { feed, repo, p, time }
+    }
+
+    fn wait(&self, duration: Duration) {
+        *self.time.lock().unwrap() += duration;
+    }
+
+    async fn page(&self, mode: &str, after: Option<&FeedPage>) -> FeedPage {
+        let query = FeedQuery {
+            mode: Some(mode.into()),
+            session_id: after.map(|page| page.session_id.clone()),
+            cursor: after.map(|page| page.next_cursor.clone()),
+            limit: Some(10),
+            ..Default::default()
+        };
+        self.feed.next_page(&self.p, &query).await.unwrap()
+    }
+
+    async fn answer(&self, page: &FeedPage, index: usize, remembered: bool) {
+        self.wait(Duration::seconds(5));
+        let item = &page.items[index];
+        let now = *self.time.lock().unwrap();
+        let mut answer = event(&item.card.id, item.slot, 4_000, 1);
+        answer.event_id = format!("{}-{}", page.session_id, item.slot);
+        answer.delivery_id = item.delivery_id.clone();
+        answer.shown_at = now - Duration::seconds(4);
+        answer.recall_failed = !remembered;
+        let mut batch = examples::sample_feedback_batch();
+        batch.session_id = page.session_id.clone();
+        batch.sent_at = now;
+        batch.events = vec![answer];
+        assert_eq!(self.feed.record_feedback(&self.p, &batch).await.unwrap().accepted, 1);
+    }
+}
+
+fn card_ids(page: &FeedPage) -> Vec<&str> {
+    page.items.iter().map(|item| item.card.id.as_str()).collect()
+}
+
+fn progress(page: &FeedPage) -> (u32, u32, u32) {
+    let progress = page.progress.as_ref().unwrap();
+    (progress.due, progress.new, progress.practice)
+}
+
+#[tokio::test]
+async fn a_study_session_ends_and_brings_back_what_was_forgotten() {
+    let study = Study::new(3).await;
+    let first = study.page("study", None).await;
+    assert_eq!(card_ids(&first), ["card-000", "card-001", "card-002"]);
+    assert_eq!(progress(&first), (0, 0, 0));
+    // 答案还没上传时不重复发同一张卡。
+    let early = study.page("study", Some(&first)).await;
+    assert!(early.items.is_empty());
+
+    study.answer(&first, 0, true).await;
+    study.answer(&first, 1, false).await;
+    study.answer(&first, 2, true).await;
+    // 没有别的可学时，忘记的卡片直接再出现一次。
+    let again = study.page("study", Some(&early)).await;
+    assert_eq!(card_ids(&again), ["card-001"]);
+    assert_eq!(again.items[0].reason, FeedReason::Reinforce);
+    assert!(study.page("study", Some(&again)).await.items.is_empty());
+    study.answer(&again, 0, true).await;
+    let done = study.page("study", None).await;
+    assert!(done.items.is_empty());
+    assert_eq!(progress(&done), (0, 0, 3));
+    let next = done.progress.unwrap().next_due_at.unwrap();
+    assert!(next > *study.time.lock().unwrap());
+
+    // 继续练习时每张卡只出现一遍，并照常记为复习。
+    let practice = study.page("practice", None).await;
+    assert_eq!(card_ids(&practice).into_iter().collect::<HashSet<_>>().len(), 3);
+    for index in 0..3 {
+        study.answer(&practice, index, true).await;
+    }
+    assert!(study.page("practice", Some(&practice)).await.items.is_empty());
+    let memory = study.repo.get_memory(&study.p.tenant_id, &study.p.user_id, "card-000").await.unwrap().unwrap();
+    assert_eq!(memory.reps, 2);
+    let conflict = FeedQuery {
+        mode: Some("study".into()),
+        session_id: Some(practice.session_id),
+        cursor: Some(practice.next_cursor),
+        limit: Some(10),
+        ..Default::default()
+    };
+    assert!(matches!(study.feed.next_page(&study.p, &conflict).await, Err(CoreError::Conflict(_))));
+}
+
+#[tokio::test]
+async fn forgotten_cards_rest_while_other_cards_remain() {
+    let study = Study::new(12).await;
+    let first = study.page("study", None).await;
+    assert_eq!((first.items.len(), progress(&first)), (4, (0, 8, 0)));
+    study.answer(&first, 0, false).await;
+    for index in 1..4 {
+        study.answer(&first, index, true).await;
+    }
+    let second = study.page("study", Some(&first)).await;
+    assert!(!card_ids(&second).contains(&"card-000"));
+    assert_eq!(progress(&second), (1, 4, 3));
+    study.wait(Duration::minutes(10));
+    let third = study.page("study", Some(&second)).await;
+    assert_eq!(card_ids(&third)[0], "card-000");
+    assert_eq!(third.items.len(), 5);
+    // 半天后只看记忆模型的到期时间，旧的失误不会集中涌回。
+    study.answer(&third, 0, false).await;
+    study.wait(Duration::days(30));
+    let later = study.page("study", None).await;
+    assert_eq!(later.items.iter().filter(|item| item.reason == FeedReason::Due).count(), 4);
+}
+
+#[tokio::test]
+async fn due_counts_follow_the_learners_own_target() {
+    let study = Study::new(2).await;
+    let first = study.page("study", None).await;
+    study.answer(&first, 0, true).await;
+    study.answer(&first, 1, true).await;
+    study.wait(Duration::days(1));
+    assert_eq!(study.feed.stats(&study.p).await.unwrap().due_cards, 0);
+    let command = memoswish_protocol::RetentionCommand {
+        expected_revision: study.feed.learner_preferences(&study.p).await.unwrap().revision,
+        desired_retention: Some(Some(0.97)),
+        ..Default::default()
+    };
+    study.feed.set_retention(&study.p, &command).await.unwrap();
+    // 提高目标后，投放、统计、清单和未来到期给出同一个数。
+    let page = study.page("study", None).await;
+    assert_eq!(page.items.len(), 2);
+    assert_eq!(study.feed.stats(&study.p).await.unwrap().due_cards, 2);
+    assert_eq!(study.feed.study_list(&study.p).await.unwrap().decks[0].due_cards, 2);
+    let upcoming = study.feed.learning_activity(&study.p, &Default::default()).await.unwrap().upcoming;
+    assert_eq!(upcoming[0].count, 2);
+}
+
+#[tokio::test]
+async fn a_fast_phone_clock_no_longer_loses_reviews() {
+    use memoswish_core::repo::LearningDisposition::*;
+    let study = Study::new(1).await;
+    let page = study.page("study", None).await;
+    let item = &page.items[0];
+    let ahead = Duration::hours(3);
+    let mut answer = event(&item.card.id, item.slot, 4_000, 1);
+    answer.delivery_id = item.delivery_id.clone();
+    answer.shown_at = test_now() + ahead - Duration::seconds(5);
+    let mut batch = examples::sample_feedback_batch();
+    batch.session_id = page.session_id.clone();
+    batch.events = vec![answer.clone()];
+    batch.sent_at = test_now() + ahead;
+    assert_eq!(study.feed.record_feedback(&study.p, &batch).await.unwrap().accepted, 1);
+    let provenance = exported_provenance(study.repo.as_ref(), &study.p, &item.card.id).await;
+    let application = &provenance[0].1.application;
+    assert_eq!(application.disposition, Scheduled);
+    assert_eq!(application.effective_at, Some(test_now() - Duration::seconds(5)));
+    // 晚于上传时间的记录没有依据可校正，仍不排期。
+    answer.event_id = "beyond-upload".into();
+    answer.shown_at = batch.sent_at + Duration::seconds(1);
+    batch.events = vec![answer];
+    study.feed.record_feedback(&study.p, &batch).await.unwrap();
+    let provenance = exported_provenance(study.repo.as_ref(), &study.p, &item.card.id).await;
+    assert_eq!(provenance.last().unwrap().1.application.disposition, FutureNotScheduled);
+}
