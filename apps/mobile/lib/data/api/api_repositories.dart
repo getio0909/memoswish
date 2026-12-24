@@ -179,8 +179,10 @@ class ApiFeedRepository implements FeedRepository {
     if (mixed == null) {
       return _api.feed(sessionId: sessionId, cursor: cursor, requestId: requestId, limit: limit, deckId: deckId);
     }
+    final generation = _firstPageGeneration;
     final page = await mixed.mixedFeed(query);
-    _mixedSession = (sessionId: page.sessionId, community: mixed);
+    // 切换卡组后才返回的旧首页不能顶替当前会话。
+    if (generation == _firstPageGeneration) _mixedSession = (sessionId: page.sessionId, community: mixed);
     return FeedPage.fromJson(page.toJson());
   }
 
