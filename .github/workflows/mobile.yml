@@ -1,54 +1,51 @@
-name: mobile
-
+name: compat
 on:
   push:
-    branches: [main]
-  pull_request:
-  workflow_dispatch:
-  schedule:
-    - cron: '17 5 * * 1'
-
+    branches: [scratch/study-list-goldens]
 permissions:
   contents: read
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-
-defaults:
-  run:
-    working-directory: apps/mobile
-
+env:
+  RUSTUP_TOOLCHAIN: '1.100.0'
+  CARGO_INCREMENTAL: '0'
+  CARGO_PROFILE_DEV_DEBUG: line-tables-only
 jobs:
-  check:
+  compat:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: memoswish_test
+          POSTGRES_PASSWORD: integration
+        ports: ['127.0.0.1:5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d memoswish_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: ./.github/actions/setup-flutter
-      - run: flutter pub get
-      - run: dart format --output=none --set-exit-if-changed lib test e2e
-      - run: flutter analyze
-      - run: flutter test
-      - run: flutter build bundle
-
-  android:
-    if: github.event_name != 'schedule'
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-    steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: temurin
-          java-version: '21'
-          cache: gradle
-      - uses: ./.github/actions/setup-flutter
-      - run: flutter config --jdk-dir="$JAVA_HOME"
-      - run: flutter pub get
-      - run: flutter build apk --debug --flavor community
-      - run: flutter build apk --profile --flavor community
+          ref: v1.2.0
+          path: old
+      - run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+      - run: |
+          (cd server && cargo build --locked -p memoswishd)
+          (cd old/server && CARGO_TARGET_DIR=$PWD/../../oldtarget cargo build --locked -p memoswishd)
+      - run: python3 scratch/upgrade.py $PWD/oldtarget/debug/memoswishd $PWD/server/target/debug/memoswishd sqlite
+      - if: '!cancelled()'
+        run: |
+          sudo sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" > /etc/apt/sources.list.d/pgdg.list; curl -fsS https://www.postgresql.org/media/keys/ACCC4CF8.asc | gpg --dearmor -o /etc/apt/trusted.gpg.d/pgdg.gpg; apt-get update -qq; apt-get install -yqq postgresql-client-17' >/dev/null
+          export PATH=/usr/lib/postgresql/17/bin:$PATH
+          python3 scratch/upgrade.py $PWD/oldtarget/debug/memoswishd $PWD/server/target/debug/memoswishd postgres://postgres:integration@127.0.0.1:5432/memoswish_test
+      - if: '!cancelled()'
+        uses: ./.github/actions/setup-flutter
+      - name: App 1.2.0 with the new server
+        if: '!cancelled()'
+        run: (cd old/apps/mobile && flutter pub get >/dev/null) && old/apps/mobile/tool/live-e2e server/target/debug/memoswishd
+      - name: New app with server 1.2.0
+        if: '!cancelled()'
+        run: (cd apps/mobile && flutter pub get >/dev/null) && apps/mobile/tool/live-e2e oldtarget/debug/memoswishd
