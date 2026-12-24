@@ -56,6 +56,11 @@ queue = {i['card']['id'] for i in s.get('/v1/feed?limit=50&request_id=all')['ite
 def state(s):
     x = s.get('/v1/account/export'); keys = ['decks', 'cards', 'memory_states', 'feedback_events', 'learner_preferences', 'learner_card_controls', 'personal_favorites']
     return {k: sorted((json.dumps(r, sort_keys=True) for r in x[k]) if isinstance(x.get(k), list) else [json.dumps(x.get(k), sort_keys=True)]) for k in keys}
+def same(now, then):
+    for k in then:
+        gone, new = [r for r in then[k] if r not in now[k]], [r for r in now[k] if r not in then[k]]
+        if gone or new: print('CHANGED', k, len(gone), len(new)); print(' before', gone[0][:900] if gone else None); print(' after ', new[0][:900] if new else None)
+    assert now == then, 'stored learning data changed'
 before = state(s); stats = s.get('/v1/stats'); streak = s.get('/v1/stats/activity')
 s.stop()
 backup = root / 'backup'
@@ -63,7 +68,7 @@ if sqlite: shutil.copytree(data, backup)
 else: subprocess.run(['pg_dump', '-Fc', '-f', str(root / 'backup.dump'), db], check=True)
 s = Server(new, data)
 info = s.get('/v1/server-info'); print('new', info['version'], info['protocol_version'])
-assert state(s) == before, 'stored learning data changed'
+same(state(s), before)
 assert s.get('/v1/stats')['seen_cards'] == stats['seen_cards'] and s.get('/v1/stats')['total_cards'] == stats['total_cards']
 assert s.get('/v1/stats/activity')['streak_days'] == streak['streak_days'] == 1
 listed = s.get('/v1/learning/decks')['decks']; assert len(listed) == len(decks) + 2 and all(d['in_study_list'] for d in listed), listed
@@ -91,4 +96,4 @@ else:
     target = db.rsplit('/', 1)[0] + '/restored'
     subprocess.run(['pg_restore', '-d', target, str(root / 'backup.dump')], check=True)
     s = Server(old, data, url=target)
-assert state(s) == before; s.stop(); print('restored backup works on 1.2.0'); print('PASS', 'sqlite' if sqlite else 'postgres')
+same(state(s), before); s.stop(); print('restored backup works on 1.2.0'); print('PASS', 'sqlite' if sqlite else 'postgres')
