@@ -13,7 +13,7 @@ use memoswish_content::NewDeck;
 use memoswish_content::apkg::{ApkgLimits, ApkgOptions};
 use memoswish_core::{CoreError, Permission, Principal};
 use memoswish_mcp::http::HttpState;
-use memoswish_protocol::{ApiError, ExplainRequest, FeedQuery, LoginRequest, RegisterRequest};
+use memoswish_protocol::{ApiError, ExplainRequest, FeedQuery, LearningActivityQuery, LoginRequest, RegisterRequest};
 use serde::Deserialize;
 use tower_http::cors::{AllowOrigin, Any, CorsLayer};
 use tower_http::trace::TraceLayer;
@@ -139,6 +139,7 @@ pub fn router(state: AppState) -> Router {
         .route("/v1/feed", get(feed))
         .route("/v1/feedback", post(feedback))
         .route("/v1/stats", get(stats))
+        .route("/v1/stats/activity", get(learning_activity))
         .route("/v1/starred", get(starred))
         .merge(crate::library::routes())
         .route("/v1/decks", get(list_decks).post(create_deck))
@@ -149,6 +150,7 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/v1/decks/{deck_id}/export/portable", get(export_portable))
         .route("/v1/decks/import/apkg", post(import_apkg).layer(DefaultBodyLimit::max(ApkgLimits::ARCHIVE)))
+        .route("/v1/decks/{deck_id}", delete(delete_deck))
         .route("/v1/decks/{deck_id}/cards", get(deck_cards))
         .route("/v1/decks/{deck_id}/export", get(export_deck))
         .route("/v1/cards/{card_id}", get(get_card).delete(delete_card))
@@ -285,7 +287,7 @@ async fn metrics(State(st): State<AppState>) -> Response {
 
 fn cors(origins: &[String]) -> CorsLayer {
     let base = CorsLayer::new()
-        .allow_methods([Method::GET, Method::POST, Method::DELETE, Method::OPTIONS])
+        .allow_methods([Method::GET, Method::POST, Method::PUT, Method::PATCH, Method::DELETE, Method::OPTIONS])
         .allow_headers([
             header::AUTHORIZATION,
             axum::http::HeaderName::from_static("idempotency-key"),
@@ -556,6 +558,14 @@ async fn stats(State(st): State<AppState>, Auth(p): Auth, Query(f): Query<DeckFi
     Ok(Json(st.services.stats_for_deck(&p, f.deck_id.as_deref()).await?))
 }
 
+async fn learning_activity(
+    State(st): State<AppState>,
+    Auth(p): Auth,
+    Query(query): Query<LearningActivityQuery>,
+) -> ApiResult<impl IntoResponse> {
+    Ok(Json(st.services.learning_activity(&p, &query).await?))
+}
+
 async fn starred(
     State(st): State<AppState>,
     Auth(p): Auth,
@@ -575,6 +585,11 @@ async fn create_deck(
 ) -> ApiResult<impl IntoResponse> {
     let d: NewDeck = memoswish_core::imports::decode_input(d, 15 * 1024 * 1024)?;
     Ok((StatusCode::CREATED, Json(st.services.create_deck(&p, d).await?)))
+}
+
+async fn delete_deck(State(st): State<AppState>, Auth(p): Auth, Path(deck_id): Path<String>) -> ApiResult<StatusCode> {
+    st.services.delete_deck(&p, &deck_id).await?;
+    Ok(StatusCode::NO_CONTENT)
 }
 
 #[derive(Deserialize)]

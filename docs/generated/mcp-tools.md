@@ -39,7 +39,7 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
 | `bgm_clip` | Materialize one integer PCM frame range as the complete loop; inherit source rights. | false | false |
 | `bgm_upload` | Upload a licensed PCM WAV track (base64, <= 10 MiB) to the tenant library. | false | false |
 | `feed_preview` | Preview what the learner's infinite feed would serve next, including reasons (due/new/reinforce/surprise) and the prefetch manifest. | true | false |
-| `learning_stats` | Aggregate learning statistics: total/seen/due/starred cards and average retrievability. | true | false |
+| `learning_stats` | Aggregate learning statistics for all decks or one deck: total/seen/due/starred cards and average retrievability. | true | false |
 | `explanation_reconcile` | Settle original explanation accounting against verified usage or affirmative no-charge evidence. Requires billing:manage. | false | false |
 | `explanation_lookup` | Look up a durable explanation request without executing the provider. | true | false |
 | `card_explain` | Generate a deep explanation (summary, key points, analogy, and follow-up questions) for a card, optionally answering a specific learner question. | false | false |
@@ -2975,9 +2975,19 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
     "readOnlyHint": true,
     "title": "Learning stats"
   },
-  "description": "Aggregate learning statistics: total/seen/due/starred cards and average retrievability.",
+  "description": "Aggregate learning statistics for all decks or one deck: total/seen/due/starred cards and average retrievability.",
   "inputSchema": {
-    "description": "无参数。",
+    "description": "`learning_stats` 参数。",
+    "properties": {
+      "deck_id": {
+        "default": null,
+        "description": "只统计此卡组；为空时统计全部卡组。",
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
     "type": "object"
   },
   "name": "learning_stats",
@@ -3097,6 +3107,23 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
   },
   "description": "Generate a deep explanation (summary, key points, analogy, and follow-up questions) for a card, optionally answering a specific learner question.",
   "inputSchema": {
+    "$defs": {
+      "ExplainTask": {
+        "description": "服务端可执行的学习任务，共用解释的同意、预算与请求身份。",
+        "oneOf": [
+          {
+            "const": "more_examples",
+            "description": "用卡片中的词或句型给出更多例句，例句放在 `key_points`。",
+            "type": "string"
+          },
+          {
+            "const": "check_sentence",
+            "description": "检查 `question` 中学习者写的句子，修改建议放在 `key_points`。",
+            "type": "string"
+          }
+        ]
+      }
+    },
     "description": "`card_explain` 参数。",
     "properties": {
       "card_id": {
@@ -3126,6 +3153,18 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
           "string",
           "null"
         ]
+      },
+      "task": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ExplainTask"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "学习任务；为空时解释卡片。检查句子时把句子放在 `question`。"
       }
     },
     "required": [
