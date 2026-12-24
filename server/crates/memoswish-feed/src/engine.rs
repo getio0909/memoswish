@@ -1666,7 +1666,7 @@ mod tests {
             .into_iter()
             .flat_map(|days_ago| (0..6).map(move |i| (days_ago, i)))
             .map(|(days_ago, i)| {
-                let mut ev = event(&format!("card-{i:03}"), i + 100 * days_ago, 800, 0);
+                let mut ev = event(&format!("card-{i:03}"), i + 20 * days_ago, 800, 0);
                 ev.shown_at -= Duration::days(days_ago as i64);
                 ev
             })
