@@ -2578,6 +2578,28 @@ void main() {
       expect(destination(tester), MainDestination.study);
     });
 
+    testWidgets('a deck selected while others are being added stays selected', (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(400, 1000);
+      addTearDown(tester.view.reset);
+      final c = await openDeep(tester);
+      c.read(catalogSelectionProvider.notifier).start(summaries(55, 1).single);
+      await tester.pumpAndSettle();
+      final gate = repo.forkGate = Completer();
+      await tester.tap(find.text('Add 1 deck'));
+      await tester.pump();
+      await tester.tap(find.text('Deck number 56').hitTestable());
+      await tester.pump();
+      gate.complete();
+      await tester.pumpAndSettle();
+      expect(find.text('Added 1 deck to your learning'), findsOneWidget);
+      expect(c.read(catalogSelectionProvider)!.keys, ['deck-56']);
+      await tester.tap(find.text('Add 1 deck'));
+      await tester.pumpAndSettle();
+      expect(repo.calls.where((call) => call.startsWith('fork:')), ['fork:deck-55:2', 'fork:deck-56:2']);
+      expect(c.read(catalogSelectionProvider), isNull);
+    });
+
     testWidgets('selecting several decks fits 320 dp at 200%', (tester) async {
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = const Size(320, 800);
