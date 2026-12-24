@@ -381,6 +381,11 @@ async fn forgotten_cards_rest_while_other_cards_remain() {
     let second = study.page("study", Some(&first)).await;
     assert!(!card_ids(&second).contains(&"card-000"));
     assert_eq!(progress(&second), (1, 4, 3));
+    // 休息中的失误卡稍后还会出现，统计和学习清单也算上它。
+    assert_eq!(study.feed.stats(&study.p).await.unwrap().due_cards, 1);
+    assert_eq!(study.feed.study_list(&study.p).await.unwrap().decks[0].due_cards, 1);
+    let upcoming = study.feed.learning_activity(&study.p, &Default::default()).await.unwrap().upcoming;
+    assert_eq!(upcoming[0].count, 1);
     study.wait(Duration::minutes(10));
     let third = study.page("study", Some(&second)).await;
     assert_eq!(card_ids(&third)[0], "card-000");

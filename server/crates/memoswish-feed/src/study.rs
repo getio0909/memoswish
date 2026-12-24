@@ -9,12 +9,10 @@ use memoswish_protocol::{Card, FeedItem, FeedPage, FeedQuery, FeedReason, StudyP
 
 use crate::FeedService;
 use crate::candidates::{RankedPool, is_unseen};
-use crate::engine::is_due;
+use crate::engine::{is_due, needs_relearning};
 
 /// 没记住的卡片隔这么久再出现，与 FSRS 和 Anki 默认的重学步长一致。
 const RELEARN_AFTER_MINUTES: i64 = 10;
-/// 超过这段时间后只按记忆模型的到期时间安排，避免升级后突然涌入旧的失误卡。
-const RELEARN_WINDOW_HOURS: i64 = 12;
 /// 与发页事务的限制相同。
 const NEW_PER_PAGE: usize = 4;
 
@@ -74,8 +72,7 @@ impl FeedService {
                     return Ok(());
                 };
                 let reviewed = memory.last_review.unwrap_or(epoch);
-                let forgotten = memory.last_rating == Some(1) && now - reviewed < Duration::hours(RELEARN_WINDOW_HOURS);
-                if forgotten {
+                if needs_relearning(memory, now) {
                     totals.relearn += 1;
                     let ready = now - reviewed >= Duration::minutes(RELEARN_AFTER_MINUTES);
                     let pool = if ready { &mut relearn } else { &mut resting };
