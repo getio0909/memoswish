@@ -1057,7 +1057,11 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
     return PopScope<void>(
       canPop: _destination == MainDestination.study,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) _selectDestination(MainDestination.study);
+        if (didPop) return;
+        if (_destination == MainDestination.community && ref.read(catalogSelectionProvider) != null) {
+          return ref.read(catalogSelectionProvider.notifier).clear();
+        }
+        _selectDestination(MainDestination.study);
       },
       child: Scaffold(
         resizeToAvoidBottomInset: false,

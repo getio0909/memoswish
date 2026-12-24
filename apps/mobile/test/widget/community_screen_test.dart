@@ -131,6 +131,8 @@ class _Community extends Fake implements CommunityRepository {
   CommunityForkReceipt? copy, alternateCopy;
   final copies = <String, CommunityForkReceipt>{};
   Object? forkError;
+  final forkErrors = <String, Object>{};
+  final overlapping = <String>{};
   Completer<void>? forkGate;
   ApiException? updateError;
   CommunityForkOverlap? overlap;
@@ -138,6 +140,9 @@ class _Community extends Fake implements CommunityRepository {
   @override
   Future<CommunityForkOverlap> forkOverlap(CommunityFork command) async {
     calls.add(['overlap', command.publicDeckId, command.publicVersion].join(':'));
+    if (overlapping.contains(command.publicDeckId)) {
+      return const CommunityForkOverlap(2, [CommunityOverlapDeck('mine', 'My deck', 1, false)], false, false);
+    }
     return overlap ?? const CommunityForkOverlap(2, [], false, false);
   }
 
@@ -294,7 +299,7 @@ class _Community extends Fake implements CommunityRepository {
   Future<CommunityForkReceipt> fork(CommunityFork command) async {
     calls.add('fork:${command.publicDeckId}:${command.publicVersion}');
     await forkGate?.future;
-    if (forkError case final error?) throw error;
+    if (forkErrors[command.publicDeckId] ?? forkError case final error?) throw error;
     return copies[command.publicDeckId] = copy = CommunityForkReceipt(
       publicDeckId: command.publicDeckId,
       publicVersion: command.publicVersion,
@@ -2357,13 +2362,18 @@ void main() {
     );
 
     /// 读完两页共 60 个卡组，停在接近末尾的位置。
-    Future<ProviderContainer> openDeep(WidgetTester tester, {Widget home = const CommunityCatalogScreen()}) async {
+    Future<ProviderContainer> openDeep(
+      WidgetTester tester, {
+      Widget home = const CommunityCatalogScreen(),
+      double textScale = 1,
+      String locale = 'en',
+    }) async {
       useWorkspace('2.29.0', 'owner');
       repo
         ..followed = false
         ..catalogPage = PublicCatalogPage(items: summaries(0, 30), nextCursor: 'two')
         ..nextCatalogPage = PublicCatalogPage(items: summaries(30, 30));
-      final c = await show(tester, home);
+      final c = await show(tester, home, textScale: textScale, locale: locale);
       if (home is FeedScreen) {
         await tester.tap(tab('Community'));
         await tester.pumpAndSettle();
@@ -2481,6 +2491,131 @@ void main() {
       await tester.pumpAndSettle();
       expect(offset(tester), closeTo(before, 1));
       expect(find.byKey(const ValueKey('catalog-error')), findsNothing);
+    });
+
+    Finder card(int i) => find.byKey(ValueKey('catalog-deck-deck-$i'));
+    bool? ticked(WidgetTester tester, int i) =>
+        tester.widget<Checkbox>(find.descendant(of: card(i), matching: find.byType(Checkbox))).value;
+
+    testWidgets('several decks are added in one go and failures stay selected with a reason', (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(400, 1000);
+      addTearDown(tester.view.reset);
+      await openDeep(tester, home: const FeedScreen());
+      final before = offset(tester);
+      final requests = feed.requests.length;
+      await tester.longPress(find.text('Deck number 55').hitTestable());
+      await tester.pumpAndSettle();
+      expect(find.text('1 selected'), findsOneWidget);
+      expect(offset(tester), before);
+      for (final i in [56, 57, 58]) {
+        await tester.tap(find.text('Deck number $i').hitTestable());
+        await tester.pumpAndSettle();
+      }
+      expect(find.byType(CommunityDeckScreen), findsNothing);
+      await tester.tap(find.text('Deck number 58').hitTestable());
+      await tester.pumpAndSettle();
+      expect(ticked(tester, 58), isFalse);
+      expect(find.text('3 selected'), findsOneWidget);
+
+      repo
+        ..overlapping.add('deck-56')
+        ..forkErrors['deck-57'] = const ApiException(statusCode: 409, code: 'conflict', message: 'busy');
+      await tester.tap(find.text('Add 3 decks'));
+      await tester.pumpAndSettle();
+      expect(repo.calls.where((call) => call.startsWith('fork:')), ['fork:deck-55:2', 'fork:deck-57:2']);
+      expect(find.text('Added 1 of 3. The others are still selected.'), findsOneWidget);
+      expect(find.text('2 selected'), findsOneWidget);
+      expect(find.descendant(of: card(56), matching: find.textContaining('cards you already have')), findsOneWidget);
+      expect(ticked(tester, 56), isTrue);
+      expect(ticked(tester, 57), isTrue);
+      expect(find.descendant(of: card(55), matching: find.byType(Checkbox)), findsNothing);
+      expect(offset(tester), before);
+      expect(repo.catalogCursors, isEmpty);
+
+      // 重试只提交剩下的，全部成功后退出选择。
+      repo
+        ..calls.clear()
+        ..overlapping.clear()
+        ..forkErrors.clear();
+      await tester.tap(find.text('Add 2 decks'));
+      await tester.pumpAndSettle();
+      expect(repo.calls.where((call) => call.startsWith('fork:')), ['fork:deck-56:2', 'fork:deck-57:2']);
+      expect(find.byKey(const ValueKey('catalog-add-selected')), findsNothing);
+      expect(find.byType(Checkbox), findsNothing);
+      expect(offset(tester), before);
+      expect(feed.requests, hasLength(requests));
+      await tester.tap(tab('Study'));
+      await tester.pumpAndSettle();
+      expect(feed.requests, hasLength(requests + 1));
+    });
+
+    testWidgets('a lost connection stops the batch and back leaves selection before the page', (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(400, 1000);
+      addTearDown(tester.view.reset);
+      await openDeep(tester, home: const FeedScreen());
+      await tester.tap(find.byTooltip('Select several decks'));
+      await tester.pumpAndSettle();
+      expect(tester.widget<FilledButton>(find.byKey(const ValueKey('catalog-add-selected'))).onPressed, isNull);
+      for (final i in [55, 56, 57]) {
+        await tester.tap(find.text('Deck number $i').hitTestable());
+        await tester.pumpAndSettle();
+      }
+      repo.forkErrors['deck-55'] = const NetworkException('offline');
+      await tester.tap(find.text('Add 3 decks'));
+      await tester.pumpAndSettle();
+      expect(repo.calls.where((call) => call.startsWith('fork:')), ['fork:deck-55:2']);
+      expect(find.text('No decks were added. They’re still selected.'), findsOneWidget);
+      expect(find.text('3 selected'), findsOneWidget);
+
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.byType(Checkbox), findsNothing);
+      expect(destination(tester), MainDestination.community);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(destination(tester), MainDestination.study);
+    });
+
+    testWidgets('selecting several decks fits 320 dp at 200%', (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(320, 800);
+      addTearDown(tester.view.reset);
+      useWorkspace('2.29.0', 'owner');
+      repo.catalogPage = PublicCatalogPage(items: summaries(0, 3));
+      final c = await show(tester, const CommunityCatalogScreen(), textScale: 2);
+      await tester.tap(find.byTooltip('Select several decks'));
+      await tester.pumpAndSettle();
+      for (final deck in summaries(0, 2)) {
+        c.read(catalogSelectionProvider.notifier).toggle(deck);
+      }
+      repo.overlapping.add('deck-1');
+      await tester.pumpAndSettle();
+      final add = find.byKey(const ValueKey('catalog-add-selected'));
+      expect(tester.getSize(add).height, greaterThanOrEqualTo(48));
+      await tester.tap(add);
+      await tester.pumpAndSettle();
+      expect(find.text('Added 1 of 2. The others are still selected.').hitTestable(), findsOneWidget);
+      expect(add.hitTestable(), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('selection stops at the limit and reads as checkboxes', (tester) async {
+      final c = await openDeep(tester);
+      final selection = c.read(catalogSelectionProvider.notifier)..start();
+      for (final deck in summaries(0, 20)) {
+        selection.toggle(deck);
+      }
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Deck number 55').hitTestable());
+      await tester.pumpAndSettle();
+      expect(find.text('You can add up to 20 decks at a time.'), findsOneWidget);
+      expect(c.read(catalogSelectionProvider), hasLength(20));
+      expect(
+        tester.getSemantics(find.bySemanticsLabel(RegExp('Select.*Deck number 55'))),
+        isSemantics(hasCheckedState: true, isChecked: false, hasTapAction: true),
+      );
     });
 
     testWidgets('decks added one after another reach study in a single refresh on return', (tester) async {

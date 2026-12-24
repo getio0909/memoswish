@@ -75,6 +75,12 @@ class _CommunityCatalogState extends ConsumerState<CommunityCatalogScreen> {
   final _saving = <String>{};
   Future<void> _saves = Future.value();
 
+  /// 多选加入后没有加入的卡组和原因，直接写在卡组上。
+  Map<String, String> _problems = {};
+
+  /// 多选栏里的说明；底部提示会盖住「加入」按钮，所以写在按钮上方。
+  String? _pickNote;
+
   bool get _guest => widget.onGuestPreview != null;
   bool get _conceptSearch => _guest || ref.read(sessionProvider)?.serverInfo.supportsCommunityConceptSearch == true;
   bool get _allowed => _guest || ref.read(communityVisibleProvider);
@@ -275,8 +281,69 @@ class _CommunityCatalogState extends ConsumerState<CommunityCatalogScreen> {
   /// 只更新这一个卡组：按钮立即显示结果，保存依次在后台进行，失败时恢复并说明原因。
   void _join(PublicDeckSummary deck, {required bool update, String? updateDeckId}) {
     if (!ref.read(communityVisibleProvider) || !_saving.add(deck.publicDeckId)) return;
-    setState(() {});
+    setState(() => _problems = {..._problems}..remove(deck.publicDeckId));
     _saves = _saves.then((_) => _save(deck, update: update, updateDeckId: updateDeckId));
+  }
+
+  void _pick(PublicDeckSummary deck) {
+    final picked = ref.read(catalogSelectionProvider) ?? const {};
+    final full = !picked.containsKey(deck.publicDeckId) && picked.length >= communityBatchLimit;
+    setState(() => _pickNote = full ? stringsOf(context).catalogSelectLimit(communityBatchLimit) : null);
+    if (full) return;
+    ref.read(catalogSelectionProvider.notifier).toggle(deck);
+  }
+
+  void _stopPicking() {
+    setState(() => _pickNote = null);
+    ref.read(catalogSelectionProvider.notifier).clear();
+  }
+
+  void _addPicked() {
+    final picked = [...?ref.read(catalogSelectionProvider)?.values];
+    if (picked.isEmpty || _saving.isNotEmpty || !ref.read(communityVisibleProvider)) return;
+    setState(() {
+      _problems = {};
+      _pickNote = null;
+      _saving.addAll(picked.map((deck) => deck.publicDeckId));
+    });
+    _saves = _saves.then((_) => _savePicked(picked));
+  }
+
+  Future<void> _savePicked(List<PublicDeckSummary> picked) async {
+    if (!mounted) return;
+    final selection = ref.read(catalogSelectionProvider.notifier);
+    Map<String, String>? problems;
+    try {
+      problems = await addCommunityDecks(
+        context,
+        ref,
+        [for (final deck in picked) CommunityFork(publicDeckId: deck.publicDeckId, publicVersion: deck.publicVersion)],
+        onAdded: (id) {
+          if (!mounted) return;
+          selection.remove(id);
+          setState(() => _saving.remove(id));
+        },
+      );
+    } catch (error) {
+      if (mounted) communityToast(context, communityError(context, error));
+    } finally {
+      if (mounted) {
+        setState(() {
+          _saving.removeAll(picked.map((deck) => deck.publicDeckId));
+          _problems = problems ?? {};
+          if (problems case final problems? when problems.isNotEmpty) {
+            final s = stringsOf(context);
+            final added = picked.length - problems.length;
+            _pickNote = added == 0 ? s.catalogBatchNone : s.catalogBatchPartial(added, picked.length);
+          }
+        });
+        // 没加入的留在选择中，可以直接再试一次。
+        if (problems?.isEmpty ?? false) {
+          selection.clear();
+          communityToast(context, stringsOf(context).catalogBatchAdded(picked.length));
+        }
+      }
+    }
   }
 
   Future<void> _save(PublicDeckSummary deck, {required bool update, String? updateDeckId}) async {
@@ -343,6 +410,8 @@ class _CommunityCatalogState extends ConsumerState<CommunityCatalogScreen> {
     }
     final subs = _guest ? null : ref.watch(subscriptionsProvider);
     final receipts = _guest ? const <String, CommunityCopy>{} : ref.watch(communityCopiesProvider);
+    final picked = _guest ? null : ref.watch(catalogSelectionProvider);
+    if (picked == null) _pickNote = null;
     final followed = subs?.asData?.value ?? const <String, CommunitySubscriptionEntry>{};
     final browseFollowing = _following && _term == null && !_invalid;
     final source = browseFollowing ? [for (final e in followed.values) e.deck] : _items;
@@ -584,10 +653,18 @@ class _CommunityCatalogState extends ConsumerState<CommunityCatalogScreen> {
           final saving = _saving.contains(id);
           // 没有「继续学习」入口的目录在保存后也停在已加入，不再显示可重复加入。
           final added = !update && !canContinue && (saving || copy != null);
+          final canPick = copy == null && !update && !saving && !failed && lookup?.isLoading != true;
           return _CatalogDeckCard(
             deck: deck,
             actionName: uniqueName,
             search: search,
+            problem: _problems[id],
+            picking: picked != null && (canPick || (saving && picked.containsKey(id))),
+            picked: picked?.containsKey(id) ?? false,
+            onPick: picked == null || !canPick ? null : () => _pick(latest),
+            onLongPress: picked != null || !canPick
+                ? null
+                : () => ref.read(catalogSelectionProvider.notifier).start(latest),
             onPreview: () => openCommunityDetail(context, id, observedCopy: cachedCopy, search: search),
             added: added,
             primaryLabel: added
@@ -595,7 +672,11 @@ class _CommunityCatalogState extends ConsumerState<CommunityCatalogScreen> {
                 : failed
                 ? s.retry
                 : (update ? s.catalogUpdate : (canContinue ? s.catalogContinue : s.catalogJoin)),
-            onPrimary: saving || added || (lookup?.isLoading == true && lookup?.hasValue != true && copy == null)
+            onPrimary:
+                picked != null ||
+                    saving ||
+                    added ||
+                    (lookup?.isLoading == true && lookup?.hasValue != true && copy == null)
                 ? null
                 : failed
                 ? () => ref.invalidate(currentCommunityForkProvider((publicDeckId: id, deckId: null)))
@@ -665,13 +746,19 @@ class _CommunityCatalogState extends ConsumerState<CommunityCatalogScreen> {
       ),
     );
 
-    return Scaffold(
+    final selection = ref.read(catalogSelectionProvider.notifier);
+    final scaffold = Scaffold(
       appBar: ReadingLayout.appBar(
         context,
-        title: s.communityTitle,
+        title: picked == null ? s.communityTitle : s.catalogSelected(picked.length),
         automaticallyImplyLeading: !widget.embedded,
+        leading: picked == null
+            ? null
+            : IconButton(tooltip: s.cancelAction, onPressed: _stopPicking, icon: const Icon(Icons.close)),
         actions: [
-          if (widget.onBrowse case final browse?)
+          if (!_guest && picked == null && list.isNotEmpty)
+            IconButton(tooltip: s.catalogSelect, onPressed: selection.start, icon: const Icon(Icons.checklist)),
+          if (widget.onBrowse case final browse? when picked == null)
             IconButton(tooltip: s.communityBrowse, onPressed: browse, icon: const Icon(Icons.swipe_vertical_outlined)),
         ],
       ),
@@ -711,7 +798,41 @@ class _CommunityCatalogState extends ConsumerState<CommunityCatalogScreen> {
           ),
         ),
       ),
+      bottomNavigationBar: picked == null
+          ? null
+          : SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: 8,
+                  children: [
+                    if (_pickNote case final note?) Semantics(liveRegion: true, child: Text(note)),
+                    FilledButton(
+                      key: const ValueKey('catalog-add-selected'),
+                      style: ReadingLayout.buttonStyle,
+                      onPressed: picked.isEmpty || _saving.isNotEmpty ? null : _addPicked,
+                      child: Text(
+                        _saving.isNotEmpty ? s.catalogAdding : s.catalogAddSelected(picked.length),
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
     );
+    // 作为单独页面打开时，返回先退出选择。学习首页内由首页处理返回。
+    return widget.embedded || _guest
+        ? scaffold
+        : PopScope<void>(
+            canPop: picked == null,
+            onPopInvokedWithResult: (didPop, _) {
+              if (!didPop) _stopPicking();
+            },
+            child: scaffold,
+          );
   }
 }
 
@@ -723,9 +844,22 @@ class _CatalogDeckCard extends StatelessWidget {
     this.added = false,
     this.onPrimary,
     this.search,
+    this.problem,
+    this.picking = false,
+    this.picked = false,
+    this.onPick,
+    this.onLongPress,
     required this.onPreview,
   });
 
+  /// 没能加入的原因。
+  final String? problem;
+
+  /// 多选时用勾选框代替按钮；点按整张卡片也会勾选。
+  final bool picking;
+  final bool picked;
+  final VoidCallback? onPick;
+  final VoidCallback? onLongPress;
   final PublicDeckSummary deck;
   final String actionName;
   final String? primaryLabel;
@@ -752,6 +886,7 @@ class _CatalogDeckCard extends StatelessWidget {
     final evidenceLabel = evidence == null
         ? previewLabel
         : [previewLabel, search!.summary(context, evidence), ...search.snippets(context, evidence)].join('. ');
+    final onTap = picking ? onPick : onPreview;
     final metaStyle = theme.textTheme.bodySmall!.copyWith(color: theme.colorScheme.onSurfaceVariant);
     final metadata = Wrap(
       spacing: 8,
@@ -766,19 +901,22 @@ class _CatalogDeckCard extends StatelessWidget {
       key: ValueKey('catalog-deck-${deck.publicDeckId}'),
       margin: const EdgeInsets.only(bottom: 8),
       elevation: 0,
-      color: theme.colorScheme.surfaceContainer,
+      color: picked ? theme.colorScheme.secondaryContainer : theme.colorScheme.surfaceContainer,
       clipBehavior: Clip.antiAlias,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Semantics(
-            label: evidenceLabel,
+            label: picking ? s.catalogDeckAction(s.catalogPick, actionName) : evidenceLabel,
+            checked: picking ? picked : null,
             hint: [?summary, count, language, ?learners].join(' · '),
-            button: true,
+            button: !picking,
             excludeSemantics: true,
-            onTap: onPreview,
+            onTap: onTap,
+            onLongPress: onLongPress,
             child: InkWell(
-              onTap: onPreview,
+              onTap: onTap,
+              onLongPress: onLongPress,
               child: ConstrainedBox(
                 constraints: const BoxConstraints(minHeight: ReadingLayout.touchTarget),
                 child: Padding(
@@ -804,7 +942,7 @@ class _CatalogDeckCard extends StatelessWidget {
               child: LayoutBuilder(
                 builder: (context, constraints) {
                   final details = ExcludeSemantics(child: metadata);
-                  final action = _CatalogFocusTarget(
+                  final button = _CatalogFocusTarget(
                     onActivate: onPrimary,
                     child: FilledButton.tonalIcon(
                       style: ReadingLayout.compactButtonStyle,
@@ -817,6 +955,21 @@ class _CatalogDeckCard extends StatelessWidget {
                       ),
                     ),
                   );
+                  // 勾选框占用按钮原来的位置，进出多选时卡片高度和列表位置不变。
+                  // 勾选状态由整张卡片播报，勾选框只供点按。
+                  final action = !picking
+                      ? button
+                      : Stack(
+                          alignment: AlignmentDirectional.centerEnd,
+                          children: [
+                            Visibility.maintain(visible: false, child: button),
+                            ExcludeSemantics(
+                              child: ExcludeFocus(
+                                child: Checkbox(value: picked, onChanged: onPick == null ? null : (_) => onPick!()),
+                              ),
+                            ),
+                          ],
+                        );
                   // 两列过窄时让元数据占满一行，避免把标签和按钮拆成零碎的行。
                   if (constraints.maxWidth < MediaQuery.textScalerOf(context).scale(12) * 18) {
                     return Column(
@@ -842,6 +995,14 @@ class _CatalogDeckCard extends StatelessWidget {
               ),
             ),
           ],
+          if (problem case final problem?)
+            Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(12, 0, 12, 8),
+              child: Semantics(
+                liveRegion: true,
+                child: Text(problem, style: theme.textTheme.bodySmall!.copyWith(color: theme.colorScheme.error)),
+              ),
+            ),
         ],
       ),
     );
