@@ -156,6 +156,22 @@ void main() {
     });
   }
 
+  testWidgets('coming back after the next review is due starts studying again', (tester) async {
+    final due = _clock.nowUtc().add(const Duration(hours: 8));
+    final feed = FakeFeedRepository([_page(0, practice: 2, nextDueAt: due), _page(1)]);
+    final (container, _) = await _open(tester, feed);
+    final controller = container.read(feedControllerProvider.notifier);
+    for (final hours in [1, 8]) {
+      expect(find.text('All done for now'), findsOneWidget);
+      controller.onAppPaused();
+      _clock.advance(Duration(hours: hours));
+      controller.onAppResumed();
+      await tester.pumpAndSettle();
+    }
+    expect(find.text('All done for now'), findsNothing);
+    expect(container.read(feedControllerProvider).entries, hasLength(1));
+  });
+
   testWidgets('servers without progress keep the endless feed', (tester) async {
     final feed = FakeFeedRepository([testPage(1)]);
     await _open(tester, feed);

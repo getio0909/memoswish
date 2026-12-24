@@ -621,7 +621,7 @@ class FeedController extends Notifier<FeedViewState> {
   /// 最后几张的答案上传后再问一次，让刚才没记住的卡片有机会回来。
   Future<void> _confirmEnd() async {
     final finite = !state.discovering && state.progress != null && state.provenance is Live<FeedPage>;
-    if (_endChecked || !finite || state.prefetchHasMore || state.loadingMore) return;
+    if (_endChecked || !finite || state.error != null || state.prefetchHasMore || state.loadingMore) return;
     _endChecked = true;
     final generation = _generation;
     state = state.copyWith(loadingMore: true);
@@ -819,7 +819,14 @@ class FeedController extends Notifier<FeedViewState> {
   }
 
   /// App 生命周期：回到前台。
-  void onAppResumed() => _audio.setBackground(false);
+  void onAppResumed() {
+    _audio.setBackground(false);
+    final finished = state.lifecycle is FeedEmpty || (state.hasEndCard && state.currentIndex == state.endIndex);
+    final due = state.progress?.nextDueAt;
+    if (!finished || state.source != FeedSource.study || due == null || !_workspaceConfirmed()) return;
+    // 停在“已学完”时离开，回来后已有卡片到期就直接开始新一轮。
+    if (!due.isAfter(ref.read(clockProvider).nowUtc())) retry();
+  }
 
   /// 离开信息流（登出前调用）。
   void stop() {
@@ -1151,7 +1158,7 @@ class FeedController extends Notifier<FeedViewState> {
     final generation = _generation;
     try {
       // 先交上一轮的答案，否则刚答过的卡片会在新一轮开头再次出现。
-      if (!state.discovering && ref.read(sessionProvider)?.serverInfo.supportsPractice == true) {
+      if (!_awaitingStartupPage && !state.discovering && _uploader.pendingCount > 0) {
         try {
           await _uploader.flush(force: true);
         } catch (error, stack) {
