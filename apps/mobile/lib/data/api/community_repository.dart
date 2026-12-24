@@ -22,11 +22,25 @@ class CommunityRepository {
     );
   }
 
-  Future<FeedPage> mixedFeed(FeedQuery query) async => CommunityFeedPage(
-    MixedFeedPage.fromJson(
-      asJsonMap(await _api._get('v1/feed', query: {...query.toJson(), 'include_community': true})),
-    ),
-  );
+  /// 只浏览社区预览，不含本人的卡片，也不产生复习；自协议 2.38 起可用。
+  Future<FeedPage> discoverFeed({
+    String? sessionId,
+    String? cursor,
+    String? requestId,
+    int? limit,
+    String? preferredLanguage,
+  }) async {
+    final query = FeedQuery(
+      mode: 'discover',
+      includeCommunity: true,
+      sessionId: sessionId,
+      cursor: cursor,
+      requestId: requestId,
+      limit: limit,
+      preferredCommunityLanguage: preferredLanguage,
+    );
+    return CommunityFeedPage(MixedFeedPage.fromJson(asJsonMap(await _api._get('v1/feed', query: query.toJson()))));
+  }
 
   Future<AccountFeedPreferences> preferences() async =>
       AccountFeedPreferences.fromJson(asJsonMap(await _api._get('v1/me/feed-preferences')));

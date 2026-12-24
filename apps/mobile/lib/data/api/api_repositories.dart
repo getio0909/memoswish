@@ -120,19 +120,8 @@ class ApiFeedRepository implements FeedRepository {
     final firstPage = sessionId == null && cursor == null;
     final snapshotGeneration = _sessionStore.generation;
     final generation = firstPage ? ++_firstPageGeneration : _firstPageGeneration;
-    final mixed = deckId == null ? community?.call() : null;
     final result = await _request(
-      () => mixed != null
-          ? mixed.mixedFeed(
-              FeedQuery(
-                sessionId: sessionId,
-                cursor: cursor,
-                requestId: requestId,
-                limit: requestLimit,
-                preferredCommunityLanguage: communityLanguage?.call(),
-              ),
-            )
-          : _api.feed(sessionId: sessionId, cursor: cursor, requestId: requestId, limit: requestLimit, deckId: deckId),
+      () => _api.feed(sessionId: sessionId, cursor: cursor, requestId: requestId, limit: requestLimit, deckId: deckId),
     );
     // 隐藏前开始的请求不能重新展示或写回旧的服务端回执页。
     if (snapshotGeneration != _sessionStore.generation) {
@@ -142,7 +131,7 @@ class ApiFeedRepository implements FeedRepository {
       case Live<FeedPage>() when firstPage && generation == _firstPageGeneration:
         try {
           await _sessionStore.saveCachedFeedPage(
-            result.value is CommunityFeedPage ? FeedPage.fromJson(result.value.toJson()) : result.value,
+            result.value,
             acquiredAt: result.acquiredAt,
             deckId: deckId,
             limit: requestLimit,
@@ -172,6 +161,24 @@ class ApiFeedRepository implements FeedRepository {
         return result;
     }
   }
+
+  @override
+  Future<RepositoryResult<FeedPage>> fetchDiscover({
+    String? sessionId,
+    String? cursor,
+    String? requestId,
+    int? limit,
+  }) => _request(() async {
+    final repository = community?.call();
+    if (repository == null) throw const RequestException('Community unavailable');
+    return repository.discoverFeed(
+      sessionId: sessionId,
+      cursor: cursor,
+      requestId: requestId,
+      limit: limit ?? AppConfig.feedPageLimit,
+      preferredLanguage: communityLanguage?.call(),
+    );
+  });
 
   @override
   Future<RepositoryResult<List<Deck>>> fetchDecks() => _request(_api.decks);

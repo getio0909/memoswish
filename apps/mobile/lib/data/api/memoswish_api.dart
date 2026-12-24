@@ -119,6 +119,10 @@ class MemoswishApi implements OidcGateway, OpaqueOidcGateway {
       LearnerPreferences.fromJson(asJsonMap(await _get('/v1/learning/preferences')));
   Future<LearnerPreferences> setRetention(RetentionCommand command) async =>
       LearnerPreferences.fromJson(asJsonMap(await _post('/v1/learning/preferences', command.toJson())));
+  Future<StudyList> studyList() async => StudyList.fromJson(asJsonMap(await _get('/v1/learning/decks')));
+  Future<StudyDeckControl> setStudyDeck(String id, StudyDeckCommand command) async => StudyDeckControl.fromJson(
+    asJsonMap(await _post('/v1/learning/decks/${Uri.encodeComponent(id)}/control', command.toJson())),
+  );
   Future<LearnerCardControl> cardControl(String id) async =>
       LearnerCardControl.fromJson(asJsonMap(await _get('/v1/learning/cards/${Uri.encodeComponent(id)}/control')));
   Future<LearnerCardControl> setCardControl(String id, CardControlCommand command) async => LearnerCardControl.fromJson(

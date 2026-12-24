@@ -26,7 +26,7 @@ void main() {
     await expectLater(CommunityRepository(signed).anonymousFeed(), throwsStateError);
     expect(http.requests, hasLength(1));
   });
-  test('negotiated cursor retains its format and offline store receives learning cards only', () async {
+  test('study never asks for community cards and browsing them is never cached', () async {
     final http = FakeHttp()..body = loadFixture('mixed-feed-page.json');
     final api = MemoswishApi(baseUrl: server, accessToken: 'session', dio: Dio()..httpClientAdapter = http);
     addTearDown(api.close);
@@ -41,20 +41,24 @@ void main() {
       community: () => CommunityRepository(api),
       communityLanguage: () => 'zh',
     );
-    final page = (await repo.fetchPage(requestId: 'request', limit: 2)).requireValue() as CommunityFeedPage;
+    final page = (await repo.fetchDiscover(requestId: 'request', limit: 2)).requireValue() as CommunityFeedPage;
     expect(page.entries, [isA<MixedLearningItem>(), isA<MixedCommunityPreview>()]);
-    await repo.fetchPage(sessionId: page.sessionId, cursor: page.nextCursor, limit: 2);
+    await repo.fetchDiscover(sessionId: page.sessionId, cursor: page.nextCursor, limit: 2);
     expect(http.requests.last.uri.queryParameters, containsPair('include_community', 'true'));
+    expect(http.requests.last.uri.queryParameters, containsPair('mode', 'discover'));
     expect(http.requests.first.uri.queryParameters, containsPair('preferred_community_language', 'zh'));
     expect(http.requests.last.uri.queryParameters, containsPair('preferred_community_language', 'zh'));
     expect(http.requests.last.uri.queryParameters, containsPair('cursor', page.nextCursor));
-    final cached = store.loadCachedFeedPage(limit: 2)!.page;
-    expect(cached, isNot(isA<CommunityFeedPage>()));
-    expect(cached.items.map((i) => i.deliveryId), page.items.map((i) => i.deliveryId));
+    expect(store.loadCachedFeedPage(limit: 2), isNull);
     http.body = loadFixture('feed-page.json');
-    await repo.fetchPage(deckId: 'my-deck');
-    expect(http.requests.last.uri.queryParameters, isNot(contains('include_community')));
-    expect(http.requests.last.uri.queryParameters, isNot(contains('preferred_community_language')));
+    for (final deckId in [null, 'my-deck']) {
+      final own = (await repo.fetchPage(deckId: deckId, limit: 2)).requireValue();
+      expect(own, isNot(isA<CommunityFeedPage>()));
+      expect(store.loadCachedFeedPage(deckId: deckId, limit: 2), isNotNull);
+      for (final key in ['include_community', 'preferred_community_language', 'mode']) {
+        expect(http.requests.last.uri.queryParameters, isNot(contains(key)));
+      }
+    }
   });
   test('preview gestures, dwell, background and retirement cannot create an implicit event', () {
     final clock = FakeClock();

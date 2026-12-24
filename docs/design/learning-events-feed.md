@@ -2,7 +2,7 @@
 
 卡片归 tenant，memory 以 tenant/user/card 为键，feedback 和 feed session 同时携带 tenant/user。FeedService 使用官方 FSRS crate 封装，SignalPolicy 将隐式交互解释为 rating/star。配置包含保持率、桶权重、惊喜概率及近期窗口。学习者在卡背标记的「没记住」优先于停留、翻面和长按等推断信号，直接记为 Again。每日新卡上限在发页事务内按实际首次投放计数，候选阶段先按剩余额度筛选，到期复习始终可以投放。候选排序 保留 `feed.scan_limit` 的配置兼容，其覆盖上限语义已弃用。
 
-学习清单决定「全部卡片」包含哪些卡组。`learner_deck_controls` 按 tenant/user/deck 保存移出状态和 revision，没有记录即视为在清单中，所以升级不会改变任何人的队列。移出只影响不带 `deck_id` 的学习流、到期数和未来到期统计，不改动 memory；指定该卡组时照常学习。`mode=discover` 只推进社区预览位置，不读取候选卡片，也不写入个人投递。
+学习清单决定「全部卡组」包含哪些卡组。`learner_deck_controls` 按 tenant/user/deck 保存移出状态和 revision，没有记录即视为在清单中，所以升级不会改变任何人的队列。移出只影响不带 `deck_id` 的学习流、到期数和未来到期统计，不改动 memory；指定该卡组时照常学习。`mode=discover` 只推进社区预览位置，不读取候选卡片，也不写入个人投递。
 
 ## 当前提交和发页规则
 
