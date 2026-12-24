@@ -9,7 +9,7 @@ use memoswish_protocol::{Card, FeedItem, FeedPage, FeedQuery, FeedReason, StudyP
 
 use crate::FeedService;
 use crate::candidates::{RankedPool, is_unseen};
-use crate::engine::{is_due, needs_relearning};
+use crate::engine::{due_at, is_due, needs_relearning};
 
 /// 没记住的卡片隔这么久再出现，与 FSRS 和 Anki 默认的重学步长一致。
 const RELEARN_AFTER_MINUTES: i64 = 10;
@@ -81,7 +81,7 @@ impl FeedService {
                     totals.due += 1;
                     due.offer(&card, self.retrievability(memory, now), epoch, limit);
                 } else {
-                    totals.next_due_at = totals.next_due_at.into_iter().chain(memory.due).min();
+                    totals.next_due_at = totals.next_due_at.into_iter().chain(due_at(memory, self.scheduler())).min();
                     // 一次练习中每张卡只出现一遍。
                     if !practising || (reviewed < started_at && !session.recent_card_ids.contains(&card.card_id)) {
                         totals.practice += 1;
@@ -146,7 +146,8 @@ impl FeedService {
             });
             session.next_slot += 1;
         }
-        self.close_page(&mut session, now);
+        // 有终点的会话要记住出现过的全部卡片，才能认出还没收到答案的和练过的，不能只留最近几十张。
+        session.updated_at = now;
         let mut page = self.feed_page(&session, items, now);
         page.progress = Some(StudyProgress {
             due: count(totals.due + totals.relearn),
