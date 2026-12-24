@@ -39,8 +39,8 @@ jobs:
           key: bin-${{ hashFiles('server/crates/**', 'server/Cargo.lock') }}
       - if: steps.bin.outputs.cache-hit != 'true'
         run: |
-          (cd old/server && CARGO_TARGET_DIR=$PWD/../../target cargo build --locked -p memoswishd)
-          mkdir -p bin && cp target/debug/memoswishd bin/old
+          (cd old/server && CARGO_TARGET_DIR=$PWD/../../oldtarget cargo build --locked -p memoswishd)
+          mkdir -p bin && cp oldtarget/debug/memoswishd bin/old
           (cd server && CARGO_TARGET_DIR=$PWD/../target cargo build --locked -p memoswishd)
           cp target/debug/memoswishd bin/new
       - if: steps.bin.outputs.cache-hit != 'true'

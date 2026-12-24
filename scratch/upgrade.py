@@ -1,5 +1,5 @@
 """1.2.0 数据升级、回退与新旧协议验证。用法：upgrade.py <旧程序> <新程序> <sqlite|postgres url>"""
-import datetime, json, os, pathlib, re, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.request, uuid
+import datetime, json, os, pathlib, re, shutil, sqlite3, subprocess, sys, tempfile, time, urllib.error, urllib.request, uuid
 old, new, db = sys.argv[1:4]
 root = pathlib.Path(tempfile.mkdtemp())
 sqlite = db == 'sqlite'
@@ -53,22 +53,27 @@ for i, item in enumerate(page['items']): answer(s, page, item, forgot=i == 0)
 held = s.get('/v1/feed?limit=4&request_id=offline&deck_id=' + own[1]['id'])
 s.call('POST', f"/v1/learning/cards/{held['items'][0]['card']['id']}/control", dict(expected_revision=0, action='suspend'))
 queue = {i['card']['id'] for i in s.get('/v1/feed?limit=50&request_id=all')['items']}
-def state(s):
-    x = s.get('/v1/account/export'); keys = ['decks', 'cards', 'memory_states', 'feedback_events', 'learner_preferences', 'learner_card_controls', 'personal_favorites']
-    return {k: sorted((json.dumps(r, sort_keys=True) for r in x[k]) if isinstance(x.get(k), list) else [json.dumps(x.get(k), sort_keys=True)]) for k in keys}
+TABLES = ['decks', 'cards', 'memory_states', 'feedback_events', 'learner_preferences', 'learner_card_controls', 'personal_favorites', 'feed_sessions', 'feed_deliveries']
+def state(folder=data, url=db):
+    """直接读数据库里的原始行，不经过任何一版服务器。"""
+    if sqlite:
+        c = sqlite3.connect(folder / 'memoswish.db'); c.row_factory = sqlite3.Row
+        return {t: sorted(json.dumps(dict(r), sort_keys=True, default=repr) for r in c.execute(f'SELECT * FROM {t}')) for t in TABLES}
+    q = lambda t: subprocess.run(['psql', url, '-qAtc', f'SELECT row_to_json(t) FROM {t} t'], check=True, capture_output=True, text=True).stdout
+    return {t: sorted(q(t).splitlines()) for t in TABLES}
 def same(now, then):
     for k in then:
         gone, new = [r for r in then[k] if r not in now[k]], [r for r in now[k] if r not in then[k]]
         if gone or new: print('CHANGED', k, len(gone), len(new)); print(' before', gone[0][:900] if gone else None); print(' after ', new[0][:900] if new else None)
     assert now == then, 'stored learning data changed'
-before = state(s); stats = s.get('/v1/stats'); streak = s.get('/v1/stats/activity')
+before = state(); print({t: len(r) for t, r in before.items()}); assert before['memory_states'] and before['feedback_events']; stats = s.get('/v1/stats'); streak = s.get('/v1/stats/activity')
 s.stop()
 backup = root / 'backup'
 if sqlite: shutil.copytree(data, backup)
 else: subprocess.run(['pg_dump', '-Fc', '-f', str(root / 'backup.dump'), db], check=True)
 s = Server(new, data)
 info = s.get('/v1/server-info'); print('new', info['version'], info['protocol_version'])
-same(state(s), before)
+same(state(), before)
 assert s.get('/v1/stats')['seen_cards'] == stats['seen_cards'] and s.get('/v1/stats')['total_cards'] == stats['total_cards']
 assert s.get('/v1/stats/activity')['streak_days'] == streak['streak_days'] == 1
 listed = s.get('/v1/learning/decks')['decks']; assert len(listed) == len(decks) + 2 and all(d['in_study_list'] for d in listed), listed
@@ -96,4 +101,4 @@ else:
     target = db.rsplit('/', 1)[0] + '/restored'
     subprocess.run(['pg_restore', '-d', target, str(root / 'backup.dump')], check=True)
     s = Server(old, data, url=target)
-same(state(s), before); s.stop(); print('restored backup works on 1.2.0'); print('PASS', 'sqlite' if sqlite else 'postgres')
+same(state(backup) if sqlite else state(url=target), before); s.stop(); print('restored backup works on 1.2.0'); print('PASS', 'sqlite' if sqlite else 'postgres')
