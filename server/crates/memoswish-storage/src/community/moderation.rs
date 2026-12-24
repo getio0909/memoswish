@@ -171,7 +171,7 @@ impl Repo {
                 "SELECT v.snapshot_json FROM community_catalog c JOIN community_versions v ON v.public_deck_id=c.public_deck_id AND v.public_version=c.current_version WHERE c.{key}=$1 AND c.visibility='published' AND c.taken_down=0 ORDER BY v.published_at_ms DESC LIMIT 1"
             ))
             .bind(id)
-            .fetch_optional(&self.pool)
+            .fetch_optional(self.pool())
             .await
             .map_err(db)?;
             if let Some(snapshot) = snapshot {
