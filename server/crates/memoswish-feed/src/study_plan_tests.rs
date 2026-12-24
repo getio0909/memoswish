@@ -411,6 +411,20 @@ async fn practice_shows_each_card_once_even_without_a_rating() {
 }
 
 #[tokio::test]
+async fn unanswered_cards_never_repeat_in_a_long_session() {
+    const CARDS: usize = 60;
+    let study = Study::new(CARDS).await;
+    let mut seen = Vec::new();
+    let mut page = study.page("study", None).await;
+    while !page.items.is_empty() {
+        assert!(seen.len() < CARDS, "unanswered cards repeat");
+        seen.extend(card_ids(&page).into_iter().map(str::to_owned));
+        page = study.page("study", Some(&page)).await;
+    }
+    assert_eq!(seen.iter().collect::<HashSet<_>>().len(), CARDS);
+}
+
+#[tokio::test]
 async fn forgotten_cards_rest_while_other_cards_remain() {
     let study = Study::new(12).await;
     let first = study.page("study", None).await;

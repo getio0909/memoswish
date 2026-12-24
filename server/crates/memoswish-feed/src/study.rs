@@ -146,12 +146,8 @@ impl FeedService {
             });
             session.next_slot += 1;
         }
-        if practising {
-            // 练习要记住整个过程中出现过的卡片，不能只留最近几十张。
-            session.updated_at = now;
-        } else {
-            self.close_page(&mut session, now);
-        }
+        // 有终点的会话要记住出现过的全部卡片，才能认出还没收到答案的和练过的，不能只留最近几十张。
+        session.updated_at = now;
         let mut page = self.feed_page(&session, items, now);
         page.progress = Some(StudyProgress {
             due: count(totals.due + totals.relearn),
