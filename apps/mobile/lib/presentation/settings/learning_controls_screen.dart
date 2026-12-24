@@ -85,6 +85,9 @@ class _LearningControlsPanelState extends State<LearningControlsPanel> {
   double value = 0.9;
   bool busy = false, failed = false, saved = false;
   final resuming = <String>{};
+
+  /// 读取期间恢复的卡片；较早的响应里可能还有它们。
+  final _resumed = <String>{};
   int generation = 0;
   @override
   void initState() {
@@ -100,6 +103,7 @@ class _LearningControlsPanelState extends State<LearningControlsPanel> {
 
   Future<void> _load({bool more = false}) async {
     final own = ++generation;
+    _resumed.clear();
     setState(() {
       busy = true;
       failed = false;
@@ -112,7 +116,8 @@ class _LearningControlsPanelState extends State<LearningControlsPanel> {
       setState(() {
         preferences = p;
         value = p.effectiveRetention;
-        hidden = more ? [...hidden, ...page.items] : page.items;
+        final items = page.items.where((item) => !_resumed.contains(item.cardId));
+        hidden = [if (more) ...hidden, ...items];
         after = page.nextAfter;
       });
     } catch (_) {
@@ -169,6 +174,7 @@ class _LearningControlsPanelState extends State<LearningControlsPanel> {
         CardControlCommand(expectedRevision: control.revision, action: 'resume'),
       );
       if (!mounted) return;
+      _resumed.add(control.cardId);
       setState(() => hidden = hidden.where((item) => item.cardId != control.cardId).toList());
       widget.onSaved?.call();
       messenger.showMotionSnackBar(SnackBar(content: Text(s.controlsSaved)), tone: MessageTone.success);
