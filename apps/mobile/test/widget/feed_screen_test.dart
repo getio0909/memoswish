@@ -317,6 +317,28 @@ void main() {
     expect(find.text('庖丁解牛'), findsOneWidget);
     expect(find.byKey(const ValueKey('surprise-banner-3')), findsOneWidget);
     expect(find.text(testZh.surpriseBanner), findsOneWidget);
+
+    // 5. 打开选择器后可以只用键盘：方向键移动，回车选中，输入后回车取第一个匹配
+    Future<void> openPicker() async {
+      await tester.tap(find.byKey(const ValueKey('deck-filter-button')));
+      await tester.pumpAndSettle();
+      await tester.showKeyboard(find.byType(TextField));
+    }
+
+    await openPicker();
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+    await tester.pumpAndSettle();
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.pumpAndSettle();
+    expect(feedRepo.requests.last.deckId, isNull);
+
+    await openPicker();
+    await tester.enterText(find.byType(TextField), '成语');
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('deck-option-all')), findsNothing);
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.pumpAndSettle();
+    expect(feedRepo.requests.last.deckId, 'deck-zh-idiom');
   });
 
   testWidgets('connect screen: multi-tenant server supports switching to registration mode', (tester) async {

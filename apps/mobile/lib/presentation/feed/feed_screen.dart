@@ -764,8 +764,10 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
                   state.offlineMode ||
                   state.demoMode ||
                   !supportsLearningControls(ref.read(sessionProvider))) {
-                ScaffoldMessenger.of(context)
-                    .showMotionSnackBar(SnackBar(content: LocalizedText((s) => s.controlsUnavailable)));
+                ScaffoldMessenger.of(context).showMotionSnackBar(
+                  SnackBar(content: LocalizedText((s) => s.controlsUnavailable)),
+                  tone: MessageTone.error,
+                );
                 return;
               }
               final action = await showDialog<String>(
@@ -799,8 +801,10 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
                 await controller.hideCard(item.card.id, action, generation: viewportGeneration);
               } catch (_) {
                 if (context.mounted) {
-                  ScaffoldMessenger.of(context)
-                      .showMotionSnackBar(SnackBar(content: LocalizedText((s) => s.controlsUnsaved)));
+                  ScaffoldMessenger.of(context).showMotionSnackBar(
+                    SnackBar(content: LocalizedText((s) => s.controlsUnsaved)),
+                    tone: MessageTone.error,
+                  );
                 }
               }
             },
@@ -938,10 +942,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
                     ),
                   ),
                 if (!compact && updateNotice != null)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: ReadingLayout.faceInset),
-                    child: updateNotice,
-                  ),
+                  Padding(padding: const EdgeInsets.fromLTRB(12, 0, 12, ReadingLayout.gap), child: updateNotice),
                 if (feedbackWidgets.isNotEmpty)
                   ConstrainedBox(
                     constraints: BoxConstraints(maxHeight: constraints.maxHeight * ReadingLayout.maxChromeFraction),
@@ -1066,11 +1067,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
             profile,
           ],
         ),
-        bottomNavigationBar: MainNavigation(
-          selected: _destination,
-          onSelected: _selectDestination,
-          backgroundColor: studySelected ? Theme.of(context).colorScheme.surfaceContainer : null,
-        ),
+        bottomNavigationBar: MainNavigation(selected: _destination, onSelected: _selectDestination),
       ),
     );
   }
