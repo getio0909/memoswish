@@ -2,7 +2,7 @@
 
 第一次安装可从[单实例自托管](operations/self-hosted.md)开始。启动后按[学习与账户指南](operations/self-hosted-tasks.md)创建第一组卡片。
 
-从[第一次读忆刷](START_HERE.md)了解产品，或用[功能地图](FEATURE_MAP.md)查找设计、代码与测试。
+从[第一次读 Memoswish](START_HERE.md)了解产品，或用[功能地图](FEATURE_MAP.md)查找设计、代码与测试。
 
 - [架构](architecture.md)、[设计文档](design/README.md)与[测试](testing.md)
 - [HTTP 协议](protocol.md)、[MCP 接口](mcp.md)与[生成的参考文档](generated/README.md)

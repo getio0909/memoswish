@@ -1,4 +1,4 @@
-# Memoswish (忆刷)
+# Memoswish
 
 [简体中文](README.zh-CN.md)
 
