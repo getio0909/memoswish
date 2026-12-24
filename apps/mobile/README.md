@@ -1,4 +1,4 @@
-# 忆刷 Memoswish — Flutter 客户端（`apps/mobile`）
+# Memoswish — Flutter 客户端（`apps/mobile`）
 
 移动端界面与验收基准见[界面规范](../../docs/design/ui-standards.md)。
 
