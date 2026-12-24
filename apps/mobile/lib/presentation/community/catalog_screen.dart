@@ -282,8 +282,14 @@ class _CommunityCatalogState extends ConsumerState<CommunityCatalogScreen> {
   void _join(PublicDeckSummary deck, {required bool update, String? updateDeckId}) {
     if (!ref.read(communityVisibleProvider) || !_saving.add(deck.publicDeckId)) return;
     setState(() => _problems = {..._problems}..remove(deck.publicDeckId));
-    _saves = _saves.then((_) => _save(deck, update: update, updateDeckId: updateDeckId));
+    final host = _host;
+    _saves = _saves.then((_) async {
+      if (host.mounted) await _save(host, deck, update: update, updateDeckId: updateDeckId);
+    });
   }
+
+  /// 已经显示「已加入」的操作不随页面关闭而丢失，所以用导航器的 context 完成。
+  BuildContext get _host => Navigator.of(context, rootNavigator: true).context;
 
   void _pick(PublicDeckSummary deck) {
     final picked = ref.read(catalogSelectionProvider) ?? const {};
@@ -306,68 +312,81 @@ class _CommunityCatalogState extends ConsumerState<CommunityCatalogScreen> {
       _pickNote = null;
       _saving.addAll(picked.map((deck) => deck.publicDeckId));
     });
-    _saves = _saves.then((_) => _savePicked(picked));
+    final host = _host;
+    final selection = ref.read(catalogSelectionProvider.notifier);
+    _saves = _saves.then((_) async {
+      if (host.mounted) await _savePicked(host, selection, picked);
+    });
   }
 
-  Future<void> _savePicked(List<PublicDeckSummary> picked) async {
-    if (!mounted) return;
-    final selection = ref.read(catalogSelectionProvider.notifier);
+  Future<void> _savePicked(BuildContext host, CatalogSelection selection, List<PublicDeckSummary> picked) async {
     Map<String, String>? problems;
     try {
       problems = await addCommunityDecks(
-        context,
+        host,
         ref,
         [for (final deck in picked) CommunityFork(publicDeckId: deck.publicDeckId, publicVersion: deck.publicVersion)],
         onAdded: (id) {
-          if (!mounted) return;
           selection.remove(id);
-          setState(() => _saving.remove(id));
+          if (mounted) setState(() => _saving.remove(id));
         },
       );
     } catch (error) {
-      if (mounted) communityToast(context, communityError(context, error));
+      if (host.mounted) communityToast(host, communityError(host, error));
     } finally {
-      if (mounted) {
+      final note = problems == null || !host.mounted ? null : _batchNote(host, picked.length, problems.length);
+      final failed = [
+        for (final deck in picked)
+          if (problems?.containsKey(deck.publicDeckId) ?? false) deck,
+      ];
+      if (failed.isNotEmpty) selection.keep(failed);
+      if (!mounted) {
+        // 页面已关闭，结果用提示告知。
+        if (note != null && host.mounted) communityToast(host, note);
+      } else {
         setState(() {
           _saving.removeAll(picked.map((deck) => deck.publicDeckId));
           _problems = problems ?? {};
-          if (problems case final problems? when problems.isNotEmpty) {
-            final s = stringsOf(context);
-            final added = picked.length - problems.length;
-            _pickNote = added == 0 ? s.catalogBatchNone : s.catalogBatchPartial(added, picked.length);
-          }
+          if (_problems.isNotEmpty) _pickNote = note;
         });
         // 没加入的，以及保存期间又选上的卡组都留在选择中，可以直接继续加入。
-        if (problems?.isEmpty ?? false) {
-          final done = stringsOf(context).catalogBatchAdded(picked.length);
+        if (note != null && _problems.isEmpty) {
           if (ref.read(catalogSelectionProvider)?.isNotEmpty ?? false) {
-            setState(() => _pickNote = done);
+            setState(() => _pickNote = note);
           } else {
             selection.clear();
-            ScaffoldMessenger.of(context).showMotionSnackBar(SnackBar(content: Text(done)), tone: MessageTone.success);
+            ScaffoldMessenger.of(context).showMotionSnackBar(SnackBar(content: Text(note)), tone: MessageTone.success);
           }
         }
       }
     }
   }
 
-  Future<void> _save(PublicDeckSummary deck, {required bool update, String? updateDeckId}) async {
-    if (!mounted) return;
+  String _batchNote(BuildContext context, int picked, int failed) {
+    final s = stringsOf(context);
+    return failed == 0
+        ? s.catalogBatchAdded(picked)
+        : failed == picked
+        ? s.catalogBatchNone
+        : s.catalogBatchPartial(picked - failed, picked);
+  }
+
+  Future<void> _save(BuildContext host, PublicDeckSummary deck, {required bool update, String? updateDeckId}) async {
     try {
       final command = CommunityFork(publicDeckId: deck.publicDeckId, publicVersion: deck.publicVersion);
       if (update) {
         await offerCommunityVersion(
-          context,
+          host,
           ref,
           command: command,
           updateDeckId: updateDeckId,
-          title: shortDeckTitle(context, deck.title),
+          title: shortDeckTitle(host, deck.title),
         );
       } else {
-        await addCommunityDeck(context, ref, command);
+        await addCommunityDeck(host, ref, command);
       }
     } catch (error) {
-      if (mounted) communityToast(context, communityError(context, error));
+      if (host.mounted) communityToast(host, communityError(host, error));
     } finally {
       if (mounted) setState(() => _saving.remove(deck.publicDeckId));
     }

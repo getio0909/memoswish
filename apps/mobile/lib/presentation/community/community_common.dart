@@ -146,6 +146,8 @@ Future<Map<String, String>?> addCommunityDecks(
   return problems;
 }
 
+final _addedNotice = Expando<bool>();
+
 Future<void> addCommunityDeck(
   BuildContext context,
   WidgetRef ref,
@@ -195,8 +197,15 @@ Future<void> addCommunityDeck(
             .acknowledge(container.read(accountScopeProvider), receipt.publicDeckId, receipt.publicVersion),
       );
     }
-    if (messenger.mounted) {
-      messenger.showMotionSnackBar(SnackBar(content: Text(s.communityAdded)), tone: MessageTone.success);
+    // 连续加入时只显示一条，不让相同的提示排队；每个按钮已各自显示结果。
+    if (messenger.mounted && _addedNotice[messenger] == null) {
+      _addedNotice[messenger] = true;
+      unawaited(
+        messenger
+            .showMotionSnackBar(SnackBar(content: Text(s.communityAdded)), tone: MessageTone.success)
+            .closed
+            .whenComplete(() => _addedNotice[messenger] = null),
+      );
     }
   } catch (error) {
     if (messenger.mounted && identical(current, container.read(sessionProvider))) {

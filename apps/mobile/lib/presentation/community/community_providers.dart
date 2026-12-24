@@ -183,6 +183,10 @@ class CatalogSelection extends Notifier<Map<String, PublicDeckSummary>?> {
   void start([PublicDeckSummary? first]) => state = first == null ? {} : {first.publicDeckId: first};
   void clear() => state = null;
 
+  /// 没能加入的卡组保持选中，加入期间退出过选择也一样，方便直接再试。
+  void keep(Iterable<PublicDeckSummary> decks) =>
+      state = {...?state, for (final deck in decks) deck.publicDeckId: deck};
+
   void toggle(PublicDeckSummary deck) {
     final id = deck.publicDeckId;
     final current = state ?? const {};
