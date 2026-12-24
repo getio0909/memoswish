@@ -57,6 +57,7 @@ class _ReportDiscoveryApi extends SessionApi {
   final ServerInfo info;
   static bool inStudyList = true;
   static final studyCommands = <StudyDeckCommand>[];
+  static Completer<void>? saving;
 
   @override
   Future<ServerInfo> serverInfo() async => info;
@@ -79,6 +80,7 @@ class _ReportDiscoveryApi extends SessionApi {
   @override
   Future<StudyDeckControl> setStudyDeck(String id, StudyDeckCommand command) async {
     studyCommands.add(command);
+    await saving?.future;
     inStudyList = command.inStudyList;
     return StudyDeckControl(deckId: id, revision: studyCommands.length, inStudyList: inStudyList);
   }
@@ -2282,6 +2284,32 @@ void main() {
     await tester.pumpAndSettle();
     expect(feed.requests.length, greaterThan(requests));
     expect(feed.requests.last.deckId, isNull);
+  });
+
+  testWidgets('leaving a deck out takes effect after the picker closes and drops saved pages', (tester) async {
+    _ReportDiscoveryApi.inStudyList = true;
+    _ReportDiscoveryApi.studyCommands.clear();
+    final saving = _ReportDiscoveryApi.saving = Completer<void>();
+    addTearDown(() => _ReportDiscoveryApi.saving = null);
+    final c = await show(tester, const FeedScreen());
+    final snapshots = c.read(feedSnapshotStoreProvider);
+    await snapshots.saveCachedFeedPage(testPage(1), acquiredAt: clock.nowUtc());
+    expect(snapshots.loadCachedFeedPage(), isNotNull);
+    await tester.tap(find.byKey(const ValueKey('deck-filter-button')).hitTestable());
+    await tester.pumpAndSettle();
+    final toggle = find.byKey(ValueKey('deck-in-all-${_deck.id}'));
+    await tester.ensureVisible(toggle);
+    await tester.pumpAndSettle();
+    await tester.tap(toggle);
+    await tester.pump();
+    await tester.tap(find.byTooltip('Close deck picker'));
+    await tester.pumpAndSettle();
+    final requests = feed.requests.length;
+    saving.complete();
+    await tester.pumpAndSettle();
+    expect(feed.requests.length, greaterThan(requests));
+    expect(feed.requests.last.deckId, isNull);
+    expect(snapshots.loadCachedFeedPage(), isNull);
   });
 
   testWidgets('a second client reads the account setting and writes its next value', (tester) async {

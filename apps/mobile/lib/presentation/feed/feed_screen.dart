@@ -220,7 +220,15 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
 
   Future<void> _openDeckPicker(BuildContext context, FeedController controller) async {
     final release = controller.openReader();
+    var open = true;
     var studyListChanged = false;
+    void refreshStudyList() {
+      if (!mounted) return;
+      final state = ref.read(feedControllerProvider);
+      // 选择其他卡组时已经重新拉取，只有仍停留在全部卡组时需要更新。
+      if (state.selectedDeckId == null && !state.discovering) controller.retry();
+    }
+
     try {
       await showModalBottomSheet<void>(
         context: context,
@@ -229,15 +237,19 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
         isScrollControlled: true,
         useSafeArea: true,
-        builder: (_) => DeckPicker(controller: controller, onStudyListChanged: () => studyListChanged = true),
+        builder: (_) => DeckPicker(
+          controller: controller,
+          onStudyListChanged: () {
+            studyListChanged = true;
+            if (!open) refreshStudyList();
+          },
+        ),
       );
     } finally {
+      open = false;
       release();
     }
-    if (!studyListChanged || !mounted) return;
-    final state = ref.read(feedControllerProvider);
-    // 选择其他卡组时已经重新拉取，只有仍停留在全部卡组时需要更新。
-    if (state.selectedDeckId == null && !state.discovering) controller.retry();
+    if (studyListChanged) refreshStudyList();
   }
 
   Future<void> _openContent({LearnCard? card}) async {

@@ -33,6 +33,9 @@ class _DeckPickerState extends ConsumerState<DeckPicker> {
 
   Future<void> _setInStudyList(StudyDeck deck) async {
     if (_saving) return;
+    // 保存期间选择器可能已关闭，结果仍须生效。
+    final snapshots = ref.read(feedSnapshotStoreProvider);
+    final onChanged = widget.onStudyListChanged;
     setState(() {
       _saving = true;
       _failed = false;
@@ -40,7 +43,9 @@ class _DeckPickerState extends ConsumerState<DeckPicker> {
     try {
       final command = StudyDeckCommand(expectedRevision: deck.revision, inStudyList: !deck.inStudyList);
       await ref.read(apiProvider)?.setStudyDeck(deck.deckId, command);
-      widget.onStudyListChanged?.call();
+      // 离线快照可能仍含刚移出的卡组；删除失败时快照保持禁读。
+      snapshots.invalidateCachedPages().ignore();
+      onChanged?.call();
     } catch (_) {
       _failed = true;
     } finally {
