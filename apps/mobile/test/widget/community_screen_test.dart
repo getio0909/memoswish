@@ -2600,6 +2600,61 @@ void main() {
       expect(c.read(catalogSelectionProvider), isNull);
     });
 
+    testWidgets('leaving the catalog still saves every deck already shown as added', (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(400, 1200);
+      addTearDown(tester.view.reset);
+      useWorkspace('2.29.0', 'owner');
+      repo.catalogPage = PublicCatalogPage(items: summaries(0, 4));
+      await show(tester, const Scaffold(body: Text('home')));
+      final navigator = tester.state<NavigatorState>(find.byType(Navigator).first);
+      Future<void> openCatalog() async {
+        unawaited(navigator.push(MaterialPageRoute<void>(builder: (_) => const CommunityCatalogScreen())));
+        await tester.pumpAndSettle();
+      }
+
+      await openCatalog();
+      final gate = repo.forkGate = Completer();
+      await tester.tap(button(0, 'Add to study'));
+      await tester.pump();
+      await tester.tap(button(1, 'Add to study'));
+      await tester.pump();
+      expect(button(1, 'Added'), findsOneWidget);
+      navigator.pop();
+      await tester.pumpAndSettle();
+      expect(find.text('home'), findsOneWidget);
+      gate.complete();
+      await tester.pumpAndSettle();
+      expect(repo.calls.where((call) => call.startsWith('fork:')), ['fork:deck-0:2', 'fork:deck-1:2']);
+
+      // 连续加入只提示一次，不会排队。
+      expect(find.text('Added to your learning'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
+      expect(find.byType(SnackBar), findsNothing);
+
+      // 多选也一样，没能加入的回来后仍在选择中。
+      await openCatalog();
+      repo
+        ..calls.clear()
+        ..forkGate = Completer()
+        ..forkErrors['deck-3'] = const ApiException(statusCode: 409, code: 'conflict', message: 'busy');
+      await tester.longPress(find.text('Deck number 2'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Deck number 3'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Add 2 decks'));
+      await tester.pump();
+      navigator.pop();
+      await tester.pumpAndSettle();
+      repo.forkGate!.complete();
+      await tester.pumpAndSettle();
+      expect(repo.calls.where((call) => call.startsWith('fork:')), ['fork:deck-2:2', 'fork:deck-3:2']);
+      expect(find.text('Added 1 of 2. The others are still selected.'), findsOneWidget);
+      await openCatalog();
+      expect(find.text('1 selected'), findsOneWidget);
+    });
+
     testWidgets('selecting several decks fits 320 dp at 200%', (tester) async {
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = const Size(320, 800);
