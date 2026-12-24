@@ -326,16 +326,21 @@ impl FeedService {
             Some("discover") if q.include_community != Some(true) || q.deck_id.is_some() => {
                 return Err(CoreError::invalid("discover browses the whole community and requires include_community"));
             }
-            None | Some("learning" | "discover") => {}
+            Some("study") if q.include_community == Some(true) => {
+                return Err(CoreError::invalid(
+                    "study only holds the learner's own cards; use discover for the community",
+                ));
+            }
+            None | Some("learning" | "study" | "discover") => {}
             Some(_) => return Err(CoreError::invalid("unknown feed mode")),
         }
         // 在借用数据库连接前排队，跨重算和提交持有同一学习者 guard。
         let _learner = self.coordinator.acquire(&p.tenant_id, &p.user_id).await?;
         let now = self.clock.now();
         let mut query = q.clone();
-        if query.include_community == Some(true) {
+        if query.is_negotiated() {
             if query.session_id.is_some() && query.cursor.is_none() {
-                return Err(CoreError::invalid("mixed feed continuation requires a cursor"));
+                return Err(CoreError::invalid("feed continuation requires a cursor"));
             }
             if query.cursor.is_none() && query.request_id.is_none() {
                 query.request_id = Some(new_id());
@@ -362,7 +367,7 @@ impl FeedService {
             let policy = memoswish_core::repo::DeliveryPolicy::new(
                 ISSUED_POLICY_VERSION,
                 &IssuedPolicy {
-                    require_delivery_id: q.include_community == Some(true),
+                    require_delivery_id: q.is_negotiated(),
                     effective_page_limit: q
                         .limit
                         .unwrap_or(configuration.default_page)
@@ -379,14 +384,7 @@ impl FeedService {
                 (self.feed_page(&session, vec![], now), session, 0)
             } else {
                 effective
-                    .generate_page(
-                        p,
-                        q,
-                        state.session.clone(),
-                        state.new_card_allowance,
-                        now,
-                        q.include_community == Some(true),
-                    )
+                    .generate_page(p, q, state.session.clone(), state.new_card_allowance, now, q.is_negotiated())
                     .await?
             };
             let limit = q.limit.unwrap_or(self.cfg.default_page).clamp(1, self.cfg.max_page) as usize;

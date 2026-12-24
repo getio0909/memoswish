@@ -226,3 +226,42 @@ async fn hidden_cards_do_not_count_as_due() {
     let stats = feed.stats(&p).await.unwrap();
     assert_eq!((stats.due_cards, stats.seen_cards, stats.total_cards), (0, 1, 1));
 }
+
+#[tokio::test]
+async fn study_mode_finishes_due_cards_before_anything_else() {
+    let (feed, repo, p) = seeded(12).await;
+    // 越久没复习的越可能忘记，应当先出现。
+    for (i, days) in [(9, 3), (10, 9), (11, 6)] {
+        repo.upsert_memory(&MemoryState {
+            tenant_id: p.tenant_id.clone(),
+            user_id: p.user_id.clone(),
+            card_id: format!("card-{i:03}"),
+            stability: 2.0,
+            difficulty: 5.0,
+            reps: 1,
+            lapses: 0,
+            exposures: 1,
+            last_review: Some(test_now() - Duration::days(days)),
+            due: Some(test_now() - Duration::days(1)),
+            starred: false,
+            last_rating: Some(3),
+        })
+        .await
+        .unwrap();
+    }
+    for deck_id in [None, Some(examples::sample_deck().id)] {
+        let query = FeedQuery { mode: Some("study".into()), deck_id, limit: Some(6), ..Default::default() };
+        let page = feed.next_page(&p, &query).await.unwrap();
+        let ids: Vec<_> = page.items.iter().map(|item| item.card.id.as_str()).collect();
+        let due: HashSet<_> = ids[..3].iter().copied().collect();
+        assert_eq!(due, HashSet::from(["card-009", "card-010", "card-011"]));
+        assert!(page.items[3..].iter().all(|item| item.reason == FeedReason::New));
+        // 投递绑定与混排页一致：反馈缺少投递身份时不记入。
+        let mut batch = examples::sample_feedback_batch();
+        batch.session_id = page.session_id.clone();
+        batch.events = vec![event(&page.items[0].card.id, page.items[0].slot, 4_000, 1)];
+        assert_eq!(feed.record_feedback(&p, &batch).await.unwrap().rejected[0].reason, "learning delivery required");
+        let restart = FeedQuery { session_id: Some(page.session_id), ..query };
+        assert!(matches!(feed.next_page(&p, &restart).await, Err(CoreError::Invalid(_))));
+    }
+}

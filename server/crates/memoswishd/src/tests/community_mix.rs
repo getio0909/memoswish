@@ -126,7 +126,14 @@ async fn discover(app: &Router, state: &AppState) {
     assert_eq!(page(app, token, "/v1/learning/preferences", "").await, before);
     let plain = next.replace("&mode=discover", "");
     assert_eq!(call(app, token, "GET", &plain, "en", Value::Null).await.0, StatusCode::CONFLICT);
-    for invalid in ["/v1/feed?mode=discover", "/v1/feed?mode=discover&include_community=true&deck_id=discover-own"] {
+    let own = page(app, token, "/v1/feed?mode=study&limit=2", "en").await;
+    assert_eq!(own["items"].as_array().unwrap().len(), 1);
+    assert_eq!(own["items"][0]["card"]["id"], "discover-card");
+    for invalid in [
+        "/v1/feed?mode=discover",
+        "/v1/feed?mode=discover&include_community=true&deck_id=discover-own",
+        "/v1/feed?mode=study&include_community=true",
+    ] {
         assert_eq!(call(app, token, "GET", invalid, "en", Value::Null).await.0, StatusCode::BAD_REQUEST);
     }
     state.repo.delete_deck(tenant, &deck.id).await.unwrap();
