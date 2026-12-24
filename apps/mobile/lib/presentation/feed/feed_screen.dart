@@ -624,10 +624,10 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
               TextButton(onPressed: _openContent, child: Text(strings.contentTitle)),
             ] else ...[
               if (offerCommunity) ...[
-                FilledButton(onPressed: _browseCommunity, child: Text(strings.communityBrowse)),
-                OutlinedButton(onPressed: _openContent, child: Text(strings.studyCreateOrImport)),
+                FilledButton(onPressed: _browseCommunity, child: _ButtonLabel(strings.communityBrowse)),
+                OutlinedButton(onPressed: _openContent, child: _ButtonLabel(strings.studyCreateOrImport)),
               ] else
-                FilledButton(onPressed: _openContent, child: Text(strings.studyCreateOrImport)),
+                FilledButton(onPressed: _openContent, child: _ButtonLabel(strings.studyCreateOrImport)),
               TextButton(onPressed: controller.retry, child: Text(strings.controlsReload)),
             ],
             if (session?.accessToken != null)
@@ -1200,6 +1200,19 @@ class _DebugHudOverlay extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// 大字号时按钮文字可能换行，居中并留出上下边距。
+class _ButtonLabel extends StatelessWidget {
+  const _ButtonLabel(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 6),
+    child: Text(text, textAlign: TextAlign.center),
+  );
 }
 
 class _CenteredMessage extends StatelessWidget {

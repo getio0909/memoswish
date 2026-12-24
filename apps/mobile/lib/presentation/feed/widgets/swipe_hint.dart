@@ -40,11 +40,14 @@ class SwipeHint extends StatelessWidget {
             children: [
               Icon(forward ? Icons.arrow_upward : Icons.arrow_downward, size: 18, color: foreground),
               Flexible(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 14, height: 1.25, fontWeight: FontWeight.w600, color: foreground),
+                // 窄屏大字号时缩小而不截断，结果必须能读完整。
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    style: TextStyle(fontSize: 14, height: 1.25, fontWeight: FontWeight.w600, color: foreground),
+                  ),
                 ),
               ),
             ],
