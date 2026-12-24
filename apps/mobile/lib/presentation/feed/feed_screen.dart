@@ -26,6 +26,7 @@ import '../layout/deck_labels.dart';
 import '../layout/main_navigation.dart';
 import '../layout/reading_layout.dart';
 import '../layout/screen_list.dart';
+import '../layout/status_badge.dart';
 import '../library/library_screen.dart';
 import '../privacy/local_recovery_access.dart';
 import '../privacy/privacy_controller.dart';
@@ -273,6 +274,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
           s.selectedDeckId,
           s.source,
           s.progress,
+          s.undo,
           s.provenance,
           s.currentIndex,
           s.baseOffset,
@@ -541,6 +543,15 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
       child: Text(strings.feedEmptyAdjustLimit),
     );
 
+    final showFinished =
+        studyInsights &&
+        state.progress != null &&
+        !state.discovering &&
+        !state.loadingMore &&
+        (state.lifecycle is FeedEnd || state.lifecycle is FeedEmpty);
+    // 到达终点且答案都已上传后才读取，离开终点后释放，下次重新读取。
+    final today = showFinished ? ref.watch(_studyTodayProvider).asData?.value : null;
+
     StudyFinished? finished({required bool active}) {
       final progress = state.progress;
       if (progress == null || state.discovering) return null;
@@ -548,6 +559,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
         progress: progress,
         practised: state.source == FeedSource.practice,
         now: ref.read(clockProvider).nowUtc(),
+        today: today,
         onPractise: active && online ? controller.practise : null,
         onStudy: active && online ? () => controller.selectDeck(state.selectedDeckId) : null,
       );
@@ -566,10 +578,12 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
     }) => switch (state.lifecycle) {
       FeedIdle() || FeedLoading() => const StudyLoadingCard(),
       FeedError() => _CenteredMessage(
+        icon: Icons.cloud_off_outlined,
         text: errorMessage ?? strings.genericError,
         action: FilledButton(onPressed: controller.retry, child: Text(stringsOf(context).retry)),
       ),
       FeedEmpty() when state.discovering => _CenteredMessage(
+        icon: Icons.explore_outlined,
         text: strings.communityBrowseEmpty,
         action: Column(
           mainAxisSize: MainAxisSize.min,
@@ -593,6 +607,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
         ),
       ),
       FeedEmpty() => _CenteredMessage(
+        icon: dailyLimitReached ? Icons.event_available_outlined : Icons.style_outlined,
         text: dailyLimitReached
             ? strings.feedEmptyDailyLimit
             : offerCommunity
@@ -600,16 +615,23 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
             : strings.contentEmpty,
         action: Column(
           mainAxisSize: MainAxisSize.min,
+          spacing: ReadingLayout.gap,
           children: [
-            if (offerCommunity) ...[
-              FilledButton(onPressed: _browseCommunity, child: Text(strings.communityBrowse)),
-              TextButton(onPressed: controller.retry, child: Text(strings.controlsReload)),
-            ] else
+            // 只突出一个下一步：先去社区挑卡组；没有社区时创建或导入自己的卡片。
+            if (dailyLimitReached) ...[
               FilledButton(onPressed: controller.retry, child: Text(strings.controlsReload)),
-            if (dailyLimitReached) adjustLimit,
+              adjustLimit,
+              TextButton(onPressed: _openContent, child: Text(strings.contentTitle)),
+            ] else ...[
+              if (offerCommunity) ...[
+                FilledButton(onPressed: _browseCommunity, child: Text(strings.communityBrowse)),
+                OutlinedButton(onPressed: _openContent, child: Text(strings.studyCreateOrImport)),
+              ] else
+                FilledButton(onPressed: _openContent, child: Text(strings.studyCreateOrImport)),
+              TextButton(onPressed: controller.retry, child: Text(strings.controlsReload)),
+            ],
             if (session?.accessToken != null)
               TextButton(onPressed: () => _act(CommunityAction.agent), child: Text(strings.communityAgent)),
-            TextButton(onPressed: _openContent, child: Text(stringsOf(context).contentTitle)),
           ],
         ),
       ),
@@ -749,6 +771,12 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
             onRecallFailed: studyInsights
                 ? (failed) => controller.onRecallFailed(logicalIndex, failed, generation: viewportGeneration)
                 : null,
+            onUndoAnswer: state.undo?.index == logicalIndex - 1
+                ? () async {
+                    final index = await controller.undoAnswer(generation: viewportGeneration);
+                    if (index != null && mounted) navigate(index);
+                  }
+                : null,
             onCheckSentence: studyTasks && studyLanguage(item.card, deck) != null
                 ? () async {
                     if (!canUseAi()) return;
@@ -854,6 +882,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
                 deck: state.discovering
                     ? strings.communityBrowse
                     : shortDeckTitle(context, state.selectedDeckTitle ?? strings.allDecks),
+                left: state.studyLeft,
                 selectDeck: online ? openDecks : null,
                 deckFocusNode: compact ? _deckPickerFocus : null,
                 stats: online ? openStats : null,
@@ -1108,6 +1137,15 @@ class _StudyTopBar extends StatelessWidget {
   }
 }
 
+/// 今天的复习次数和连续天数，只在学完时读取。
+final _studyTodayProvider = FutureProvider.autoDispose<StudyToday?>((ref) async {
+  final activity = await ref
+      .watch(apiProvider)
+      ?.learningActivity(LearningActivityQuery(days: 1, utcOffsetMinutes: DateTime.now().timeZoneOffset.inMinutes));
+  if (activity == null || activity.reviews.isEmpty) return null;
+  return (reviews: activity.reviews.last.count, streakDays: activity.streakDays);
+}, retry: (_, _) => null);
+
 final _observedCommunityCopiesProvider = Provider.autoDispose<Map<String, CommunityCopy>>((ref) {
   final entries = ref.watch(feedControllerProvider.select((state) => state.entries));
   final copies = <String, CommunityCopy>{};
@@ -1165,19 +1203,23 @@ class _DebugHudOverlay extends ConsumerWidget {
 }
 
 class _CenteredMessage extends StatelessWidget {
-  const _CenteredMessage({required this.text, this.action});
+  const _CenteredMessage({required this.text, this.icon, this.action});
+
+  /// 装饰图标；学完时的说明自带完成标记，不再重复。
+  final IconData? icon;
 
   final String text;
   final Widget? action;
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Padding(
+    return Center(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(32),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            if (icon case final icon?) ...[StatusBadge(icon), const SizedBox(height: 16)],
             if (text.isNotEmpty)
               Text(
                 text,
