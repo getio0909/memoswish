@@ -122,7 +122,14 @@ class FeedEndCard extends StatelessWidget {
                   alignment: WrapAlignment.center,
                   spacing: ReadingLayout.gap,
                   children: [
-                    if (!loading && finished == null)
+                    if (finished != null)
+                      TextButton(
+                        key: const ValueKey('reshuffle-feed-button'),
+                        style: ReadingLayout.buttonStyle,
+                        onPressed: onRefresh,
+                        child: Text(s.controlsReload),
+                      )
+                    else if (!loading)
                       FilledButton(
                         key: const ValueKey('reshuffle-feed-button'),
                         style: ReadingLayout.buttonStyle,
