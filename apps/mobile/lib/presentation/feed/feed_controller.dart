@@ -1052,6 +1052,15 @@ class FeedController extends Notifier<FeedViewState> {
   Future<void> _fetchFirstPage() async {
     final generation = _generation;
     try {
+      // 先交上一轮的答案，否则刚答过的卡片会在新一轮开头再次出现。
+      if (!state.discovering && ref.read(sessionProvider)?.serverInfo.supportsPractice == true) {
+        try {
+          await _uploader.flush(force: true);
+        } catch (error, stack) {
+          _log.warning('Failed to upload answers before studying', error, stack);
+        }
+        if (_disposed || generation != _generation) return;
+      }
       final result = await _fetchPage(requestId: _firstRequestId);
       final page = result.requireValue();
       if (_disposed || generation != _generation) {

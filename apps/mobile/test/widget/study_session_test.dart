@@ -51,11 +51,11 @@ Future<(ProviderContainer, FakeFeedbackRepository)> _open(WidgetTester tester, F
         studyAccessProvider.overrideWithValue(StudyAccess.confirmed),
         audioSessionProvider.overrideWithValue(SilentAudioSession()),
       ],
-      child: MaterialApp(
-        locale: const Locale('en'),
+      child: const MaterialApp(
+        locale: Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: const FeedScreen(),
+        home: FeedScreen(),
       ),
     ),
   );
@@ -78,7 +78,8 @@ void main() {
       _page(1, firstSlot: 2),
       _page(0),
       _page(0, practice: 3, nextDueAt: due),
-    ])..practicePages = [_page(1)];
+    ]);
+    feed.practicePages = [_page(1)];
     final (container, feedback) = await _open(tester, feed);
     await _swipe(tester);
     await _swipe(tester);
@@ -106,9 +107,8 @@ void main() {
   });
 
   testWidgets('opening the app with nothing due explains when to come back', (tester) async {
-    final feed = FakeFeedRepository([
-      _page(0, practice: 2, nextDueAt: _clock.nowUtc().add(const Duration(hours: 30))),
-    ]);
+    final due = _clock.nowUtc().add(const Duration(hours: 30));
+    final feed = FakeFeedRepository([_page(0, practice: 2, nextDueAt: due)]);
     await _open(tester, feed);
     expect(find.text('All done for now'), findsOneWidget);
     expect(find.textContaining('Next review: '), findsOneWidget);
