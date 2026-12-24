@@ -170,6 +170,7 @@ class _CommunityCatalogState extends ConsumerState<CommunityCatalogScreen> {
     final term = _conceptSearch ? _term : null;
     if (term == null && (_guest || _following)) return;
     if (!more) {
+      _removed.clear();
       _clearResults();
     } else {
       _cancelRequest();
@@ -207,7 +208,7 @@ class _CommunityCatalogState extends ConsumerState<CommunityCatalogScreen> {
           throw const _ConceptSearchUnavailable();
         }
         setState(() {
-          _items.addAll(page.items);
+          _items.addAll(page.items.where(_kept));
           _cursor = page.nextCursor;
           for (final deck in page.items) {
             if (deck.difficulty case final difficulty?) _difficulties.add(difficulty);
@@ -241,6 +242,7 @@ class _CommunityCatalogState extends ConsumerState<CommunityCatalogScreen> {
     if (_items.isEmpty || _error != null) return _load();
     if (!_allowed || (_conceptSearch && (_debounce != null || _resumeDebounce || _invalid))) return;
     final term = _conceptSearch ? _term : null;
+    _removed.clear();
     _cancelRequest();
     final request = _request = CancelToken();
     final repo = ref.read(communityRepositoryProvider);
@@ -260,7 +262,7 @@ class _CommunityCatalogState extends ConsumerState<CommunityCatalogScreen> {
         cursor = page.nextCursor;
       } while (cursor != null && fresh.length < _items.length);
       setState(() {
-        _items = fresh;
+        _items = [...fresh.where(_kept)];
         _cursor = cursor;
       });
     } catch (error, stack) {
@@ -271,12 +273,17 @@ class _CommunityCatalogState extends ConsumerState<CommunityCatalogScreen> {
     }
   }
 
-  void _remove(CommunityRemoval removal) => setState(
-    () => _items = [
-      for (final deck in _items)
-        if (deck.publicDeckId != removal.publicDeckId && deck.author.publicAuthorId != removal.publicAuthorId) deck,
-    ],
+  /// 读取期间隐藏的卡组和作者；较早的响应里可能还有它们。
+  final _removed = <CommunityRemoval>[];
+
+  bool _kept(PublicDeckSummary deck) => !_removed.any(
+    (removal) => deck.publicDeckId == removal.publicDeckId || deck.author.publicAuthorId == removal.publicAuthorId,
   );
+
+  void _remove(CommunityRemoval removal) {
+    _removed.add(removal);
+    setState(() => _items = [..._items.where(_kept)]);
+  }
 
   /// 只更新这一个卡组：按钮立即显示结果，保存依次在后台进行，失败时恢复并说明原因。
   void _join(PublicDeckSummary deck, {required bool update, String? updateDeckId}) {
