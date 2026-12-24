@@ -204,6 +204,7 @@ GET 包含 Axum 自动提供的 HEAD。通配兜底也列入清单。注册不�
 | POST | `/v1/decks/import` | `import_deck` | 所有构建 | [源码](../../server/crates/memoswishd/src/api.rs) |
 | POST | `/v1/decks/import/apkg` | `import_apkg` | 所有构建 | [源码](../../server/crates/memoswishd/src/api.rs) |
 | POST | `/v1/decks/import/portable` | `import_portable` | 所有构建 | [源码](../../server/crates/memoswishd/src/api.rs) |
+| DELETE | `/v1/decks/{deck_id}` | `delete_deck` | 所有构建 | [源码](../../server/crates/memoswishd/src/api.rs) |
 | GET | `/v1/decks/{deck_id}/cards` | `deck_cards` | 所有构建 | [源码](../../server/crates/memoswishd/src/api.rs) |
 | HEAD | `/v1/decks/{deck_id}/cards` | `deck_cards（GET 自动提供）` | 所有构建 | [源码](../../server/crates/memoswishd/src/api.rs) |
 | GET | `/v1/decks/{deck_id}/export` | `export_deck` | 所有构建 | [源码](../../server/crates/memoswishd/src/api.rs) |
@@ -247,6 +248,8 @@ GET 包含 Axum 自动提供的 HEAD。通配兜底也列入清单。注册不�
 | HEAD | `/v1/starred` | `starred（GET 自动提供）` | 所有构建 | [源码](../../server/crates/memoswishd/src/api.rs) |
 | GET | `/v1/stats` | `stats` | 所有构建 | [源码](../../server/crates/memoswishd/src/api.rs) |
 | HEAD | `/v1/stats` | `stats（GET 自动提供）` | 所有构建 | [源码](../../server/crates/memoswishd/src/api.rs) |
+| GET | `/v1/stats/activity` | `learning_activity` | 所有构建 | [源码](../../server/crates/memoswishd/src/api.rs) |
+| HEAD | `/v1/stats/activity` | `learning_activity（GET 自动提供）` | 所有构建 | [源码](../../server/crates/memoswishd/src/api.rs) |
 | GET | `/v1/usage` | `usage` | 所有构建 | [源码](../../server/crates/memoswishd/src/api.rs) |
 | HEAD | `/v1/usage` | `usage（GET 自动提供）` | 所有构建 | [源码](../../server/crates/memoswishd/src/api.rs) |
 | POST | `/v1/workspace/delete` | `delete_workspace` | 所有构建 | [源码](../../server/crates/memoswishd/src/api.rs) |

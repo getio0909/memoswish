@@ -1,6 +1,6 @@
 # 学习事件与信息流
 
-卡片归 tenant，memory 以 tenant/user/card 为键，feedback 和 feed session 同时携带 tenant/user。FeedService 使用官方 FSRS crate 封装，SignalPolicy 将隐式交互解释为 rating/star。配置包含保持率、桶权重、惊喜概率及近期窗口。候选排序 保留 `feed.scan_limit` 的配置兼容，其覆盖上限语义已弃用。
+卡片归 tenant，memory 以 tenant/user/card 为键，feedback 和 feed session 同时携带 tenant/user。FeedService 使用官方 FSRS crate 封装，SignalPolicy 将隐式交互解释为 rating/star。配置包含保持率、桶权重、惊喜概率及近期窗口。学习者在卡背标记的「没记住」优先于停留、翻面和长按等推断信号，直接记为 Again。每日新卡上限在发页事务内按实际首次投放计数，候选阶段先按剩余额度筛选，到期复习始终可以投放。候选排序 保留 `feed.scan_limit` 的配置兼容，其覆盖上限语义已弃用。
 
 ## 当前提交和发页规则
 

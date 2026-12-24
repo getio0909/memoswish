@@ -41,4 +41,4 @@
 
 ## 公开版本与适用范围
 
-跟随系统、中文和英文三种语言设置及卡片字号已实现。Android 听读见 [ADR 0087](0087-on-device-pronunciation.md)，手机自带 AI 见 [ADR 0089](0089-phone-direct-ai.md)。服务器更多例句、句子检查和显式复习反馈仍属产品方向。
+跟随系统、中文和英文三种语言设置及卡片字号已实现。Android 听读见 [ADR 0087](0087-on-device-pronunciation.md)，手机自带 AI 见 [ADR 0089](0089-phone-direct-ai.md)。服务器更多例句、句子检查和「没记住」反馈自协议 2.37 起提供。

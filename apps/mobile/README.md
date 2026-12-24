@@ -22,9 +22,10 @@ App 的 SQLite FFI 库从随仓库分发的 SQLite 3.53.4 源码构建。上游�
 | --- | --- | --- |
 | 上 / 下滑 | 相邻卡片显示预览，整页停稳后才开始记录曝光并播放 | `swipe_direction`、`swipe_velocity`、`dwell_time_ms` |
 | 轻点 | 3D 翻转查看背面释义 / 代码 | `flipped` |
-| 双击 | 爱心爆裂 + 加入重点记忆库 | `double_tapped` |
+| 双击 | 爱心爆裂 + 加入收藏 | `double_tapped` |
+| 背面「没记住」 | 标记这次没想起来，尽快再复习，离开前可撤销 | `recall_failed` |
 | 长按 | AI 深度解析抽屉 | `long_pressed` |
-| 右侧栏 | 重点 / 翻转 / 重播 / 静音 | `muted` |
+| 底部栏与「更多」 | 收藏 / 翻转 / 重播 / 静音 | `muted` |
 | TTS 自动循环 | 每播完一遍计数 | `loop_count` |
 
 ## 目录结构
