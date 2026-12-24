@@ -26,13 +26,13 @@ macro_rules! learning_controls_impl {
                     let row = sqlx::query("SELECT revision,desired_retention,new_cards_per_day,utc_offset_minutes,new_cards_day,new_cards_issued FROM learner_preferences WHERE tenant_id=$1 AND user_id=$2")
                         .bind(tenant).bind(user).fetch_optional(&mut **tx).await.map_err(db_error)?;
                     let Some(row) = row else {
-                        return Ok(LearnerPreferences { revision: 0, desired_retention: None, effective_retention: default, recommended_retention: None, new_cards_per_day: None, new_cards_today: None });
+                        return Ok(LearnerPreferences { revision: 0, desired_retention: None, effective_retention: default, recommended_retention: None, new_cards_per_day: None, new_cards_today: Some(0) });
                     };
                     let desired_retention: Option<f64> = row.get("desired_retention");
                     let count = |v: i64| u32::try_from(v).map_err(|_| CoreError::internal("invalid daily new-card count"));
                     let new_cards_per_day = row.get::<Option<i64>,_>("new_cards_per_day").map(count).transpose()?;
                     let same_day = row.get::<i64,_>("new_cards_day") == local_day(now, row.get("utc_offset_minutes"));
-                    let new_cards_today = new_cards_per_day.map(|_| count(if same_day { row.get("new_cards_issued") } else { 0 })).transpose()?;
+                    let new_cards_today = Some(count(if same_day { row.get("new_cards_issued") } else { 0 })?);
                     Ok(LearnerPreferences { revision: row.get("revision"), desired_retention, effective_retention: desired_retention.unwrap_or(default), recommended_retention: None, new_cards_per_day, new_cards_today })
                 }
                 pub(crate) async fn controls_card_tx(tx: &mut sqlx::Transaction<'_, $db>, tenant: &str, user: &str, card: &str) -> CoreResult<LearnerCardControl> {

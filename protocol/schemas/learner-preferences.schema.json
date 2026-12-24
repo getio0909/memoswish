@@ -24,7 +24,7 @@
       "minimum": 0
     },
     "new_cards_today": {
-      "description": "当天已经引入的新卡数，只在设置每日上限后返回（2.37）。",
+      "description": "当天已经引入的新卡数，不限量时同样返回（2.37）。",
       "type": [
         "integer",
         "null"

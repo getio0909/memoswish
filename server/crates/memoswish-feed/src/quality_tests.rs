@@ -342,6 +342,7 @@ async fn quality_legacy_issued_feed_policy_remains_accepted_after_guardrail_vers
     let page = page.learning;
     let mut exposure = event("card-000", 0, 5000, 1);
     exposure.delivery_id = page.items[0].delivery_id.clone();
+    exposure.long_pressed = true;
     let ack = feed
         .record_feedback(
             &p,
@@ -355,5 +356,7 @@ async fn quality_legacy_issued_feed_policy_remains_accepted_after_guardrail_vers
         .await
         .unwrap();
     assert_eq!(ack.accepted, 1);
+    let memory = repo.get_memory(&p.tenant_id, &p.user_id, "card-000").await.unwrap().unwrap();
+    assert_eq!(memory.last_rating, Some(crate::fsrs::Rating::Again as u8));
     assert!(ISSUED_POLICY_VERSION.ends_with("feed3"));
 }

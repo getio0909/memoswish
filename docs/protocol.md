@@ -146,6 +146,8 @@ Schema：[feedback-batch.schema.json](../protocol/schemas/feedback-batch.schema.
 | `dwell > 120s` | 疑似挂机 | 忽略 |
 | 其它 | 正常学完 | Good |
 
+2.37 之前签发的投递按签发时的规则解释：长按仍判为 Again，补传时间不影响结果。
+
 ### 3.4 社区分享与匿名刷流（2.23）
 
 所有社区地址相对实例安装基址解析。目录、详情与分享链接共用 `public_deck_id`；`c/<public_deck_id>` 指向当前可见版本。每次分页、重放和复制都要重新检查撤展、墓碑、逐版下架和作者封禁。分享页收到第一方 Bearer 后按会话账户过滤本人隐藏与屏蔽的内容，凭据无效返回 401；无凭据时按访客读取。
@@ -540,7 +542,7 @@ DeckPack 1.2 / portable 2.2 才能携带上述新媒体意义；旧格式仍可�
 
 | 端点 | 请求 → 响应 | 权限 |
 | --- | --- | --- |
-| GET /v1/learning/preferences | LearnerPreferences：revision、可选 desired_retention、effective_retention；2.37 起另有可选 recommended_retention、new_cards_per_day 及 new_cards_today | feed:read |
+| GET /v1/learning/preferences | LearnerPreferences：revision、可选 desired_retention、effective_retention；2.37 起另有可选 recommended_retention 与 new_cards_per_day，以及始终返回的 new_cards_today（当天已引入的新卡数） | feed:read |
 | POST /v1/learning/preferences | RetentionCommand：expected_revision、desired_retention 与 new_cards_per_day（均为省略不修改，null 恢复默认或取消上限，数值设置覆盖值）、可选 utc_offset_minutes → LearnerPreferences | feedback:write |
 | GET /v1/learning/cards/{id}/control | LearnerCardControl：card_id、revision、suspended、可选 buried_until | feed:read |
 | POST /v1/learning/cards/{id}/control | CardControlCommand：expected_revision、action=suspend/bury/resume → LearnerCardControl | feedback:write |

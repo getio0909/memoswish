@@ -67,6 +67,15 @@ impl SignalPolicy {
         };
         Outcome { rating, star }
     }
+
+    /// 按 signals1 解释升级前签发的投递：长按仍判为 Again。
+    pub fn interpret_v1(&self, e: &ImplicitFeedback) -> Outcome {
+        let mut outcome = self.interpret(e);
+        if e.long_pressed && outcome.rating.is_some() {
+            outcome.rating = Some(Rating::Again);
+        }
+        outcome
+    }
 }
 
 #[cfg(test)]
@@ -107,6 +116,10 @@ mod tests {
         let mut help = ev();
         help.long_pressed = true;
         assert_eq!(p.interpret(&help).rating, Some(Rating::Hard));
+        assert_eq!(p.interpret_v1(&help).rating, Some(Rating::Again));
+        help.dwell_time_ms = 200_000;
+        assert_eq!(p.interpret_v1(&help).rating, None);
+        assert_eq!(p.interpret_v1(&ev()), p.interpret(&ev()));
 
         // 明确表示没记住时，无论停留多短、多久或怎样划走都记为 Again。
         for dwell in [300, 4_000, 200_000] {

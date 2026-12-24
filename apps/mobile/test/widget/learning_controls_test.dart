@@ -130,6 +130,13 @@ void main() {
     expect(find.text('New cards per day'), findsNothing);
     expect(find.byKey(const ValueKey('use-suggested-retention')), findsNothing);
 
+    // 从未设置过上限时也要能开启。
+    api.newCardsToday = 0;
+    await tester.tap(find.text('Reload'));
+    await tester.pumpAndSettle();
+    expect(tester.widget<ChoiceChip>(find.byKey(const ValueKey('daily-new-none'))).selected, isTrue);
+    expect(tester.widget<ChoiceChip>(find.byKey(const ValueKey('daily-new-10'))).onSelected, isNotNull);
+
     api
       ..newCardsPerDay = 12
       ..newCardsToday = 3

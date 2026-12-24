@@ -683,7 +683,11 @@ impl FeedService {
             let issued_fsrs =
                 configuration.as_ref().map(|cfg| Fsrs::new(&cfg.fsrs_parameters, cfg.desired_retention)).transpose()?;
             let fsrs = issued_fsrs.as_ref().unwrap_or(&self.fsrs);
-            let outcome = signals.interpret(e);
+            // 规则随投递签发时固定，离线补传不受服务端升级影响。
+            let legacy_signals = delivery.as_ref().is_some_and(|d| {
+                LEGACY_ISSUED_POLICY_VERSIONS.iter().any(|version| d.policy.version.starts_with(&format!("{version}:")))
+            });
+            let outcome = if legacy_signals { signals.interpret_v1(e) } else { signals.interpret(e) };
             record.rating = outcome.rating.map(|r| r as u8);
             let applied = retry_learning(|| async {
                 let snapshot = self.repo.get_versioned_memory(&p.tenant_id, &p.user_id, &e.card_id).await?;
@@ -708,6 +712,9 @@ impl FeedService {
                 });
                 let mut application =
                     crate::learning_policy::application(e, now, state.last_review, outcome, signals, fsrs);
+                if legacy_signals {
+                    application.signal_version = "implicit-signals-v1".into();
+                }
                 if let Some(delivery) = &delivery {
                     application.attribution_source = "issued_delivery_policy".into();
                     application.issued_delivery = Some(delivery.attribution.clone());

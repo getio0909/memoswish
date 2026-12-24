@@ -54,7 +54,7 @@ async fn daily_limit_caps_cards_that_were_never_shown() {
     assert_eq!(raised.difference(&first).count(), 2);
 
     let unlimited = set_daily_limit(&feed, &p, None).await;
-    assert_eq!((unlimited.new_cards_per_day, unlimited.new_cards_today), (None, None));
+    assert_eq!((unlimited.new_cards_per_day, unlimited.new_cards_today), (None, Some(5)));
     assert!(page("unlimited").await.difference(&first).count() > 2);
 }
 

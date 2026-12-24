@@ -282,6 +282,9 @@ async fn daily_new_cards(repo: &impl Repository) {
     for bad in [limit(0, Some(1001), None), limit(0, Some(1), Some(841))] {
         assert!(matches!(repo.set_retention(tenant, &p, &bad, 0.9).await, Err(CoreError::Invalid(_))));
     }
+    // 从未设置过上限也返回计数，客户端据此显示设置入口。
+    let initial = repo.learner_preferences(tenant, &p, 0.9).await.unwrap();
+    assert_eq!((initial.new_cards_per_day, initial.new_cards_today), (None, Some(0)));
     let kept = RetentionCommand { desired_retention: Some(Some(0.8)), ..Default::default() };
     repo.set_retention(tenant, &p, &kept, 0.9).await.unwrap();
     let saved = repo.set_retention(tenant, &p, &limit(1, Some(0), Some(480)), 0.9).await.unwrap();
@@ -303,7 +306,7 @@ async fn daily_new_cards(repo: &impl Repository) {
     let cleared = repo.set_retention(tenant, &p, &limit(3, None, None), 0.9).await.unwrap();
     assert_eq!(
         (cleared.new_cards_per_day, cleared.new_cards_today, cleared.desired_retention),
-        (None, None, Some(0.8))
+        (None, Some(1), Some(0.8))
     );
 }
 

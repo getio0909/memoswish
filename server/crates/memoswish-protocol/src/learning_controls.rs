@@ -15,7 +15,7 @@ pub struct LearnerPreferences {
     /// 每天最多引入的新卡数；省略表示不限（2.37）。
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_cards_per_day: Option<u32>,
-    /// 当天已经引入的新卡数，只在设置每日上限后返回（2.37）。
+    /// 当天已经引入的新卡数，不限量时同样返回（2.37）。
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_cards_today: Option<u32>,
 }
