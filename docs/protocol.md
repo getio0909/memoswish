@@ -1,4 +1,4 @@
-# Memoswish 前后端通信协议（2.36）
+# Memoswish 前后端通信协议（2.37）
 
 ## 1. 通用约定
 
@@ -8,7 +8,7 @@
 | 时间 | 默认 RFC 3339 UTC 字符串，例如 `2026-09-21T13:33:20Z`；会话 `auth_time` 与隐私证据 `recorded_at` 使用服务端 Unix 秒 |
 | 时长 | 毫秒整数，字段名以 `_ms` 结尾 |
 | ID | 字符串（服务端使用 UUID v7），客户端不得假定格式 |
-| 版本 | `PROTOCOL_VERSION = 2.36.0`，通过 `GET /v1/server-info` 下发；主版本不同时 App 必须提示升级 |
+| 版本 | `PROTOCOL_VERSION = 2.37.0`，通过 `GET /v1/server-info` 下发；主版本不同时 App 必须提示升级 |
 | 认证 | App API 使用 `Authorization: Bearer <lts_at_ 不透明访问令牌、JWT 或 ltk_ API Token>`；MCP OAuth 启用时 `/mcp` 额外接受 `lto_at_` 访问令牌；单用户模式可省略 |
 | 错误 | App REST 非 2xx 返回 [`ApiError`](../protocol/schemas/api-error.schema.json)：`{"code": "...", "message": "..."}`；MCP 与标准 OAuth 端点使用各自错误格式 |
 | 资产 URL | 以 `/` 开头表示相对服务端 base URL；私有资产仅向配置 API 的精确 origin 及资产端点携带 `Authorization` |
@@ -126,7 +126,7 @@ Schema：[feed-page.schema.json](../protocol/schemas/feed-page.schema.json)。
 
 Schema：[feedback-batch.schema.json](../protocol/schemas/feedback-batch.schema.json)。
 
-每次卡片离开视口生成一条 `ImplicitFeedback`：`dwell_time_ms`、`loop_count`、`swipe_velocity`（视口高度/秒）、`swipe_direction`、`flipped`、`double_tapped`、`long_pressed`、`muted`。
+每次卡片离开视口生成一条 `ImplicitFeedback`：`dwell_time_ms`、`loop_count`、`swipe_velocity`（视口高度/秒）、`swipe_direction`、`flipped`、`double_tapped`、`long_pressed`、`muted`，以及 2.37 起可选的 `recall_failed`。
 
 - `event_id` 为客户端 UUID，服务端按 `(tenant, user, event_id)` 定位不可变事件。同一 `session_id` 和全部类型化事件字段相同才计入 `duplicates`（客户端可视为成功）；同一身份的不同载荷逐事件拒绝，现有 `rejected[]` 中的 `event_id` 对应 `reason: "conflict"`，不计入 accepted 或 duplicates，原事件与投影保持不变。此处的逐事件 conflict 状态使用既有字符串字段，不增加线枚举、字段或协议版本。
 - `accepted` 只在该事件和后继 memory 投影同事务提交后增加。新事件按当前版本计算；并发冲突在有限预算内重新读取和计算，耗尽返回 HTTP 503 / `temporarily_unavailable`。永久数据库错误返回既有错误 envelope；批次已提交前缀可重传，判重不会再次应用。
@@ -137,9 +137,10 @@ Schema：[feedback-batch.schema.json](../protocol/schemas/feedback-batch.schema.
 
 | 信号 | 解释 | FSRS 评分 |
 | --- | --- | --- |
+| `recall_failed`（2.37） | 学习者在背面标记「没记住」，优先于其余信号 | Again |
 | `dwell < 1500ms` 且上滑且未翻转 | 已掌握 / 无感 | Easy |
 | `loop_count >= 2`（非静音） | 重点记忆，加入强化池 | Hard + 标星 |
-| `long_pressed` | 求助 AI 解析，说明未掌握 | Again |
+| `long_pressed` | 求助 AI 解析，掌握不牢，但未必没记住 | Hard |
 | `flipped` 且 `dwell >= 8s` | 需要看答案 | Hard |
 | `double_tapped` | 点赞 / 加入重点记忆库 | 不影响评分，标星 |
 | `dwell > 120s` | 疑似挂机 | 忽略 |
@@ -234,6 +235,7 @@ q 为 1–120 个 Unicode 字符，去掉首尾空白后须非空，禁止控制
 
 | 版本 | 变更 |
 | --- | --- |
+| 2.37.0 | 反馈增加可选 `recall_failed`，长按改判为 Hard；学习偏好增加每日新卡上限与保持率建议；新增 `GET v1/stats/activity`、`DELETE v1/decks/{deck_id}`；解释增加可选 `task`（更多例句、检查句子）；复习历史、隐藏卡片、隐藏卡组和屏蔽作者返回可选名称。 |
 | 2.36.0 | 访客刷流 `GET v1/community/feed` 接受可选 `preferred_community_language`，同主要语言的卡组排在前面，其余随后。 |
 | 2.35.0 | 密码注册增加可选 consent，托管开户与告知、条款和成年地区声明同事务提交。 |
 | 2.34.0 | 登录 Study 混排接受可选的社区预览优先语言。 |
@@ -538,14 +540,18 @@ DeckPack 1.2 / portable 2.2 才能携带上述新媒体意义；旧格式仍可�
 
 | 端点 | 请求 → 响应 | 权限 |
 | --- | --- | --- |
-| GET /v1/learning/preferences | LearnerPreferences：revision、可选 desired_retention、effective_retention | feed:read |
-| POST /v1/learning/preferences | RetentionCommand：expected_revision、desired_retention（省略不修改，null 恢复服务器默认，数值设置覆盖值）→ LearnerPreferences | feedback:write |
+| GET /v1/learning/preferences | LearnerPreferences：revision、可选 desired_retention、effective_retention；2.37 起另有可选 recommended_retention、new_cards_per_day 及 new_cards_today | feed:read |
+| POST /v1/learning/preferences | RetentionCommand：expected_revision、desired_retention 与 new_cards_per_day（均为省略不修改，null 恢复默认或取消上限，数值设置覆盖值）、可选 utc_offset_minutes → LearnerPreferences | feedback:write |
 | GET /v1/learning/cards/{id}/control | LearnerCardControl：card_id、revision、suspended、可选 buried_until | feed:read |
 | POST /v1/learning/cards/{id}/control | CardControlCommand：expected_revision、action=suspend/bury/resume → LearnerCardControl | feedback:write |
 | GET /v1/learning/hidden?after={card_id}&limit=50 | HiddenCardsPage：items、可选 next_after；按 card_id 稳定游标，limit 限 1..100 | feed:read |
 
+每日新卡上限（2.37）只约束首次投放的卡片，取值 0–1000，到期复习不受影响。一天从 `utc_offset_minutes`（-840 到 840）对应的本地零点算起，发页事务内按实际投放计数，达到上限后本日不再引入新卡。`recommended_retention` 由本人复习记录估算，记录不足时省略，且从不自动生效。
+
+`GET /v1/stats/activity`（2.37，feed:read）接受可选 `days`（1–366，缺省 30）、`utc_offset_minutes` 和 `deck_id`，返回截至今天的逐日复习次数、未来 7 天逐日到期卡片数和连续学习天数。今天尚未复习时，连续天数算到昨天。
+
 所有端点只作用于当前 tenant/user，返回 no-store。保持率必须为有限 [0.50,0.99]，省略覆盖时使用有效服务器默认值。修订冲突返回 409，未知/跨租户卡返回 404，越界或无效命令返回统一 bad_request；不提供 toggle 或自动重发。bury 由锁后数据库时钟加完整 24 小时，resume 清除暂停和临时隐藏，暂停卡 bury 冲突。清单分页是当前状态读取，动态修改时重新加载，不承诺跨页快照。
 
-偏好只影响后续新发页，包括既有会话下一页；旧回执及投递策略不可变。个人隐藏不拒绝已发的有效离线反馈、不更改统计或记忆。每页最多 4 张新卡（缺失记忆或 reps=0），同卡最多投递一次，允许短页；无每日限额。完整有限合格集合中的最旧发卡候选保留首位，持续成功提交的固定 N 卡最多 N 个非空新页覆盖。App 仅在 minor>=22 启用新控制；离线/演示显示不可用，失败/丢响应显示未确认保存并要求显式重新加载，无第二个离线命令队列。
+偏好只影响后续新发页，包括既有会话下一页；旧回执及投递策略不可变。个人隐藏不拒绝已发的有效离线反馈、不更改统计或记忆。每页最多 4 张新卡（缺失记忆或 reps=0），同卡最多投递一次，允许短页；2.37 起可另设每日新卡上限，缺省不限。完整有限合格集合中的最旧发卡候选保留首位，持续成功提交的固定 N 卡最多 N 个非空新页覆盖。App 仅在 minor>=22 启用新控制；离线/演示显示不可用，失败/丢响应显示未确认保存并要求显式重新加载，无第二个离线命令队列。
 
 资料库与复习历史在 2.22 增加可省略的 `control: LearnerCardControl`，表示读取时个人暂停及 bury 截止状态。个人隐藏卡仍可查阅并保留收藏，显式取消收藏继续覆盖后续隐式 star。已删除卡片的历史保持 archived 且省略 control；草稿或撤回发布仍按 内容创作 排除。旧载荷缺少 control 时双端往返保持省略。
