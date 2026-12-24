@@ -320,8 +320,8 @@ impl FeedService {
 
     /// 采用学习者自己的目标保持率；统计与投放据此得出相同的到期数。
     pub(crate) async fn for_learner(&self, p: &Principal) -> CoreResult<Self> {
-        let preferences = self.repo.learner_preferences(&p.tenant_id, p, self.cfg.desired_retention).await?;
-        self.with_retention(preferences.effective_retention)
+        let desired = self.repo.desired_retention(&p.tenant_id, &p.user_id).await?;
+        self.with_retention(desired.unwrap_or(self.cfg.desired_retention))
     }
 
     fn with_retention(&self, desired_retention: f64) -> CoreResult<Self> {

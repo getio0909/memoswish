@@ -143,6 +143,17 @@ macro_rules! feed_candidate_repo {
                     .collect()
             }
 
+            async fn desired_retention(&self, tenant_id: &str, user_id: &str) -> CoreResult<Option<f64>> {
+                let retention: Option<Option<f64>> =
+                    sqlx::query_scalar("SELECT desired_retention FROM learner_preferences WHERE tenant_id=$1 AND user_id=$2")
+                        .bind(tenant_id)
+                        .bind(user_id)
+                        .fetch_optional(&self.pool)
+                        .await
+                        .map_err(crate::feed_candidates::query_error)?;
+                Ok(retention.flatten())
+            }
+
             async fn unanswered_cards(
                 &self,
                 session: &memoswish_core::repo::FeedSession,

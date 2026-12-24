@@ -301,7 +301,7 @@ async fn classification_and_resources(repo: Arc<dyn Repository>) {
     assert_eq!(stats.seen_cards as usize, reviewed.len());
     assert_eq!(stats.starred_cards as usize, metadata.iter().filter(|m| m.starred).count());
     assert_eq!(stats.total_exposures, metadata.iter().map(|m| u64::from(m.exposures)).sum::<u64>());
-    assert_eq!(stats.due_cards as usize, reviewed.iter().filter(|m| m.due.is_some_and(|due| due <= now)).count());
+    assert_eq!(stats.due_cards as usize, reviewed.iter().filter(|m| crate::engine::is_due(m, now, &feed.fsrs)).count());
     let oracle = (reviewed.iter().map(|m| feed.retrievability(m, now)).sum::<f64>() / reviewed.len() as f64) as f32;
     assert!((stats.average_retrievability - oracle).abs() < 1e-6);
     let mut due: Vec<_> = metadata
