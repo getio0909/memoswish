@@ -494,6 +494,30 @@ void main() {
     expect(fixture.requests.where((request) => request.$1 == '/v1/privacy/policy'), hasLength(checked));
   });
 
+  testWidgets('a cached card that is no longer due is not reviewed again while the app loads', (tester) async {
+    final fixture = StartupFixture();
+    await fixture.mount(tester);
+    expect(fixture.currentId, 'pip');
+    fixture.currentPolicy.complete(policy.toJson());
+    fixture.currentState.complete(eligible());
+    fixture.livePage.complete(
+      FeedPage.fromJson({
+        ...page('live-session', ['node', 'git']).toJson(),
+        'progress': {'due': 0, 'new': 0, 'practice': 1},
+      }),
+    );
+    await fixture.tick(tester);
+    expect(fixture.currentId, 'pip');
+    await fixture.step(tester);
+    expect(fixture.currentId, 'node');
+    await fixture.step(tester);
+    expect(fixture.currentId, 'git');
+    final flush = fixture.container.read(feedbackUploaderProvider).flush(force: true);
+    await fixture.tick(tester);
+    await flush;
+    expect(fixture.uploads.expand((batch) => batch.events).map((event) => event.deliveryId), ['delivery-node']);
+  });
+
   testWidgets('cached offline start keeps the shell and holds all uploads', (tester) async {
     final fixture = StartupFixture();
     await fixture.mount(tester);

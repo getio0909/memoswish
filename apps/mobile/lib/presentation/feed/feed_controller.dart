@@ -25,6 +25,18 @@ import '../privacy/local_recovery_access.dart';
 import '../privacy/privacy_controller.dart';
 import '../providers.dart';
 
+/// 当前信息流的来源。
+enum FeedSource {
+  /// 到期的卡片和新卡，学完即止。
+  study,
+
+  /// 提前练习还没到期的卡片。
+  practice,
+
+  /// 浏览社区预览，不产生学习记录。
+  discover,
+}
+
 /// 信息流页面状态。
 class FeedViewState {
   /// 构造。
@@ -32,7 +44,8 @@ class FeedViewState {
     this.entries = const [],
     this.decks = const [],
     this.selectedDeckId,
-    this.discovering = false,
+    this.source = FeedSource.study,
+    this.progress,
     this.provenance,
     this.decksError,
     this.decksLoading = false,
@@ -59,7 +72,11 @@ class FeedViewState {
   final String? selectedDeckId;
 
   /// 正在浏览社区预览，而不是学习自己的卡片。
-  final bool discovering;
+  bool get discovering => source == FeedSource.discover;
+  final FeedSource source;
+
+  /// 最近一页之后还剩多少可学；旧服务端没有终点，始终为空。
+  final StudyProgress? progress;
 
   /// 是否处于离线缓存恢复模式。
   final RepositoryData<FeedPage>? provenance;
@@ -132,7 +149,8 @@ class FeedViewState {
     List<Deck>? decks,
     String? selectedDeckId,
     bool clearSelectedDeck = false,
-    bool? discovering,
+    FeedSource? source,
+    StudyProgress? progress,
     RepositoryData<FeedPage>? provenance,
     bool clearProvenance = false,
     Object? decksError,
@@ -153,7 +171,8 @@ class FeedViewState {
     entries: entries ?? this.entries,
     decks: decks ?? this.decks,
     selectedDeckId: clearSelectedDeck ? null : (selectedDeckId ?? this.selectedDeckId),
-    discovering: discovering ?? this.discovering,
+    source: source ?? this.source,
+    progress: clearProvenance ? null : (progress ?? this.progress),
     provenance: clearProvenance ? null : (provenance ?? this.provenance),
     decksError: clearDecksError ? null : (decksError ?? this.decksError),
     decksLoading: decksLoading ?? this.decksLoading,
@@ -218,6 +237,8 @@ class FeedController extends Notifier<FeedViewState> {
   bool _awaitingStartupPage = false;
   bool _fetchingStartupPage = false;
   int _lastSeenStartupIndex = 0;
+  String? _finishedStartupCard;
+  bool _endChecked = false;
   Live<FeedPage>? _settledStartupRefresh;
   String? _nextCursor;
   String? _firstRequestId;
@@ -428,6 +449,7 @@ class FeedController extends Notifier<FeedViewState> {
   }
 
   void _resetStartup() {
+    _finishedStartupCard = null;
     _exposureSessionId = null;
     _startupSnapshot = null;
     _awaitingStartupPage = false;
@@ -552,6 +574,25 @@ class FeedController extends Notifier<FeedViewState> {
     if ((!_hasEntry(toIndex) && !atEnd) || !_readingAllowed()) return;
     dispatch(SwipeSettled(toIndex: toIndex, velocity: velocity, atEnd: atEnd));
     _commitStartupRefresh();
+    if (state.lifecycle is FeedEnd) unawaited(_confirmEnd());
+  }
+
+  /// 最后几张的答案上传后再问一次，让刚才没记住的卡片有机会回来。
+  Future<void> _confirmEnd() async {
+    final finite = !state.discovering && state.progress != null && state.provenance is Live<FeedPage>;
+    if (_endChecked || !finite || state.prefetchHasMore || state.loadingMore) return;
+    _endChecked = true;
+    final generation = _generation;
+    state = state.copyWith(loadingMore: true);
+    try {
+      await _uploader.flush(force: true);
+    } catch (error, stack) {
+      _log.warning('Failed to upload answers before finishing', error, stack);
+    }
+    if (_disposed || generation != _generation) return;
+    _ring.resetHasMore();
+    state = state.copyWith(prefetchHasMore: true, loadingMore: false);
+    await _loadMore();
   }
 
   /// 只有可见视口报告实际吸附的卡片后，才开始反馈计时。
@@ -708,10 +749,13 @@ class FeedController extends Notifier<FeedViewState> {
   void selectDeck(String? deckId) => _selectSource(deckId: deckId);
 
   /// 逐张浏览社区预览；加入卡组前不产生任何学习记录。
-  void browseCommunity() => _selectSource(discovering: true);
+  void browseCommunity() => _selectSource(source: FeedSource.discover);
 
-  void _selectSource({String? deckId, bool discovering = false}) {
-    if (deckId == state.selectedDeckId && discovering == state.discovering) {
+  /// 学完后提前练习当前范围内未到期的卡片，每张只出现一遍。
+  void practise() => _selectSource(deckId: state.selectedDeckId, source: FeedSource.practice);
+
+  void _selectSource({String? deckId, FeedSource source = FeedSource.study}) {
+    if (deckId == state.selectedDeckId && source == state.source) {
       return;
     }
     _generation++;
@@ -727,7 +771,7 @@ class FeedController extends Notifier<FeedViewState> {
     state = state.copyWith(
       selectedDeckId: deckId,
       clearSelectedDeck: deckId == null,
-      discovering: discovering,
+      source: source,
       entries: const [],
       clearProvenance: true,
       loadingMore: false,
@@ -932,6 +976,13 @@ class FeedController extends Notifier<FeedViewState> {
     if (fb == null || sessionId == null) {
       return;
     }
+    _endChecked = false;
+    if (fb.cardId == _finishedStartupCard &&
+        sessionId == _startupSnapshot?.page.sessionId &&
+        !fb.recallFailed &&
+        !fb.doubleTapped) {
+      return;
+    }
     final generation = _generation;
     unawaited(
       _enqueueFeedback(sessionId, fb).catchError((Object error, StackTrace stack) {
@@ -988,7 +1039,8 @@ class FeedController extends Notifier<FeedViewState> {
     if (state.discovering) {
       return _feedRepo.fetchDiscover(sessionId: sessionId, cursor: cursor, requestId: requestId, limit: limit);
     }
-    return _feedRepo.fetchPage(
+    final fetch = state.source == FeedSource.practice ? _feedRepo.fetchPractice : _feedRepo.fetchPage;
+    return fetch(
       sessionId: sessionId,
       cursor: cursor,
       requestId: requestId,
@@ -1031,6 +1083,7 @@ class FeedController extends Notifier<FeedViewState> {
         currentIndex: 0,
         baseOffset: 0,
         provenance: result as RepositoryData<FeedPage>,
+        progress: result is Live<FeedPage> ? page.progress : null,
         prefetchHasMore: result is Live<FeedPage> && _ring.hasMore,
         clearError: true,
       );
@@ -1070,12 +1123,17 @@ class FeedController extends Notifier<FeedViewState> {
       return;
     }
     _awaitingStartupPage = false;
+    // 缓存卡已经不在待学队列里时，这次浏览只是等待加载，不再多记一次复习。
+    if (page.progress != null && visible != null && page.items.every((item) => item.card.id != visible.card.id)) {
+      _finishedStartupCard = visible.card.id;
+    }
     _sessionId = page.sessionId;
     _nextCursor = page.nextCursor;
     _ring.setCurrentIndex(state.currentIndex);
     state = state.copyWith(
       entries: _ring.entries,
       provenance: result,
+      progress: page.progress,
       prefetchHasMore: _ring.hasMore,
       clearError: true,
     );
@@ -1134,6 +1192,7 @@ class FeedController extends Notifier<FeedViewState> {
       state = state.copyWith(
         entries: _ring.entries,
         loadingMore: false,
+        progress: page.progress,
         prefetchHasMore: _ring.hasMore,
         clearError: true,
       );

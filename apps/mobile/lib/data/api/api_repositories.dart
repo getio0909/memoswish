@@ -185,6 +185,24 @@ class ApiFeedRepository implements FeedRepository {
   }
 
   @override
+  Future<RepositoryResult<FeedPage>> fetchPractice({
+    String? sessionId,
+    String? cursor,
+    String? requestId,
+    int? limit,
+    String? deckId,
+  }) {
+    final query = FeedQuery(
+      sessionId: sessionId,
+      cursor: cursor,
+      requestId: requestId,
+      limit: limit ?? AppConfig.feedPageLimit,
+      deckId: deckId,
+    );
+    return _request(() => _api.studyFeed(query, practice: true));
+  }
+
+  @override
   Future<RepositoryResult<FeedPage>> fetchDiscover({
     String? sessionId,
     String? cursor,
