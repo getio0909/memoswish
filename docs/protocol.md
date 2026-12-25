@@ -158,7 +158,7 @@ Schema：[feedback-batch.schema.json](../protocol/schemas/feedback-batch.schema.
 | 访客首刷 | `GET /v1/community/feed` 接受不透明 cursor 和有界 limit，返回 [AnonymousCommunityFeed](../protocol/fixtures/anonymous-community-feed.json)。数组元素均为预览，无学习会话。 |
 | 登录学习 | `GET /v1/feed` 省略 `include_community` 或为 false 时仍返回 FeedPage。显式 true 协商 [MixedFeedPage](../protocol/fixtures/mixed-feed-page.json)，每项由 `item_kind` 标记。learning 保留原卡和回执，community_preview 的 `delivery_id` 必须存在且为 null，`card_index` 从零索引有序快照。仅学习项可进入反馈和预取清单。游标绑定请求者与协商格式。 |
 | 账户偏好 | `GET/PATCH /v1/me/feed-preferences` 由会话确定账户，线名统一为 `only_own_knowledge`（设计稿原名 `only_my_knowledge`）。读缺省 false，PATCH 必须显式传布尔值。开启后所有页、空库及重放均只返回学习项；显式卡组复习也只返回学习项，即使请求了带标签格式。 |
-| 目录与详情 | PublicCatalogQuery 支持 language、tag、difficulty 和分页，2.27 起接受概念查询 q。摘要包含卡数与 `added_by_count`；详情携带净化的有序快照。总数按成功加入作品的不同账户计算，跨版本及目标工作区去重。 |
+| 目录与详情 | PublicCatalogQuery 支持 language、tag、difficulty 和分页，2.27 起接受概念查询 q，2.40 起接受 `sort=popular`（加入人数多的在前）或 `sort=newest`（最近发布或更新的在前），省略时仍按卡组 ID，带 q 时忽略；游标绑定顺序。摘要包含卡数与 `added_by_count`；详情携带净化的有序快照。总数按成功加入作品的不同账户计算，跨版本及目标工作区去重。 |
 | 发布与更新 | [提案请求](../protocol/fixtures/community-proposal-request.json) 中 target.action 为 publish 或 update，更新必带公开 ID 与 expected_version。发布者选择有序源修订、笔名及权利声明。服务端过滤私有内容、分配不透明作者 ID、存储并返回预览与省略项，代理仅取得提案回执。 |
 | 批准与撤展 | 本人确认 [CommunityApproval](../protocol/fixtures/community-approval.json)，只提交 proposal_id、snapshot_digest 及明确接受的 license。服务端读取原提案，在同一事务复核授权、CAS 和有效期，消费并保存回执。撤展使用公开 ID 和期望版本。 |
 | 复制、订阅与治理 | CommunityFork 选定公开 ID 与版本，目标工作区由认证上下文提供；幂等回执给出目标私有卡组 ID。订阅、隐藏、屏蔽均提交期望布尔状态；举报还需具体版本与原因。学习进度仅属于私有副本。 |
@@ -240,7 +240,7 @@ q 为 1–120 个 Unicode 字符，去掉首尾空白后须非空，禁止控制
 | --- | --- |
 | 2.38.0 | 新增学习清单 `GET v1/learning/decks` 与 `POST v1/learning/decks/{id}/control`；信息流增加 `mode=study`，只学本人的卡片并先复习到期的，以及 `mode=discover`，登录后可以只浏览社区卡片；统计的到期数不再计入已隐藏或移出清单的卡片。 |
 | 2.39.0 | `mode=study` 学完到期和新卡后返回空页，刚才没记住的卡片约 10 分钟后或队列末尾再出现；新增 `mode=practice` 提前练习未到期的卡片；两者的响应带 `progress`。到期数与投放采用相同口径。手机时间比服务器快时，按上传时间校正复习时间。 |
-| 2.40.0 | 信息流、学习统计和学习清单接受 `utc_offset_minutes`，按本地学习日判断到期，学完当天的卡片后当天不再有新的到期卡片。朗读循环次数不再影响评分和收藏；看过答案或要点后停留超过 2 分钟也计为一次复习。不再返回 `recommended_retention`。新增 `GET`/`POST v1/learning/decks/{id}/progress`，备份和搬家时读取、恢复学习进度。 |
+| 2.40.0 | 信息流、学习统计和学习清单接受 `utc_offset_minutes`，按本地学习日判断到期，学完当天的卡片后当天不再有新的到期卡片。朗读循环次数不再影响评分和收藏；看过答案或要点后停留超过 2 分钟也计为一次复习。不再返回 `recommended_retention`。新增 `GET`/`POST v1/learning/decks/{id}/progress`，备份和搬家时读取、恢复学习进度。社区目录接受 `sort`。 |
 | 2.37.0 | 反馈增加可选 `recall_failed`，长按改判为 Hard；学习偏好增加每日新卡上限与保持率建议；新增 `GET v1/stats/activity`、`DELETE v1/decks/{deck_id}`；解释增加可选 `task`（更多例句、检查句子）；复习历史、隐藏卡片、隐藏卡组和屏蔽作者返回可选名称。 |
 | 2.36.0 | 访客刷流 `GET v1/community/feed` 接受可选 `preferred_community_language`，同主要语言的卡组排在前面，其余随后。 |
 | 2.35.0 | 密码注册增加可选 consent，托管开户与告知、条款和成年地区声明同事务提交。 |

@@ -3427,5 +3427,21 @@
   "backupNewer": "This backup was made by a newer version of Memoswish. Update the app, then try again.",
   "@backupNewer": {
     "description": "Back up or move your cards."
+  },
+  "communityShare": "Share deck",
+  "@communityShare": {
+    "description": "Finding and sharing community decks."
+  },
+  "catalogSort": "Order",
+  "@catalogSort": {
+    "description": "Finding and sharing community decks."
+  },
+  "catalogSortPopular": "Popular",
+  "@catalogSortPopular": {
+    "description": "Finding and sharing community decks."
+  },
+  "catalogSortNewest": "Newest",
+  "@catalogSortNewest": {
+    "description": "Finding and sharing community decks."
   }
 }

@@ -3427,5 +3427,21 @@
   "backupNewer": "这个备份来自更新版本的 Memoswish。请先更新 App 再试。",
   "@backupNewer": {
     "description": "Back up or move your cards."
+  },
+  "communityShare": "分享卡组",
+  "@communityShare": {
+    "description": "Finding and sharing community decks."
+  },
+  "catalogSort": "排列方式",
+  "@catalogSort": {
+    "description": "Finding and sharing community decks."
+  },
+  "catalogSortPopular": "最多人学",
+  "@catalogSortPopular": {
+    "description": "Finding and sharing community decks."
+  },
+  "catalogSortNewest": "最新",
+  "@catalogSortNewest": {
+    "description": "Finding and sharing community decks."
   }
 }

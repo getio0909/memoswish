@@ -2571,4 +2571,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupNewer => 'This backup was made by a newer version of Memoswish. Update the app, then try again.';
+
+  @override
+  String get communityShare => 'Share deck';
+
+  @override
+  String get catalogSort => 'Order';
+
+  @override
+  String get catalogSortPopular => 'Popular';
+
+  @override
+  String get catalogSortNewest => 'Newest';
 }
