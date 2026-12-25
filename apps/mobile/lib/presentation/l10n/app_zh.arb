@@ -851,7 +851,7 @@
   "@contentDescription": {
     "description": "私有内容管理：description"
   },
-  "contentLanguage": "默认语言",
+  "contentLanguage": "语言",
   "@contentLanguage": {
     "description": "私有内容管理：language"
   },
@@ -866,10 +866,6 @@
   "contentMore": "加载更多",
   "@contentMore": {
     "description": "私有内容管理：more"
-  },
-  "contentFirst": "第一页",
-  "@contentFirst": {
-    "description": "私有内容管理：first"
   },
   "contentCheckCurrentDeck": "查看服务器上的卡组",
   "@contentCheckCurrentDeck": {
@@ -895,7 +891,7 @@
   "@contentInstall": {
     "description": "私有内容管理：install"
   },
-  "contentImportHint": "选择 .apkg 文件或 .json 卡组文件，也可以粘贴卡组 JSON。卡组文件最大 12 MiB，.apkg 文件最大 10 MiB。默认导入为草稿，重试不会重复导入。",
+  "contentImportHint": "可选表格导出的 CSV 或文本、Anki 的 .apkg 文件，或 .json 卡组文件。清单最大 4 MiB，.apkg 最大 10 MiB，.json 最大 12 MiB。重试不会重复导入。",
   "@contentImportHint": {
     "description": "私有内容管理：importHint"
   },
@@ -920,19 +916,19 @@
       }
     }
   },
-  "contentFront": "正面标题",
+  "contentFront": "正面",
   "@contentFront": {
     "description": "私有内容管理：front"
   },
-  "contentFrontBody": "正面正文",
+  "contentFrontBody": "正面补充（可选）",
   "@contentFrontBody": {
     "description": "私有内容管理：frontBody"
   },
-  "contentBack": "背面标题",
+  "contentBack": "背面",
   "@contentBack": {
     "description": "私有内容管理：back"
   },
-  "contentBackBody": "背面正文",
+  "contentBackBody": "背面补充（可选）",
   "@contentBackBody": {
     "description": "私有内容管理：backBody"
   },
@@ -980,7 +976,7 @@
   "@contentRich": {
     "description": "私有内容管理：rich"
   },
-  "contentOrigin": "来源与方法",
+  "contentOrigin": "来源与署名",
   "@contentOrigin": {
     "description": "私有内容管理：origin"
   },
@@ -2981,7 +2977,7 @@
       }
     }
   },
-  "contentFileUnsupported": "请选择 .apkg 文件或 .json 卡组包。",
+  "contentFileUnsupported": "请选择 .csv、.tsv、.txt、.apkg 或 .json 文件。",
   "@contentFileUnsupported": {
     "description": "Shown when the chosen import file has an unsupported extension."
   },
@@ -3493,5 +3489,45 @@
   "catalogSortNewest": "最新",
   "@catalogSortNewest": {
     "description": "Finding and sharing community decks."
+  },
+  "contentFileEncoding": "无法读取这个文件里的文字。请在表格软件中另存为“CSV UTF-8”，再重新选择。",
+  "@contentFileEncoding": {
+    "description": "Making and importing cards."
+  },
+  "contentImportJson": "粘贴 JSON 卡组",
+  "@contentImportJson": {
+    "description": "Making and importing cards."
+  },
+  "contentLanguageCode": "语言代码，例如 en-US",
+  "@contentLanguageCode": {
+    "description": "Making and importing cards."
+  },
+  "contentTwoWay": "双向学习",
+  "@contentTwoWay": {
+    "description": "Making and importing cards."
+  },
+  "contentTwoWayHint": "再加一张先显示背面的卡片。",
+  "@contentTwoWayHint": {
+    "description": "Making and importing cards."
+  },
+  "contentSaveAnother": "保存并继续添加",
+  "@contentSaveAnother": {
+    "description": "Making and importing cards."
+  },
+  "contentSavedNext": "已保存，继续写下一张。",
+  "@contentSavedNext": {
+    "description": "Making and importing cards."
+  },
+  "contentPasteSplit": "会分成 {decks} 个卡组，每个最多 {count} 张。",
+  "@contentPasteSplit": {
+    "description": "Making and importing cards.",
+    "placeholders": {
+      "decks": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

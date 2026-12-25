@@ -70,7 +70,7 @@ void main() {
   });
 
   test('unsupported and oversized files are rejected before import', () async {
-    final text = await pickerCopy('notes.txt', [1]);
+    final text = await pickerCopy('notes.pdf', [1]);
     await expectLater(transfer(picked: XFile(text.path)).pick(), throwsA(isA<DeckFileUnsupported>()));
     expect(await text.exists(), isFalse);
     final large = await pickerCopy('large.apkg', Uint8List(apkgFileLimit + 1));

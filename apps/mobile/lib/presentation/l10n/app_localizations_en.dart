@@ -679,7 +679,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contentDescription => 'Description';
 
   @override
-  String get contentLanguage => 'Default language';
+  String get contentLanguage => 'Language';
 
   @override
   String get contentCreateAction => 'Create';
@@ -689,9 +689,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get contentMore => 'Load more';
-
-  @override
-  String get contentFirst => 'First page';
 
   @override
   String get contentCheckCurrentDeck => 'Compare with the server’s version';
@@ -714,7 +711,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get contentImportHint =>
-      'Choose an .apkg file or a .json deck file, or paste deck JSON. Deck files can be up to 12 MiB, and .apkg files up to 10 MiB. Cards are imported as drafts by default, and retrying won’t import them twice.';
+      'CSV or text from a spreadsheet, an Anki .apkg file, or a .json deck file. Up to 4 MiB for lists, 10 MiB for .apkg and 12 MiB for .json. Trying again won’t import cards twice.';
 
   @override
   String get contentImportDraft => 'Import as drafts';
@@ -731,16 +728,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get contentFront => 'Front title';
+  String get contentFront => 'Front';
 
   @override
-  String get contentFrontBody => 'Front text';
+  String get contentFrontBody => 'More on the front (optional)';
 
   @override
-  String get contentBack => 'Back title';
+  String get contentBack => 'Back';
 
   @override
-  String get contentBackBody => 'Back text';
+  String get contentBackBody => 'More on the back (optional)';
 
   @override
   String get contentDraft => 'Draft';
@@ -778,7 +775,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'This card contains rich content. Only titles can be edited here; original blocks are preserved.';
 
   @override
-  String get contentOrigin => 'Origin and method';
+  String get contentOrigin => 'Source and credit';
 
   @override
   String get contentClaims =>
@@ -2218,7 +2215,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get contentFileUnsupported => 'Choose an .apkg file or a .json deck pack.';
+  String get contentFileUnsupported => 'Choose a .csv, .tsv, .txt, .apkg or .json file.';
 
   @override
   String get contentFileUnreadable => 'The file couldn’t be read. Try choosing it again.';
@@ -2618,4 +2615,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get catalogSortNewest => 'Newest';
+
+  @override
+  String get contentFileEncoding =>
+      'The text in this file can’t be read. In your spreadsheet app, save it as “CSV UTF-8” and choose it again.';
+
+  @override
+  String get contentImportJson => 'Paste a deck as JSON';
+
+  @override
+  String get contentLanguageCode => 'Language code, such as en-US';
+
+  @override
+  String get contentTwoWay => 'Study both ways';
+
+  @override
+  String get contentTwoWayHint => 'Adds a second card that shows the back first.';
+
+  @override
+  String get contentSaveAnother => 'Save and add another';
+
+  @override
+  String get contentSavedNext => 'Saved. Here’s the next card.';
+
+  @override
+  String contentPasteSplit(int decks, int count) {
+    return 'They’ll be split into $decks decks of up to $count cards.';
+  }
 }

@@ -653,7 +653,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get contentDescription => '说明';
 
   @override
-  String get contentLanguage => '默认语言';
+  String get contentLanguage => '语言';
 
   @override
   String get contentCreateAction => '创建';
@@ -663,9 +663,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get contentMore => '加载更多';
-
-  @override
-  String get contentFirst => '第一页';
 
   @override
   String get contentCheckCurrentDeck => '查看服务器上的卡组';
@@ -687,7 +684,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get contentImportHint =>
-      '选择 .apkg 文件或 .json 卡组文件，也可以粘贴卡组 JSON。卡组文件最大 12 MiB，.apkg 文件最大 10 MiB。默认导入为草稿，重试不会重复导入。';
+      '可选表格导出的 CSV 或文本、Anki 的 .apkg 文件，或 .json 卡组文件。清单最大 4 MiB，.apkg 最大 10 MiB，.json 最大 12 MiB。重试不会重复导入。';
 
   @override
   String get contentImportDraft => '导入为草稿';
@@ -704,16 +701,16 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get contentFront => '正面标题';
+  String get contentFront => '正面';
 
   @override
-  String get contentFrontBody => '正面正文';
+  String get contentFrontBody => '正面补充（可选）';
 
   @override
-  String get contentBack => '背面标题';
+  String get contentBack => '背面';
 
   @override
-  String get contentBackBody => '背面正文';
+  String get contentBackBody => '背面补充（可选）';
 
   @override
   String get contentDraft => '草稿';
@@ -749,7 +746,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get contentRich => '此卡包含复杂内容：这里只编辑标题，原始内容块会完整保留。';
 
   @override
-  String get contentOrigin => '来源与方法';
+  String get contentOrigin => '来源与署名';
 
   @override
   String get contentClaims => '来源、权利和引用由作者填写，未经核实。AI 生成的内容不代表已获得使用许可。';
@@ -2141,7 +2138,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get contentFileUnsupported => '请选择 .apkg 文件或 .json 卡组包。';
+  String get contentFileUnsupported => '请选择 .csv、.tsv、.txt、.apkg 或 .json 文件。';
 
   @override
   String get contentFileUnreadable => '无法读取该文件，请重新选择。';
@@ -2469,4 +2466,30 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get catalogSortNewest => '最新';
+
+  @override
+  String get contentFileEncoding => '无法读取这个文件里的文字。请在表格软件中另存为“CSV UTF-8”，再重新选择。';
+
+  @override
+  String get contentImportJson => '粘贴 JSON 卡组';
+
+  @override
+  String get contentLanguageCode => '语言代码，例如 en-US';
+
+  @override
+  String get contentTwoWay => '双向学习';
+
+  @override
+  String get contentTwoWayHint => '再加一张先显示背面的卡片。';
+
+  @override
+  String get contentSaveAnother => '保存并继续添加';
+
+  @override
+  String get contentSavedNext => '已保存，继续写下一张。';
+
+  @override
+  String contentPasteSplit(int decks, int count) {
+    return '会分成 $decks 个卡组，每个最多 $count 张。';
+  }
 }
