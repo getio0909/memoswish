@@ -4453,6 +4453,48 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'这个备份来自更新版本的 Memoswish。请先更新 App 再试。'**
   String get backupNewer;
+
+  /// Daily study reminder.
+  ///
+  /// In zh, this message translates to:
+  /// **'每日提醒'**
+  String get reminderTitle;
+
+  /// Daily study reminder.
+  ///
+  /// In zh, this message translates to:
+  /// **'只在当天还没学习时提醒'**
+  String get reminderHint;
+
+  /// Daily study reminder.
+  ///
+  /// In zh, this message translates to:
+  /// **'手机设置中关闭了 Memoswish 的通知，请先打开。'**
+  String get reminderBlocked;
+
+  /// Daily study reminder.
+  ///
+  /// In zh, this message translates to:
+  /// **'提醒时间'**
+  String get reminderTime;
+
+  /// Daily study reminder.
+  ///
+  /// In zh, this message translates to:
+  /// **'今天的卡片准备好了。'**
+  String get reminderNotification;
+
+  /// Notice about a newer app version.
+  ///
+  /// In zh, this message translates to:
+  /// **'Memoswish {version} 已发布'**
+  String updateTitle(String version);
+
+  /// Notice about a newer app version.
+  ///
+  /// In zh, this message translates to:
+  /// **'从网站下载新版本，卡片和学习进度保持不变。'**
+  String get updateHint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

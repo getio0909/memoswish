@@ -2571,4 +2571,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupNewer => 'This backup was made by a newer version of Memoswish. Update the app, then try again.';
+
+  @override
+  String get reminderTitle => 'Daily reminder';
+
+  @override
+  String get reminderHint => 'Only on days you haven’t studied yet';
+
+  @override
+  String get reminderBlocked => 'Notifications are off for Memoswish. Turn them on in your phone’s settings.';
+
+  @override
+  String get reminderTime => 'Reminder time';
+
+  @override
+  String get reminderNotification => 'Your cards for today are ready.';
+
+  @override
+  String updateTitle(String version) {
+    return 'Memoswish $version is out';
+  }
+
+  @override
+  String get updateHint => 'Get the new version from the website. Your cards and progress stay as they are.';
 }

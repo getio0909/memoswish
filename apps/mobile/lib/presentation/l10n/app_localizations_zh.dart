@@ -2423,4 +2423,27 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get backupNewer => '这个备份来自更新版本的 Memoswish。请先更新 App 再试。';
+
+  @override
+  String get reminderTitle => '每日提醒';
+
+  @override
+  String get reminderHint => '只在当天还没学习时提醒';
+
+  @override
+  String get reminderBlocked => '手机设置中关闭了 Memoswish 的通知，请先打开。';
+
+  @override
+  String get reminderTime => '提醒时间';
+
+  @override
+  String get reminderNotification => '今天的卡片准备好了。';
+
+  @override
+  String updateTitle(String version) {
+    return 'Memoswish $version 已发布';
+  }
+
+  @override
+  String get updateHint => '从网站下载新版本，卡片和学习进度保持不变。';
 }

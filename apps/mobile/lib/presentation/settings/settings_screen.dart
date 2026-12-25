@@ -23,10 +23,12 @@ import '../layout/screen_list.dart';
 import '../layout/section_card.dart';
 import '../privacy/privacy_screen.dart';
 import '../providers.dart';
+import 'app_update.dart';
 import 'app_version.dart';
 import 'card_text_size_tile.dart';
 import 'learning_controls_screen.dart';
 import 'server_info_provider.dart';
+import 'study_reminder_tile.dart';
 
 /// 设置页。
 class SettingsScreen extends ConsumerWidget {
@@ -163,6 +165,7 @@ class SettingsScreen extends ConsumerWidget {
                     Navigator.of(context)
                         .push(motionPageRoute<void>(context, builder: (_) => const AiSettingsScreen())),
               ),
+              const StudyReminderTile(),
               const CardTextSizeTile(),
               if (supportsPronunciation) ...[
                 SwitchListTile(
@@ -242,6 +245,7 @@ class SettingsScreen extends ConsumerWidget {
                   semanticsLabel: strings.slogan,
                 ),
               ),
+              const AppUpdateTile(),
               const AppVersionTile(),
               ListTile(
                 leading: const Icon(Icons.dns_outlined),
