@@ -3058,19 +3058,6 @@
       }
     }
   },
-  "retentionSuggested": "Your review history suggests {rate}.",
-  "@retentionSuggested": {
-    "description": "Suggested target recall computed from the learner’s own reviews.",
-    "placeholders": {
-      "rate": {
-        "type": "String"
-      }
-    }
-  },
-  "retentionUseSuggested": "Use suggestion",
-  "@retentionUseSuggested": {
-    "description": "Button that applies the suggested target recall."
-  },
   "feedEmptyDailyLimit": "You’ve finished today’s new cards, and nothing is due yet.",
   "@feedEmptyDailyLimit": {
     "description": "Empty feed text when a daily new-card limit has been reached."
@@ -3199,6 +3186,10 @@
         "type": "String"
       }
     }
+  },
+  "studyNextDueTomorrow": "Next review: tomorrow",
+  "@studyNextDueTomorrow": {
+    "description": "The next cards are due on the next study day."
   },
   "studyPractice": "Keep practising",
   "@studyPractice": {

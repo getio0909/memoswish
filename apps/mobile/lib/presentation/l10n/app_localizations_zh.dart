@@ -2194,14 +2194,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String retentionSuggested(String rate) {
-    return '根据你的复习记录，建议设为 $rate。';
-  }
-
-  @override
-  String get retentionUseSuggested => '采用建议';
-
-  @override
   String get feedEmptyDailyLimit => '今天的新卡已经学完，暂时没有到期的复习。';
 
   @override
@@ -2285,6 +2277,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String studyNextDue(String when) {
     return '下次复习：$when';
   }
+
+  @override
+  String get studyNextDueTomorrow => '下次复习：明天';
 
   @override
   String get studyPractice => '继续练习';

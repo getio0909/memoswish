@@ -4076,18 +4076,6 @@ abstract class AppLocalizations {
   /// **'今天已学 {count} 张新卡'**
   String dailyNewToday(int count);
 
-  /// Suggested target recall computed from the learner’s own reviews.
-  ///
-  /// In zh, this message translates to:
-  /// **'根据你的复习记录，建议设为 {rate}。'**
-  String retentionSuggested(String rate);
-
-  /// Button that applies the suggested target recall.
-  ///
-  /// In zh, this message translates to:
-  /// **'采用建议'**
-  String get retentionUseSuggested;
-
   /// Empty feed text when a daily new-card limit has been reached.
   ///
   /// In zh, this message translates to:
@@ -4231,6 +4219,12 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'下次复习：{when}'**
   String studyNextDue(String when);
+
+  /// The next cards are due on the next study day.
+  ///
+  /// In zh, this message translates to:
+  /// **'下次复习：明天'**
+  String get studyNextDueTomorrow;
 
   /// Practises cards that are not due yet. Each answer still counts as a review.
   ///
