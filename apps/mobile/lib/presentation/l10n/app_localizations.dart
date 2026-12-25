@@ -2996,6 +2996,12 @@ abstract class AppLocalizations {
   /// **'暂时刷完了。'**
   String get feedEnd;
 
+  /// End of the cards that were saved for studying without a connection.
+  ///
+  /// In zh, this message translates to:
+  /// **'手机上保存的卡片已经学完。你的答案已存好，联网后会自动上传。'**
+  String get offlineEnd;
+
   /// 界面文案 communityJoin
   ///
   /// In zh, this message translates to:

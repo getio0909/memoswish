@@ -1658,6 +1658,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feedEnd => 'You’re all caught up for now.';
 
   @override
+  String get offlineEnd =>
+      'You’ve finished the cards saved on this phone. Your answers are kept and will upload when you’re back online.';
+
+  @override
   String get communityJoin => 'Join to learn';
 
   @override

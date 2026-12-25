@@ -515,6 +515,7 @@ void main() {
             (ref) async => ServerInfo.fromJson({...session.serverInfo.toJson(), 'protocol_version': guestProtocol}),
           ),
         communityRepositoryProvider.overrideWithValue(repo),
+        offlineStudyProvider.overrideWithValue(null),
         policyLauncherProvider.overrideWithValue((uri) async {
           contentLinks.add(uri);
           return true;

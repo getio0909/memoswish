@@ -126,7 +126,11 @@ class FeedEndCard extends StatelessWidget {
     this.hasMore = false,
     this.error,
     this.finished,
+    this.offline = false,
   });
+
+  /// 学完的是断网前存到手机上的卡片。
+  final bool offline;
   final VoidCallback? onRefresh;
   final VoidCallback? onPrevious;
   final String? error;
@@ -161,7 +165,7 @@ class FeedEndCard extends StatelessWidget {
                     header: true,
                     liveRegion: loading,
                     child: Text(
-                      error ?? (loading || hasMore ? s.loading : s.feedEnd),
+                      error ?? (loading || hasMore ? s.loading : (offline ? s.offlineEnd : s.feedEnd)),
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.titleLarge,
                     ),

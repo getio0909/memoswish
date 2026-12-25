@@ -1603,6 +1603,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get feedEnd => '暂时刷完了。';
 
   @override
+  String get offlineEnd => '手机上保存的卡片已经学完。你的答案已存好，联网后会自动上传。';
+
+  @override
   String get communityJoin => '加入学习';
 
   @override

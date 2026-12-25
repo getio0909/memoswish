@@ -21,6 +21,7 @@ import '../data/api/account_repository.dart';
 import '../data/api/api_repositories.dart';
 import '../data/api/library_repository.dart';
 import '../data/api/memoswish_api.dart';
+import '../data/api/offline_study.dart';
 import '../data/audio/audio_player_factory.dart';
 import '../data/audio/audio_session_adapter.dart';
 import '../data/audio/desktop_audio_session.dart';
@@ -377,6 +378,18 @@ final feedRepositoryProvider = Provider<FeedRepository>(
     clock: ref.watch(clockProvider),
   ),
 );
+
+/// 提前保存今天要学的卡片；演示模式和没有学习终点的旧服务端不支持。
+final offlineStudyProvider = Provider<OfflineStudy?>((ref) {
+  final session = ref.watch(sessionProvider);
+  if (session == null || session.mode == ConnectionMode.demo || !session.serverInfo.supportsPractice) return null;
+  return OfflineStudyPack(
+    api: _requireApi(ref),
+    store: ref.watch(feedSnapshotStoreProvider),
+    assets: ref.watch(assetRepositoryProvider),
+    clock: ref.watch(clockProvider),
+  );
+});
 
 /// 埋点仓储。
 final feedbackRepositoryProvider = Provider<FeedbackRepository>((ref) => ApiFeedbackRepository(_requireApi(ref)));

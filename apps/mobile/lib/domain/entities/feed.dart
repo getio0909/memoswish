@@ -207,6 +207,29 @@ class FeedPage {
     progress: json['progress'] == null ? null : json.reqObject('progress', StudyProgress.fromJson),
   );
 
+  /// 换成另一组卡片，保留会话与清单；预加载清单只留下仍在页内的卡片。
+  FeedPage withItems(List<FeedItem> items, {List<PrefetchEntry>? entries}) {
+    final slots = items.map((item) => item.slot).toSet();
+    return FeedPage(
+      sessionId: sessionId,
+      items: items,
+      nextCursor: nextCursor,
+      prefetch: PrefetchManifest(
+        windowBefore: prefetch.windowBefore,
+        windowAfter: prefetch.windowAfter,
+        entries: [
+          for (final entry in entries ?? prefetch.entries)
+            if (slots.contains(entry.slot)) entry,
+        ],
+        expiresAt: prefetch.expiresAt,
+      ),
+      generatedAt: generatedAt,
+      mode: mode,
+      policyVersion: policyVersion,
+      progress: progress,
+    );
+  }
+
   /// 刷流会话 ID（翻页与埋点需回传）。
   final String sessionId;
 
