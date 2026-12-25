@@ -2457,4 +2457,16 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get updateHint => '从网站下载新版本，卡片和学习进度保持不变。';
+
+  @override
+  String get communityShare => '分享卡组';
+
+  @override
+  String get catalogSort => '排列方式';
+
+  @override
+  String get catalogSortPopular => '最多人学';
+
+  @override
+  String get catalogSortNewest => '最新';
 }

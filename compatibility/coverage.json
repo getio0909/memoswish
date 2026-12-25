@@ -43,6 +43,7 @@
     "CardRevision": "server/crates/memoswish-protocol/src/content_lifecycle.rs",
     "CardSave": "server/crates/memoswish-protocol/src/content_lifecycle.rs",
     "CardVisual": "server/crates/memoswish-protocol/src/card.rs",
+    "CatalogSort": "server/crates/memoswish-protocol/src/community.rs",
     "CloseAccountRequest": "server/crates/memoswish-protocol/src/lifecycle.rs",
     "CommunityApproval": "server/crates/memoswish-protocol/src/community.rs",
     "CommunityAttributionNotice": "server/crates/memoswish-protocol/src/community.rs",

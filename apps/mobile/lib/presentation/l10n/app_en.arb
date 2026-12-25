@@ -3477,5 +3477,21 @@
   "updateHint": "Get the new version from the website. Your cards and progress stay as they are.",
   "@updateHint": {
     "description": "Notice about a newer app version."
+  },
+  "communityShare": "Share deck",
+  "@communityShare": {
+    "description": "Finding and sharing community decks."
+  },
+  "catalogSort": "Order",
+  "@catalogSort": {
+    "description": "Finding and sharing community decks."
+  },
+  "catalogSortPopular": "Popular",
+  "@catalogSortPopular": {
+    "description": "Finding and sharing community decks."
+  },
+  "catalogSortNewest": "Newest",
+  "@catalogSortNewest": {
+    "description": "Finding and sharing community decks."
   }
 }

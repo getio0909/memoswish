@@ -4513,6 +4513,30 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'从网站下载新版本，卡片和学习进度保持不变。'**
   String get updateHint;
+
+  /// Finding and sharing community decks.
+  ///
+  /// In zh, this message translates to:
+  /// **'分享卡组'**
+  String get communityShare;
+
+  /// Finding and sharing community decks.
+  ///
+  /// In zh, this message translates to:
+  /// **'排列方式'**
+  String get catalogSort;
+
+  /// Finding and sharing community decks.
+  ///
+  /// In zh, this message translates to:
+  /// **'最多人学'**
+  String get catalogSortPopular;
+
+  /// Finding and sharing community decks.
+  ///
+  /// In zh, this message translates to:
+  /// **'最新'**
+  String get catalogSortNewest;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

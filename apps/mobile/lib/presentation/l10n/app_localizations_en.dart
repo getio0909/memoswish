@@ -2606,4 +2606,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updateHint => 'Get the new version from the website. Your cards and progress stay as they are.';
+
+  @override
+  String get communityShare => 'Share deck';
+
+  @override
+  String get catalogSort => 'Order';
+
+  @override
+  String get catalogSortPopular => 'Popular';
+
+  @override
+  String get catalogSortNewest => 'Newest';
 }

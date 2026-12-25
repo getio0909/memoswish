@@ -94,6 +94,10 @@ class ServerInfo {
   bool get supportsStudyList =>
       protocolMajor == 2 && (int.tryParse(protocolVersion.split('.').elementAtOrNull(1) ?? '') ?? -1) >= 38;
 
+  /// 社区目录从协议 2.40 起可以按热门或最新排列。
+  bool get supportsCatalogSort =>
+      protocolMajor == 2 && (int.tryParse(protocolVersion.split('.').elementAtOrNull(1) ?? '') ?? -1) >= 40;
+
   /// 学完即止的学习队列和提前练习从协议 2.39 起提供。
   bool get supportsPractice =>
       protocolMajor == 2 && (int.tryParse(protocolVersion.split('.').elementAtOrNull(1) ?? '') ?? -1) >= 39;

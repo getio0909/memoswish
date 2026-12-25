@@ -2894,6 +2894,7 @@ async fn community_catalog_needs_only_public_projection_tables() {
         session_access_hash: None,
     };
     let query = PublicCatalogQuery {
+        sort: None,
         q: None,
         language: Some("zh".into()),
         tag: Some("starter".into()),

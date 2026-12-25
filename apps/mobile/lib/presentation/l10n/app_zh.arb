@@ -3477,5 +3477,21 @@
   "updateHint": "从网站下载新版本，卡片和学习进度保持不变。",
   "@updateHint": {
     "description": "Notice about a newer app version."
+  },
+  "communityShare": "分享卡组",
+  "@communityShare": {
+    "description": "Finding and sharing community decks."
+  },
+  "catalogSort": "排列方式",
+  "@catalogSort": {
+    "description": "Finding and sharing community decks."
+  },
+  "catalogSortPopular": "最多人学",
+  "@catalogSortPopular": {
+    "description": "Finding and sharing community decks."
+  },
+  "catalogSortNewest": "最新",
+  "@catalogSortNewest": {
+    "description": "Finding and sharing community decks."
   }
 }
