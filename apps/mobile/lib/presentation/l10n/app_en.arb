@@ -855,7 +855,7 @@
   "@contentDescription": {
     "description": "私有内容管理：description"
   },
-  "contentLanguage": "Default language",
+  "contentLanguage": "Language",
   "@contentLanguage": {
     "description": "私有内容管理：language"
   },
@@ -870,10 +870,6 @@
   "contentMore": "Load more",
   "@contentMore": {
     "description": "私有内容管理：more"
-  },
-  "contentFirst": "First page",
-  "@contentFirst": {
-    "description": "私有内容管理：first"
   },
   "contentCheckCurrentDeck": "Compare with the server’s version",
   "@contentCheckCurrentDeck": {
@@ -899,7 +895,7 @@
   "@contentInstall": {
     "description": "私有内容管理：install"
   },
-  "contentImportHint": "Choose an .apkg file or a .json deck file, or paste deck JSON. Deck files can be up to 12 MiB, and .apkg files up to 10 MiB. Cards are imported as drafts by default, and retrying won’t import them twice.",
+  "contentImportHint": "CSV or text from a spreadsheet, an Anki .apkg file, or a .json deck file. Up to 4 MiB for lists, 10 MiB for .apkg and 12 MiB for .json. Trying again won’t import cards twice.",
   "@contentImportHint": {
     "description": "私有内容管理：importHint"
   },
@@ -924,19 +920,19 @@
       }
     }
   },
-  "contentFront": "Front title",
+  "contentFront": "Front",
   "@contentFront": {
     "description": "私有内容管理：front"
   },
-  "contentFrontBody": "Front text",
+  "contentFrontBody": "More on the front (optional)",
   "@contentFrontBody": {
     "description": "私有内容管理：frontBody"
   },
-  "contentBack": "Back title",
+  "contentBack": "Back",
   "@contentBack": {
     "description": "私有内容管理：back"
   },
-  "contentBackBody": "Back text",
+  "contentBackBody": "More on the back (optional)",
   "@contentBackBody": {
     "description": "私有内容管理：backBody"
   },
@@ -984,7 +980,7 @@
   "@contentRich": {
     "description": "私有内容管理：rich"
   },
-  "contentOrigin": "Origin and method",
+  "contentOrigin": "Source and credit",
   "@contentOrigin": {
     "description": "私有内容管理：origin"
   },
@@ -2964,7 +2960,7 @@
       }
     }
   },
-  "contentFileUnsupported": "Choose an .apkg file or a .json deck pack.",
+  "contentFileUnsupported": "Choose a .csv, .tsv, .txt, .apkg or .json file.",
   "@contentFileUnsupported": {
     "description": "Shown when the chosen import file has an unsupported extension."
   },
@@ -3443,5 +3439,45 @@
   "catalogSortNewest": "Newest",
   "@catalogSortNewest": {
     "description": "Finding and sharing community decks."
+  },
+  "contentFileEncoding": "The text in this file can’t be read. In your spreadsheet app, save it as “CSV UTF-8” and choose it again.",
+  "@contentFileEncoding": {
+    "description": "Making and importing cards."
+  },
+  "contentImportJson": "Paste a deck as JSON",
+  "@contentImportJson": {
+    "description": "Making and importing cards."
+  },
+  "contentLanguageCode": "Language code, such as en-US",
+  "@contentLanguageCode": {
+    "description": "Making and importing cards."
+  },
+  "contentTwoWay": "Study both ways",
+  "@contentTwoWay": {
+    "description": "Making and importing cards."
+  },
+  "contentTwoWayHint": "Adds a second card that shows the back first.",
+  "@contentTwoWayHint": {
+    "description": "Making and importing cards."
+  },
+  "contentSaveAnother": "Save and add another",
+  "@contentSaveAnother": {
+    "description": "Making and importing cards."
+  },
+  "contentSavedNext": "Saved. Here’s the next card.",
+  "@contentSavedNext": {
+    "description": "Making and importing cards."
+  },
+  "contentPasteSplit": "They’ll be split into {decks} decks of up to {count} cards.",
+  "@contentPasteSplit": {
+    "description": "Making and importing cards.",
+    "placeholders": {
+      "decks": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

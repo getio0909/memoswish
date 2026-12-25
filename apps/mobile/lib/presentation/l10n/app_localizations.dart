@@ -1313,7 +1313,7 @@ abstract class AppLocalizations {
   /// 私有内容管理：language
   ///
   /// In zh, this message translates to:
-  /// **'默认语言'**
+  /// **'语言'**
   String get contentLanguage;
 
   /// 私有内容管理：createAction
@@ -1333,12 +1333,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'加载更多'**
   String get contentMore;
-
-  /// 私有内容管理：first
-  ///
-  /// In zh, this message translates to:
-  /// **'第一页'**
-  String get contentFirst;
 
   /// 私有内容管理：checkCurrentDeck
   ///
@@ -1379,7 +1373,7 @@ abstract class AppLocalizations {
   /// 私有内容管理：importHint
   ///
   /// In zh, this message translates to:
-  /// **'选择 .apkg 文件或 .json 卡组文件，也可以粘贴卡组 JSON。卡组文件最大 12 MiB，.apkg 文件最大 10 MiB。默认导入为草稿，重试不会重复导入。'**
+  /// **'可选表格导出的 CSV 或文本、Anki 的 .apkg 文件，或 .json 卡组文件。清单最大 4 MiB，.apkg 最大 10 MiB，.json 最大 12 MiB。重试不会重复导入。'**
   String get contentImportHint;
 
   /// 私有内容管理：importDraft
@@ -1409,25 +1403,25 @@ abstract class AppLocalizations {
   /// 私有内容管理：front
   ///
   /// In zh, this message translates to:
-  /// **'正面标题'**
+  /// **'正面'**
   String get contentFront;
 
   /// 私有内容管理：frontBody
   ///
   /// In zh, this message translates to:
-  /// **'正面正文'**
+  /// **'正面补充（可选）'**
   String get contentFrontBody;
 
   /// 私有内容管理：back
   ///
   /// In zh, this message translates to:
-  /// **'背面标题'**
+  /// **'背面'**
   String get contentBack;
 
   /// 私有内容管理：backBody
   ///
   /// In zh, this message translates to:
-  /// **'背面正文'**
+  /// **'背面补充（可选）'**
   String get contentBackBody;
 
   /// 私有内容管理：draft
@@ -1499,7 +1493,7 @@ abstract class AppLocalizations {
   /// 私有内容管理：origin
   ///
   /// In zh, this message translates to:
-  /// **'来源与方法'**
+  /// **'来源与署名'**
   String get contentOrigin;
 
   /// 私有内容管理：claims
@@ -3965,7 +3959,7 @@ abstract class AppLocalizations {
   /// Shown when the chosen import file has an unsupported extension.
   ///
   /// In zh, this message translates to:
-  /// **'请选择 .apkg 文件或 .json 卡组包。'**
+  /// **'请选择 .csv、.tsv、.txt、.apkg 或 .json 文件。'**
   String get contentFileUnsupported;
 
   /// Shown when the chosen import file could not be read.
@@ -4477,6 +4471,54 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'最新'**
   String get catalogSortNewest;
+
+  /// Making and importing cards.
+  ///
+  /// In zh, this message translates to:
+  /// **'无法读取这个文件里的文字。请在表格软件中另存为“CSV UTF-8”，再重新选择。'**
+  String get contentFileEncoding;
+
+  /// Making and importing cards.
+  ///
+  /// In zh, this message translates to:
+  /// **'粘贴 JSON 卡组'**
+  String get contentImportJson;
+
+  /// Making and importing cards.
+  ///
+  /// In zh, this message translates to:
+  /// **'语言代码，例如 en-US'**
+  String get contentLanguageCode;
+
+  /// Making and importing cards.
+  ///
+  /// In zh, this message translates to:
+  /// **'双向学习'**
+  String get contentTwoWay;
+
+  /// Making and importing cards.
+  ///
+  /// In zh, this message translates to:
+  /// **'再加一张先显示背面的卡片。'**
+  String get contentTwoWayHint;
+
+  /// Making and importing cards.
+  ///
+  /// In zh, this message translates to:
+  /// **'保存并继续添加'**
+  String get contentSaveAnother;
+
+  /// Making and importing cards.
+  ///
+  /// In zh, this message translates to:
+  /// **'已保存，继续写下一张。'**
+  String get contentSavedNext;
+
+  /// Making and importing cards.
+  ///
+  /// In zh, this message translates to:
+  /// **'会分成 {decks} 个卡组，每个最多 {count} 张。'**
+  String contentPasteSplit(int decks, int count);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

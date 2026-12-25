@@ -10,6 +10,8 @@ import 'package:path_provider/path_provider.dart';
 
 import '../../domain/ports/study_backup.dart';
 
+const _listExtensions = ['.csv', '.tsv', '.txt'];
+
 /// 选中的卡组文件：名称只用于判断格式与默认标题，内容整体读入后由调用方解析。
 class DeckFile {
   const DeckFile(this.name, this.bytes);
@@ -18,6 +20,17 @@ class DeckFile {
 
   bool get isApkg => name.toLowerCase().endsWith('.apkg');
   bool get isJson => name.toLowerCase().endsWith('.json');
+  bool get isList => _listExtensions.any(name.toLowerCase().endsWith);
+
+  /// 清单文件的文字；表格软件常用带标记的 UTF-16，其余必须是 UTF-8。
+  String get text {
+    if (bytes.length >= 2 && (bytes[0] == 0xFF && bytes[1] == 0xFE || bytes[0] == 0xFE && bytes[1] == 0xFF)) {
+      final order = bytes[0] == 0xFF ? Endian.little : Endian.big;
+      final data = ByteData.sublistView(bytes);
+      return String.fromCharCodes([for (var i = 2; i + 1 < bytes.length; i += 2) data.getUint16(i, order)]);
+    }
+    return utf8.decode(bytes);
+  }
 
   /// 去掉扩展名后的文件名，作为 APKG 导入的默认卡组标题。
   String get stem {
@@ -40,6 +53,7 @@ class DeckFileUnsupported implements Exception {
 /// 与服务端 DeckPack 文档上限和 APKG 原档上限一致。
 const deckPackFileLimit = 12 * 1024 * 1024;
 const apkgFileLimit = 10 * 1024 * 1024;
+const listFileLimit = 4 * 1024 * 1024;
 
 abstract interface class DeckFileTransfer {
   /// 用户取消选择时返回 null。
@@ -85,8 +99,13 @@ class SystemDeckFileTransfer implements DeckFileTransfer, BackupFiles {
     try {
       final name = file.name;
       final lower = name.toLowerCase();
-      if (!lower.endsWith('.apkg') && !lower.endsWith('.json')) throw const DeckFileUnsupported();
-      final limit = lower.endsWith('.apkg') ? apkgFileLimit : deckPackFileLimit;
+      final limit = lower.endsWith('.apkg')
+          ? apkgFileLimit
+          : lower.endsWith('.json')
+          ? deckPackFileLimit
+          : _listExtensions.any(lower.endsWith)
+          ? listFileLimit
+          : throw const DeckFileUnsupported();
       if (await file.length() > limit) throw DeckFileTooLarge(limit);
       final bytes = await file.readAsBytes();
       if (bytes.length > limit) throw DeckFileTooLarge(limit);
