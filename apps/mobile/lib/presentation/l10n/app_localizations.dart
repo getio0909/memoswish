@@ -377,14 +377,8 @@ abstract class AppLocalizations {
   /// 界面文案 displayName
   ///
   /// In zh, this message translates to:
-  /// **'昵称 / 显示名'**
+  /// **'你的称呼'**
   String get displayName;
-
-  /// 界面文案 tenantName
-  ///
-  /// In zh, this message translates to:
-  /// **'工作区名称（可选）'**
-  String get tenantName;
 
   /// 界面文案 connecting
   ///
@@ -3599,8 +3593,26 @@ abstract class AppLocalizations {
   /// 确认未完成时注册按钮下方的提示
   ///
   /// In zh, this message translates to:
-  /// **'勾选以上三项并选择所在地区后即可注册。'**
+  /// **'勾选以上两项并选择所在地区后即可注册。'**
   String get registrationConsentPending;
+
+  /// One tick that records both the notice and the terms at sign-up.
+  ///
+  /// In zh, this message translates to:
+  /// **'我已阅读隐私告知，并接受服务条款'**
+  String get registrationPolicyChoice;
+
+  /// Declaration used when the server serves a single region.
+  ///
+  /// In zh, this message translates to:
+  /// **'我自述居住在“{region}”，并已达到当地的成年年龄'**
+  String registrationAdultIn(String region);
+
+  /// Shown while the two sign-up declarations are not ticked.
+  ///
+  /// In zh, this message translates to:
+  /// **'勾选以上两项后即可注册。'**
+  String get registrationConsentPendingShort;
 
   /// 注册表单中年龄与地区自述的用途说明
   ///

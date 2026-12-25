@@ -108,6 +108,7 @@ pub fn router(state: AppState) -> Router {
         .merge(crate::access::router())
         .merge(crate::password_routes::router())
         .merge(crate::privacy::router())
+        .merge(crate::web::router())
         .merge(crate::signup::router())
         .merge(crate::diagnostics::router())
         .merge(crate::content_lifecycle::router())

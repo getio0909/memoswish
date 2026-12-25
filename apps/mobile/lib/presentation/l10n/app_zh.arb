@@ -188,13 +188,9 @@
   "@switchToLogin": {
     "description": "界面文案 switchToLogin"
   },
-  "displayName": "昵称 / 显示名",
+  "displayName": "你的称呼",
   "@displayName": {
     "description": "界面文案 displayName"
-  },
-  "tenantName": "工作区名称（可选）",
-  "@tenantName": {
-    "description": "界面文案 tenantName"
   },
   "connecting": "正在连接…",
   "@connecting": {
@@ -2676,9 +2672,26 @@
   "@registrationConsentTitle": {
     "description": "注册表单中告知、条款与资格确认区的标题"
   },
-  "registrationConsentPending": "勾选以上三项并选择所在地区后即可注册。",
+  "registrationConsentPending": "勾选以上两项并选择所在地区后即可注册。",
   "@registrationConsentPending": {
     "description": "确认未完成时注册按钮下方的提示"
+  },
+  "registrationPolicyChoice": "我已阅读隐私告知，并接受服务条款",
+  "@registrationPolicyChoice": {
+    "description": "One tick that records both the notice and the terms at sign-up."
+  },
+  "registrationAdultIn": "我自述居住在“{region}”，并已达到当地的成年年龄",
+  "@registrationAdultIn": {
+    "description": "Declaration used when the server serves a single region.",
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "registrationConsentPendingShort": "勾选以上两项后即可注册。",
+  "@registrationConsentPendingShort": {
+    "description": "Shown while the two sign-up declarations are not ticked."
   },
   "registrationAgeHint": "这些信息仅用于确认你能否使用此服务器。未成年人及不支持地区的用户无法在此注册。",
   "@registrationAgeHint": {
