@@ -1,4 +1,4 @@
-# Memoswish 前后端通信协议（2.39）
+# Memoswish 前后端通信协议（2.40）
 
 ## 1. 通用约定
 
@@ -8,7 +8,7 @@
 | 时间 | 默认 RFC 3339 UTC 字符串，例如 `2026-09-21T13:33:20Z`；会话 `auth_time` 与隐私证据 `recorded_at` 使用服务端 Unix 秒 |
 | 时长 | 毫秒整数，字段名以 `_ms` 结尾 |
 | ID | 字符串（服务端使用 UUID v7），客户端不得假定格式 |
-| 版本 | `PROTOCOL_VERSION = 2.39.0`，通过 `GET /v1/server-info` 下发；主版本不同时 App 必须提示升级 |
+| 版本 | `PROTOCOL_VERSION = 2.40.0`，通过 `GET /v1/server-info` 下发；主版本不同时 App 必须提示升级 |
 | 认证 | App API 使用 `Authorization: Bearer <lts_at_ 不透明访问令牌、JWT 或 ltk_ API Token>`；MCP OAuth 启用时 `/mcp` 额外接受 `lto_at_` 访问令牌；单用户模式可省略 |
 | 错误 | App REST 非 2xx 返回 [`ApiError`](../protocol/schemas/api-error.schema.json)：`{"code": "...", "message": "..."}`；MCP 与标准 OAuth 端点使用各自错误格式 |
 | 资产 URL | 以 `/` 开头表示相对服务端 base URL；私有资产仅向配置 API 的精确 origin 及资产端点携带 `Authorization` |
@@ -139,14 +139,15 @@ Schema：[feedback-batch.schema.json](../protocol/schemas/feedback-batch.schema.
 | --- | --- | --- |
 | `recall_failed`（2.37） | 学习者在背面标记「没记住」，优先于其余信号 | Again |
 | `dwell < 1500ms` 且上滑且未翻转 | 学过的卡片：已掌握。没学过的卡片：还没看，约 16 小时后再出现；届时再次快划才算已掌握 | Easy；没学过的卡片第一次不评分 |
-| `loop_count >= 2`（非静音） | 重点记忆，加入强化池 | Hard + 标星 |
-| `long_pressed` | 求助 AI 解析，掌握不牢，但未必没记住 | Hard |
-| `flipped` 且 `dwell >= 8s` | 需要看答案 | Hard |
+| `long_pressed` | 求助 AI 解析，掌握不牢，但未必没记住；停留多久都算 | Hard |
+| `flipped` 且 `dwell >= 8s` | 需要看答案；停留多久都算 | Hard |
 | `double_tapped` | 点赞 / 加入重点记忆库 | 不影响评分，标星 |
-| `dwell > 120s` | 疑似挂机 | 忽略 |
+| `dwell > 120s`，且没有以上任何操作 | 疑似挂机 | 忽略 |
 | 其它 | 正常学完 | Good |
 
-2.37 之前签发的投递按签发时的规则解释：长按仍判为 Again，补传时间不影响结果。2.39 之前签发的投递中，第一次快划没学过的卡片仍判为 Easy；已经这样排期的卡片保留原来的日期。
+`loop_count` 只作记录。朗读会自动循环，听几遍不代表记得费力，也不代表收藏。
+
+2.40 之前签发的投递按签发时的规则解释：非静音的 `loop_count >= 2` 记为 Hard 并标星，停留超过 120 秒一律忽略。2.37 之前签发的投递还有两处不同：长按仍判为 Again，补传时间不影响结果。2.39 之前签发的投递中，第一次快划没学过的卡片仍判为 Easy；已经这样排期的卡片保留原来的日期。
 
 ### 3.4 社区分享与匿名刷流（2.23）
 
@@ -239,6 +240,7 @@ q 为 1–120 个 Unicode 字符，去掉首尾空白后须非空，禁止控制
 | --- | --- |
 | 2.38.0 | 新增学习清单 `GET v1/learning/decks` 与 `POST v1/learning/decks/{id}/control`；信息流增加 `mode=study`，只学本人的卡片并先复习到期的，以及 `mode=discover`，登录后可以只浏览社区卡片；统计的到期数不再计入已隐藏或移出清单的卡片。 |
 | 2.39.0 | `mode=study` 学完到期和新卡后返回空页，刚才没记住的卡片约 10 分钟后或队列末尾再出现；新增 `mode=practice` 提前练习未到期的卡片；两者的响应带 `progress`。到期数与投放采用相同口径。手机时间比服务器快时，按上传时间校正复习时间。 |
+| 2.40.0 | 信息流、学习统计和学习清单接受 `utc_offset_minutes`，按本地学习日判断到期，学完当天的卡片后当天不再有新的到期卡片。朗读循环次数不再影响评分和收藏；看过答案或要点后停留超过 2 分钟也计为一次复习。不再返回 `recommended_retention`。 |
 | 2.37.0 | 反馈增加可选 `recall_failed`，长按改判为 Hard；学习偏好增加每日新卡上限与保持率建议；新增 `GET v1/stats/activity`、`DELETE v1/decks/{deck_id}`；解释增加可选 `task`（更多例句、检查句子）；复习历史、隐藏卡片、隐藏卡组和屏蔽作者返回可选名称。 |
 | 2.36.0 | 访客刷流 `GET v1/community/feed` 接受可选 `preferred_community_language`，同主要语言的卡组排在前面，其余随后。 |
 | 2.35.0 | 密码注册增加可选 consent，托管开户与告知、条款和成年地区声明同事务提交。 |
@@ -552,7 +554,7 @@ DeckPack 1.2 / portable 2.2 才能携带上述新媒体意义；旧格式仍可�
 | POST /v1/learning/decks/{id}/control（2.38） | StudyDeckCommand：expected_revision、in_study_list → StudyDeckControl | feedback:write |
 | GET /v1/learning/hidden?after={card_id}&limit=50 | HiddenCardsPage：items、可选 next_after；按 card_id 稳定游标，limit 限 1..100 | feed:read |
 
-每日新卡上限（2.37）只约束首次投放的卡片，取值 0–1000，到期复习不受影响。一天从 `utc_offset_minutes`（-840 到 840）对应的本地零点算起，发页事务内按实际投放计数，达到上限后本日不再引入新卡。`recommended_retention` 由本人复习记录估算，记录不足时省略，且从不自动生效。
+每日新卡上限（2.37）只约束首次投放的卡片，取值 0–1000，到期复习不受影响。一天从 `utc_offset_minutes`（-840 到 840）对应的本地零点算起，发页事务内按实际投放计数，达到上限后本日不再引入新卡。`recommended_retention` 只由 2.37 至 2.39 的服务端返回；2.40 起不再给出建议，因为它没有可靠的依据。
 
 学习清单（2.38）决定不指定卡组时学什么。工作区里的卡组默认都在清单内，包括自己创建、导入和从社区加入的卡组。移出清单后，它的卡片不再进入「全部」，也不计入到期数和未来到期；记忆、复习历史、收藏和卡片总数不变，加回后按原进度继续。用 `deck_id` 指定某个卡组时，无论它是否在清单内都能学习。设置按学习者保存，同一工作区的成员互不影响。
 
@@ -561,6 +563,8 @@ DeckPack 1.2 / portable 2.2 才能携带上述新媒体意义；旧格式仍可�
 2.39 起 `mode=study` 有终点。顺序为：满 10 分钟的失误卡、到期的卡片、当天名额内的新卡；这些都没有时，提前给出 10 分钟内的失误卡；全部学完后返回空页。最近一次评分为 Again 且在 12 小时内的卡片算失误卡，直到再次记住为止。已发出但还没有收到反馈的卡片不会重复出现。`mode=practice` 把已学过、尚未到期的卡片按最可能忘记的顺序各给一遍，照常记录复习。响应的 `progress` 含 `due`、`new`、`practice` 与可选 `next_due_at`，只统计本页之后仍可学的卡片。
 
 到期指到期时间已到，或当前可提取率低于学习者的目标保持率；信息流、`due_cards`、学习清单和未来到期数都按此计算。
+
+2.40 起，`GET /v1/feed`、`GET /v1/stats`、`GET /v1/learning/decks` 和 MCP `learning_stats` 接受可选的 `utc_offset_minutes`（-840 到 840），改为按本地学习日判断到期。学习日从凌晨 4 点开始；间隔四舍五入到整天，至少一天，因此当天到期的卡片一早就全部可学，学完后当天不再冒出新的到期卡片。跨过学习日的复习按经过的学习日数计算间隔，隔天早一点复习不会算作不足一天。`progress.next_due_at` 此时是某个学习日的开始时刻。省略该参数时仍精确到时刻，旧 App 的行为不变。它只影响何时取出卡片，不改写已保存的到期时间。
 
 反馈批次的 `sent_at` 晚于服务器接收时间时，说明手机时间偏快，服务端把同批 `shown_at` 减去这段差值后再排期，原始事件不变。
 

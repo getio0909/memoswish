@@ -264,6 +264,9 @@ class FeedController extends Notifier<FeedViewState> {
   bool _endChecked = false;
   int? _exposureIndex;
   bool _undoableSwipe = false;
+
+  /// 本页面已作答的投放，值为当时是否看过答案；往回翻看不再多记一次复习。
+  final Map<String, bool> _answered = {};
   AnswerUndo? _undoCandidate;
   ImplicitFeedback? _undone;
   Cancelable? _undoTimer;
@@ -296,6 +299,7 @@ class FeedController extends Notifier<FeedViewState> {
     _feedRepo = ref.watch(feedRepositoryProvider);
     _uploader = ref.watch(feedbackUploaderProvider);
     _favoritesProjection = PendingFavorites(capacity: _uploader.maxQueueLength);
+    _answered.clear();
     _clearUndo(updateState: false);
     final undoOffers = _uploader.enqueuedStream.listen(_offerUndo);
     final undoEnds = _uploader.releasedStream.listen((id) {
@@ -380,7 +384,8 @@ class FeedController extends Notifier<FeedViewState> {
     Future<void> close() {
       if (closing != null) return closing!;
       final sessionId = _exposureSessionId;
-      final feedback = tracker.end(direction: SwipeDirection.none, velocity: 0);
+      final ended = tracker.end(direction: SwipeDirection.none, velocity: 0);
+      final feedback = sessionId != null && ended != null && _isNewAnswer(sessionId, ended) ? ended : null;
       if (sessionId != null && feedback != null) favorites.admit(feedback);
       favorites.endExposure();
       _disposed = true;
@@ -777,6 +782,7 @@ class FeedController extends Notifier<FeedViewState> {
     // 误滑到的这张还没有作答，回去时不为它记录一次复习。
     _tracker.discard();
     _undone = undo.answer;
+    _answered.removeWhere((key, _) => key == undo.answer.deliveryId || key.endsWith('/${undo.answer.slot}'));
     state = state.copyWith(emittedFeedback: state.emittedFeedback - 1);
     return undo.index;
   }
@@ -1115,6 +1121,8 @@ class FeedController extends Notifier<FeedViewState> {
         !fb.doubleTapped) {
       return;
     }
+    if (!_isNewAnswer(sessionId, fb)) return;
+    _answered[_answerKey(sessionId, fb)] = fb.flipped;
     final generation = _generation;
     final index = _exposureIndex;
     // 只为看过答案或标记过的卡片提供撤销；旧服务端的收藏随答案上传，不能一起撤回。
@@ -1129,6 +1137,16 @@ class FeedController extends Notifier<FeedViewState> {
     if (!_disposed) {
       state = state.copyWith(emittedFeedback: state.emittedFeedback + 1);
     }
+  }
+
+  static String _answerKey(String sessionId, ImplicitFeedback fb) => fb.deliveryId ?? '$sessionId/${fb.slot}';
+
+  /// 往回翻或离开页面时没有看答案的卡片不算学过；已作答的卡片只在学习者又做了标记，或这次才看答案时再记。
+  bool _isNewAnswer(String sessionId, ImplicitFeedback fb) {
+    if (fb.recallFailed || fb.doubleTapped || fb.longPressed) return true;
+    if (fb.swipeDirection != SwipeDirection.next && !fb.flipped) return false;
+    final seenAnswer = _answered[_answerKey(sessionId, fb)];
+    return seenAnswer == null || (fb.flipped && !seenAnswer);
   }
 
   Future<void> _enqueueFeedback(String sessionId, ImplicitFeedback fb, {required bool undoable}) async {

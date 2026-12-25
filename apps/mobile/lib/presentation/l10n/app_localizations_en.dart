@@ -2283,14 +2283,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String retentionSuggested(String rate) {
-    return 'Your review history suggests $rate.';
-  }
-
-  @override
-  String get retentionUseSuggested => 'Use suggestion';
-
-  @override
   String get feedEmptyDailyLimit => 'You’ve finished today’s new cards, and nothing is due yet.';
 
   @override
@@ -2389,6 +2381,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String studyNextDue(String when) {
     return 'Next review: $when';
   }
+
+  @override
+  String get studyNextDueTomorrow => 'Next review: tomorrow';
 
   @override
   String get studyPractice => 'Keep practising';

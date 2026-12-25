@@ -255,6 +255,7 @@ class FeedQuery {
     this.requestId,
     this.limit,
     this.deckId,
+    this.utcOffsetMinutes,
   });
 
   factory FeedQuery.fromJson(JsonMap json) => FeedQuery(
@@ -266,6 +267,7 @@ class FeedQuery {
     requestId: json.optString('request_id'),
     limit: json['limit'] == null ? null : json.reqInt('limit'),
     deckId: json.optString('deck_id'),
+    utcOffsetMinutes: json['utc_offset_minutes'] == null ? null : json.reqInt('utc_offset_minutes'),
   );
 
   final String? sessionId;
@@ -277,6 +279,9 @@ class FeedQuery {
   final bool? includeCommunity;
   final String? preferredCommunityLanguage;
 
+  /// 按本地学习日（凌晨 4 点起）判断到期，自协议 2.40 起生效；旧服务端忽略它，仍精确到时刻。
+  final int? utcOffsetMinutes;
+
   JsonMap toJson() {
     final map = <String, dynamic>{};
     putIfNotNull(map, 'session_id', sessionId);
@@ -287,6 +292,7 @@ class FeedQuery {
     putIfNotNull(map, 'deck_id', deckId);
     putIfNotNull(map, 'include_community', includeCommunity);
     putIfNotNull(map, 'preferred_community_language', preferredCommunityLanguage);
+    putIfNotNull(map, 'utc_offset_minutes', utcOffsetMinutes);
     return map;
   }
 }

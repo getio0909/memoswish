@@ -903,6 +903,7 @@ pub fn all_fixtures() -> Vec<(&'static str, serde_json::Value)> {
                 request_id: Some("first-request".into()),
                 limit: Some(10),
                 deck_id: Some(sample_deck().id),
+                utc_offset_minutes: Some(480),
                 ..Default::default()
             }),
         ),

@@ -58,8 +58,17 @@ async fn set_control(
     let Path(id) = path.map_err(|_| CoreError::invalid("invalid card control path"))?;
     Ok(Json(st.services.set_card_control(&p, &id, &body(v)?).await?))
 }
-async fn study_list(State(st): State<AppState>, Auth(p): Auth) -> ApiResult<Json<StudyList>> {
-    Ok(Json(st.services.study_list(&p).await?))
+#[derive(serde::Deserialize)]
+struct StudyListQuery {
+    utc_offset_minutes: Option<i32>,
+}
+async fn study_list(
+    State(st): State<AppState>,
+    Auth(p): Auth,
+    query: Result<Query<StudyListQuery>, QueryRejection>,
+) -> ApiResult<Json<StudyList>> {
+    let Query(query) = query.map_err(|e| CoreError::invalid(e.body_text()))?;
+    Ok(Json(st.services.study_list(&p, query.utc_offset_minutes).await?))
 }
 async fn set_study_deck(
     State(st): State<AppState>,

@@ -30,10 +30,11 @@ if (result.error || result.status !== 0) {
 if (mode === '--check') {
   process.stdout.write(result.stdout);
 } else {
+  // 只运行一个测试时，测试框架会在同一行先输出测试名称。
   const marker = 'MEMOSWISH_GENERATED_REFERENCES=';
-  const line = result.stdout.split('\n').find(line => line.startsWith(marker));
+  const line = result.stdout.split('\n').find(line => line.includes(marker));
   if (!line) throw new Error('Missing generated reference payload');
-  const documents = JSON.parse(line.slice(marker.length));
+  const documents = JSON.parse(line.slice(line.indexOf(marker) + marker.length));
   for (const [name, text] of Object.entries(documents)) {
     if (path.basename(name) !== name || !name.endsWith('.md')) throw new Error('Invalid generated path');
     fs.writeFileSync(path.join(root, 'docs/generated', name), text);

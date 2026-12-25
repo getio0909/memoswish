@@ -3058,19 +3058,6 @@
       }
     }
   },
-  "retentionSuggested": "根据你的复习记录，建议设为 {rate}。",
-  "@retentionSuggested": {
-    "description": "Suggested target recall computed from the learner’s own reviews.",
-    "placeholders": {
-      "rate": {
-        "type": "String"
-      }
-    }
-  },
-  "retentionUseSuggested": "采用建议",
-  "@retentionUseSuggested": {
-    "description": "Button that applies the suggested target recall."
-  },
   "feedEmptyDailyLimit": "今天的新卡已经学完，暂时没有到期的复习。",
   "@feedEmptyDailyLimit": {
     "description": "Empty feed text when a daily new-card limit has been reached."
@@ -3199,6 +3186,10 @@
         "type": "String"
       }
     }
+  },
+  "studyNextDueTomorrow": "下次复习：明天",
+  "@studyNextDueTomorrow": {
+    "description": "The next cards are due on the next study day."
   },
   "studyPractice": "继续练习",
   "@studyPractice": {

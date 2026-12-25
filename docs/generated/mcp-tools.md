@@ -2986,6 +2986,15 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
           "string",
           "null"
         ]
+      },
+      "utc_offset_minutes": {
+        "default": null,
+        "description": "学习者所在时区相对 UTC 的分钟数，-840–840；提供后到期数按学习日计算，与 App 一致。",
+        "format": "int32",
+        "type": [
+          "integer",
+          "null"
+        ]
       }
     },
     "type": "object"
