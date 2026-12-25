@@ -90,7 +90,10 @@ class FeedViewState {
   /// 包括当前卡片在内，今天还剩多少张；没有终点的来源为空。
   int? get studyLeft {
     final progress = this.progress;
-    if (progress == null || source != FeedSource.study) return null;
+    if (source != FeedSource.study) return null;
+    // 断网时只知道手机上还有几张。
+    if (offlineMode) return endIndex - currentIndex;
+    if (progress == null) return null;
     return progress.due + progress.fresh + endIndex - currentIndex;
   }
 
@@ -231,6 +234,7 @@ class FeedController extends Notifier<FeedViewState> {
   late DualTrackMixer _mixer;
   late ImplicitFeedbackTracker _tracker;
   late AudioCoordinator _audio;
+  OfflineStudy? _offline;
   // 回调捕获固定持有者，重试替换池时仍能退役本世代最后使用的池。
   late List<PrefetchRingBuffer> _ringOwner;
   final Queue<FeedEvent> _pendingEvents = Queue<FeedEvent>();
@@ -300,6 +304,7 @@ class FeedController extends Notifier<FeedViewState> {
     _uploader = ref.watch(feedbackUploaderProvider);
     _favoritesProjection = PendingFavorites(capacity: _uploader.maxQueueLength);
     _answered.clear();
+    _offline = ref.watch(offlineStudyProvider);
     _clearUndo(updateState: false);
     final undoOffers = _uploader.enqueuedStream.listen(_offerUndo);
     final undoEnds = _uploader.releasedStream.listen((id) {
@@ -309,6 +314,7 @@ class FeedController extends Notifier<FeedViewState> {
       unawaited(undoOffers.cancel());
       unawaited(undoEnds.cancel());
       _undoTimer?.cancel();
+      _offlineTimer?.cancel();
     });
     final assets = ref.watch(assetRepositoryProvider);
     final clock = ref.watch(clockProvider);
@@ -380,13 +386,17 @@ class FeedController extends Notifier<FeedViewState> {
     final tracker = _tracker;
     final uploader = _uploader;
     final favorites = _favoritesProjection;
+    final offline = _offline;
     Future<void>? closing;
     Future<void> close() {
       if (closing != null) return closing!;
       final sessionId = _exposureSessionId;
       final ended = tracker.end(direction: SwipeDirection.none, velocity: 0);
       final feedback = sessionId != null && ended != null && _isNewAnswer(sessionId, ended) ? ended : null;
-      if (sessionId != null && feedback != null) favorites.admit(feedback);
+      if (sessionId != null && feedback != null) {
+        favorites.admit(feedback);
+        offline?.mark(feedback.cardId, answered: !feedback.recallFailed);
+      }
       favorites.endExposure();
       _disposed = true;
       ringOwner.single.retire();
@@ -782,6 +792,7 @@ class FeedController extends Notifier<FeedViewState> {
     // 误滑到的这张还没有作答，回去时不为它记录一次复习。
     _tracker.discard();
     _undone = undo.answer;
+    _offline?.mark(undo.answer.cardId, answered: false);
     _answered.removeWhere((key, _) => key == undo.answer.deliveryId || key.endsWith('/${undo.answer.slot}'));
     state = state.copyWith(emittedFeedback: state.emittedFeedback - 1);
     return undo.index;
@@ -852,7 +863,26 @@ class FeedController extends Notifier<FeedViewState> {
   /// App 生命周期：进入后台。
   void onAppPaused() {
     _audio.setBackground(true);
-    unawaited(_uploader.onAppPaused());
+    final offline = _offline;
+    final online = state.provenance is Live<FeedPage> && _workspaceConfirmed();
+    unawaited(
+      _uploader.onAppPaused().then((_) async {
+        // 答案上传后再取卡，保存的才是离开后要学的卡片。
+        if (offline != null && online && !_disposed) await offline.save();
+      }),
+    );
+  }
+
+  Cancelable? _offlineTimer;
+
+  /// 学习页可用几秒后，把接下来的卡片存到手机上。
+  void _saveForOffline() {
+    final offline = _offline;
+    if (offline == null || state.source != FeedSource.study || state.provenance is! Live<FeedPage>) return;
+    _offlineTimer?.cancel();
+    _offlineTimer = ref.read(schedulerProvider).schedule(const Duration(seconds: 5), () {
+      if (!_disposed && _workspaceConfirmed()) unawaited(offline.save());
+    });
   }
 
   /// App 生命周期：回到前台。
@@ -1123,6 +1153,8 @@ class FeedController extends Notifier<FeedViewState> {
     }
     if (!_isNewAnswer(sessionId, fb)) return;
     _answered[_answerKey(sessionId, fb)] = fb.flipped;
+    // 没记住的卡片还要再出现，不从手机上保存的卡片中去掉。
+    _offline?.mark(fb.cardId, answered: !fb.recallFailed);
     final generation = _generation;
     final index = _exposureIndex;
     // 只为看过答案或标记过的卡片提供撤销；旧服务端的收藏随答案上传，不能一起撤回。
@@ -1248,6 +1280,7 @@ class FeedController extends Notifier<FeedViewState> {
         clearError: true,
       );
       dispatch(PageLoaded(_ring.length));
+      _saveForOffline();
     } catch (e, st) {
       _log.warning('Failed to load first feed page', e, st);
       if (_disposed || generation != _generation) {
@@ -1302,6 +1335,7 @@ class FeedController extends Notifier<FeedViewState> {
     final current = _itemAt(state.currentIndex);
     if (!identical(visible, current)) _hydrateCard(current);
     unawaited(_loadMore());
+    _saveForOffline();
   }
 
   Future<void> loadDecks() async {

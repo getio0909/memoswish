@@ -2185,6 +2185,10 @@
   "@feedEnd": {
     "description": "界面文案 feedEnd"
   },
+  "offlineEnd": "You’ve finished the cards saved on this phone. Your answers are kept and will upload when you’re back online.",
+  "@offlineEnd": {
+    "description": "End of the cards that were saved for studying without a connection."
+  },
   "communityJoin": "Join to learn",
   "@communityJoin": {
     "description": "界面文案 communityJoin"

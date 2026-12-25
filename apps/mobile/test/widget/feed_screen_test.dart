@@ -102,6 +102,7 @@ void main() {
           feedbackRepositoryProvider.overrideWithValue(feedbackRepo),
           feedbackQueueStoreProvider.overrideWithValue(queueStore),
           assetRepositoryProvider.overrideWithValue(FakeAssetRepository()),
+          offlineStudyProvider.overrideWithValue(null),
           audioPlayerFactoryProvider.overrideWithValue(() => players.call),
           studyAccessProvider.overrideWithValue(StudyAccess.confirmed),
           audioSessionProvider.overrideWithValue(SilentAudioSession()),
