@@ -3321,5 +3321,111 @@
   "catalogBatchOverlap": "和你已有的卡片重复，请单独加入再决定。",
   "@catalogBatchOverlap": {
     "description": "Reason a deck was left out when adding several."
+  },
+  "backupTitle": "备份或搬家",
+  "@backupTitle": {
+    "description": "Back up or move your cards."
+  },
+  "backupHint": "留一份备份，或把全部内容搬到另一个服务器",
+  "@backupHint": {
+    "description": "Back up or move your cards."
+  },
+  "backupIntro": "备份是一个文件，包含你的全部卡组、图片、声音，以及每张卡片记得有多牢。可以妥善保存，也可以在另一个服务器上恢复，例如你自己运行的服务器。",
+  "@backupIntro": {
+    "description": "Back up or move your cards."
+  },
+  "backupNoProgress": "这个服务器版本较旧，备份只包含卡片，不包含学习进度。",
+  "@backupNoProgress": {
+    "description": "Back up or move your cards."
+  },
+  "backupSave": "保存备份",
+  "@backupSave": {
+    "description": "Back up or move your cards."
+  },
+  "backupRestore": "恢复备份",
+  "@backupRestore": {
+    "description": "Back up or move your cards."
+  },
+  "backupStays": "连续天数、每日记录和你分享的卡组留在这个账户里。这个账户不会被更改或删除。",
+  "@backupStays": {
+    "description": "Back up or move your cards."
+  },
+  "backupStep": "第 {done} 个，共 {total} 个：{deck}",
+  "@backupStep": {
+    "description": "Back up or move your cards.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "deck": {
+        "type": "String"
+      }
+    }
+  },
+  "backupSaved": "已保存 {decks} 个卡组，其中 {cards} 张卡片带有学习进度。",
+  "@backupSaved": {
+    "description": "Back up or move your cards.",
+    "placeholders": {
+      "decks": {
+        "type": "int"
+      },
+      "cards": {
+        "type": "int"
+      }
+    }
+  },
+  "backupRestored": "新增 {decks} 个卡组，{cards} 张卡片恢复了学习进度。",
+  "@backupRestored": {
+    "description": "Back up or move your cards.",
+    "placeholders": {
+      "decks": {
+        "type": "int"
+      },
+      "cards": {
+        "type": "int"
+      }
+    }
+  },
+  "backupAlreadyHere": "有 {decks} 个卡组这里已经有了，没有重复添加。",
+  "@backupAlreadyHere": {
+    "description": "Back up or move your cards.",
+    "placeholders": {
+      "decks": {
+        "type": "int"
+      }
+    }
+  },
+  "backupWithoutMedia": "图片和声音太大，以下卡组只保存了文字：{decks}",
+  "@backupWithoutMedia": {
+    "description": "Back up or move your cards.",
+    "placeholders": {
+      "decks": {
+        "type": "String"
+      }
+    }
+  },
+  "backupFailed": "没有包含：{decks}",
+  "@backupFailed": {
+    "description": "Back up or move your cards.",
+    "placeholders": {
+      "decks": {
+        "type": "String"
+      }
+    }
+  },
+  "backupInterrupted": "中途停下了。请检查网络后重试。再次恢复同一个文件会接着完成。",
+  "@backupInterrupted": {
+    "description": "Back up or move your cards."
+  },
+  "backupUnreadable": "这不是 Memoswish 的备份，或者文件已损坏。",
+  "@backupUnreadable": {
+    "description": "Back up or move your cards."
+  },
+  "backupNewer": "这个备份来自更新版本的 Memoswish。请先更新 App 再试。",
+  "@backupNewer": {
+    "description": "Back up or move your cards."
   }
 }

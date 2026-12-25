@@ -47,7 +47,7 @@ pub struct AppState {
 
 /// 编译期启用的特性。
 pub fn compiled_features() -> Vec<String> {
-    let mut f = vec!["personal-library-v1".to_string()];
+    let mut f = vec!["personal-library-v1".to_string(), "study-progress-v1".to_string()];
     if cfg!(feature = "self-hosted") {
         f.push("self-hosted".to_string());
     }

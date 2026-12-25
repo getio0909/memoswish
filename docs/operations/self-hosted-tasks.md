@@ -17,6 +17,7 @@ fi
 
 也可安装自带的起步卡组，或在 App 的“我的内容”中选择“导入内容包”，按来源准备要粘贴的 JSON。
 
+- 把一个账户的全部卡组和学习进度搬到另一个服务器（包括在公共服务和自己的服务器之间）：在 App 的“设置 → 备份或搬家”保存备份，登录另一个服务器后恢复同一个文件。连续天数、每日记录和已分享的卡组留在原账户。
 - Memoswish 卡组使用 `GET /v1/decks/{deck_id}/export/portable`，或调用 MCP `deck_export_portable` 并取出返回的 `structuredContent`。当前服务端根据卡片元数据导出 PortableDeckPack 2.1 或 2.2。将完整的内容包 JSON 粘贴到文本框，上限为 12 MiB。
 - Anki 卡组导出为 Anki Deck Package (`.apkg`)，勾选“Support older Anki versions”（支持较旧的 Anki 版本）。将导出的文件内容编码为单行 Base64，再把形如 `{"apkg_base64":"<Base64 字符串>"}` 的完整 JSON 粘贴到文本框。APKG 原文件上限为 10 MiB。[Anki 导出说明](https://docs.ankiweb.net/manual/exporting#deck-apkg)
 

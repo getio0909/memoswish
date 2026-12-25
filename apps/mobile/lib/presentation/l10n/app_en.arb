@@ -3321,5 +3321,111 @@
   "catalogBatchOverlap": "Has cards you already have. Add it on its own to decide.",
   "@catalogBatchOverlap": {
     "description": "Reason a deck was left out when adding several."
+  },
+  "backupTitle": "Back up or move",
+  "@backupTitle": {
+    "description": "Back up or move your cards."
+  },
+  "backupHint": "Keep a copy, or take everything to another server",
+  "@backupHint": {
+    "description": "Back up or move your cards."
+  },
+  "backupIntro": "A backup is one file with all your decks, their pictures and sound, and how well you know each card. Keep it somewhere safe, or restore it on another server, such as one you run yourself.",
+  "@backupIntro": {
+    "description": "Back up or move your cards."
+  },
+  "backupNoProgress": "This server is too old to include study progress. The backup will hold your cards only.",
+  "@backupNoProgress": {
+    "description": "Back up or move your cards."
+  },
+  "backupSave": "Save a backup",
+  "@backupSave": {
+    "description": "Back up or move your cards."
+  },
+  "backupRestore": "Restore a backup",
+  "@backupRestore": {
+    "description": "Back up or move your cards."
+  },
+  "backupStays": "Your streak, daily history and shared decks stay with this account. Your account here is not changed or deleted.",
+  "@backupStays": {
+    "description": "Back up or move your cards."
+  },
+  "backupStep": "{done} of {total}: {deck}",
+  "@backupStep": {
+    "description": "Back up or move your cards.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "deck": {
+        "type": "String"
+      }
+    }
+  },
+  "backupSaved": "{decks, plural, =1{Saved 1 deck} other{Saved {decks} decks}}, with progress on {cards, plural, =1{1 card} other{{cards} cards}}.",
+  "@backupSaved": {
+    "description": "Back up or move your cards.",
+    "placeholders": {
+      "decks": {
+        "type": "int"
+      },
+      "cards": {
+        "type": "int"
+      }
+    }
+  },
+  "backupRestored": "{decks, plural, =0{No new decks} =1{Added 1 deck} other{Added {decks} decks}}. Progress is back on {cards, plural, =1{1 card} other{{cards} cards}}.",
+  "@backupRestored": {
+    "description": "Back up or move your cards.",
+    "placeholders": {
+      "decks": {
+        "type": "int"
+      },
+      "cards": {
+        "type": "int"
+      }
+    }
+  },
+  "backupAlreadyHere": "{decks, plural, =1{1 deck was already here and was} other{{decks} decks were already here and were}} not added again.",
+  "@backupAlreadyHere": {
+    "description": "Back up or move your cards.",
+    "placeholders": {
+      "decks": {
+        "type": "int"
+      }
+    }
+  },
+  "backupWithoutMedia": "Saved without pictures and sound, because they are too large: {decks}",
+  "@backupWithoutMedia": {
+    "description": "Back up or move your cards.",
+    "placeholders": {
+      "decks": {
+        "type": "String"
+      }
+    }
+  },
+  "backupFailed": "Not included: {decks}",
+  "@backupFailed": {
+    "description": "Back up or move your cards.",
+    "placeholders": {
+      "decks": {
+        "type": "String"
+      }
+    }
+  },
+  "backupInterrupted": "This stopped partway. Check your connection and try again. Restoring the same file continues where it stopped.",
+  "@backupInterrupted": {
+    "description": "Back up or move your cards."
+  },
+  "backupUnreadable": "This isn’t a Memoswish backup, or the file is damaged.",
+  "@backupUnreadable": {
+    "description": "Back up or move your cards."
+  },
+  "backupNewer": "This backup was made by a newer version of Memoswish. Update the app, then try again.",
+  "@backupNewer": {
+    "description": "Back up or move your cards."
   }
 }

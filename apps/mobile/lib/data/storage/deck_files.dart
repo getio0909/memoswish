@@ -8,6 +8,8 @@ import 'dart:typed_data';
 import 'package:file_selector/file_selector.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../../domain/ports/study_backup.dart';
+
 /// 选中的卡组文件：名称只用于判断格式与默认标题，内容整体读入后由调用方解析。
 class DeckFile {
   const DeckFile(this.name, this.bytes);
@@ -57,7 +59,7 @@ String deckExportFileName(String title) {
 /// 导出正文与服务端 PortableDeckPack JSON 逐字段一致，可原样导入。
 List<int> encodeDeckExport(Map<String, Object?> pack) => utf8.encode(jsonEncode(pack));
 
-class SystemDeckFileTransfer implements DeckFileTransfer {
+class SystemDeckFileTransfer implements DeckFileTransfer, BackupFiles {
   SystemDeckFileTransfer({
     required this.shareFile,
     this.open = _openFile,
@@ -94,6 +96,25 @@ class SystemDeckFileTransfer implements DeckFileTransfer {
     }
   }
 
+  @override
+  Future<Stream<String>?> pickLines() async {
+    final file = await open();
+    if (file == null) return null;
+    return _lines(file);
+  }
+
+  Stream<String> _lines(XFile file) async* {
+    try {
+      yield* file
+          .openRead()
+          .cast<List<int>>()
+          .transform(const Utf8Decoder(allowMalformed: true))
+          .transform(const LineSplitter());
+    } finally {
+      await _discardPickerCopy(file.path);
+    }
+  }
+
   /// Android 选择器把所选文件复制到缓存目录下的独立子目录；读入后删除这份副本。
   /// 只删除位于本应用缓存或临时目录内的文件，原始文件不受影响。
   Future<void> _discardPickerCopy(String path) async {
@@ -123,9 +144,26 @@ class SystemDeckFileTransfer implements DeckFileTransfer {
   bool _erased = false;
 
   @override
-  Future<bool> share(String fileName, List<int> bytes) async {
+  Future<bool> share(String fileName, List<int> bytes) =>
+      _share(fileName, (file) => file.writeAsBytes(bytes, flush: true));
+
+  @override
+  Future<bool> shareLines(String fileName, Stream<String> lines) => _share(fileName, (file) async {
+    final output = await file.open(mode: FileMode.writeOnly);
+    try {
+      await for (final line in lines) {
+        if (_erased) throw StateError('Deck export erased');
+        await output.writeFrom(utf8.encode('$line\n'));
+      }
+      await output.flush();
+    } finally {
+      await output.close();
+    }
+  });
+
+  Future<bool> _share(String fileName, Future<void> Function(File file) write) async {
     if (_erased) throw StateError('Deck export erased');
-    final writing = _writing.then((_) => _write(fileName, bytes));
+    final writing = _writing.then((_) => _write(fileName, write));
     _writing = writing.then<void>((_) {}, onError: (Object _) {});
     final path = await writing;
     // 写入期间会话已结束时，副本由 erase 删除，不再交给系统分享。
@@ -133,14 +171,14 @@ class SystemDeckFileTransfer implements DeckFileTransfer {
     return shareFile(path);
   }
 
-  Future<String> _write(String fileName, List<int> bytes) async {
+  Future<String> _write(String fileName, Future<void> Function(File file) write) async {
     if (_erased) throw StateError('Deck export erased');
     final root = await temporaryDirectory();
     final directory = Directory('${root.path}/$exportFolder');
     if (await directory.exists()) await directory.delete(recursive: true);
     await directory.create(recursive: true);
     final file = File('${directory.path}/$fileName');
-    await file.writeAsBytes(bytes, flush: true);
+    await write(file);
     return file.path;
   }
 

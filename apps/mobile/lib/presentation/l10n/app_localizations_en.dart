@@ -2491,4 +2491,84 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get catalogBatchOverlap => 'Has cards you already have. Add it on its own to decide.';
+
+  @override
+  String get backupTitle => 'Back up or move';
+
+  @override
+  String get backupHint => 'Keep a copy, or take everything to another server';
+
+  @override
+  String get backupIntro =>
+      'A backup is one file with all your decks, their pictures and sound, and how well you know each card. Keep it somewhere safe, or restore it on another server, such as one you run yourself.';
+
+  @override
+  String get backupNoProgress =>
+      'This server is too old to include study progress. The backup will hold your cards only.';
+
+  @override
+  String get backupSave => 'Save a backup';
+
+  @override
+  String get backupRestore => 'Restore a backup';
+
+  @override
+  String get backupStays =>
+      'Your streak, daily history and shared decks stay with this account. Your account here is not changed or deleted.';
+
+  @override
+  String backupStep(int done, int total, String deck) {
+    return '$done of $total: $deck';
+  }
+
+  @override
+  String backupSaved(int decks, int cards) {
+    String _temp0 = intl.Intl.pluralLogic(decks, locale: localeName, other: 'Saved $decks decks', one: 'Saved 1 deck');
+    String _temp1 = intl.Intl.pluralLogic(cards, locale: localeName, other: '$cards cards', one: '1 card');
+    return '$_temp0, with progress on $_temp1.';
+  }
+
+  @override
+  String backupRestored(int decks, int cards) {
+    String _temp0 = intl.Intl.pluralLogic(
+      decks,
+      locale: localeName,
+      other: 'Added $decks decks',
+      one: 'Added 1 deck',
+      zero: 'No new decks',
+    );
+    String _temp1 = intl.Intl.pluralLogic(cards, locale: localeName, other: '$cards cards', one: '1 card');
+    return '$_temp0. Progress is back on $_temp1.';
+  }
+
+  @override
+  String backupAlreadyHere(int decks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      decks,
+      locale: localeName,
+      other: '$decks decks were already here and were',
+      one: '1 deck was already here and was',
+    );
+    return '$_temp0 not added again.';
+  }
+
+  @override
+  String backupWithoutMedia(String decks) {
+    return 'Saved without pictures and sound, because they are too large: $decks';
+  }
+
+  @override
+  String backupFailed(String decks) {
+    return 'Not included: $decks';
+  }
+
+  @override
+  String get backupInterrupted =>
+      'This stopped partway. Check your connection and try again. Restoring the same file continues where it stopped.';
+
+  @override
+  String get backupUnreadable => 'This isn’t a Memoswish backup, or the file is damaged.';
+
+  @override
+  String get backupNewer => 'This backup was made by a newer version of Memoswish. Update the app, then try again.';
 }

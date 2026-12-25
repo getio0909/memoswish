@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../domain/domain.dart';
 import '../accessibility/motion.dart';
 import '../account/account_screen.dart';
+import '../account/backup_screen.dart';
 import '../ai/ai_settings_screen.dart';
 import '../appearance/appearance_settings.dart';
 import '../audio/pronunciation.dart';
@@ -89,6 +90,15 @@ class SettingsScreen extends ConsumerWidget {
                   leading: const Icon(Icons.manage_accounts_outlined),
                   onTap: () =>
                       Navigator.of(context).push(motionPageRoute<void>(context, builder: (_) => const AccountScreen())),
+                ),
+              if (session.mode != ConnectionMode.demo)
+                ListTile(
+                  key: const ValueKey('backup-entry'),
+                  title: Text(strings.backupTitle),
+                  subtitle: Text(strings.backupHint),
+                  leading: const Icon(Icons.drive_file_move_outlined),
+                  onTap: () =>
+                      Navigator.of(context).push(motionPageRoute<void>(context, builder: (_) => const BackupScreen())),
                 ),
               ListTile(
                 key: const ValueKey('privacy-settings'),

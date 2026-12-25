@@ -113,6 +113,9 @@ class ServerInfo {
   /// 密码生命周期端点从协议 2.15 起提供。
   bool get supportsPasswordLifecycle =>
       protocolMajor == 2 && (int.tryParse(protocolVersion.split('.').elementAtOrNull(1) ?? '') ?? -1) >= 15;
+
+  /// 可以读取和恢复每张卡片的学习进度，用于备份和搬家。
+  bool get supportsStudyProgress => features.contains('study-progress-v1');
   bool get supportsLibrary => features.contains('personal-library-v1');
 
   /// 协议主版本号（解析失败返回 -1）。

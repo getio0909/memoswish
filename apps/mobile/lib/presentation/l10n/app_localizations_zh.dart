@@ -2363,4 +2363,64 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get catalogBatchOverlap => '和你已有的卡片重复，请单独加入再决定。';
+
+  @override
+  String get backupTitle => '备份或搬家';
+
+  @override
+  String get backupHint => '留一份备份，或把全部内容搬到另一个服务器';
+
+  @override
+  String get backupIntro => '备份是一个文件，包含你的全部卡组、图片、声音，以及每张卡片记得有多牢。可以妥善保存，也可以在另一个服务器上恢复，例如你自己运行的服务器。';
+
+  @override
+  String get backupNoProgress => '这个服务器版本较旧，备份只包含卡片，不包含学习进度。';
+
+  @override
+  String get backupSave => '保存备份';
+
+  @override
+  String get backupRestore => '恢复备份';
+
+  @override
+  String get backupStays => '连续天数、每日记录和你分享的卡组留在这个账户里。这个账户不会被更改或删除。';
+
+  @override
+  String backupStep(int done, int total, String deck) {
+    return '第 $done 个，共 $total 个：$deck';
+  }
+
+  @override
+  String backupSaved(int decks, int cards) {
+    return '已保存 $decks 个卡组，其中 $cards 张卡片带有学习进度。';
+  }
+
+  @override
+  String backupRestored(int decks, int cards) {
+    return '新增 $decks 个卡组，$cards 张卡片恢复了学习进度。';
+  }
+
+  @override
+  String backupAlreadyHere(int decks) {
+    return '有 $decks 个卡组这里已经有了，没有重复添加。';
+  }
+
+  @override
+  String backupWithoutMedia(String decks) {
+    return '图片和声音太大，以下卡组只保存了文字：$decks';
+  }
+
+  @override
+  String backupFailed(String decks) {
+    return '没有包含：$decks';
+  }
+
+  @override
+  String get backupInterrupted => '中途停下了。请检查网络后重试。再次恢复同一个文件会接着完成。';
+
+  @override
+  String get backupUnreadable => '这不是 Memoswish 的备份，或者文件已损坏。';
+
+  @override
+  String get backupNewer => '这个备份来自更新版本的 Memoswish。请先更新 App 再试。';
 }
