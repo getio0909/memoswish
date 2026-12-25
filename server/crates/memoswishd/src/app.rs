@@ -218,6 +218,11 @@ impl AppState {
                 "Legacy password profile preserves login; explicitly configure SMTP and enable password lifecycle or select OIDC-only disabled profile"
             );
         }
+        for setting in cfg.unlimited_for_strangers() {
+            tracing::warn!(target: "memoswish::app",
+                "Anyone can sign up and {setting} is unlimited; set it so one account cannot fill the disk"
+            );
+        }
         let password_mail = if cfg.mode == DeploymentMode::MultiTenant
             && cfg.password_profile != crate::password_mail::PasswordProfile::Disabled
         {
