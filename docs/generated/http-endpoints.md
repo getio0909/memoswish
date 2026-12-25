@@ -12,6 +12,8 @@ GET 包含 Axum 自动提供的 HEAD。通配兜底也列入清单。注册不�
 
 | 方法 | 路径 | Handler | 注册条件 | 来源 |
 | --- | --- | --- | --- | --- |
+| GET | `/` | `home` | 所有构建 | [源码](../../server/crates/memoswishd/src/web.rs) |
+| HEAD | `/` | `home（GET 自动提供）` | 所有构建 | [源码](../../server/crates/memoswishd/src/web.rs) |
 | GET | `/.well-known/oauth-authorization-server` | `server_metadata` | # [cfg (feature = "mcp-oauth")]，feature mcp-oauth，mode = multi_tenant，oauth.enabled = true，mcp.http_enabled = true | [源码](../../server/crates/memoswishd/src/oauth.rs) |
 | HEAD | `/.well-known/oauth-authorization-server` | `server_metadata（GET 自动提供）` | # [cfg (feature = "mcp-oauth")]，feature mcp-oauth，mode = multi_tenant，oauth.enabled = true，mcp.http_enabled = true | [源码](../../server/crates/memoswishd/src/oauth.rs) |
 | GET | `/.well-known/oauth-protected-resource` | `resource_metadata` | # [cfg (feature = "mcp-oauth")]，feature mcp-oauth，mode = multi_tenant，oauth.enabled = true，mcp.http_enabled = true | [源码](../../server/crates/memoswishd/src/oauth.rs) |
@@ -226,6 +228,9 @@ GET 包含 Axum 自动提供的 HEAD。通配兜底也列入清单。注册不�
 | GET | `/v1/learning/decks` | `study_list` | 所有构建 | [源码](../../server/crates/memoswishd/src/learning_controls.rs) |
 | HEAD | `/v1/learning/decks` | `study_list（GET 自动提供）` | 所有构建 | [源码](../../server/crates/memoswishd/src/learning_controls.rs) |
 | POST | `/v1/learning/decks/{id}/control` | `set_study_deck` | 所有构建 | [源码](../../server/crates/memoswishd/src/learning_controls.rs) |
+| GET | `/v1/learning/decks/{id}/progress` | `progress` | 所有构建 | [源码](../../server/crates/memoswishd/src/learning_controls.rs) |
+| HEAD | `/v1/learning/decks/{id}/progress` | `progress（GET 自动提供）` | 所有构建 | [源码](../../server/crates/memoswishd/src/learning_controls.rs) |
+| POST | `/v1/learning/decks/{id}/progress` | `restore_progress` | 所有构建 | [源码](../../server/crates/memoswishd/src/learning_controls.rs) |
 | GET | `/v1/learning/hidden` | `hidden` | 所有构建 | [源码](../../server/crates/memoswishd/src/learning_controls.rs) |
 | HEAD | `/v1/learning/hidden` | `hidden（GET 自动提供）` | 所有构建 | [源码](../../server/crates/memoswishd/src/learning_controls.rs) |
 | GET | `/v1/learning/preferences` | `preferences` | 所有构建 | [源码](../../server/crates/memoswishd/src/learning_controls.rs) |

@@ -44,7 +44,7 @@
 | `smtp.max_in_flight` | `usize` | `4` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/password_mail.rs) |
 | `smtp.timeout_secs` | `u64` | `15` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/password_mail.rs) |
 | `password_work.workers` | `usize` | `2` | — | 所有构建 | [源码](../../server/crates/memoswish-auth/src/password.rs) |
-| `password_work.queue` | `usize` | `8` | — | 所有构建 | [源码](../../server/crates/memoswish-auth/src/password.rs) |
+| `password_work.queue` | `usize` | `48` | — | 所有构建 | [源码](../../server/crates/memoswish-auth/src/password.rs) |
 | `password_work.max_bytes` | `usize` | `1024` | — | 所有构建 | [源码](../../server/crates/memoswish-auth/src/password.rs) |
 | `proxy_trust.trusted_peers` | `Vec < IpAddr >` | `[]` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/auth_defenses.rs) |
 | `proxy_trust.normalized_header` | `Option < String >` | `null` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/auth_defenses.rs) |
