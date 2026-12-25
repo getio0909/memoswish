@@ -2909,3 +2909,11 @@ async fn community_catalog_needs_only_public_projection_tables() {
     assert!(repo.previews(CatalogViewer::Anonymous, Some(&cursor), 1, None).await.unwrap().items.is_empty());
     assert!(repo.detail(CatalogViewer::Anonymous, "public", None).await.unwrap().is_none());
 }
+
+crate::progress::progress_impl!(
+    SqliteRepository,
+    sqlx::Sqlite,
+    row_to_memory,
+    |time: Option<DateTime<Utc>>| time.as_ref().map(fmt_ts),
+    "SELECT id,json_extract(body,'$.content.provenance.source_id') AS source FROM cards WHERE tenant_id=$1 AND deck_id=$2"
+);

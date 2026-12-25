@@ -563,6 +563,24 @@ class MemoswishApi implements OidcGateway, OpaqueOidcGateway {
     return PortableDeckPack.fromJson(asJsonMap(await _get('/v1/decks/${Uri.encodeComponent(deckId)}/export/portable')));
   }
 
+  /// 备份保留服务端给出的完整内容，不经过本机模型，避免丢掉这个版本不认识的字段。
+  Future<JsonMap> exportDeckForBackup(String deckId, {required bool media}) async {
+    if (isOfflineDemo) throw StateError('Backup requires a server');
+    final path = '/v1/decks/${Uri.encodeComponent(deckId)}/export';
+    return asJsonMap(media ? await _get('$path/portable', query: {'exclude_archived': 'true'}) : await _get(path));
+  }
+
+  Future<Deck> importDeckFromBackup(JsonMap pack, {required String requestId}) async =>
+      Deck.fromJson(asJsonMap(await _post('/v1/decks/import/portable', pack, headers: {'Idempotency-Key': requestId})));
+
+  Future<DeckProgress> deckProgress(String deckId) async =>
+      DeckProgress.fromJson(asJsonMap(await _get('/v1/learning/decks/${Uri.encodeComponent(deckId)}/progress')));
+
+  Future<DeckProgressReceipt> restoreDeckProgress(String deckId, DeckProgress progress) async =>
+      DeckProgressReceipt.fromJson(
+        asJsonMap(await _post('/v1/learning/decks/${Uri.encodeComponent(deckId)}/progress', progress.toJson())),
+      );
+
   /// 重试必须复用调用方保存的身份；不自动补发或生成语音。
   Future<Deck> importPortableDeck(PortableDeckPack pack, {required String requestId}) async {
     if (isOfflineDemo) throw StateError('Portable import requires a server');

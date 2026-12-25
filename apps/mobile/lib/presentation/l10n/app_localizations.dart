@@ -4375,6 +4375,102 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'和你已有的卡片重复，请单独加入再决定。'**
   String get catalogBatchOverlap;
+
+  /// Back up or move your cards.
+  ///
+  /// In zh, this message translates to:
+  /// **'备份或搬家'**
+  String get backupTitle;
+
+  /// Back up or move your cards.
+  ///
+  /// In zh, this message translates to:
+  /// **'留一份备份，或把全部内容搬到另一个服务器'**
+  String get backupHint;
+
+  /// Back up or move your cards.
+  ///
+  /// In zh, this message translates to:
+  /// **'备份是一个文件，包含你的全部卡组、图片、声音，以及每张卡片记得有多牢。可以妥善保存，也可以在另一个服务器上恢复，例如你自己运行的服务器。'**
+  String get backupIntro;
+
+  /// Back up or move your cards.
+  ///
+  /// In zh, this message translates to:
+  /// **'这个服务器版本较旧，备份只包含卡片，不包含学习进度。'**
+  String get backupNoProgress;
+
+  /// Back up or move your cards.
+  ///
+  /// In zh, this message translates to:
+  /// **'保存备份'**
+  String get backupSave;
+
+  /// Back up or move your cards.
+  ///
+  /// In zh, this message translates to:
+  /// **'恢复备份'**
+  String get backupRestore;
+
+  /// Back up or move your cards.
+  ///
+  /// In zh, this message translates to:
+  /// **'连续天数、每日记录和你分享的卡组留在这个账户里。这个账户不会被更改或删除。'**
+  String get backupStays;
+
+  /// Back up or move your cards.
+  ///
+  /// In zh, this message translates to:
+  /// **'第 {done} 个，共 {total} 个：{deck}'**
+  String backupStep(int done, int total, String deck);
+
+  /// Back up or move your cards.
+  ///
+  /// In zh, this message translates to:
+  /// **'已保存 {decks} 个卡组，其中 {cards} 张卡片带有学习进度。'**
+  String backupSaved(int decks, int cards);
+
+  /// Back up or move your cards.
+  ///
+  /// In zh, this message translates to:
+  /// **'新增 {decks} 个卡组，{cards} 张卡片恢复了学习进度。'**
+  String backupRestored(int decks, int cards);
+
+  /// Back up or move your cards.
+  ///
+  /// In zh, this message translates to:
+  /// **'有 {decks} 个卡组这里已经有了，没有重复添加。'**
+  String backupAlreadyHere(int decks);
+
+  /// Back up or move your cards.
+  ///
+  /// In zh, this message translates to:
+  /// **'图片和声音太大，以下卡组只保存了文字：{decks}'**
+  String backupWithoutMedia(String decks);
+
+  /// Back up or move your cards.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有包含：{decks}'**
+  String backupFailed(String decks);
+
+  /// Back up or move your cards.
+  ///
+  /// In zh, this message translates to:
+  /// **'中途停下了。请检查网络后重试。再次恢复同一个文件会接着完成。'**
+  String get backupInterrupted;
+
+  /// Back up or move your cards.
+  ///
+  /// In zh, this message translates to:
+  /// **'这不是 Memoswish 的备份，或者文件已损坏。'**
+  String get backupUnreadable;
+
+  /// Back up or move your cards.
+  ///
+  /// In zh, this message translates to:
+  /// **'这个备份来自更新版本的 Memoswish。请先更新 App 再试。'**
+  String get backupNewer;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -259,6 +259,21 @@ final Map<String, _Codec> _codecs = {
     encode: (o) => (o as HiddenCardsPage).toJson(),
     schema: 'hidden-cards-page',
   ),
+  'card-progress.json': (
+    parse: CardProgress.fromJson,
+    encode: (o) => (o as CardProgress).toJson(),
+    schema: 'card-progress',
+  ),
+  'deck-progress.json': (
+    parse: DeckProgress.fromJson,
+    encode: (o) => (o as DeckProgress).toJson(),
+    schema: 'deck-progress',
+  ),
+  'deck-progress-receipt.json': (
+    parse: DeckProgressReceipt.fromJson,
+    encode: (o) => (o as DeckProgressReceipt).toJson(),
+    schema: 'deck-progress-receipt',
+  ),
   'study-list.json': (parse: StudyList.fromJson, encode: (o) => (o as StudyList).toJson(), schema: 'study-list'),
   'study-deck-command.json': (
     parse: StudyDeckCommand.fromJson,

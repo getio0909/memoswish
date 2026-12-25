@@ -240,7 +240,7 @@ q 为 1–120 个 Unicode 字符，去掉首尾空白后须非空，禁止控制
 | --- | --- |
 | 2.38.0 | 新增学习清单 `GET v1/learning/decks` 与 `POST v1/learning/decks/{id}/control`；信息流增加 `mode=study`，只学本人的卡片并先复习到期的，以及 `mode=discover`，登录后可以只浏览社区卡片；统计的到期数不再计入已隐藏或移出清单的卡片。 |
 | 2.39.0 | `mode=study` 学完到期和新卡后返回空页，刚才没记住的卡片约 10 分钟后或队列末尾再出现；新增 `mode=practice` 提前练习未到期的卡片；两者的响应带 `progress`。到期数与投放采用相同口径。手机时间比服务器快时，按上传时间校正复习时间。 |
-| 2.40.0 | 信息流、学习统计和学习清单接受 `utc_offset_minutes`，按本地学习日判断到期，学完当天的卡片后当天不再有新的到期卡片。朗读循环次数不再影响评分和收藏；看过答案或要点后停留超过 2 分钟也计为一次复习。不再返回 `recommended_retention`。 |
+| 2.40.0 | 信息流、学习统计和学习清单接受 `utc_offset_minutes`，按本地学习日判断到期，学完当天的卡片后当天不再有新的到期卡片。朗读循环次数不再影响评分和收藏；看过答案或要点后停留超过 2 分钟也计为一次复习。不再返回 `recommended_retention`。新增 `GET`/`POST v1/learning/decks/{id}/progress`，备份和搬家时读取、恢复学习进度。 |
 | 2.37.0 | 反馈增加可选 `recall_failed`，长按改判为 Hard；学习偏好增加每日新卡上限与保持率建议；新增 `GET v1/stats/activity`、`DELETE v1/decks/{deck_id}`；解释增加可选 `task`（更多例句、检查句子）；复习历史、隐藏卡片、隐藏卡组和屏蔽作者返回可选名称。 |
 | 2.36.0 | 访客刷流 `GET v1/community/feed` 接受可选 `preferred_community_language`，同主要语言的卡组排在前面，其余随后。 |
 | 2.35.0 | 密码注册增加可选 consent，托管开户与告知、条款和成年地区声明同事务提交。 |
@@ -533,6 +533,21 @@ App 通过 移动会话 FIFO 命令读取/撤销，页面绑定打开时的会�
 收藏命令携带稳定 operation_id、desired_state、expected_revision（首次显式决定为 0）。同命令重试返回原回执，不重施旧动作；同 ID 异载荷或 revision 冲突为 409。显式取消一直覆盖隐式 star，直到下一次显式设置；不制造曝光或复习。
 
 `FeedbackAck.receipts` 是可选字段，缺省省略。存在时每个未拒绝事件有一项 outcome=delivered，并在 provenance 可知时包含 disposition。未知、legacy_unknown 或仅汇总 ACK 不能推断 applied。服务器历史只含接受的真实事件，scheduled 才是已应用复习；duplicate 不产生第二次历史，草稿及撤回发布卡片不进入资料库、搜索或历史，已删卡片标 archived，不授予旧正文/资产读取权限。本机 delivery 状态单独显示且有界。
+
+## 学习进度的备份与恢复（2.40）
+
+`GET /v1/server-info` 的 `features` 含 `study-progress-v1` 时开放：
+
+| 方法 | 路径 | 输入 / 响应 |
+| --- | --- | --- |
+| GET | `/v1/learning/decks/{deck_id}/progress` | `DeckProgress` |
+| POST | `/v1/learning/decks/{deck_id}/progress` | `DeckProgress` / `DeckProgressReceipt` |
+
+读取只返回本人复习过、收藏或暂停的卡片，需要 feed:read。`position` 是 `GET /v1/decks/{deck_id}/export/portable?exclude_archived=true` 中的卡片序号，`card_count` 是同一内容包的卡片数；内容包的卡片少于 `card_count` 说明两次读取之间删过卡片，序号不可用。
+
+恢复需要 feedback:write 和学习记录同意，一次最多 500 张。`card_id` 可以是目标卡片 ID，也可以是导入时内容包里的 ID（保存在卡片的 `provenance.source_id`）。目标服务端已经复习过的卡片保持不变，计入 `skipped`，所以重复提交同一份进度是安全的。只恢复排期、收藏和暂停状态，不补写复习历史，也不改变连续天数。
+
+App 把它和可移植内容包一起存成一个文件，每行一个卡组，用于备份或搬到另一个服务端。
 
 ## 媒体增量
 

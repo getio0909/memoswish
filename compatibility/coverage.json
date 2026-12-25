@@ -39,6 +39,7 @@
     "CardDraft": "server/crates/memoswish-protocol/src/card.rs",
     "CardExplanation": "server/crates/memoswish-protocol/src/card.rs",
     "CardFace": "server/crates/memoswish-protocol/src/card.rs",
+    "CardProgress": "server/crates/memoswish-protocol/src/library.rs",
     "CardRevision": "server/crates/memoswish-protocol/src/content_lifecycle.rs",
     "CardSave": "server/crates/memoswish-protocol/src/content_lifecycle.rs",
     "CardVisual": "server/crates/memoswish-protocol/src/card.rs",
@@ -92,6 +93,8 @@
     "DeckEdit": "server/crates/memoswish-protocol/src/content_lifecycle.rs",
     "DeckImportRequest": "server/crates/memoswish-protocol/src/imports.rs",
     "DeckPack": "server/crates/memoswish-protocol/src/card.rs",
+    "DeckProgress": "server/crates/memoswish-protocol/src/library.rs",
+    "DeckProgressReceipt": "server/crates/memoswish-protocol/src/library.rs",
     "DeploymentMode": "server/crates/memoswish-protocol/src/server.rs",
     "DiagnosticReceipt": "server/crates/memoswish-protocol/src/diagnostics.rs",
     "DiagnosticReport": "server/crates/memoswish-protocol/src/diagnostics.rs",
@@ -775,6 +778,12 @@
     [
       "server/crates/memoswishd/src/learning_controls.rs",
       "GET",
+      "/v1/learning/decks/{id}/progress",
+      "progress"
+    ],
+    [
+      "server/crates/memoswishd/src/learning_controls.rs",
+      "GET",
       "/v1/learning/hidden",
       "hidden"
     ],
@@ -795,6 +804,12 @@
       "POST",
       "/v1/learning/decks/{id}/control",
       "set_study_deck"
+    ],
+    [
+      "server/crates/memoswishd/src/learning_controls.rs",
+      "POST",
+      "/v1/learning/decks/{id}/progress",
+      "restore_progress"
     ],
     [
       "server/crates/memoswishd/src/learning_controls.rs",
