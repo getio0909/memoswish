@@ -188,13 +188,9 @@
   "@switchToLogin": {
     "description": "界面文案 switchToLogin"
   },
-  "displayName": "Display name",
+  "displayName": "Your name",
   "@displayName": {
     "description": "界面文案 displayName"
-  },
-  "tenantName": "Workspace name (optional)",
-  "@tenantName": {
-    "description": "界面文案 tenantName"
   },
   "connecting": "Connecting…",
   "@connecting": {
@@ -2676,9 +2672,26 @@
   "@registrationConsentTitle": {
     "description": "注册表单中告知、条款与资格确认区的标题"
   },
-  "registrationConsentPending": "Tick the three boxes and choose your region to continue.",
+  "registrationConsentPending": "Tick both boxes and choose your region to continue.",
   "@registrationConsentPending": {
     "description": "确认未完成时注册按钮下方的提示"
+  },
+  "registrationPolicyChoice": "I have read the privacy notice and accept the terms of service",
+  "@registrationPolicyChoice": {
+    "description": "One tick that records both the notice and the terms at sign-up."
+  },
+  "registrationAdultIn": "I declare that I live in this region and have reached the age of majority there: {region}",
+  "@registrationAdultIn": {
+    "description": "Declaration used when the server serves a single region.",
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "registrationConsentPendingShort": "Tick both boxes to continue.",
+  "@registrationConsentPendingShort": {
+    "description": "Shown while the two sign-up declarations are not ticked."
   },
   "registrationAgeHint": "We use these answers only to check that you can use this server. People under the age of majority and people in unsupported regions can’t sign up here.",
   "@registrationAgeHint": {

@@ -153,10 +153,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get switchToLogin => '已有账号？返回登录';
 
   @override
-  String get displayName => '昵称 / 显示名';
-
-  @override
-  String get tenantName => '工作区名称（可选）';
+  String get displayName => '你的称呼';
 
   @override
   String get connecting => '正在连接…';
@@ -1933,7 +1930,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get registrationConsentTitle => '注册前请确认';
 
   @override
-  String get registrationConsentPending => '勾选以上三项并选择所在地区后即可注册。';
+  String get registrationConsentPending => '勾选以上两项并选择所在地区后即可注册。';
+
+  @override
+  String get registrationPolicyChoice => '我已阅读隐私告知，并接受服务条款';
+
+  @override
+  String registrationAdultIn(String region) {
+    return '我自述居住在“$region”，并已达到当地的成年年龄';
+  }
+
+  @override
+  String get registrationConsentPendingShort => '勾选以上两项后即可注册。';
 
   @override
   String get registrationAgeHint => '这些信息仅用于确认你能否使用此服务器。未成年人及不支持地区的用户无法在此注册。';

@@ -160,10 +160,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get switchToLogin => 'Already registered? Sign in';
 
   @override
-  String get displayName => 'Display name';
-
-  @override
-  String get tenantName => 'Workspace name (optional)';
+  String get displayName => 'Your name';
 
   @override
   String get connecting => 'Connecting…';
@@ -2002,7 +1999,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get registrationConsentTitle => 'Before you sign up';
 
   @override
-  String get registrationConsentPending => 'Tick the three boxes and choose your region to continue.';
+  String get registrationConsentPending => 'Tick both boxes and choose your region to continue.';
+
+  @override
+  String get registrationPolicyChoice => 'I have read the privacy notice and accept the terms of service';
+
+  @override
+  String registrationAdultIn(String region) {
+    return 'I declare that I live in this region and have reached the age of majority there: $region';
+  }
+
+  @override
+  String get registrationConsentPendingShort => 'Tick both boxes to continue.';
 
   @override
   String get registrationAgeHint =>
