@@ -142,7 +142,7 @@ void main() {
         ProviderScope(
           overrides: [
             appVersionProvider.overrideWith((ref) async => installed),
-            liveServerInfoProvider.overrideWith((ref) async => (info: info, refreshedAt: DateTime.utc(2027))),
+            cachedServerInfoProvider.overrideWithValue((info: info, refreshedAt: DateTime.utc(2027))),
             cachedServerInfoProvider.overrideWithValue(null),
             policyLauncherProvider.overrideWithValue((uri) async {
               opened.add(uri);

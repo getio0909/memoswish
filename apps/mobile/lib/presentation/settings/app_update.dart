@@ -13,8 +13,8 @@ import 'server_info_provider.dart';
 /// App 与服务端同时以相同版本号发布；只比较已连接服务端报告的版本，不访问其他网站。
 final appUpdateProvider = Provider.autoDispose<String?>((ref) {
   final installed = _parse(ref.watch(appVersionProvider).value?.split(' ').first);
-  final live = ref.watch(liveServerInfoProvider);
-  final server = (live.asData?.value ?? ref.watch(cachedServerInfoProvider))?.info.version;
+  // App 启动和回到前台时会刷新这份公开信息，这里不另发请求。
+  final server = ref.watch(cachedServerInfoProvider)?.info.version;
   final offered = _parse(server);
   if (installed == null || offered == null) return null;
   for (var i = 0; i < 3; i++) {
