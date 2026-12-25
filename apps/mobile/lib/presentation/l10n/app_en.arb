@@ -3444,5 +3444,38 @@
   "backupNewer": "This backup was made by a newer version of Memoswish. Update the app, then try again.",
   "@backupNewer": {
     "description": "Back up or move your cards."
+  },
+  "reminderTitle": "Daily reminder",
+  "@reminderTitle": {
+    "description": "Daily study reminder."
+  },
+  "reminderHint": "Only on days you haven’t studied yet",
+  "@reminderHint": {
+    "description": "Daily study reminder."
+  },
+  "reminderBlocked": "Notifications are off for Memoswish. Turn them on in your phone’s settings.",
+  "@reminderBlocked": {
+    "description": "Daily study reminder."
+  },
+  "reminderTime": "Reminder time",
+  "@reminderTime": {
+    "description": "Daily study reminder."
+  },
+  "reminderNotification": "Your cards for today are ready.",
+  "@reminderNotification": {
+    "description": "Daily study reminder."
+  },
+  "updateTitle": "Memoswish {version} is out",
+  "@updateTitle": {
+    "description": "Notice about a newer app version.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateHint": "Get the new version from the website. Your cards and progress stay as they are.",
+  "@updateHint": {
+    "description": "Notice about a newer app version."
   }
 }

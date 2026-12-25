@@ -29,6 +29,7 @@ import '../data/audio/pcm_geometry.dart';
 import '../data/auth/account_export.dart';
 import '../data/auth/browser_login.dart';
 import '../data/cache/asset_disk_cache.dart';
+import '../data/platform/android_study_reminder.dart';
 import '../data/storage/learning_database.dart';
 import '../data/storage/learning_outbox.dart';
 import '../data/storage/legacy_feedback_migration.dart';
@@ -39,6 +40,7 @@ import '../domain/ports/account.dart';
 import '../domain/ports/audio_session.dart';
 import '../domain/ports/learning_store.dart';
 import '../domain/ports/social_login.dart';
+import '../domain/ports/study_reminder.dart';
 import '../domain/repositories/library.dart';
 import '../engine/audio/playback_preparation.dart';
 import '../engine/auth/account_actions.dart';
@@ -518,6 +520,13 @@ final audioSessionProvider = Provider.autoDispose<AudioSessionPort>((ref) {
 /// 测量程序可注入流式观察器，普通启动不保留测量数据。
 final audioTimingObserverProvider = Provider<void Function(int, String, int)?>((ref) => null);
 
+/// 每日提醒目前只在 Android 上提供。
+final studyReminderProvider = Provider<StudyReminder?>(
+  (ref) => !kIsWeb && defaultTargetPlatform == TargetPlatform.android && Platform.isAndroid
+      ? AndroidStudyReminder(ref.watch(clockProvider))
+      : null,
+);
+
 /// 埋点上报器（随会话重建，销毁时停止定时器，未上报事件已持久化）。
 final feedbackUploaderProvider = Provider<FeedbackUploader>((ref) {
   final session = ref.watch(sessionProvider);
@@ -535,6 +544,9 @@ final feedbackUploaderProvider = Provider<FeedbackUploader>((ref) {
   );
   final resources = ref.read(sessionResourcesProvider);
   resources.register(uploader.dispose);
+  final reminder = ref.watch(studyReminderProvider);
+  final studied = reminder == null ? null : uploader.enqueuedStream.listen((_) => unawaited(reminder.studied()));
+  ref.onDispose(() => unawaited(studied?.cancel()));
   // 关闭屏障会重新观察恢复错误，后台启动避免未处理异步异常。
   unawaited(uploader.start().catchError((Object _) {}));
   ref.onDispose(() {

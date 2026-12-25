@@ -3444,5 +3444,38 @@
   "backupNewer": "这个备份来自更新版本的 Memoswish。请先更新 App 再试。",
   "@backupNewer": {
     "description": "Back up or move your cards."
+  },
+  "reminderTitle": "每日提醒",
+  "@reminderTitle": {
+    "description": "Daily study reminder."
+  },
+  "reminderHint": "只在当天还没学习时提醒",
+  "@reminderHint": {
+    "description": "Daily study reminder."
+  },
+  "reminderBlocked": "手机设置中关闭了 Memoswish 的通知，请先打开。",
+  "@reminderBlocked": {
+    "description": "Daily study reminder."
+  },
+  "reminderTime": "提醒时间",
+  "@reminderTime": {
+    "description": "Daily study reminder."
+  },
+  "reminderNotification": "今天的卡片准备好了。",
+  "@reminderNotification": {
+    "description": "Daily study reminder."
+  },
+  "updateTitle": "Memoswish {version} 已发布",
+  "@updateTitle": {
+    "description": "Notice about a newer app version.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateHint": "从网站下载新版本，卡片和学习进度保持不变。",
+  "@updateHint": {
+    "description": "Notice about a newer app version."
   }
 }
