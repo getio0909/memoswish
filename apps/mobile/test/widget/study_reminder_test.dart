@@ -143,7 +143,6 @@ void main() {
           overrides: [
             appVersionProvider.overrideWith((ref) async => installed),
             cachedServerInfoProvider.overrideWithValue((info: info, refreshedAt: DateTime.utc(2027))),
-            cachedServerInfoProvider.overrideWithValue(null),
             policyLauncherProvider.overrideWithValue((uri) async {
               opened.add(uri);
               return true;
