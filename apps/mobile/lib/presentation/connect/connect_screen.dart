@@ -164,11 +164,13 @@ class _ConnectScreenState extends ConsumerState<ConnectScreen> {
       _ => localizedError(strings, error),
     };
     final showForm = state.needsLogin && state.policyReady;
+    // 登录失效或退出未经服务器确认，都不是填错了什么，用普通提示说明。
+    final signedOut = error is ReauthenticationException || error is SessionRevocationException;
     // 输入地址时，连不上的原因写在地址框下面；登录失效等说明仍单独成段。
     final typingServer = state.pendingInfo == null && !usePublic;
     final serverError = _badUrl
         ? strings.serverUrlInvalid
-        : typingServer && !state.busy && state.error != null && error is! ReauthenticationException
+        : typingServer && !state.busy && state.error != null && !signedOut
         ? errorText
         : null;
     // 与服务端规则一致：邮箱含 @，注册密码至少 8 个字符、显示名称非空。
@@ -187,18 +189,16 @@ class _ConnectScreenState extends ConsumerState<ConnectScreen> {
     final chooser = state.pendingInfo == null;
     final secondaryText = theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant);
 
-    // 登录失效不是填错了什么，用普通提示说明。
-    final expired = error is ReauthenticationException;
     Widget errorBanner(String text) => Semantics(
       liveRegion: true,
       child: Container(
         key: const ValueKey('connect-error'),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         decoration: BoxDecoration(
-          color: expired ? colors.surfaceContainerHighest : colors.errorContainer,
+          color: signedOut ? colors.surfaceContainerHighest : colors.errorContainer,
           borderRadius: BorderRadius.circular(12),
         ),
-        child: Text(text, style: TextStyle(color: expired ? colors.onSurface : colors.onErrorContainer)),
+        child: Text(text, style: TextStyle(color: signedOut ? colors.onSurface : colors.onErrorContainer)),
       ),
     );
 
@@ -318,7 +318,7 @@ class _ConnectScreenState extends ConsumerState<ConnectScreen> {
                 if (showForm) ...[
                   const SizedBox(height: _fieldGap),
                   // 先说明为什么要重新登录，再给表单。
-                  if (errorText != null && expired) ...[errorBanner(errorText), const SizedBox(height: _fieldGap)],
+                  if (errorText != null && signedOut) ...[errorBanner(errorText), const SizedBox(height: _fieldGap)],
                   if (browserSupported)
                     for (final provider in state.pendingInfo?.oidcProviders ?? <OidcProviderInfo>[]) ...[
                       OutlinedButton(
@@ -441,7 +441,7 @@ class _ConnectScreenState extends ConsumerState<ConnectScreen> {
                     Text(strings.registrationAgeHint, style: secondaryText),
                   ],
                   const SizedBox(height: _sectionGap),
-                  if (errorText != null && !expired) ...[errorBanner(errorText), const SizedBox(height: _fieldGap)],
+                  if (errorText != null && !signedOut) ...[errorBanner(errorText), const SizedBox(height: _fieldGap)],
                   FilledButton(
                     key: const ValueKey('auth-submit-button'),
                     onPressed: state.busy || (needsConsent && consent == null)

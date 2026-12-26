@@ -15,7 +15,36 @@ class _Expired extends SessionNotice {
   MemoswishException? build() => const ReauthenticationException('Account session expired');
 }
 
+class _Unconfirmed extends SessionNotice {
+  @override
+  MemoswishException? build() => const SessionRevocationException('Remote revocation unconfirmed');
+}
+
 void main() {
+  testWidgets('an unconfirmed sign-out is explained apart from the server address box', (tester) async {
+    final store = MemorySessionStore();
+    await store.saveLastServerUrl('https://learn.example');
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sessionStoreProvider.overrideWithValue(store),
+          sessionNoticeProvider.overrideWith(_Unconfirmed.new),
+        ],
+        child: const MaterialApp(
+          locale: Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: ConnectScreen(),
+        ),
+      ),
+    );
+    await tester.pump();
+    final notice = find.byKey(const ValueKey('connect-error'));
+    expect(notice, findsOneWidget);
+    expect(find.descendant(of: notice, matching: find.textContaining('signed out on this device')), findsOneWidget);
+    expect(find.textContaining('signed out on this device'), findsOneWidget);
+  });
+
   testWidgets('an expired sign-in returns to the form of the same server and explains itself', (tester) async {
     final clock = FakeClock();
     final network = SessionNetwork();

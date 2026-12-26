@@ -497,7 +497,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get reauthentication => '请重新登录。保存在这台设备上的卡片和作答都还在。';
 
   @override
-  String get revocationUnconfirmed => '本机已退出，尚未确认服务器撤销；请重新连接后再试';
+  String get revocationUnconfirmed => '本机已退出，但服务器还没有确认。联网后重新登录并退出一次，就能确认。';
 
   @override
   String get localeEn => 'English';

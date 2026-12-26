@@ -1019,7 +1019,7 @@ abstract class AppLocalizations {
   /// 界面文案 revocationUnconfirmed
   ///
   /// In zh, this message translates to:
-  /// **'本机已退出，尚未确认服务器撤销；请重新连接后再试'**
+  /// **'本机已退出，但服务器还没有确认。联网后重新登录并退出一次，就能确认。'**
   String get revocationUnconfirmed;
 
   /// 英文语言选项

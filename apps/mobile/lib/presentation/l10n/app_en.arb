@@ -648,7 +648,7 @@
   "@reauthentication": {
     "description": "界面文案 reauthentication"
   },
-  "revocationUnconfirmed": "Signed out locally. Server revocation is unconfirmed. Reconnect and retry.",
+  "revocationUnconfirmed": "You’re signed out on this device, but the server couldn’t confirm it. Sign in and sign out again when you’re online to be sure.",
   "@revocationUnconfirmed": {
     "description": "界面文案 revocationUnconfirmed"
   },

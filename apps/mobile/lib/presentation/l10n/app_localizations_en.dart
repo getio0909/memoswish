@@ -510,7 +510,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reauthentication => 'Please sign in again. The cards and answers saved on this device are still here.';
 
   @override
-  String get revocationUnconfirmed => 'Signed out locally. Server revocation is unconfirmed. Reconnect and retry.';
+  String get revocationUnconfirmed =>
+      'You’re signed out on this device, but the server couldn’t confirm it. Sign in and sign out again when you’re online to be sure.';
 
   @override
   String get localeEn => 'English';
