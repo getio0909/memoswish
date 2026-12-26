@@ -2101,14 +2101,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get contentPaste => '粘贴词表';
 
   @override
-  String get contentPasteHint => '每行一张卡片，先写正面，再写背面，中间用 - 隔开，两边各空一格。也认得制表符、:: 和 —，或用 Q: 和 A: 分两行写。';
+  String get contentPasteHint =>
+      '每行一张卡片，先正面后背面。中间用短横线、冒号或制表符隔开；两种文字之间只空一格也可以，例如「apple - 苹果」或「apple 苹果」。也可以用 Q: 和 A: 分行书写。';
 
   @override
   String get contentPasteField => '词表';
 
   @override
   String contentPasteFound(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '识别到 $count 张卡片', zero: '还没有识别到卡片');
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '识别到 $count 张卡片。', zero: '还没有识别到卡片。');
     return '$_temp0';
   }
 
@@ -2990,4 +2991,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get leaveOwnerError => '工作区需要有所有者，所以你不能退出这个工作区，但可以删除它。';
+
+  @override
+  String get contentGone => '它已经被删除，可能是在另一台设备上删的。先复制还需要的内容，再返回。';
 }

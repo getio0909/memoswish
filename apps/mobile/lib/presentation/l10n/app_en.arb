@@ -2944,7 +2944,7 @@
   "@contentPaste": {
     "description": "Button that opens the plain-text list importer."
   },
-  "contentPasteHint": "One card per line: the front, then a dash with a space on each side, then the back. A tab, :: or — works too, and so do Q: and A: on separate lines.",
+  "contentPasteHint": "One card per line, front first, then back. Put a dash, a colon, a tab or a space between two languages, for example “apple - 苹果” or “apple 苹果”. Q: and A: on separate lines work too.",
   "@contentPasteHint": {
     "description": "Explains the accepted plain-text list formats."
   },
@@ -2952,7 +2952,7 @@
   "@contentPasteField": {
     "description": "Label of the plain-text list field."
   },
-  "contentPasteFound": "{count, plural, =0{No cards found yet} one{{count} card found} other{{count} cards found}}",
+  "contentPasteFound": "{count, plural, =0{No cards found yet.} one{{count} card found.} other{{count} cards found.}}",
   "@contentPasteFound": {
     "description": "Number of cards recognised in the pasted list.",
     "placeholders": {
@@ -4211,5 +4211,9 @@
   "leaveOwnerError": "A workspace needs an owner, so you can’t leave this one. You can delete it instead.",
   "@leaveOwnerError": {
     "description": "界面文案 leaveOwnerError"
+  },
+  "contentGone": "This was deleted, perhaps on another device. Copy anything you still need, then go back.",
+  "@contentGone": {
+    "description": "界面文案 contentGone"
   }
 }

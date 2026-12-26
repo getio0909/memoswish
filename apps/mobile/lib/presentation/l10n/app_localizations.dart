@@ -3917,7 +3917,7 @@ abstract class AppLocalizations {
   /// Explains the accepted plain-text list formats.
   ///
   /// In zh, this message translates to:
-  /// **'每行一张卡片，先写正面，再写背面，中间用 - 隔开，两边各空一格。也认得制表符、:: 和 —，或用 Q: 和 A: 分两行写。'**
+  /// **'每行一张卡片，先正面后背面。中间用短横线、冒号或制表符隔开；两种文字之间只空一格也可以，例如「apple - 苹果」或「apple 苹果」。也可以用 Q: 和 A: 分行书写。'**
   String get contentPasteHint;
 
   /// Label of the plain-text list field.
@@ -3929,7 +3929,7 @@ abstract class AppLocalizations {
   /// Number of cards recognised in the pasted list.
   ///
   /// In zh, this message translates to:
-  /// **'{count, plural, =0{还没有识别到卡片} other{识别到 {count} 张卡片}}'**
+  /// **'{count, plural, =0{还没有识别到卡片。} other{识别到 {count} 张卡片。}}'**
   String contentPasteFound(int count);
 
   /// Lines without a recognisable back side.
@@ -5509,6 +5509,12 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'工作区需要有所有者，所以你不能退出这个工作区，但可以删除它。'**
   String get leaveOwnerError;
+
+  /// 界面文案 contentGone
+  ///
+  /// In zh, this message translates to:
+  /// **'它已经被删除，可能是在另一台设备上删的。先复制还需要的内容，再返回。'**
+  String get contentGone;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

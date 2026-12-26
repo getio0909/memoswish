@@ -141,8 +141,18 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
     }
   }
 
-  Future<void> _act(CommunityAction action, {String? id, int? version, CommunityPreview? preview}) =>
-      _holdStudy(() => communityAction(context, ref, action, id: id, version: version, preview: preview));
+  Future<void> _act(CommunityAction action, {String? id, int? version, CommunityPreview? preview}) => _holdStudy(
+    () => communityAction(
+      context,
+      ref,
+      action,
+      id: id,
+      version: version,
+      preview: preview,
+      // 提示不挡住卡片下方的按钮。
+      noticeAbove: CardActionBar.dockHeight(context),
+    ),
+  );
 
   /// 旧服务端没有单独的社区浏览页，改为打开社区目录。
   void _browseCommunity() {
@@ -834,6 +844,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
                 ScaffoldMessenger.of(context).showMotionSnackBar(
                   SnackBar(content: LocalizedText((s) => s.controlsUnavailable)),
                   tone: MessageTone.error,
+                  above: CardActionBar.dockHeight(context),
                 );
                 return;
               }
@@ -862,6 +873,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
                   ScaffoldMessenger.of(context).showMotionSnackBar(
                     SnackBar(content: LocalizedText((s) => s.controlsUnsaved)),
                     tone: MessageTone.error,
+                    above: CardActionBar.dockHeight(context),
                   );
                 }
               }

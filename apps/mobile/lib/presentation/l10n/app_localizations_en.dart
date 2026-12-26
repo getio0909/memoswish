@@ -2177,7 +2177,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get contentPasteHint =>
-      'One card per line: the front, then a dash with a space on each side, then the back. A tab, :: or — works too, and so do Q: and A: on separate lines.';
+      'One card per line, front first, then back. Put a dash, a colon, a tab or a space between two languages, for example “apple - 苹果” or “apple 苹果”. Q: and A: on separate lines work too.';
 
   @override
   String get contentPasteField => 'Word list';
@@ -2187,9 +2187,9 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count cards found',
-      one: '$count card found',
-      zero: 'No cards found yet',
+      other: '$count cards found.',
+      one: '$count card found.',
+      zero: 'No cards found yet.',
     );
     return '$_temp0';
   }
@@ -3147,4 +3147,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get leaveOwnerError => 'A workspace needs an owner, so you can’t leave this one. You can delete it instead.';
+
+  @override
+  String get contentGone => 'This was deleted, perhaps on another device. Copy anything you still need, then go back.';
 }
