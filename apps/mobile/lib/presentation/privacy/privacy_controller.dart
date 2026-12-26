@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -113,8 +115,28 @@ class PrivacyController extends AsyncNotifier<PrivacyView> {
     if (session == null || session.isAccountOnly || session.mode == ConnectionMode.demo) {
       throw StateError('Workspace session required');
     }
+    ref.listen(sessionRenewalsProvider, (_, _) => unawaited(_recheck()));
     final policy = await ref.watch(publicPrivacyPolicyProvider(session.baseUrl).future);
     return _command(session, policy, (api) => api.privacyState());
+  }
+
+  /// 凭据就地换新后重读服务器证据，别的设备上的撤回才能及时生效。读到之前沿用现有结论，页面不闪动。
+  Future<void> _recheck() async {
+    final current = state;
+    final session = _session;
+    final view = current.asData?.value;
+    if (_saving || current.isLoading || view == null || session == null) return;
+    AsyncValue<PrivacyView>? next;
+    try {
+      next = AsyncData(await _command(session, view.policy, (api) => api.privacyState()));
+    } on NetworkException {
+      // 断网不改变结论，下次换新时再读。
+    } catch (error, stack) {
+      next = AsyncError(error, stack);
+    }
+    if (next != null && ref.mounted && !_saving && identical(session, _session) && identical(state, current)) {
+      state = next;
+    }
   }
 
   Future<PrivacyView> _command(

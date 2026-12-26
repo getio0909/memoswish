@@ -8,6 +8,7 @@ import 'package:memoswish/data/api/memoswish_api.dart';
 import 'package:memoswish/domain/domain.dart';
 import 'package:memoswish/presentation/connect/connect_controller.dart';
 import 'package:memoswish/presentation/connect/connect_screen.dart';
+import 'package:memoswish/presentation/diagnostics/diagnostic_controller.dart';
 import 'package:memoswish/presentation/l10n/app_localizations.dart';
 import 'package:memoswish/presentation/privacy/privacy_controller.dart';
 import 'package:memoswish/presentation/privacy/privacy_screen.dart';
@@ -151,6 +152,95 @@ Future<void> show(WidgetTester tester, ProviderContainer container, Widget child
 final testZh = lookupAppLocalizations(const Locale('zh'));
 
 void main() {
+  group('after the sign-in is renewed in place', () {
+    late PrivacyNetwork network;
+    late ProviderContainer container;
+    final seen = <StudyAccess>[];
+    setUp(() async {
+      network = PrivacyNetwork()..records = eligible();
+      container = containerFor(network);
+      addTearDown(container.dispose);
+      seen.clear();
+      container.listen(studyAccessProvider, (_, next) => seen.add(next));
+      await container.read(privacyControllerProvider.future);
+      await container.pump();
+      expect(container.read(studyAccessProvider), StudyAccess.confirmed);
+      seen.clear();
+    });
+
+    Future<void> renew() async {
+      container.read(sessionRenewalsProvider.notifier).renewed();
+      await container.pump();
+      await Future<void>.delayed(Duration.zero);
+      await container.pump();
+    }
+
+    test('unchanged consent keeps study open without a loading state', () async {
+      final session = container.read(sessionProvider);
+      await renew();
+      expect(network.stateReads, 2);
+      expect(seen, isEmpty);
+      expect(container.read(sessionProvider), same(session));
+    });
+
+    test('consent withdrawn on another device closes study', () async {
+      network.records = PrivacyState(
+        revision: 4,
+        accountRecords: [
+          record('notice', 'n1', decision: false),
+          record('terms', 't1'),
+          record('age', 'n1', value: 'region-a'),
+        ],
+      );
+      await renew();
+      expect(container.read(studyAccessProvider), StudyAccess.decision);
+      expect(seen, isNot(contains(StudyAccess.checking)));
+    });
+
+    test('a lost connection keeps the last answer and a refusal does not', () async {
+      network.stateFailure = const NetworkException('Offline');
+      await renew();
+      expect(container.read(studyAccessProvider), StudyAccess.confirmed);
+      network.stateFailure = const ApiException(statusCode: 403, code: 'forbidden', message: 'No');
+      await renew();
+      expect(container.read(studyAccessProvider), StudyAccess.unavailable);
+    });
+
+    test('diagnostics follow consent withdrawn on another device', () async {
+      network.deploymentPolicy = const PrivacyPolicy(
+        hosted: true,
+        noticeVersion: 'n1',
+        termsVersion: 't1',
+        allowedRegions: ['region-a'],
+        purposeVersions: {'diagnostics': 'd1'},
+      );
+      network.records = eligible(purposes: [record('diagnostics', 'd1')]);
+      container.invalidate(publicPrivacyPolicyProvider);
+      final status = container.listen(diagnosticControllerProvider, (_, _) {});
+      Future<void> settle() async {
+        for (var i = 0; i < 5; i++) {
+          await Future<void>.delayed(Duration.zero);
+          await container.pump();
+        }
+      }
+
+      await settle();
+      expect(status.read().granted, isTrue);
+      final granted = status.read();
+      await renew();
+      await settle();
+      expect(status.read(), same(granted));
+      network.records = PrivacyState(
+        revision: 4,
+        accountRecords: network.records.accountRecords,
+        purposeRecords: [record('diagnostics', 'd1', decision: false)],
+      );
+      await renew();
+      await settle();
+      expect(status.read().granted, isFalse);
+    });
+  });
+
   test('missing, stale, denied and unsupported age evidence never opens hosted route', () {
     expect(const PrivacyView(policy, PrivacyState()).eligible, false);
     expect(PrivacyView(policy, eligible()).eligible, true);
