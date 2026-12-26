@@ -827,19 +827,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get reviewHistory => '复习历史';
 
   @override
-  String get deliveryHistory => '同步记录';
+  String get deliveryHistory => '上传记录';
 
   @override
-  String get librarySearch => '搜索标题、标签与正文';
+  String get librarySearch => '搜索卡片';
 
   @override
-  String get libraryUnsupported => '此服务器尚不支持资料库，学习反馈仍可同步。';
+  String get libraryUnsupported => '这台服务器还不支持资料库，学习不受影响。';
 
   @override
-  String get librarySyncError => '无法完成同步。已保存的待办会保留；冲突需要重新核对收藏状态。';
+  String get librarySyncError => '没有加载出来。检查网络后再试一次。';
 
   @override
-  String get libraryEmpty => '暂无记录';
+  String get libraryEmpty => '还没有卡片。写几张，或从社区加入一个卡组。';
 
   @override
   String get libraryNext => '加载更多';
@@ -1432,7 +1432,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get profileLibraryHint => '复习记录与收藏';
+  String get profileLibraryHint => '全部卡片、收藏和复习历史';
 
   @override
   String get profileContentHint => '创建和编辑卡组';
@@ -2927,4 +2927,22 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mcpHelpEntryHint => '地址和步骤';
+
+  @override
+  String get deliveryEmpty => '还没有上传记录。';
+
+  @override
+  String get libraryAll => '全部卡片';
+
+  @override
+  String get librarySaveError => '收藏还没有同步，联网后会再试。';
+
+  @override
+  String get libraryNoMatch => '没有符合的卡片。';
+
+  @override
+  String get librarySavedEmpty => '学习时点“收藏”，卡片就会出现在这里。';
+
+  @override
+  String get libraryHistoryEmpty => '复习过的卡片会出现在这里。';
 }

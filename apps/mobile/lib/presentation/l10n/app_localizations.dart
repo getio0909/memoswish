@@ -1637,31 +1637,31 @@ abstract class AppLocalizations {
   /// 资料库与耐久待办界面
   ///
   /// In zh, this message translates to:
-  /// **'同步记录'**
+  /// **'上传记录'**
   String get deliveryHistory;
 
   /// 资料库与耐久待办界面
   ///
   /// In zh, this message translates to:
-  /// **'搜索标题、标签与正文'**
+  /// **'搜索卡片'**
   String get librarySearch;
 
   /// 资料库与耐久待办界面
   ///
   /// In zh, this message translates to:
-  /// **'此服务器尚不支持资料库，学习反馈仍可同步。'**
+  /// **'这台服务器还不支持资料库，学习不受影响。'**
   String get libraryUnsupported;
 
   /// 资料库与耐久待办界面
   ///
   /// In zh, this message translates to:
-  /// **'无法完成同步。已保存的待办会保留；冲突需要重新核对收藏状态。'**
+  /// **'没有加载出来。检查网络后再试一次。'**
   String get librarySyncError;
 
   /// 资料库与耐久待办界面
   ///
   /// In zh, this message translates to:
-  /// **'暂无记录'**
+  /// **'还没有卡片。写几张，或从社区加入一个卡组。'**
   String get libraryEmpty;
 
   /// 资料库与耐久待办界面
@@ -2693,7 +2693,7 @@ abstract class AppLocalizations {
   /// 界面文案 profileLibraryHint
   ///
   /// In zh, this message translates to:
-  /// **'复习记录与收藏'**
+  /// **'全部卡片、收藏和复习历史'**
   String get profileLibraryHint;
 
   /// 界面文案 profileContentHint
@@ -5371,6 +5371,42 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'地址和步骤'**
   String get mcpHelpEntryHint;
+
+  /// 上传记录为空
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有上传记录。'**
+  String get deliveryEmpty;
+
+  /// 资料库的第一个标签
+  ///
+  /// In zh, this message translates to:
+  /// **'全部卡片'**
+  String get libraryAll;
+
+  /// 收藏同步失败
+  ///
+  /// In zh, this message translates to:
+  /// **'收藏还没有同步，联网后会再试。'**
+  String get librarySaveError;
+
+  /// 资料库搜索没有结果
+  ///
+  /// In zh, this message translates to:
+  /// **'没有符合的卡片。'**
+  String get libraryNoMatch;
+
+  /// 收藏为空
+  ///
+  /// In zh, this message translates to:
+  /// **'学习时点“收藏”，卡片就会出现在这里。'**
+  String get librarySavedEmpty;
+
+  /// 复习历史为空
+  ///
+  /// In zh, this message translates to:
+  /// **'复习过的卡片会出现在这里。'**
+  String get libraryHistoryEmpty;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

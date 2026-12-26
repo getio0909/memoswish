@@ -119,7 +119,7 @@ class _ExistingContent extends Fake implements ContentRepository {
   @override
   Future<List<LearnCard>> cards(String deckId, {int offset = 0}) async {
     opened.add(deckId);
-    return [];
+    return [LearnCard.fromJson(loadFixture('card.json'))];
   }
 }
 
@@ -724,7 +724,7 @@ void main() {
     }
   });
 
-  for (final tab in ['Library', 'Favorites']) {
+  for (final tab in ['All cards', 'Saved']) {
     testWidgets('a 2.25 reader opens retained v1 credits from $tab after a v2 update', (tester) async {
       useWorkspace('2.25.0', 'owner', library: true);
       feed.notice = CommunityDeckNotice(
@@ -735,11 +735,11 @@ void main() {
       final retained = forkCard(copyOrigin: older);
       final library = _RetainedLibrary(retained);
       await show(tester, const LibraryScreen(), library: library);
-      if (tab == 'Favorites') {
+      if (tab == 'Saved') {
         await tester.tap(find.widgetWithText(ChoiceChip, tab));
         await tester.pumpAndSettle();
       }
-      expect(library.filters, [null, if (tab == 'Favorites') true]);
+      expect(library.filters, [null, if (tab == 'Saved') true]);
       await tester.tap(find.widgetWithText(ListTile, retained.front.title));
       await tester.pumpAndSettle();
       expect(find.byType(ReaderScreen), findsOneWidget);
@@ -1658,7 +1658,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Open Existing shell deck').hitTestable());
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Start studying').hitTestable());
+    await tester.tap(find.byKey(const ValueKey('deck-study')));
     await tester.pumpAndSettle();
     expect(destination(tester), MainDestination.study);
     expect(c.read(feedControllerProvider).selectedDeckId, 'existing');
@@ -1798,7 +1798,7 @@ void main() {
     expect(find.text(session.baseUrl), findsNothing);
     expect(find.bySemanticsLabel(RegExp(r'^Due [0-9]+$')), findsOneWidget);
     expect(find.bySemanticsLabel(RegExp(r'^Studied [0-9]+$')), findsOneWidget);
-    expect(find.text('Review history and favorites'), findsOneWidget);
+    expect(find.text('All your cards, saved ones and your history'), findsOneWidget);
     expect(find.text('Create and edit decks'), findsOneWidget);
     // 技术性的入口不在“我的”和设置首页，都在“高级”里。
     expect(find.textContaining('MCP'), findsNothing);

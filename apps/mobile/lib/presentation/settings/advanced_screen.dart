@@ -18,6 +18,7 @@ import '../layout/reading_layout.dart';
 import '../layout/screen_list.dart';
 import '../layout/section_card.dart';
 import '../layout/setting_row.dart';
+import '../library/delivery_screen.dart';
 import '../providers.dart';
 import 'server_info_provider.dart';
 import 'sign_out.dart';
@@ -180,6 +181,7 @@ class _LearningDiagnostics extends ConsumerWidget {
           icon: Icons.cloud_upload_outlined,
           title: s.pendingFeedback,
           value: localizedNumber(context, uploader.pendingCount),
+          onTap: () => openPage(context, const DeliveryScreen()),
         ),
         SettingRow(
           icon: Icons.bolt_outlined,

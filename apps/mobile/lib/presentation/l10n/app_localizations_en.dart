@@ -170,7 +170,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get flip => 'Flip';
 
   @override
-  String get favorite => 'Favorite';
+  String get favorite => 'Save card';
 
   @override
   String get mute => 'Mute';
@@ -251,7 +251,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statsExposures => 'Times shown';
 
   @override
-  String get starredLibraryTitle => 'Favorites';
+  String get starredLibraryTitle => 'Saved';
 
   @override
   String get emptyStarredCards => 'Double-tap a card to add it to favorites';
@@ -433,7 +433,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hideCard => 'Hide card';
 
   @override
-  String get unfavorite => 'Remove favorite';
+  String get unfavorite => 'Remove from saved';
 
   @override
   String get unmute => 'Unmute';
@@ -850,23 +850,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get libraryTitle => 'Library';
 
   @override
-  String get reviewHistory => 'Review history';
+  String get reviewHistory => 'History';
 
   @override
   String get deliveryHistory => 'Sync log';
 
   @override
-  String get librarySearch => 'Search titles, tags and text';
+  String get librarySearch => 'Search your cards';
 
   @override
-  String get libraryUnsupported => 'This server does not support the library. Learning feedback can still sync.';
+  String get libraryUnsupported => 'This server doesn’t have the library yet. Studying still works.';
 
   @override
-  String get librarySyncError =>
-      'Sync could not finish. Saved work is retained; favorite conflicts need reconciliation.';
+  String get librarySyncError => 'That didn’t load. Check your connection and try again.';
 
   @override
-  String get libraryEmpty => 'No records';
+  String get libraryEmpty => 'No cards yet. Write a few, or add a deck from the community.';
 
   @override
   String get libraryNext => 'Load more';
@@ -1478,7 +1477,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get profileLibraryHint => 'Review history and favorites';
+  String get profileLibraryHint => 'All your cards, saved ones and your history';
 
   @override
   String get profileContentHint => 'Create and edit decks';
@@ -3089,4 +3088,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mcpHelpEntryHint => 'The address and the steps';
+
+  @override
+  String get deliveryEmpty => 'Nothing has been sent yet.';
+
+  @override
+  String get libraryAll => 'All cards';
+
+  @override
+  String get librarySaveError => 'Not synced yet. It’ll try again when you’re online.';
+
+  @override
+  String get libraryNoMatch => 'No cards match.';
+
+  @override
+  String get librarySavedEmpty => 'Tap Save while you study and the card shows up here.';
+
+  @override
+  String get libraryHistoryEmpty => 'Cards you’ve reviewed show up here.';
 }

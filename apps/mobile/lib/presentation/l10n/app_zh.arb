@@ -1101,23 +1101,23 @@
   "@reviewHistory": {
     "description": "资料库与耐久待办界面"
   },
-  "deliveryHistory": "同步记录",
+  "deliveryHistory": "上传记录",
   "@deliveryHistory": {
     "description": "资料库与耐久待办界面"
   },
-  "librarySearch": "搜索标题、标签与正文",
+  "librarySearch": "搜索卡片",
   "@librarySearch": {
     "description": "资料库与耐久待办界面"
   },
-  "libraryUnsupported": "此服务器尚不支持资料库，学习反馈仍可同步。",
+  "libraryUnsupported": "这台服务器还不支持资料库，学习不受影响。",
   "@libraryUnsupported": {
     "description": "资料库与耐久待办界面"
   },
-  "librarySyncError": "无法完成同步。已保存的待办会保留；冲突需要重新核对收藏状态。",
+  "librarySyncError": "没有加载出来。检查网络后再试一次。",
   "@librarySyncError": {
     "description": "资料库与耐久待办界面"
   },
-  "libraryEmpty": "暂无记录",
+  "libraryEmpty": "还没有卡片。写几张，或从社区加入一个卡组。",
   "@libraryEmpty": {
     "description": "资料库与耐久待办界面"
   },
@@ -1937,7 +1937,7 @@
       }
     }
   },
-  "profileLibraryHint": "复习记录与收藏",
+  "profileLibraryHint": "全部卡片、收藏和复习历史",
   "@profileLibraryHint": {
     "description": "界面文案 profileLibraryHint"
   },
@@ -4125,5 +4125,29 @@
   "mcpHelpEntryHint": "地址和步骤",
   "@mcpHelpEntryHint": {
     "description": "我的内容里前往连接说明的提示"
+  },
+  "deliveryEmpty": "还没有上传记录。",
+  "@deliveryEmpty": {
+    "description": "上传记录为空"
+  },
+  "libraryAll": "全部卡片",
+  "@libraryAll": {
+    "description": "资料库的第一个标签"
+  },
+  "librarySaveError": "收藏还没有同步，联网后会再试。",
+  "@librarySaveError": {
+    "description": "收藏同步失败"
+  },
+  "libraryNoMatch": "没有符合的卡片。",
+  "@libraryNoMatch": {
+    "description": "资料库搜索没有结果"
+  },
+  "librarySavedEmpty": "学习时点“收藏”，卡片就会出现在这里。",
+  "@librarySavedEmpty": {
+    "description": "收藏为空"
+  },
+  "libraryHistoryEmpty": "复习过的卡片会出现在这里。",
+  "@libraryHistoryEmpty": {
+    "description": "复习历史为空"
   }
 }

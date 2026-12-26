@@ -256,7 +256,7 @@ void main() {
                     s.diagnosticNotice,
                   ),
                   'controls' => (Scaffold(body: LearningControlsPanel(api: controls)), s.hiddenMore),
-                  'library' => (const LibraryScreen(), s.deliveryHistory),
+                  'library' => (const LibraryScreen(), s.reviewHistory),
                   'content' => (const ContentScreen(), s.contentAdd),
                   'content-create' => (const ContentScreen(), s.contentCreateAction),
                   'content-starter' => (const ContentScreen(), s.contentInstall),

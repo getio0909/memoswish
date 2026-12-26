@@ -204,7 +204,7 @@
   "@flip": {
     "description": "界面文案 flip"
   },
-  "favorite": "Favorite",
+  "favorite": "Save card",
   "@favorite": {
     "description": "界面文案 favorite"
   },
@@ -312,7 +312,7 @@
   "@statsExposures": {
     "description": "界面文案 statsExposures"
   },
-  "starredLibraryTitle": "Favorites",
+  "starredLibraryTitle": "Saved",
   "@starredLibraryTitle": {
     "description": "界面文案 starredLibraryTitle"
   },
@@ -549,7 +549,7 @@
   "@hideCard": {
     "description": "界面文案 hideCard"
   },
-  "unfavorite": "Remove favorite",
+  "unfavorite": "Remove from saved",
   "@unfavorite": {
     "description": "界面文案 unfavorite"
   },
@@ -1097,7 +1097,7 @@
   "@libraryTitle": {
     "description": "资料库与耐久待办界面"
   },
-  "reviewHistory": "Review history",
+  "reviewHistory": "History",
   "@reviewHistory": {
     "description": "资料库与耐久待办界面"
   },
@@ -1105,19 +1105,19 @@
   "@deliveryHistory": {
     "description": "资料库与耐久待办界面"
   },
-  "librarySearch": "Search titles, tags and text",
+  "librarySearch": "Search your cards",
   "@librarySearch": {
     "description": "资料库与耐久待办界面"
   },
-  "libraryUnsupported": "This server does not support the library. Learning feedback can still sync.",
+  "libraryUnsupported": "This server doesn’t have the library yet. Studying still works.",
   "@libraryUnsupported": {
     "description": "资料库与耐久待办界面"
   },
-  "librarySyncError": "Sync could not finish. Saved work is retained; favorite conflicts need reconciliation.",
+  "librarySyncError": "That didn’t load. Check your connection and try again.",
   "@librarySyncError": {
     "description": "资料库与耐久待办界面"
   },
-  "libraryEmpty": "No records",
+  "libraryEmpty": "No cards yet. Write a few, or add a deck from the community.",
   "@libraryEmpty": {
     "description": "资料库与耐久待办界面"
   },
@@ -1937,7 +1937,7 @@
       }
     }
   },
-  "profileLibraryHint": "Review history and favorites",
+  "profileLibraryHint": "All your cards, saved ones and your history",
   "@profileLibraryHint": {
     "description": "界面文案 profileLibraryHint"
   },
@@ -4125,5 +4125,29 @@
   "mcpHelpEntryHint": "The address and the steps",
   "@mcpHelpEntryHint": {
     "description": "我的内容里前往连接说明的提示"
+  },
+  "deliveryEmpty": "Nothing has been sent yet.",
+  "@deliveryEmpty": {
+    "description": "上传记录为空"
+  },
+  "libraryAll": "All cards",
+  "@libraryAll": {
+    "description": "资料库的第一个标签"
+  },
+  "librarySaveError": "Not synced yet. It’ll try again when you’re online.",
+  "@librarySaveError": {
+    "description": "收藏同步失败"
+  },
+  "libraryNoMatch": "No cards match.",
+  "@libraryNoMatch": {
+    "description": "资料库搜索没有结果"
+  },
+  "librarySavedEmpty": "Tap Save while you study and the card shows up here.",
+  "@librarySavedEmpty": {
+    "description": "收藏为空"
+  },
+  "libraryHistoryEmpty": "Cards you’ve reviewed show up here.",
+  "@libraryHistoryEmpty": {
+    "description": "复习历史为空"
   }
 }

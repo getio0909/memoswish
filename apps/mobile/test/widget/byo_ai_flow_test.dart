@@ -403,6 +403,9 @@ void main() {
       expect(calls, hasLength(3));
       await tap(tester, find.text(s.cancelAction));
       await tap(tester, find.text(s.byoAiWithdraw));
+      // 等提示条收起，再点它原来盖住的那一行。
+      await tester.pump(const Duration(seconds: 6));
+      await tester.pumpAndSettle();
       expect((await service.settings()).consented, isFalse);
       await tap(tester, find.text(s.byoAiDelete));
       await tap(tester, find.byKey(const ValueKey('byo-ai-delete-confirm')));
