@@ -224,7 +224,8 @@ void main() {
     expect(urls.single.toString(), policy.privacyUrl);
   });
   testWidgets('hosted gate keeps unknown users outside feed and preserves rights and demo exit', (tester) async {
-    final c = containerFor(PrivacyNetwork());
+    final network = PrivacyNetwork();
+    final c = containerFor(network);
     addTearDown(c.dispose);
     await show(tester, c, const PrivacyGate(child: Text('private feed')));
     await tester.pumpAndSettle();
@@ -233,6 +234,18 @@ void main() {
     await tester.scrollUntilVisible(find.byKey(const ValueKey('privacy-account-rights')), 250);
     expect(find.byKey(const ValueKey('privacy-account-rights')), findsOneWidget);
     expect(find.byKey(const ValueKey('privacy-logout')), findsOneWidget);
+
+    // 保存失败后仍挡在这一页，账号与退出不能跟着消失。
+    network.failure = const NetworkException('offline');
+    final save = find.byKey(const ValueKey('privacy-age-save'));
+    await tester.scrollUntilVisible(save, -250);
+    await tester.tap(save);
+    await tester.pumpAndSettle();
+    expect(network.updates, isNotEmpty);
+    expect(c.read(studyAccessProvider), StudyAccess.offline);
+    expect(find.text('private feed'), findsNothing);
+    await tester.scrollUntilVisible(find.byKey(const ValueKey('privacy-logout')), 250);
+    expect(find.byKey(const ValueKey('privacy-account-rights')), findsOneWidget);
   });
   testWidgets('non-hosted public policy does not start an account command or private state read', (tester) async {
     final network = PrivacyNetwork()..deploymentPolicy = const PrivacyPolicy();
