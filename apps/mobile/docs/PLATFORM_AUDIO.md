@@ -14,6 +14,8 @@ Windows 通信 duck 是进程级原生记忆，跨 endpoint/session 重注册与
 
 可见但失焦的 `inactive` 保持播放；`hidden`/`paused` 由既有生命周期暂停。阅读器加入独立 blocker，关闭不能清除系统中断、后台或显式恢复阻塞。内部 ducking 保持既有 150 ms 包络，BGM continue/theme-switch/silence 和 crossfade 保持。
 
+声音被中断只影响播放：卡片仍在眼前，曝光照常计时并产生作答，只有后台和阅读器停止计时。当前卡没有朗读和背景音乐，或已全部静音时，coordinator 不申请焦点并归还已持有的焦点；这时单独发音自行短暂申请，结束时只归还自己的那次激活。
+
 ## 准备和预算
 
 `downloaded` 不暴露路径，`verified` 来自完整性校验，`preparing` 已预留，`prepared` 必须后端就绪，`playing` 是后端播放状态，均不等同物理首音。候选身份含 feed 世代、delivery/slot、card/revision、角色、摘要及播放参数，并由账户绑定池隔离。

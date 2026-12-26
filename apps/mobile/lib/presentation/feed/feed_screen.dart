@@ -772,7 +772,10 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
             muted: settings.muted,
             pronunciationActive: studySelected && state.lifecycle is FeedPlaying,
             pronunciationVisit: settled && state.lifecycle is FeedPlaying ? controller.pronunciationVisit : null,
-            studyAudio: online ? (speak) => controller.pronounce(logicalIndex, viewportGeneration, speak) : null,
+            // 没有朗读和音乐的卡片只在发音时短暂占用音频。
+            studyAudio: online && controller.playsSound(item)
+                ? (speak) => controller.pronounce(logicalIndex, viewportGeneration, speak)
+                : null,
             buffering: active && state.buffering,
             positionStream: active ? controller.ttsPositionStream : null,
             onDoubleTap: () => controller.onDoubleTap(logicalIndex, generation: viewportGeneration),
