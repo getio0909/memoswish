@@ -270,6 +270,34 @@ void main() {
       await settle();
       expect(status.read().granted, isFalse);
     });
+
+    test('a self-hosted server that changes what diagnostics collect asks again', () async {
+      PrivacyPolicy selfHosted(String version) => PrivacyPolicy(
+        noticeVersion: 'n1',
+        termsVersion: 't1',
+        allowedRegions: const ['region-a'],
+        purposeVersions: {'diagnostics': version},
+      );
+      network
+        ..deploymentPolicy = selfHosted('d1')
+        ..records = eligible(purposes: [record('diagnostics', 'd1')]);
+      container.invalidate(publicPrivacyPolicyProvider);
+      final status = container.listen(diagnosticControllerProvider, (_, _) {});
+      Future<void> settle() async {
+        for (var i = 0; i < 5; i++) {
+          await Future<void>.delayed(Duration.zero);
+          await container.pump();
+        }
+      }
+
+      await settle();
+      expect(status.read().granted, isTrue);
+      network.deploymentPolicy = selfHosted('d2');
+      await renew();
+      await settle();
+      expect(status.read().policy!.purposeVersions['diagnostics'], 'd2');
+      expect(status.read().granted, isFalse);
+    });
   });
 
   test('missing, stale, denied and unsupported age evidence never opens hosted route', () {
