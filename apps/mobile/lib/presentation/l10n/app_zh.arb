@@ -501,7 +501,7 @@
   "@eraseDone": {
     "description": "界面文案 eraseDone"
   },
-  "accountError": "没有成功。请重试；如果还不行，重新登录后再试。最后一种登录方式不能断开。",
+  "accountError": "没有成功。请重试；如果还不行，退出并重新登录后再试。",
   "@accountError": {
     "description": "界面文案 accountError"
   },
@@ -513,7 +513,7 @@
   "@workspaceTitle": {
     "description": "界面文案 workspaceTitle"
   },
-  "noWorkspaces": "此账号暂无工作区，可刷新列表或退出后使用其他账号。",
+  "noWorkspaces": "这个账号已经没有可以学习的工作区。可以删除账号后用同一个邮箱重新注册，也可以退出后换一个账号。",
   "@noWorkspaces": {
     "description": "界面文案 noWorkspaces"
   },
@@ -644,7 +644,7 @@
   "@legacyServer": {
     "description": "界面文案 legacyServer"
   },
-  "reauthentication": "请重新登录，已验证的离线资料会保留",
+  "reauthentication": "请重新登录。保存在这台设备上的卡片和作答都还在。",
   "@reauthentication": {
     "description": "界面文案 reauthentication"
   },
@@ -4199,5 +4199,17 @@
   "communityTurnedOff": "你在设置里关闭了社区。",
   "@communityTurnedOff": {
     "description": "社区页在本人关闭社区后的说明"
+  },
+  "emptyAccountWarning": "你的登录信息会从这台服务器删除，之后可以用同一个邮箱重新注册。",
+  "@emptyAccountWarning": {
+    "description": "界面文案 emptyAccountWarning"
+  },
+  "unlinkError": "没有成功。请重试；如果还不行，重新登录后再试。最后一种登录方式不能断开。",
+  "@unlinkError": {
+    "description": "界面文案 unlinkError"
+  },
+  "leaveOwnerError": "工作区需要有所有者，所以你不能退出这个工作区，但可以删除它。",
+  "@leaveOwnerError": {
+    "description": "界面文案 leaveOwnerError"
   }
 }

@@ -395,8 +395,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eraseDone => 'Account deleted';
 
   @override
-  String get accountError =>
-      'That didn’t work. Try again, or sign in again first. The last way to sign in can’t be disconnected.';
+  String get accountError => 'That didn’t work. Try again. If it still fails, sign out, sign in again and retry.';
 
   @override
   String get exportSaved => 'File saved. Use Share to keep another copy.';
@@ -405,7 +404,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get workspaceTitle => 'Choose a workspace';
 
   @override
-  String get noWorkspaces => 'This account has no workspaces. Refresh the list or sign in with another account.';
+  String get noWorkspaces =>
+      'This account has no workspace left to study in. Delete the account to start again with the same email, or sign out and use another one.';
 
   @override
   String get logoutEverywhere => 'Sign out everywhere';
@@ -507,7 +507,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get legacyServer => 'This server needs an upgrade to support App sessions.';
 
   @override
-  String get reauthentication => 'Please sign in again. Verified offline data is preserved.';
+  String get reauthentication => 'Please sign in again. The cards and answers saved on this device are still here.';
 
   @override
   String get revocationUnconfirmed => 'Signed out locally. Server revocation is unconfirmed. Reconnect and retry.';
@@ -3136,4 +3136,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get communityTurnedOff => 'You turned the community off in Settings.';
+
+  @override
+  String get emptyAccountWarning =>
+      'Your sign-in is deleted from this server. You can then sign up again with the same email.';
+
+  @override
+  String get unlinkError =>
+      'That didn’t work. Try again, or sign in again first. The last way to sign in can’t be disconnected.';
+
+  @override
+  String get leaveOwnerError => 'A workspace needs an owner, so you can’t leave this one. You can delete it instead.';
 }

@@ -16,10 +16,13 @@ import '../providers.dart';
 
 /// 匿名恢复与当前账户使用捕获的服务器；秘密只保留在页面内存中。
 class PasswordScreen extends ConsumerStatefulWidget {
-  const PasswordScreen({super.key, required this.baseUrl, this.session, this.email = ''});
+  const PasswordScreen({super.key, required this.baseUrl, this.session, this.email = '', this.sendsEmail});
   final String baseUrl;
   final Session? session;
   final String email;
+
+  /// 登录前从服务器信息得知能否发送邮件；登录后以账户状态为准。
+  final bool? sendsEmail;
   @override
   ConsumerState<PasswordScreen> createState() => _PasswordScreenState();
 }
@@ -159,7 +162,7 @@ class _PasswordScreenState extends ConsumerState<PasswordScreen> {
     final valid = !_changed && identical(ref.watch(sessionProvider), _initialSession);
     final idle = !_busy && valid;
     final status = _status;
-    final mail = status?.mailAvailable ?? true;
+    final mail = status?.mailAvailable ?? widget.sendsEmail ?? true;
     Widget section(String title, String footnote, List<Widget> children) => SectionCard(
       title: title,
       footnote: footnote,

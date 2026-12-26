@@ -839,7 +839,7 @@ abstract class AppLocalizations {
   /// 界面文案 accountError
   ///
   /// In zh, this message translates to:
-  /// **'没有成功。请重试；如果还不行，重新登录后再试。最后一种登录方式不能断开。'**
+  /// **'没有成功。请重试；如果还不行，退出并重新登录后再试。'**
   String get accountError;
 
   /// 界面文案 exportSaved
@@ -857,7 +857,7 @@ abstract class AppLocalizations {
   /// 界面文案 noWorkspaces
   ///
   /// In zh, this message translates to:
-  /// **'此账号暂无工作区，可刷新列表或退出后使用其他账号。'**
+  /// **'这个账号已经没有可以学习的工作区。可以删除账号后用同一个邮箱重新注册，也可以退出后换一个账号。'**
   String get noWorkspaces;
 
   /// 界面文案 logoutEverywhere
@@ -1013,7 +1013,7 @@ abstract class AppLocalizations {
   /// 界面文案 reauthentication
   ///
   /// In zh, this message translates to:
-  /// **'请重新登录，已验证的离线资料会保留'**
+  /// **'请重新登录。保存在这台设备上的卡片和作答都还在。'**
   String get reauthentication;
 
   /// 界面文案 revocationUnconfirmed
@@ -5491,6 +5491,24 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'你在设置里关闭了社区。'**
   String get communityTurnedOff;
+
+  /// 界面文案 emptyAccountWarning
+  ///
+  /// In zh, this message translates to:
+  /// **'你的登录信息会从这台服务器删除，之后可以用同一个邮箱重新注册。'**
+  String get emptyAccountWarning;
+
+  /// 界面文案 unlinkError
+  ///
+  /// In zh, this message translates to:
+  /// **'没有成功。请重试；如果还不行，重新登录后再试。最后一种登录方式不能断开。'**
+  String get unlinkError;
+
+  /// 界面文案 leaveOwnerError
+  ///
+  /// In zh, this message translates to:
+  /// **'工作区需要有所有者，所以你不能退出这个工作区，但可以删除它。'**
+  String get leaveOwnerError;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

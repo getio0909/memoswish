@@ -63,6 +63,35 @@ void main() {
     }
   });
 
+  testWidgets('a server that cannot send email never asks for a code before signing in', (tester) async {
+    ServerInfo info(String protocol, List<String> features) =>
+        ServerInfo.fromJson({...loadFixture('server-info.json'), 'protocol_version': protocol, 'features': features});
+    for (final (server, form) in [
+      (info('2.42.0', const []), false),
+      (info('2.42.0', const ['password-email-v1']), true),
+      (info('2.41.0', const []), true),
+    ]) {
+      await tester.pumpWidget(
+        ProviderScope(
+          key: UniqueKey(),
+          overrides: [
+            sessionStoreProvider.overrideWithValue(MemorySessionStore()),
+            clockProvider.overrideWithValue(FakeClock()),
+          ],
+          child: MaterialApp(
+            locale: const Locale('en'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: PasswordScreen(baseUrl: 'https://learn.invalid', sendsEmail: server.sendsPasswordEmail),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('password-reset-send')), form ? findsOneWidget : findsNothing);
+      expect(find.textContaining('can’t send email'), form ? findsNothing : findsOneWidget);
+    }
+  });
+
   testWidgets('password form handles loading, explicit resend, expiry and large text without leaking credentials', (
     tester,
   ) async {

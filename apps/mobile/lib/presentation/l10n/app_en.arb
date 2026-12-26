@@ -501,7 +501,7 @@
   "@eraseDone": {
     "description": "界面文案 eraseDone"
   },
-  "accountError": "That didn’t work. Try again, or sign in again first. The last way to sign in can’t be disconnected.",
+  "accountError": "That didn’t work. Try again. If it still fails, sign out, sign in again and retry.",
   "@accountError": {
     "description": "界面文案 accountError"
   },
@@ -513,7 +513,7 @@
   "@workspaceTitle": {
     "description": "界面文案 workspaceTitle"
   },
-  "noWorkspaces": "This account has no workspaces. Refresh the list or sign in with another account.",
+  "noWorkspaces": "This account has no workspace left to study in. Delete the account to start again with the same email, or sign out and use another one.",
   "@noWorkspaces": {
     "description": "界面文案 noWorkspaces"
   },
@@ -644,7 +644,7 @@
   "@legacyServer": {
     "description": "界面文案 legacyServer"
   },
-  "reauthentication": "Please sign in again. Verified offline data is preserved.",
+  "reauthentication": "Please sign in again. The cards and answers saved on this device are still here.",
   "@reauthentication": {
     "description": "界面文案 reauthentication"
   },
@@ -4199,5 +4199,17 @@
   "communityTurnedOff": "You turned the community off in Settings.",
   "@communityTurnedOff": {
     "description": "社区页在本人关闭社区后的说明"
+  },
+  "emptyAccountWarning": "Your sign-in is deleted from this server. You can then sign up again with the same email.",
+  "@emptyAccountWarning": {
+    "description": "界面文案 emptyAccountWarning"
+  },
+  "unlinkError": "That didn’t work. Try again, or sign in again first. The last way to sign in can’t be disconnected.",
+  "@unlinkError": {
+    "description": "界面文案 unlinkError"
+  },
+  "leaveOwnerError": "A workspace needs an owner, so you can’t leave this one. You can delete it instead.",
+  "@leaveOwnerError": {
+    "description": "界面文案 leaveOwnerError"
   }
 }

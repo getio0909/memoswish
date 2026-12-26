@@ -384,7 +384,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get eraseDone => '账号已删除';
 
   @override
-  String get accountError => '没有成功。请重试；如果还不行，重新登录后再试。最后一种登录方式不能断开。';
+  String get accountError => '没有成功。请重试；如果还不行，退出并重新登录后再试。';
 
   @override
   String get exportSaved => '文件已保存。想另存一份，可以用系统分享。';
@@ -393,7 +393,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get workspaceTitle => '选择工作区';
 
   @override
-  String get noWorkspaces => '此账号暂无工作区，可刷新列表或退出后使用其他账号。';
+  String get noWorkspaces => '这个账号已经没有可以学习的工作区。可以删除账号后用同一个邮箱重新注册，也可以退出后换一个账号。';
 
   @override
   String get logoutEverywhere => '退出所有设备';
@@ -494,7 +494,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get legacyServer => '此服务器的旧登录兼容期已结束，请升级服务器后继续';
 
   @override
-  String get reauthentication => '请重新登录，已验证的离线资料会保留';
+  String get reauthentication => '请重新登录。保存在这台设备上的卡片和作答都还在。';
 
   @override
   String get revocationUnconfirmed => '本机已退出，尚未确认服务器撤销；请重新连接后再试';
@@ -2981,4 +2981,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get communityTurnedOff => '你在设置里关闭了社区。';
+
+  @override
+  String get emptyAccountWarning => '你的登录信息会从这台服务器删除，之后可以用同一个邮箱重新注册。';
+
+  @override
+  String get unlinkError => '没有成功。请重试；如果还不行，重新登录后再试。最后一种登录方式不能断开。';
+
+  @override
+  String get leaveOwnerError => '工作区需要有所有者，所以你不能退出这个工作区，但可以删除它。';
 }

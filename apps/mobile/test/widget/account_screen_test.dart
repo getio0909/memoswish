@@ -16,6 +16,7 @@ import '../engine/account_actions_test.dart' show FakeAccount, FakeExport;
 import '../engine/account_lifecycle_test.dart' show FakeLifecycleAccount;
 import '../engine/social_login_test.dart' show TestBrowser;
 import '../support/fakes.dart';
+import '../support/session_fakes.dart';
 
 final testZh = lookupAppLocalizations(const Locale('zh'));
 final testEn = lookupAppLocalizations(const Locale('en'));
@@ -134,6 +135,26 @@ void main() {
       expect(find.text(status == 202 ? testEn.erasePending : testEn.eraseDone), findsOneWidget);
     });
   }
+  testWidgets('a person’s only workspace cannot be deleted by mistake', (tester) async {
+    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final leave = find.byKey(const ValueKey('leave-workspace'));
+    final delete = find.byKey(const ValueKey('delete-workspace'));
+    await _openAccount(tester, role: 'owner', workspaces: 1);
+    expect(leave, findsNothing);
+    expect(delete, findsNothing);
+    expect(find.byKey(const ValueKey('choose-workspace')), findsNothing);
+    expect(find.byKey(const ValueKey('close-account')), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await _openAccount(tester, role: 'owner', workspaces: 2);
+    expect(leave, findsOneWidget);
+    expect(delete, findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await _openAccount(tester, role: 'member', workspaces: 1);
+    expect(leave, findsOneWidget);
+    expect(delete, findsNothing);
+  });
   testWidgets('modern account screen confirms a named workspace and never uses legacy erase', (tester) async {
     final repo = FakeLifecycleAccount();
     await setup(tester, screen: const AccountScreen(), repo: repo, lifecycle: true);
@@ -152,6 +173,52 @@ void main() {
     );
     expect(repo.deletions, 0);
   });
+}
+
+// 服务端会话的工作区数量决定能否离开或删除当前工作区。
+Future<void> _openAccount(WidgetTester tester, {required String role, required int workspaces}) async {
+  final clock = FakeClock();
+  final base = opaque(clock, workspace: true);
+  final selected = credential('workspace-a', tenant: 'one');
+  final session = base.withCredentials(
+    workspace: SessionCredential.issue(
+      SessionResponse(
+        accessToken: selected.accessToken,
+        refreshToken: selected.refreshToken,
+        tokenType: selected.tokenType,
+        expiresIn: selected.expiresIn,
+        sessionId: selected.sessionId,
+        account: selected.account,
+        workspace: UserProfile(userId: 'a', tenantId: 'one', displayName: 'a', role: role),
+      ),
+      clock.nowUtc(),
+    ),
+  );
+  final network = SessionNetwork()
+    ..members = [
+      for (var i = 0; i < workspaces; i++) MembershipSummary(tenantId: i == 0 ? 'one' : 't$i', name: 'W$i', role: role),
+    ];
+  final container = ProviderContainer(
+    overrides: [
+      sessionStoreProvider.overrideWithValue(MemorySessionStore(session: session)),
+      clockProvider.overrideWithValue(clock),
+      accountRepositoryProvider.overrideWithValue(FakeLifecycleAccount()),
+      assetCacheDirectoryProvider.overrideWithValue(Directory.systemTemp),
+      apiFactoryProvider.overrideWithValue(
+        (url, {accessToken, mode = ConnectionMode.selfHosted}) =>
+            SessionApi(network, baseUrl: url, accessToken: accessToken, mode: mode),
+      ),
+    ],
+  );
+  addTearDown(container.dispose);
+  await tester.runAsync(container.read(sessionProvider.notifier).restore);
+  await tester.pumpWidget(
+    UncontrolledProviderScope(
+      container: container,
+      child: const MaterialApp(home: AccountScreen()),
+    ),
+  );
+  await settleUntil(tester, () => false);
 }
 
 class FakeAuthRepository implements AuthRepository {

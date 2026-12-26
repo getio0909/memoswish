@@ -19,6 +19,9 @@ import '../providers.dart';
 import 'access_screen.dart';
 import 'password_screen.dart';
 
+/// 账户操作失败时要说明的原因。
+enum _AccountFailure { explicit, unlink, owner, other }
+
 /// 账户操作独立于刷流生命周期，保持服务端的成员和租户删除语义。
 class AccountScreen extends ConsumerStatefulWidget {
   const AccountScreen({super.key});
@@ -28,7 +31,10 @@ class AccountScreen extends ConsumerStatefulWidget {
 
 class _AccountScreenState extends ConsumerState<AccountScreen> {
   List<LinkedIdentity>? _identities;
-  bool? _explicitCommand;
+  _AccountFailure? _failure;
+
+  /// 这个账号加入的工作区数量；读到之前为 null。
+  int? _workspaces;
   bool _busy = false;
   bool _confirming = false;
   bool _linking = false;
@@ -46,20 +52,31 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
     final identities = session!.serverInfo.oidcProviders.isEmpty
         ? <LinkedIdentity>[]
         : await ref.read(accountRepositoryProvider).identities();
-    if (mounted && identical(ref.read(sessionProvider), session)) setState(() => _identities = identities);
+    if (!mounted || !identical(ref.read(sessionProvider), session)) return;
+    setState(() => _identities = identities);
+    if (!session.isOpaque) return;
+    final memberships = await ref.read(sessionProvider.notifier).memberships();
+    if (mounted) setState(() => _workspaces = memberships.length);
   }
 
-  Future<void> _perform(Future<void> Function() work) async {
+  Future<void> _perform(Future<void> Function() work, {_AccountFailure failure = _AccountFailure.other}) async {
     if (_busy || !mounted) return;
     setState(() {
       _busy = true;
-      _explicitCommand = null;
+      _failure = null;
     });
     try {
       await work();
     } catch (error) {
       if (mounted) {
-        setState(() => _explicitCommand = error is ApiException && error.code == 'use_explicit_command');
+        final code = error is ApiException ? error.code : null;
+        setState(
+          () => _failure = switch (failure) {
+            _ when code == 'use_explicit_command' => _AccountFailure.explicit,
+            _AccountFailure.owner when code != 'conflict' => _AccountFailure.other,
+            _ => failure,
+          },
+        );
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -185,7 +202,7 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
         ),
       );
       navigator.popUntil((route) => route.isFirst);
-    });
+    }, failure: command == 'leave' ? _AccountFailure.owner : _AccountFailure.other);
   }
 
   Future<void> _export(Future<void> Function() save) => _perform(() async {
@@ -242,7 +259,7 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
             () => _perform(() async {
               await ref.read(accountRepositoryProvider).unlink(identity.provider);
               await _load();
-            }),
+            }, failure: _AccountFailure.unlink),
           ),
         ),
       if (supported)
@@ -270,6 +287,7 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
     final theme = Theme.of(context);
     final info = session.serverInfo;
     final account = session.accountCredentials?.response.account;
+    final owner = session.user?.role == 'owner';
     final multi = info.mode != DeploymentMode.singleUser;
     final linked = _linkedAccounts(session, supported);
     final signIn = [
@@ -332,9 +350,14 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
                   TextButton(onPressed: () => ref.read(socialLoginProvider).cancel(), child: Text(s.cancelAction)),
               ],
             ),
-          if (_explicitCommand != null)
+          if (_failure case final failure?)
             Notice(
-              message: _explicitCommand! ? s.explicitCommand : s.accountError,
+              message: switch (failure) {
+                _AccountFailure.explicit => s.explicitCommand,
+                _AccountFailure.unlink => s.unlinkError,
+                _AccountFailure.owner => s.leaveOwnerError,
+                _AccountFailure.other => s.accountError,
+              },
               tone: NoticeTone.error,
               action: _identities == null && !_busy ? s.retry : null,
               onAction: () => _perform(_load),
@@ -365,7 +388,9 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
                 ),
             ],
           ),
-          if (multi && (session.isOpaque || info.supportsLifecycle))
+          // 只有自己的一个工作区时，切换没有去处，退出必然失败，删除后账号就不能再用；这时只提供删除账号。
+          if (multi &&
+              (session.isOpaque ? _workspaces != null && !(_workspaces == 1 && owner) : info.supportsLifecycle))
             SectionCard.rows(
               title: s.workspaceSection,
               footnote: s.workspaceHint,
@@ -387,7 +412,7 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
                     danger: true,
                     onTap: () => _lifecycle('leave'),
                   ),
-                  if (session.user?.role == 'owner')
+                  if (owner)
                     SettingRow(
                       key: const ValueKey('delete-workspace'),
                       icon: Icons.folder_delete_outlined,
