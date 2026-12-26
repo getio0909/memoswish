@@ -76,6 +76,9 @@ class CardEditorPageState extends State<CardEditorPage> {
   late final TextEditingController _front, _frontBody, _back, _backBody, _sources, _attribution, _rights;
   late List<Object> _saved;
   String? _resolving;
+
+  /// 没能发出的报告留在这里，再次打开时还在。
+  String _reportText = '';
   bool _busy = false, _missing = false;
   Object? _failure;
 
@@ -235,11 +238,12 @@ class CardEditorPageState extends State<CardEditorPage> {
     final text = await showAppSheet<String>(
       context,
       title: stringsOf(context).contentReport,
-      builder: (_) => const _ReportForm(),
+      builder: (_) => _ReportForm(initial: _reportText, onChanged: (text) => _reportText = text),
     );
     if (text == null || !mounted) return;
     await _run(() async {
       await widget.repository.report(card, text, _sourceLines);
+      _reportText = '';
       if (mounted) _toast(stringsOf(context).contentReportSent);
     });
   }
@@ -545,14 +549,17 @@ class ConflictCard extends StatelessWidget {
 }
 
 class _ReportForm extends StatefulWidget {
-  const _ReportForm();
+  const _ReportForm({required this.initial, required this.onChanged});
+
+  final String initial;
+  final ValueChanged<String> onChanged;
 
   @override
   State<_ReportForm> createState() => _ReportFormState();
 }
 
 class _ReportFormState extends State<_ReportForm> {
-  final _text = TextEditingController();
+  late final _text = TextEditingController(text: widget.initial);
 
   @override
   void dispose() {
@@ -581,7 +588,10 @@ class _ReportFormState extends State<_ReportForm> {
             buildCounter: (_, {required currentLength, required isFocused, required maxLength}) =>
                 currentLength < maxLength! * 0.8 ? null : Text('$currentLength/$maxLength'),
             decoration: InputDecoration(labelText: s.contentReportText),
-            onChanged: (_) => setState(() {}),
+            onChanged: (text) {
+              widget.onChanged(text);
+              setState(() {});
+            },
           ),
           FilledButton(
             key: const ValueKey('card-report-send'),

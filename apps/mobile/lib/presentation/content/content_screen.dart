@@ -168,8 +168,9 @@ class _WorkspaceState extends State<_Workspace> {
     _ => [_Step.home, _step],
   };
 
-  Future<void> _run(Future<void> Function() operation) async {
-    if (busy) return;
+  /// [replace] 用于换到另一页时的读取：不等前一页读完，前一页的结果不再影响这一页。
+  Future<void> _run(Future<void> Function() operation, {bool replace = false}) async {
+    if (busy && !replace) return;
     final generation = ++_generation;
     setState(() {
       busy = true;
@@ -541,7 +542,7 @@ class _WorkspaceState extends State<_Workspace> {
   Future<void> _readStarters() => _run(() async {
     final result = await widget.repository.starters();
     if (mounted) setState(() => starters = result);
-  });
+  }, replace: true);
 
   void _deckMenu() {
     final s = stringsOf(context);

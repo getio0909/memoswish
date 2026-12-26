@@ -16,6 +16,7 @@ import 'package:memoswish/presentation/content/card_editor.dart';
 import 'package:memoswish/presentation/content/content_providers.dart';
 import 'package:memoswish/presentation/content/content_screen.dart';
 import 'package:memoswish/presentation/l10n/app_localizations.dart';
+import 'package:memoswish/presentation/layout/app_sheet.dart';
 import 'package:memoswish/presentation/layout/file_target.dart';
 import 'package:memoswish/presentation/providers.dart';
 
@@ -38,11 +39,18 @@ class _ImportRepository implements ContentRepository {
   bool importFails = false;
   bool cardsFail = false;
 
+  Completer<void>? decksGate;
   @override
   Future<List<Deck>> decks() async {
     deckReads++;
+    await decksGate?.future;
     return listed;
   }
+
+  @override
+  Future<List<StarterDeck>> starters() async => const [
+    StarterDeck(id: 'one', title: 'Starter one', description: '', attribution: 'Memoswish', rights: 'MIT'),
+  ];
 
   @override
   Future<Deck> importPack(ContentImport input) async {
@@ -639,6 +647,20 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('deck-add-card')));
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const ValueKey('card-front')), 'el perro');
+    // 打开着的面板先关，不离开正在写的卡片。
+    unawaited(
+      showAppSheet<void>(
+        tester.element(find.byType(CardEditorPage)),
+        title: 'sheet',
+        builder: (_) => const Text('open'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('open'), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('open'), findsNothing);
+    expect(find.text(s.unsavedTitle), findsNothing);
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(find.text(s.unsavedTitle), findsOneWidget);
@@ -672,5 +694,30 @@ void main() {
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(find.text(s.contentEmpty), findsOneWidget);
+  });
+
+  testWidgets('starter decks load even while the deck list is still being read', (tester) async {
+    final repository = _ImportRepository();
+    repository.listed = [repository.imported];
+    final s = await _openContent(tester, repository, _Files());
+    await tester.tap(find.widgetWithText(ListTile, repository.imported.title));
+    await tester.pumpAndSettle();
+    final gate = repository.decksGate = Completer<void>();
+    await tester.tap(find.byType(BackButton));
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await tester.tap(find.byKey(const ValueKey('add-deck')));
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await tester.tap(find.text(s.contentStarter));
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.text('Starter one'), findsOneWidget);
+    gate.complete();
+    await tester.pumpAndSettle();
+    expect(find.text('Starter one'), findsOneWidget);
   });
 }

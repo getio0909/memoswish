@@ -7,6 +7,8 @@ import 'reading_layout.dart';
 Future<T?> showAppSheet<T>(BuildContext context, {required String title, required WidgetBuilder builder, Key? key}) =>
     showModalBottomSheet<T>(
       context: context,
+      // 面板总在最上层：页面里有嵌套的导航时，系统返回先关面板。
+      useRootNavigator: true,
       sheetAnimationStyle: motionStyleOf(context),
       isScrollControlled: true,
       useSafeArea: true,

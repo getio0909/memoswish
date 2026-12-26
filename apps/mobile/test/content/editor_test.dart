@@ -37,9 +37,11 @@ class EditorRepository implements ContentRepository {
     return latest;
   }
 
+  bool reportFails = false;
   final reported = <String>[];
   @override
   Future<ContentReport> report(LearnCard card, String text, List<String> sources) async {
+    if (reportFails) throw const NetworkException('offline');
     reported.add(text);
     return ContentReport(
       id: 'report',
@@ -440,6 +442,17 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const ValueKey('card-report-text')), 'The accent is missing');
     await tester.pump();
+    // 没能发出时，写过的内容还在，再点一次就行。
+    repo.reportFails = true;
+    await tester.tap(find.byKey(const ValueKey('card-report-send')));
+    await tester.pumpAndSettle();
+    expect(repo.reported, isEmpty);
+    repo.reportFails = false;
+    await tester.tap(find.byKey(const ValueKey('card-menu')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('card-report')));
+    await tester.pumpAndSettle();
+    expect(find.text('The accent is missing'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('card-report-send')));
     await tester.pumpAndSettle();
     expect(repo.reported, ['The accent is missing']);
