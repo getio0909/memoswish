@@ -940,7 +940,14 @@ class FeedController extends Notifier<FeedViewState> {
         !_audio.blockers.contains(PlaybackBlocker.background);
     if (!untouched()) return;
     try {
-      if (_uploader.pendingCount > 0 && await _uploadAnswers() != null) return;
+      if (_uploader.pendingCount > 0) {
+        final error = await _uploadAnswers();
+        if (error != null) {
+          // 回来时还没有网络，下次回到学习页再取。
+          if (!_disposed && generation == _generation) _stale = true;
+          return;
+        }
+      }
       if (!untouched()) return;
       final page = await _fetchPage(requestId: ref.read(feedRequestIdGeneratorProvider)());
       if (page is! Live<FeedPage> || !untouched()) return;
@@ -949,6 +956,7 @@ class FeedController extends Notifier<FeedViewState> {
       retry();
     } catch (error, stack) {
       _log.warning('Failed to refresh study after a long absence', error, stack);
+      if (!_disposed && generation == _generation) _stale = true;
     }
   }
 

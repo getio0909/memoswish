@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:memoswish/core/errors.dart';
 import 'package:memoswish/domain/domain.dart';
 import 'package:memoswish/domain/ports/audio_session.dart';
 import 'package:memoswish/engine/lifecycle/feed_lifecycle.dart';
@@ -17,6 +18,7 @@ import '../support/fakes.dart';
 class _Rounds extends FakeFeedRepository {
   _Rounds(super.pages);
   int rounds = 0;
+  bool offline = false;
 
   @override
   Future<RepositoryResult<FeedPage>> fetchPage({
@@ -26,6 +28,7 @@ class _Rounds extends FakeFeedRepository {
     int? limit,
     String? deckId,
   }) async {
+    if (offline) throw const NetworkException('offline');
     if (cursor == null) return liveResult(pages[rounds++]);
     return liveResult(_page(const [], session: sessionId!));
   }
@@ -207,6 +210,24 @@ void main() {
       expect(study.answers, isEmpty);
       await study.answer(tester);
       expect(study.answers.single.cardId, 'new0');
+      await study.close(tester);
+    });
+
+    testWidgets('fetches the new round on the next return when there was no connection', (tester) async {
+      final study = _Study([first(), second()]);
+      await study.open(tester);
+      study.repository.offline = true;
+      study.controller.onAppPaused();
+      study.clock.advance(const Duration(minutes: 40));
+      study.controller.onAppResumed();
+      await study._settle(tester);
+      expect((study.state.entries.first as MixedLearningItem).learning.card.id, 'old0');
+      study.repository.offline = false;
+      study.controller.onAppPaused();
+      study.clock.advance(const Duration(minutes: 1));
+      study.controller.onAppResumed();
+      await study._settle(tester);
+      expect((study.state.entries.first as MixedLearningItem).learning.card.id, 'new0');
       await study.close(tester);
     });
 
