@@ -472,6 +472,28 @@ void main() {
     expect(find.text(repository.imported.title), findsOneWidget);
   });
 
+  testWidgets('a word list without a name goes to the name box instead of leaving a gray button', (tester) async {
+    final repository = _ImportRepository();
+    final strings = await _openContent(tester, repository, _Files());
+    await _add(tester, strings.contentPaste);
+    await tester.enterText(
+      find.byKey(const ValueKey('word-list')),
+      [for (var i = 0; i < 12; i++) 'front $i - back $i'].join('\n'),
+    );
+    await tester.pumpAndSettle();
+    await _tap(tester, strings.contentImportPublish);
+    await tester.pumpAndSettle();
+    expect(repository.packRequests, isEmpty);
+    final message = find.text(strings.contentDeckTitleMissing);
+    expect(message, findsOneWidget);
+    expect(message.hitTestable(), findsOneWidget);
+    tester.testTextInput.enterText('Kitchen words');
+    await tester.pumpAndSettle();
+    expect(message, findsNothing);
+    await _tap(tester, strings.contentImportPublish);
+    expect(repository.packRequests.single.pack.content.deck.title, 'Kitchen words');
+  });
+
   testWidgets('a spreadsheet file becomes a deck that can be studied both ways', (tester) async {
     final repository = _ImportRepository();
     final files = _Files()
