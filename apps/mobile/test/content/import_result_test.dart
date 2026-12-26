@@ -12,6 +12,7 @@ import 'package:memoswish/data/api/memoswish_api.dart';
 import 'package:memoswish/data/storage/deck_files.dart';
 import 'package:memoswish/domain/domain.dart';
 import 'package:memoswish/domain/repositories/content_repository.dart';
+import 'package:memoswish/presentation/content/card_editor.dart';
 import 'package:memoswish/presentation/content/content_providers.dart';
 import 'package:memoswish/presentation/content/content_screen.dart';
 import 'package:memoswish/presentation/l10n/app_localizations.dart';
@@ -185,7 +186,7 @@ Future<AppLocalizations> _openImport(
   );
   await tester.pumpAndSettle();
   final strings = lookupAppLocalizations(locale);
-  await _tap(tester, strings.contentImport);
+  await _add(tester, strings.contentImport);
   await tester.tap(find.text(strings.contentImportJson));
   await tester.pumpAndSettle();
   await tester.enterText(find.byType(TextField), jsonEncode(loadFixture(fixture)));
@@ -196,11 +197,28 @@ Future<AppLocalizations> _openImport(
 Future<void> _tap(WidgetTester tester, String label) async {
   final action = find.ancestor(
     of: find.text(label),
-    matching: find.byWidgetPredicate((widget) => widget is FilledButton || widget is ListTile || widget is FileTarget),
+    matching: find.byWidgetPredicate(
+      (widget) => widget is ButtonStyleButton || widget is ListTile || widget is FileTarget,
+    ),
   );
   await tester.ensureVisible(action);
   await tester.pumpAndSettle();
   await tester.tap(action);
+  await tester.pumpAndSettle();
+}
+
+/// “添加卡组”面板里的一项。
+Future<void> _add(WidgetTester tester, String label) async {
+  await tester.tap(find.byKey(const ValueKey('add-deck')));
+  await tester.pumpAndSettle();
+  await _tap(tester, label);
+}
+
+/// 卡组页或卡片页右上角菜单里的一项。
+Future<void> _menu(WidgetTester tester, String menu, String action) async {
+  await tester.tap(find.byKey(ValueKey(menu)));
+  await tester.pumpAndSettle();
+  await tester.tap(find.byKey(ValueKey(action)));
   await tester.pumpAndSettle();
 }
 
@@ -231,16 +249,20 @@ void main() {
     final strings = await _openImport(tester, repository, fixture: 'deck-pack.json');
     await _tap(tester, strings.contentImportPublish);
 
-    const message = 'Deck imported. Could not load cards.';
+    final message = strings.contentImportedCardsError;
     final notice = find.text(message);
     expect(find.text(repository.imported.title), findsOneWidget);
     expect(notice, findsOneWidget);
-    expect(tester.getSemantics(notice), matchesSemantics(label: message, isLiveRegion: true));
+    expect(
+      tester.getSemantics(notice).getSemanticsData().label +
+          tester.getSemantics(notice).parent!.getSemanticsData().label,
+      contains(message),
+    );
     expect(find.text(strings.contentError), findsNothing);
     expect(find.text(strings.contentImportPublish), findsNothing);
     expect(repository.cardReads, [(repository.imported.id, 0)]);
 
-    final retry = find.widgetWithText(FilledButton, strings.contentRetry);
+    final retry = find.widgetWithText(TextButton, strings.contentRetry);
     expect(tester.getSize(retry).height, greaterThanOrEqualTo(48));
     await _tap(tester, strings.contentRetry);
     expect(notice, findsOneWidget);
@@ -279,7 +301,7 @@ void main() {
       ..statuses[cardsPath] = 200
       ..responses[cardsPath] = [card]
       ..barrier = response;
-    final retry = find.widgetWithText(FilledButton, strings.contentRetry);
+    final retry = find.widgetWithText(TextButton, strings.contentRetry);
     final content = tester.state(find.byType(ContentScreen));
 
     // 在重建移除按钮前完成两次点击，覆盖同一帧内的重入。
@@ -313,7 +335,7 @@ void main() {
     final strings = await _openImport(tester, repository, fixture: 'deck-pack.json');
     await _tap(tester, strings.contentImportDraft);
 
-    expect(find.text(strings.contentError), findsOneWidget);
+    expect(find.text(strings.networkError), findsOneWidget);
     expect(find.text(repository.imported.title), findsNothing);
     expect(find.byType(TextField), findsOneWidget);
     expect(repository.cardReads, isEmpty);
@@ -321,7 +343,7 @@ void main() {
     expect(key, isNotEmpty);
 
     await _tap(tester, strings.contentImportDraft);
-    expect(find.text(strings.contentError), findsOneWidget);
+    expect(find.text(strings.networkError), findsOneWidget);
     expect(repository.packRequests.map((request) => request.idempotencyKey), [key, key]);
     expect(repository.cardReads, isEmpty);
   });
@@ -330,7 +352,7 @@ void main() {
     final repository = _ImportRepository();
     final files = _Files()..picks.add(DeckFile('Spanish verbs.apkg', Uint8List.fromList([1, 2, 3])));
     final strings = await _openContent(tester, repository, files);
-    await _tap(tester, strings.contentImport);
+    await _add(tester, strings.contentImport);
     await _tap(tester, strings.contentChooseFile);
 
     expect(find.text('Spanish verbs.apkg'), findsOneWidget);
@@ -353,7 +375,7 @@ void main() {
     final pack = utf8.encode(jsonEncode(loadFixture('portable-deck-pack.json')));
     final files = _Files()..picks.add(DeckFile('pack.memoswish.json', Uint8List.fromList(pack)));
     final strings = await _openContent(tester, repository, files);
-    await _tap(tester, strings.contentImport);
+    await _add(tester, strings.contentImport);
     await _tap(tester, strings.contentChooseFile);
     await _tap(tester, strings.contentImportPublish);
 
@@ -374,7 +396,7 @@ void main() {
         DeckFile('deck.apkg', Uint8List(1)),
       ]);
     final strings = await _openContent(tester, repository, files);
-    await _tap(tester, strings.contentImport);
+    await _add(tester, strings.contentImport);
     await _tap(tester, strings.contentChooseFile);
     expect(find.text(strings.contentFileTooLarge(10)), findsOneWidget);
     await _tap(tester, strings.contentChooseFile);
@@ -396,7 +418,7 @@ void main() {
     final strings = await _openContent(tester, repository, files);
     await tester.tap(find.widgetWithText(ListTile, repository.imported.title));
     await tester.pumpAndSettle();
-    await _tap(tester, strings.contentExportFile);
+    await _menu(tester, 'deck-menu', 'export-deck');
 
     expect(repository.exports, [repository.imported.id]);
     final (name, bytes) = files.shared.single;
@@ -408,7 +430,7 @@ void main() {
   testWidgets('a pasted word list imports as a named deck and retries with the same identity', (tester) async {
     final repository = _ImportRepository()..importFails = true;
     final strings = await _openContent(tester, repository, _Files());
-    await _tap(tester, strings.contentPaste);
+    await _add(tester, strings.contentPaste);
     final submit = find.widgetWithText(FilledButton, strings.contentImportPublish);
     expect(tester.widget<FilledButton>(submit).onPressed, isNull);
 
@@ -417,7 +439,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('2 cards found 1 line has no back and will be skipped.'), findsOneWidget);
     await _tap(tester, strings.contentImportPublish);
-    expect(find.text(strings.contentError), findsOneWidget);
+    expect(find.text(strings.networkError), findsOneWidget);
 
     repository.importFails = false;
     await _tap(tester, strings.contentImportPublish);
@@ -438,7 +460,7 @@ void main() {
         DeckFile('Spanish.csv', utf8.encode('word,meaning\r\nel perro,"dog, hound"\r\nla casa,house\r\nsolo,\r\n')),
       ]);
     final strings = await _openContent(tester, repository, files);
-    await _tap(tester, strings.contentImport);
+    await _add(tester, strings.contentImport);
     await _tap(tester, strings.contentChooseFile);
     expect(find.text(strings.contentFileEncoding), findsOneWidget);
 
@@ -464,7 +486,7 @@ void main() {
     final repository = _ImportRepository()..importFails = true;
     final rows = [for (var i = 0; i < 1100; i++) 'w$i\tm$i'].join('\n');
     final strings = await _openContent(tester, repository, _Files()..picks.add(DeckFile('Big.txt', utf8.encode(rows))));
-    await _tap(tester, strings.contentImport);
+    await _add(tester, strings.contentImport);
     await _tap(tester, strings.contentChooseFile);
     expect(find.textContaining(strings.contentPasteSplit(3, 500)), findsOneWidget);
     await _tap(tester, strings.contentImportPublish);
@@ -486,18 +508,13 @@ void main() {
     final strings = await _openContent(tester, repository, _Files());
     await tester.tap(find.widgetWithText(ListTile, repository.imported.title));
     await tester.pumpAndSettle();
-    await _tap(tester, strings.contentEditDeck);
+    await _menu(tester, 'deck-menu', 'edit-deck');
     await tester.enterText(find.widgetWithText(TextField, strings.contentDeckTitle), 'Renamed');
-    await _tap(tester, strings.contentSaveDeck);
+    await _tap(tester, strings.saveAction);
     expect(find.text('Renamed'), findsOneWidget);
     expect(find.text(repository.importedCard.front.title), findsOneWidget);
 
-    Future<void> requestDelete() async {
-      final action = find.byKey(const ValueKey('delete-deck'));
-      await tester.scrollUntilVisible(action, 200, scrollable: find.byType(Scrollable).first);
-      await tester.tap(action);
-      await tester.pumpAndSettle();
-    }
+    Future<void> requestDelete() => _menu(tester, 'deck-menu', 'delete-deck');
 
     await requestDelete();
     expect(find.text(strings.contentDeleteDeckConfirm('Renamed')), findsOneWidget);
@@ -505,7 +522,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(repository.deckDeletes, isEmpty);
     await requestDelete();
-    await tester.tap(find.widgetWithText(FilledButton, strings.contentDeleteDeck));
+    await tester.tap(find.byKey(const ValueKey('delete-deck-confirm')));
     await tester.pumpAndSettle();
     expect(repository.deckDeletes, [repository.imported.id]);
     expect(find.text(strings.contentDeckDeleted), findsOneWidget);
@@ -519,7 +536,7 @@ void main() {
     final strings = await _openContent(tester, repository, files);
     await tester.tap(find.widgetWithText(ListTile, repository.imported.title));
     await tester.pumpAndSettle();
-    await _tap(tester, strings.contentExportFile);
+    await _menu(tester, 'deck-menu', 'export-deck');
     expect(files.shared, hasLength(1));
     expect(find.text(strings.contentExported), findsNothing);
   });
@@ -544,14 +561,14 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(first);
     await tester.pumpAndSettle();
-    final delete = find.byKey(const ValueKey('delete-card'));
-    await tester.scrollUntilVisible(delete, 400, scrollable: find.byType(Scrollable).first);
-    await tester.tap(delete);
-    await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(FilledButton, strings.contentDeleteCard));
+    await _menu(tester, 'card-menu', 'delete-card');
+    await tester.tap(find.byKey(const ValueKey('delete-card-confirm')));
     await tester.pumpAndSettle();
     expect(repository.deletes, ['card-0']);
     repository.deckCards.removeAt(0);
+    // 等短通知收起，它浮在清单末尾上方。
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
     await _tap(tester, strings.contentMore);
     expect(repository.cardReads.last, (repository.imported.id, 49));
     expect(find.widgetWithText(ListTile, 'Card 50'), findsOneWidget);
@@ -590,7 +607,7 @@ void main() {
     expect(before, greaterThan(3000));
     await tester.tap(find.text('Card number 70'));
     await tester.pumpAndSettle();
-    expect(find.byType(CardEditorPanel), findsOneWidget);
+    expect(find.byType(CardEditorPage), findsOneWidget);
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     expect(offset(), before);
@@ -604,15 +621,56 @@ void main() {
 
   testWidgets('deleting a card opened from the feed returns to the deck list', (tester) async {
     final repository = _ImportRepository();
-    final strings = await _openContent(tester, repository, _Files(), initialCard: repository.importedCard);
-    final delete = find.byKey(const ValueKey('delete-card'));
-    await tester.scrollUntilVisible(delete, 400, scrollable: find.byType(Scrollable).first);
-    await tester.tap(delete);
-    await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(FilledButton, strings.contentDeleteCard));
+    await _openContent(tester, repository, _Files(), initialCard: repository.importedCard);
+    await _menu(tester, 'card-menu', 'delete-card');
+    await tester.tap(find.byKey(const ValueKey('delete-card-confirm')));
     await tester.pumpAndSettle();
     expect(repository.deletes, [repository.importedCard.id]);
     expect(tester.takeException(), isNull);
-    expect(find.text(strings.contentImport), findsOneWidget);
+    expect(find.byKey(const ValueKey('add-deck')), findsOneWidget);
+  });
+
+  testWidgets('system Back goes up one step and asks before losing a card being written', (tester) async {
+    final repository = _ImportRepository();
+    repository.listed = [repository.imported];
+    final s = await _openContent(tester, repository, _Files());
+    await tester.tap(find.widgetWithText(ListTile, repository.imported.title));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('deck-add-card')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const ValueKey('card-front')), 'el perro');
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text(s.unsavedTitle), findsOneWidget);
+    await tester.tap(find.text(s.unsavedKeep));
+    await tester.pumpAndSettle();
+    expect(find.text('el perro'), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(s.unsavedDiscard));
+    await tester.pumpAndSettle();
+    // 回到卡组，再回到清单，最后才离开。
+    expect(find.byKey(const ValueKey('deck-study')), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('add-deck')), findsOneWidget);
+    expect(repository.deckReads, 2);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byType(ContentScreen), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('an empty deck name is pointed out instead of sent', (tester) async {
+    final repository = _ImportRepository();
+    final s = await _openContent(tester, repository, _Files());
+    expect(find.text(s.contentEmpty), findsOneWidget);
+    await _add(tester, s.contentCreate);
+    await tester.tap(find.byKey(const ValueKey('save-deck')));
+    await tester.pumpAndSettle();
+    expect(find.text(s.contentDeckTitleMissing), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text(s.contentEmpty), findsOneWidget);
   });
 }

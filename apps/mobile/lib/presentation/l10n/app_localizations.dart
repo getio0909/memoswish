@@ -1199,31 +1199,31 @@ abstract class AppLocalizations {
   /// 私有内容管理：unavailable
   ///
   /// In zh, this message translates to:
-  /// **'当前连接不支持编辑内容，请升级服务器。演示内容不能保存到工作区。'**
+  /// **'需要更新的服务器才能写卡片。演示内容不能保存。'**
   String get contentUnavailable;
 
   /// 私有内容管理：create
   ///
   /// In zh, this message translates to:
-  /// **'创建卡组'**
+  /// **'新建卡组'**
   String get contentCreate;
 
   /// 私有内容管理：starter
   ///
   /// In zh, this message translates to:
-  /// **'选择入门卡组'**
+  /// **'选现成的卡组'**
   String get contentStarter;
 
   /// 私有内容管理：import
   ///
   /// In zh, this message translates to:
-  /// **'导入卡组'**
+  /// **'导入文件'**
   String get contentImport;
 
   /// 私有内容管理：agent
   ///
   /// In zh, this message translates to:
-  /// **'通过 AI 助手创建'**
+  /// **'让 AI 助手来做'**
   String get contentAgent;
 
   /// 私有内容管理：addCard
@@ -1235,13 +1235,13 @@ abstract class AppLocalizations {
   /// 私有内容管理：deckTitle
   ///
   /// In zh, this message translates to:
-  /// **'卡组名称'**
+  /// **'名称'**
   String get contentDeckTitle;
 
   /// 私有内容管理：description
   ///
   /// In zh, this message translates to:
-  /// **'说明'**
+  /// **'说明（可选）'**
   String get contentDescription;
 
   /// 私有内容管理：language
@@ -1268,28 +1268,22 @@ abstract class AppLocalizations {
   /// **'加载更多'**
   String get contentMore;
 
-  /// 私有内容管理：checkCurrentDeck
-  ///
-  /// In zh, this message translates to:
-  /// **'查看服务器上的卡组'**
-  String get contentCheckCurrentDeck;
-
   /// 私有内容管理：editDeck
   ///
   /// In zh, this message translates to:
-  /// **'编辑卡组信息'**
+  /// **'修改卡组信息'**
   String get contentEditDeck;
 
   /// 私有内容管理：empty
   ///
   /// In zh, this message translates to:
-  /// **'还没有可学的卡片。选择入门卡组、导入内容，或创建第一张卡。'**
+  /// **'还没有卡组。写几张卡片、导入一份词表，或选一个现成的卡组。'**
   String get contentEmpty;
 
   /// 私有内容管理：private
   ///
   /// In zh, this message translates to:
-  /// **'内容只在当前工作区内使用。把卡片加入学习后，它才会出现在学习流里。'**
+  /// **'公开之前，别人看不到。'**
   String get contentPrivate;
 
   /// 私有内容管理：study
@@ -1307,31 +1301,31 @@ abstract class AppLocalizations {
   /// 私有内容管理：importHint
   ///
   /// In zh, this message translates to:
-  /// **'可选表格导出的 CSV 或文本、Anki 的 .apkg 文件，或 .json 卡组文件。清单最大 4 MiB，.apkg 最大 10 MiB，.json 最大 12 MiB。重试不会重复导入。'**
+  /// **'表格导出的 CSV 或文本、Anki 的 .apkg，或 .json 卡组文件。最大 4 MB（表格和文本）、10 MB（Anki）或 12 MB（.json）。'**
   String get contentImportHint;
 
   /// 私有内容管理：importDraft
   ///
   /// In zh, this message translates to:
-  /// **'导入为草稿'**
+  /// **'存为草稿'**
   String get contentImportDraft;
 
   /// 私有内容管理：importPublish
   ///
   /// In zh, this message translates to:
-  /// **'导入并加入学习'**
+  /// **'加入学习'**
   String get contentImportPublish;
 
   /// 私有内容管理：卡组已导入，首次读取导入卡片失败
   ///
   /// In zh, this message translates to:
-  /// **'卡组已导入，但卡片加载失败。'**
+  /// **'卡组已经导入，但卡片没有加载出来。'**
   String get contentImportedCardsError;
 
   /// 私有内容管理：agentHint
   ///
   /// In zh, this message translates to:
-  /// **'在已连接 {brand} 的 AI 助手（MCP）中按以下步骤操作。这里不会替你连接助手，步骤中也没有任何密码或密钥。'**
+  /// **'先把助手连接到 {brand}，再告诉它想要什么卡组。'**
   String contentAgentHint(String brand);
 
   /// 私有内容管理：front
@@ -1364,36 +1358,6 @@ abstract class AppLocalizations {
   /// **'草稿'**
   String get contentDraft;
 
-  /// 私有内容管理：published
-  ///
-  /// In zh, this message translates to:
-  /// **'学习中'**
-  String get contentPublished;
-
-  /// 私有内容管理：unknown
-  ///
-  /// In zh, this message translates to:
-  /// **'未知来源'**
-  String get contentUnknown;
-
-  /// 私有内容管理：saveDraft
-  ///
-  /// In zh, this message translates to:
-  /// **'保存草稿'**
-  String get contentSaveDraft;
-
-  /// 私有内容管理：savePublish
-  ///
-  /// In zh, this message translates to:
-  /// **'保存并加入学习'**
-  String get contentSavePublish;
-
-  /// 私有内容管理：withdraw
-  ///
-  /// In zh, this message translates to:
-  /// **'移出学习'**
-  String get contentWithdraw;
-
   /// 私有内容管理：saved
   ///
   /// In zh, this message translates to:
@@ -1403,25 +1367,25 @@ abstract class AppLocalizations {
   /// 私有内容管理：conflict
   ///
   /// In zh, this message translates to:
-  /// **'这张卡片在别处被改过，你的输入仍然保留。请比较服务器上的版本，然后重新载入，或把你的修改用到新版本上。'**
+  /// **'别处也改过，你的内容还在。看看服务器上的版本，再决定用哪一份。'**
   String get contentConflict;
 
   /// 私有内容管理：reload
   ///
   /// In zh, this message translates to:
-  /// **'载入服务器版本'**
+  /// **'用那个版本'**
   String get contentReload;
 
   /// 私有内容管理：reapply
   ///
   /// In zh, this message translates to:
-  /// **'把我的修改用到此版本'**
+  /// **'保留我的'**
   String get contentReapply;
 
   /// 私有内容管理：rich
   ///
   /// In zh, this message translates to:
-  /// **'此卡包含复杂内容：这里只编辑标题，原始内容块会完整保留。'**
+  /// **'这张卡片包含图片、代码等内容，这里只能改标题，其余保持原样。'**
   String get contentRich;
 
   /// 私有内容管理：origin
@@ -1433,85 +1397,85 @@ abstract class AppLocalizations {
   /// 私有内容管理：claims
   ///
   /// In zh, this message translates to:
-  /// **'来源、权利和引用由作者填写，未经核实。AI 生成的内容不代表已获得使用许可。'**
+  /// **'这些信息由作者填写，未经核实。'**
   String get contentClaims;
 
   /// 私有内容管理：provenance
   ///
   /// In zh, this message translates to:
-  /// **'来源链接（HTTPS，每行一个，最多 8 个）'**
+  /// **'来源链接'**
   String get contentProvenance;
 
   /// 私有内容管理：attribution
   ///
   /// In zh, this message translates to:
-  /// **'署名'**
+  /// **'作者或出处'**
   String get contentAttribution;
 
   /// 私有内容管理：rights
   ///
   /// In zh, this message translates to:
-  /// **'使用权利说明'**
+  /// **'使用许可'**
   String get contentRights;
 
   /// 私有内容管理：report
   ///
   /// In zh, this message translates to:
-  /// **'报告内容问题'**
+  /// **'报告问题'**
   String get contentReport;
 
   /// 私有内容管理：reportText
   ///
   /// In zh, this message translates to:
-  /// **'问题说明（最多 2048 UTF-8 字节）'**
+  /// **'哪里不对？'**
   String get contentReportText;
 
   /// 私有内容管理：reportSent
   ///
   /// In zh, this message translates to:
-  /// **'问题报告已保存，对应你看到的版本。'**
+  /// **'已经记下这个问题。'**
   String get contentReportSent;
 
   /// 私有内容管理：reports
   ///
   /// In zh, this message translates to:
-  /// **'查看问题报告'**
+  /// **'报告过的问题'**
   String get contentReports;
 
   /// 私有内容管理：history
   ///
   /// In zh, this message translates to:
-  /// **'查看修改记录'**
+  /// **'以前的版本'**
   String get contentHistory;
 
   /// 私有内容管理：evidenceMissing
   ///
   /// In zh, this message translates to:
-  /// **'没有保存这个历史版本的来源信息'**
+  /// **'那个版本没有保存下来'**
   String get contentEvidenceMissing;
 
   /// 私有内容管理：corrected
   ///
   /// In zh, this message translates to:
-  /// **'已在此版本修正'**
+  /// **'已在此版本改好：'**
   String get contentCorrected;
 
   /// 私有内容管理：correct
   ///
   /// In zh, this message translates to:
-  /// **'编辑并纠正此报告'**
+  /// **'去修改'**
   String get contentCorrect;
 
   /// 私有内容管理：correcting
   ///
   /// In zh, this message translates to:
-  /// **'保存后会同时解决此报告'**
+  /// **'保存后，这个问题会标记为已解决。'**
   String get contentCorrecting;
 
   /// 私有内容管理：error
   ///
   /// In zh, this message translates to:
-  /// **'操作没有完成。请检查网络、权限或输入后重试，服务器上的内容不会被自动覆盖。'**
+  /// **'没有成功。检查一下填写的内容，再试一次。'**
   String get contentError;
 
   /// 私有内容管理：agentRecipe
@@ -3743,13 +3707,13 @@ abstract class AppLocalizations {
   /// Content editor: delete card confirmation
   ///
   /// In zh, this message translates to:
-  /// **'要永久删除这张卡片吗？此操作无法撤销。'**
+  /// **'这张卡片和它的复习进度会永久删除，无法恢复。'**
   String get contentDeleteCardConfirm;
 
   /// Content editor: card deleted notice
   ///
   /// In zh, this message translates to:
-  /// **'卡片已删除。'**
+  /// **'卡片已删除'**
   String get contentCardDeleted;
 
   /// Settings: plan usage screen title
@@ -3812,22 +3776,16 @@ abstract class AppLocalizations {
   /// **'选择文件'**
   String get contentChooseFile;
 
-  /// Subtitle under the chosen deck file name.
-  ///
-  /// In zh, this message translates to:
-  /// **'可以导入了，请在下方选择导入为草稿，或直接加入学习。'**
-  String get contentFileChosen;
-
   /// Tooltip of the button that removes the chosen import file.
   ///
   /// In zh, this message translates to:
-  /// **'移除文件，改为粘贴'**
+  /// **'移除文件'**
   String get contentClearFile;
 
   /// Shown when the chosen import file exceeds the size limit.
   ///
   /// In zh, this message translates to:
-  /// **'文件超过 {megabytes} MiB，无法导入。'**
+  /// **'文件超过 {megabytes} MB，无法导入。'**
   String contentFileTooLarge(int megabytes);
 
   /// Shown when the chosen import file has an unsupported extension.
@@ -3845,13 +3803,13 @@ abstract class AppLocalizations {
   /// Button that exports the open deck as a portable JSON file and opens the share sheet.
   ///
   /// In zh, this message translates to:
-  /// **'导出为文件'**
+  /// **'存成文件'**
   String get contentExportFile;
 
   /// Confirmation after the deck export file was handed to the share sheet.
   ///
   /// In zh, this message translates to:
-  /// **'卡组文件已准备好分享'**
+  /// **'卡组文件已经准备好'**
   String get contentExported;
 
   /// Shown when the server accepted a paid explanation that is still running.
@@ -3971,13 +3929,13 @@ abstract class AppLocalizations {
   /// Confirmation before deleting a deck.
   ///
   /// In zh, this message translates to:
-  /// **'要永久删除“{title}”和其中的全部卡片吗？这些卡片的复习进度也会删除，此操作无法撤销。'**
+  /// **'“{title}”和其中全部卡片、复习进度会永久删除，无法恢复。'**
   String contentDeleteDeckConfirm(String title);
 
   /// Shown after a deck was deleted.
   ///
   /// In zh, this message translates to:
-  /// **'卡组已删除。'**
+  /// **'卡组已删除'**
   String get contentDeckDeleted;
 
   /// Button that opens the plain-text list importer.
@@ -4397,7 +4355,7 @@ abstract class AppLocalizations {
   /// Making and importing cards.
   ///
   /// In zh, this message translates to:
-  /// **'粘贴 JSON 卡组'**
+  /// **'改为粘贴 JSON'**
   String get contentImportJson;
 
   /// Making and importing cards.
@@ -4421,7 +4379,7 @@ abstract class AppLocalizations {
   /// Making and importing cards.
   ///
   /// In zh, this message translates to:
-  /// **'保存并继续添加'**
+  /// **'保存，写下一张'**
   String get contentSaveAnother;
 
   /// Making and importing cards.
@@ -5251,6 +5209,168 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'还没有设置'**
   String get publicNameUnset;
+
+  /// 我的内容底部的主要按钮和选择面板标题
+  ///
+  /// In zh, this message translates to:
+  /// **'添加卡组'**
+  String get contentAdd;
+
+  /// 新建卡组的说明
+  ///
+  /// In zh, this message translates to:
+  /// **'自己写卡片'**
+  String get contentCreateHint;
+
+  /// 粘贴词表的说明
+  ///
+  /// In zh, this message translates to:
+  /// **'一行一张卡片'**
+  String get contentPasteShort;
+
+  /// 导入文件的说明
+  ///
+  /// In zh, this message translates to:
+  /// **'表格、Anki 或 Memoswish 卡组'**
+  String get contentImportShort;
+
+  /// 现成卡组的说明
+  ///
+  /// In zh, this message translates to:
+  /// **'加入后马上可以学'**
+  String get contentStarterHint;
+
+  /// AI 助手创建的说明
+  ///
+  /// In zh, this message translates to:
+  /// **'用你自己的 Claude 或 Codex'**
+  String get contentAgentShort;
+
+  /// AI 助手命令一组的标题
+  ///
+  /// In zh, this message translates to:
+  /// **'助手会用到的步骤'**
+  String get contentAgentSteps;
+
+  /// 卡组页卡片清单的标题
+  ///
+  /// In zh, this message translates to:
+  /// **'卡片'**
+  String get contentCards;
+
+  /// 空卡组的说明
+  ///
+  /// In zh, this message translates to:
+  /// **'这个卡组还没有卡片。'**
+  String get contentDeckEmpty;
+
+  /// 卡组页读取卡片失败
+  ///
+  /// In zh, this message translates to:
+  /// **'卡片没有加载出来。'**
+  String get contentCardsError;
+
+  /// 卡组菜单里公开卡组
+  ///
+  /// In zh, this message translates to:
+  /// **'公开到社区'**
+  String get contentPublishDeck;
+
+  /// 卡组名称留空的提示
+  ///
+  /// In zh, this message translates to:
+  /// **'给卡组起个名字。'**
+  String get contentDeckTitleMissing;
+
+  /// 修改卡片页的标题
+  ///
+  /// In zh, this message translates to:
+  /// **'修改卡片'**
+  String get contentEditCard;
+
+  /// 只读卡片页的标题
+  ///
+  /// In zh, this message translates to:
+  /// **'卡片'**
+  String get contentCard;
+
+  /// 正面留空的提示
+  ///
+  /// In zh, this message translates to:
+  /// **'先写正面。'**
+  String get contentFrontMissing;
+
+  /// 卡片是否加入学习的开关
+  ///
+  /// In zh, this message translates to:
+  /// **'学习这张卡片'**
+  String get contentStudyCard;
+
+  /// 关闭学习这张卡片时的说明
+  ///
+  /// In zh, this message translates to:
+  /// **'先存成草稿，学习时不会出现'**
+  String get contentStudyCardOff;
+
+  /// 粘贴 JSON 的输入框
+  ///
+  /// In zh, this message translates to:
+  /// **'卡组 JSON'**
+  String get contentImportJsonField;
+
+  /// 词表预览的标题
+  ///
+  /// In zh, this message translates to:
+  /// **'会变成这样的卡片'**
+  String get contentPastePreview;
+
+  /// 冲突时服务器上的内容
+  ///
+  /// In zh, this message translates to:
+  /// **'服务器上的版本'**
+  String get contentServerVersion;
+
+  /// 导入内容无法解析
+  ///
+  /// In zh, this message translates to:
+  /// **'这不是能识别的卡组。检查一下文件或文字。'**
+  String get contentFormatError;
+
+  /// 来源与署名的说明
+  ///
+  /// In zh, this message translates to:
+  /// **'用了别人的材料时填写'**
+  String get contentOriginHint;
+
+  /// 来源链接的格式说明
+  ///
+  /// In zh, this message translates to:
+  /// **'每行一个，以 https:// 开头，最多 8 个'**
+  String get contentProvenanceHint;
+
+  /// 发送问题报告
+  ///
+  /// In zh, this message translates to:
+  /// **'发送'**
+  String get contentReportSend;
+
+  /// 没有问题报告
+  ///
+  /// In zh, this message translates to:
+  /// **'没有人报告过问题。'**
+  String get contentReportsEmpty;
+
+  /// 没有修改记录
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有以前的版本。'**
+  String get contentHistoryEmpty;
+
+  /// 我的内容里前往连接说明的提示
+  ///
+  /// In zh, this message translates to:
+  /// **'地址和步骤'**
+  String get mcpHelpEntryHint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

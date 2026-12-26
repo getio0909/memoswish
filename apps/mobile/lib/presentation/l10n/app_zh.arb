@@ -779,23 +779,23 @@
   "@contentTitle": {
     "description": "私有内容管理：title"
   },
-  "contentUnavailable": "当前连接不支持编辑内容，请升级服务器。演示内容不能保存到工作区。",
+  "contentUnavailable": "需要更新的服务器才能写卡片。演示内容不能保存。",
   "@contentUnavailable": {
     "description": "私有内容管理：unavailable"
   },
-  "contentCreate": "创建卡组",
+  "contentCreate": "新建卡组",
   "@contentCreate": {
     "description": "私有内容管理：create"
   },
-  "contentStarter": "选择入门卡组",
+  "contentStarter": "选现成的卡组",
   "@contentStarter": {
     "description": "私有内容管理：starter"
   },
-  "contentImport": "导入卡组",
+  "contentImport": "导入文件",
   "@contentImport": {
     "description": "私有内容管理：import"
   },
-  "contentAgent": "通过 AI 助手创建",
+  "contentAgent": "让 AI 助手来做",
   "@contentAgent": {
     "description": "私有内容管理：agent"
   },
@@ -803,11 +803,11 @@
   "@contentAddCard": {
     "description": "私有内容管理：addCard"
   },
-  "contentDeckTitle": "卡组名称",
+  "contentDeckTitle": "名称",
   "@contentDeckTitle": {
     "description": "私有内容管理：deckTitle"
   },
-  "contentDescription": "说明",
+  "contentDescription": "说明（可选）",
   "@contentDescription": {
     "description": "私有内容管理：description"
   },
@@ -827,19 +827,15 @@
   "@contentMore": {
     "description": "私有内容管理：more"
   },
-  "contentCheckCurrentDeck": "查看服务器上的卡组",
-  "@contentCheckCurrentDeck": {
-    "description": "私有内容管理：checkCurrentDeck"
-  },
-  "contentEditDeck": "编辑卡组信息",
+  "contentEditDeck": "修改卡组信息",
   "@contentEditDeck": {
     "description": "私有内容管理：editDeck"
   },
-  "contentEmpty": "还没有可学的卡片。选择入门卡组、导入内容，或创建第一张卡。",
+  "contentEmpty": "还没有卡组。写几张卡片、导入一份词表，或选一个现成的卡组。",
   "@contentEmpty": {
     "description": "私有内容管理：empty"
   },
-  "contentPrivate": "内容只在当前工作区内使用。把卡片加入学习后，它才会出现在学习流里。",
+  "contentPrivate": "公开之前，别人看不到。",
   "@contentPrivate": {
     "description": "私有内容管理：private"
   },
@@ -851,23 +847,23 @@
   "@contentInstall": {
     "description": "私有内容管理：install"
   },
-  "contentImportHint": "可选表格导出的 CSV 或文本、Anki 的 .apkg 文件，或 .json 卡组文件。清单最大 4 MiB，.apkg 最大 10 MiB，.json 最大 12 MiB。重试不会重复导入。",
+  "contentImportHint": "表格导出的 CSV 或文本、Anki 的 .apkg，或 .json 卡组文件。最大 4 MB（表格和文本）、10 MB（Anki）或 12 MB（.json）。",
   "@contentImportHint": {
     "description": "私有内容管理：importHint"
   },
-  "contentImportDraft": "导入为草稿",
+  "contentImportDraft": "存为草稿",
   "@contentImportDraft": {
     "description": "私有内容管理：importDraft"
   },
-  "contentImportPublish": "导入并加入学习",
+  "contentImportPublish": "加入学习",
   "@contentImportPublish": {
     "description": "私有内容管理：importPublish"
   },
-  "contentImportedCardsError": "卡组已导入，但卡片加载失败。",
+  "contentImportedCardsError": "卡组已经导入，但卡片没有加载出来。",
   "@contentImportedCardsError": {
     "description": "私有内容管理：卡组已导入，首次读取导入卡片失败"
   },
-  "contentAgentHint": "在已连接 {brand} 的 AI 助手（MCP）中按以下步骤操作。这里不会替你连接助手，步骤中也没有任何密码或密钥。",
+  "contentAgentHint": "先把助手连接到 {brand}，再告诉它想要什么卡组。",
   "@contentAgentHint": {
     "description": "私有内容管理：agentHint",
     "placeholders": {
@@ -896,43 +892,23 @@
   "@contentDraft": {
     "description": "私有内容管理：draft"
   },
-  "contentPublished": "学习中",
-  "@contentPublished": {
-    "description": "私有内容管理：published"
-  },
-  "contentUnknown": "未知来源",
-  "@contentUnknown": {
-    "description": "私有内容管理：unknown"
-  },
-  "contentSaveDraft": "保存草稿",
-  "@contentSaveDraft": {
-    "description": "私有内容管理：saveDraft"
-  },
-  "contentSavePublish": "保存并加入学习",
-  "@contentSavePublish": {
-    "description": "私有内容管理：savePublish"
-  },
-  "contentWithdraw": "移出学习",
-  "@contentWithdraw": {
-    "description": "私有内容管理：withdraw"
-  },
   "contentSaved": "已保存",
   "@contentSaved": {
     "description": "私有内容管理：saved"
   },
-  "contentConflict": "这张卡片在别处被改过，你的输入仍然保留。请比较服务器上的版本，然后重新载入，或把你的修改用到新版本上。",
+  "contentConflict": "别处也改过，你的内容还在。看看服务器上的版本，再决定用哪一份。",
   "@contentConflict": {
     "description": "私有内容管理：conflict"
   },
-  "contentReload": "载入服务器版本",
+  "contentReload": "用那个版本",
   "@contentReload": {
     "description": "私有内容管理：reload"
   },
-  "contentReapply": "把我的修改用到此版本",
+  "contentReapply": "保留我的",
   "@contentReapply": {
     "description": "私有内容管理：reapply"
   },
-  "contentRich": "此卡包含复杂内容：这里只编辑标题，原始内容块会完整保留。",
+  "contentRich": "这张卡片包含图片、代码等内容，这里只能改标题，其余保持原样。",
   "@contentRich": {
     "description": "私有内容管理：rich"
   },
@@ -940,59 +916,59 @@
   "@contentOrigin": {
     "description": "私有内容管理：origin"
   },
-  "contentClaims": "来源、权利和引用由作者填写，未经核实。AI 生成的内容不代表已获得使用许可。",
+  "contentClaims": "这些信息由作者填写，未经核实。",
   "@contentClaims": {
     "description": "私有内容管理：claims"
   },
-  "contentProvenance": "来源链接（HTTPS，每行一个，最多 8 个）",
+  "contentProvenance": "来源链接",
   "@contentProvenance": {
     "description": "私有内容管理：provenance"
   },
-  "contentAttribution": "署名",
+  "contentAttribution": "作者或出处",
   "@contentAttribution": {
     "description": "私有内容管理：attribution"
   },
-  "contentRights": "使用权利说明",
+  "contentRights": "使用许可",
   "@contentRights": {
     "description": "私有内容管理：rights"
   },
-  "contentReport": "报告内容问题",
+  "contentReport": "报告问题",
   "@contentReport": {
     "description": "私有内容管理：report"
   },
-  "contentReportText": "问题说明（最多 2048 UTF-8 字节）",
+  "contentReportText": "哪里不对？",
   "@contentReportText": {
     "description": "私有内容管理：reportText"
   },
-  "contentReportSent": "问题报告已保存，对应你看到的版本。",
+  "contentReportSent": "已经记下这个问题。",
   "@contentReportSent": {
     "description": "私有内容管理：reportSent"
   },
-  "contentReports": "查看问题报告",
+  "contentReports": "报告过的问题",
   "@contentReports": {
     "description": "私有内容管理：reports"
   },
-  "contentHistory": "查看修改记录",
+  "contentHistory": "以前的版本",
   "@contentHistory": {
     "description": "私有内容管理：history"
   },
-  "contentEvidenceMissing": "没有保存这个历史版本的来源信息",
+  "contentEvidenceMissing": "那个版本没有保存下来",
   "@contentEvidenceMissing": {
     "description": "私有内容管理：evidenceMissing"
   },
-  "contentCorrected": "已在此版本修正",
+  "contentCorrected": "已在此版本改好：",
   "@contentCorrected": {
     "description": "私有内容管理：corrected"
   },
-  "contentCorrect": "编辑并纠正此报告",
+  "contentCorrect": "去修改",
   "@contentCorrect": {
     "description": "私有内容管理：correct"
   },
-  "contentCorrecting": "保存后会同时解决此报告",
+  "contentCorrecting": "保存后，这个问题会标记为已解决。",
   "@contentCorrecting": {
     "description": "私有内容管理：correcting"
   },
-  "contentError": "操作没有完成。请检查网络、权限或输入后重试，服务器上的内容不会被自动覆盖。",
+  "contentError": "没有成功。检查一下填写的内容，再试一次。",
   "@contentError": {
     "description": "私有内容管理：error"
   },
@@ -2783,11 +2759,11 @@
   "@contentDeleteCard": {
     "description": "Content editor: delete card action"
   },
-  "contentDeleteCardConfirm": "要永久删除这张卡片吗？此操作无法撤销。",
+  "contentDeleteCardConfirm": "这张卡片和它的复习进度会永久删除，无法恢复。",
   "@contentDeleteCardConfirm": {
     "description": "Content editor: delete card confirmation"
   },
-  "contentCardDeleted": "卡片已删除。",
+  "contentCardDeleted": "卡片已删除",
   "@contentCardDeleted": {
     "description": "Content editor: card deleted notice"
   },
@@ -2854,15 +2830,11 @@
   "@contentChooseFile": {
     "description": "Button that opens the system file picker for a deck file to import."
   },
-  "contentFileChosen": "可以导入了，请在下方选择导入为草稿，或直接加入学习。",
-  "@contentFileChosen": {
-    "description": "Subtitle under the chosen deck file name."
-  },
-  "contentClearFile": "移除文件，改为粘贴",
+  "contentClearFile": "移除文件",
   "@contentClearFile": {
     "description": "Tooltip of the button that removes the chosen import file."
   },
-  "contentFileTooLarge": "文件超过 {megabytes} MiB，无法导入。",
+  "contentFileTooLarge": "文件超过 {megabytes} MB，无法导入。",
   "@contentFileTooLarge": {
     "description": "Shown when the chosen import file exceeds the size limit.",
     "placeholders": {
@@ -2879,11 +2851,11 @@
   "@contentFileUnreadable": {
     "description": "Shown when the chosen import file could not be read."
   },
-  "contentExportFile": "导出为文件",
+  "contentExportFile": "存成文件",
   "@contentExportFile": {
     "description": "Button that exports the open deck as a portable JSON file and opens the share sheet."
   },
-  "contentExported": "卡组文件已准备好分享",
+  "contentExported": "卡组文件已经准备好",
   "@contentExported": {
     "description": "Confirmation after the deck export file was handed to the share sheet."
   },
@@ -2981,7 +2953,7 @@
   "@contentDeleteDeck": {
     "description": "Button that permanently deletes the open deck."
   },
-  "contentDeleteDeckConfirm": "要永久删除“{title}”和其中的全部卡片吗？这些卡片的复习进度也会删除，此操作无法撤销。",
+  "contentDeleteDeckConfirm": "“{title}”和其中全部卡片、复习进度会永久删除，无法恢复。",
   "@contentDeleteDeckConfirm": {
     "description": "Confirmation before deleting a deck.",
     "placeholders": {
@@ -2990,7 +2962,7 @@
       }
     }
   },
-  "contentDeckDeleted": "卡组已删除。",
+  "contentDeckDeleted": "卡组已删除",
   "@contentDeckDeleted": {
     "description": "Shown after a deck was deleted."
   },
@@ -3388,7 +3360,7 @@
   "@contentFileEncoding": {
     "description": "Making and importing cards."
   },
-  "contentImportJson": "粘贴 JSON 卡组",
+  "contentImportJson": "改为粘贴 JSON",
   "@contentImportJson": {
     "description": "Making and importing cards."
   },
@@ -3404,7 +3376,7 @@
   "@contentTwoWayHint": {
     "description": "Making and importing cards."
   },
-  "contentSaveAnother": "保存并继续添加",
+  "contentSaveAnother": "保存，写下一张",
   "@contentSaveAnother": {
     "description": "Making and importing cards."
   },
@@ -4045,5 +4017,113 @@
   "publicNameUnset": "还没有设置",
   "@publicNameUnset": {
     "description": "分享卡组页里还没有公开名字"
+  },
+  "contentAdd": "添加卡组",
+  "@contentAdd": {
+    "description": "我的内容底部的主要按钮和选择面板标题"
+  },
+  "contentCreateHint": "自己写卡片",
+  "@contentCreateHint": {
+    "description": "新建卡组的说明"
+  },
+  "contentPasteShort": "一行一张卡片",
+  "@contentPasteShort": {
+    "description": "粘贴词表的说明"
+  },
+  "contentImportShort": "表格、Anki 或 Memoswish 卡组",
+  "@contentImportShort": {
+    "description": "导入文件的说明"
+  },
+  "contentStarterHint": "加入后马上可以学",
+  "@contentStarterHint": {
+    "description": "现成卡组的说明"
+  },
+  "contentAgentShort": "用你自己的 Claude 或 Codex",
+  "@contentAgentShort": {
+    "description": "AI 助手创建的说明"
+  },
+  "contentAgentSteps": "助手会用到的步骤",
+  "@contentAgentSteps": {
+    "description": "AI 助手命令一组的标题"
+  },
+  "contentCards": "卡片",
+  "@contentCards": {
+    "description": "卡组页卡片清单的标题"
+  },
+  "contentDeckEmpty": "这个卡组还没有卡片。",
+  "@contentDeckEmpty": {
+    "description": "空卡组的说明"
+  },
+  "contentCardsError": "卡片没有加载出来。",
+  "@contentCardsError": {
+    "description": "卡组页读取卡片失败"
+  },
+  "contentPublishDeck": "公开到社区",
+  "@contentPublishDeck": {
+    "description": "卡组菜单里公开卡组"
+  },
+  "contentDeckTitleMissing": "给卡组起个名字。",
+  "@contentDeckTitleMissing": {
+    "description": "卡组名称留空的提示"
+  },
+  "contentEditCard": "修改卡片",
+  "@contentEditCard": {
+    "description": "修改卡片页的标题"
+  },
+  "contentCard": "卡片",
+  "@contentCard": {
+    "description": "只读卡片页的标题"
+  },
+  "contentFrontMissing": "先写正面。",
+  "@contentFrontMissing": {
+    "description": "正面留空的提示"
+  },
+  "contentStudyCard": "学习这张卡片",
+  "@contentStudyCard": {
+    "description": "卡片是否加入学习的开关"
+  },
+  "contentStudyCardOff": "先存成草稿，学习时不会出现",
+  "@contentStudyCardOff": {
+    "description": "关闭学习这张卡片时的说明"
+  },
+  "contentImportJsonField": "卡组 JSON",
+  "@contentImportJsonField": {
+    "description": "粘贴 JSON 的输入框"
+  },
+  "contentPastePreview": "会变成这样的卡片",
+  "@contentPastePreview": {
+    "description": "词表预览的标题"
+  },
+  "contentServerVersion": "服务器上的版本",
+  "@contentServerVersion": {
+    "description": "冲突时服务器上的内容"
+  },
+  "contentFormatError": "这不是能识别的卡组。检查一下文件或文字。",
+  "@contentFormatError": {
+    "description": "导入内容无法解析"
+  },
+  "contentOriginHint": "用了别人的材料时填写",
+  "@contentOriginHint": {
+    "description": "来源与署名的说明"
+  },
+  "contentProvenanceHint": "每行一个，以 https:// 开头，最多 8 个",
+  "@contentProvenanceHint": {
+    "description": "来源链接的格式说明"
+  },
+  "contentReportSend": "发送",
+  "@contentReportSend": {
+    "description": "发送问题报告"
+  },
+  "contentReportsEmpty": "没有人报告过问题。",
+  "@contentReportsEmpty": {
+    "description": "没有问题报告"
+  },
+  "contentHistoryEmpty": "还没有以前的版本。",
+  "@contentHistoryEmpty": {
+    "description": "没有修改记录"
+  },
+  "mcpHelpEntryHint": "地址和步骤",
+  "@mcpHelpEntryHint": {
+    "description": "我的内容里前往连接说明的提示"
   }
 }

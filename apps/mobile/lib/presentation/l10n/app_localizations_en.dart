@@ -618,29 +618,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contentTitle => 'My content';
 
   @override
-  String get contentUnavailable =>
-      'You need a newer server to create and edit cards. Demo content can’t be saved to a workspace.';
+  String get contentUnavailable => 'You need a newer server to write cards. Demo content can’t be saved.';
 
   @override
-  String get contentCreate => 'Create deck';
+  String get contentCreate => 'New deck';
 
   @override
-  String get contentStarter => 'Choose a starter deck';
+  String get contentStarter => 'Pick a ready-made deck';
 
   @override
-  String get contentImport => 'Import a deck';
+  String get contentImport => 'Import a file';
 
   @override
-  String get contentAgent => 'Create with an AI agent';
+  String get contentAgent => 'Let an AI assistant make it';
 
   @override
-  String get contentAddCard => 'Add card';
+  String get contentAddCard => 'Add a card';
 
   @override
-  String get contentDeckTitle => 'Deck name';
+  String get contentDeckTitle => 'Name';
 
   @override
-  String get contentDescription => 'Description';
+  String get contentDescription => 'Description (optional)';
 
   @override
   String get contentLanguage => 'Language';
@@ -655,40 +654,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contentMore => 'Load more';
 
   @override
-  String get contentCheckCurrentDeck => 'Compare with the server’s version';
-
-  @override
   String get contentEditDeck => 'Edit deck details';
 
   @override
-  String get contentEmpty => 'No cards to study yet. Choose a starter deck, import one, or create your first card.';
+  String get contentEmpty => 'No decks yet. Write a few cards, import a word list or pick a ready-made deck.';
 
   @override
-  String get contentPrivate =>
-      'Only this workspace can see this content. Cards appear in your study feed once you add them to study.';
+  String get contentPrivate => 'Nobody else sees a deck until you publish it.';
 
   @override
-  String get contentStudy => 'Start studying';
+  String get contentStudy => 'Study';
 
   @override
   String get contentInstall => 'Add and study';
 
   @override
   String get contentImportHint =>
-      'CSV or text from a spreadsheet, an Anki .apkg file, or a .json deck file. Up to 4 MiB for lists, 10 MiB for .apkg and 12 MiB for .json. Trying again won’t import cards twice.';
+      'CSV or text from a spreadsheet, an Anki .apkg or a .json deck. Up to 4 MB for spreadsheets and text, 10 MB for Anki and 12 MB for .json.';
 
   @override
-  String get contentImportDraft => 'Import as drafts';
+  String get contentImportDraft => 'Keep as drafts';
 
   @override
-  String get contentImportPublish => 'Import and add to study';
+  String get contentImportPublish => 'Add to study';
 
   @override
-  String get contentImportedCardsError => 'Deck imported. Could not load cards.';
+  String get contentImportedCardsError => 'The deck was imported, but its cards didn’t load.';
 
   @override
   String contentAgentHint(String brand) {
-    return 'Follow these steps in an AI agent that’s already connected to $brand over MCP. This screen doesn’t connect an agent, and the steps contain no passwords or keys.';
+    return 'First connect the assistant to $brand, then tell it which deck you want.';
   }
 
   @override
@@ -707,83 +702,66 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contentDraft => 'Draft';
 
   @override
-  String get contentPublished => 'In study';
-
-  @override
-  String get contentUnknown => 'Unknown origin';
-
-  @override
-  String get contentSaveDraft => 'Save draft';
-
-  @override
-  String get contentSavePublish => 'Save and add to study';
-
-  @override
-  String get contentWithdraw => 'Remove from study';
-
-  @override
   String get contentSaved => 'Saved';
 
   @override
   String get contentConflict =>
-      'This was changed somewhere else, and your input is still here. Compare the server’s version, then reload it or apply your changes to it.';
+      'This was also changed somewhere else. What you typed is still here. Look at the other version, then choose which one to keep.';
 
   @override
-  String get contentReload => 'Load the server’s version';
+  String get contentReload => 'Use the other version';
 
   @override
-  String get contentReapply => 'Apply my changes to this version';
+  String get contentReapply => 'Keep mine';
 
   @override
   String get contentRich =>
-      'This card contains rich content. Only titles can be edited here; original blocks are preserved.';
+      'This card has pictures, code or other content. You can change its titles here, and the rest stays as it is.';
 
   @override
   String get contentOrigin => 'Source and credit';
 
   @override
-  String get contentClaims =>
-      'Sources, rights and references are what the author entered and haven’t been verified. AI-generated content doesn’t come with a license.';
+  String get contentClaims => 'The author entered this. Nobody has checked it.';
 
   @override
-  String get contentProvenance => 'Source links (HTTPS, one per line, up to 8)';
+  String get contentProvenance => 'Source links';
 
   @override
-  String get contentAttribution => 'Attribution';
+  String get contentAttribution => 'Who made it';
 
   @override
-  String get contentRights => 'Rights statement';
+  String get contentRights => 'License or permission';
 
   @override
-  String get contentReport => 'Report a content issue';
+  String get contentReport => 'Report a problem';
 
   @override
-  String get contentReportText => 'Issue description (up to 2048 UTF-8 bytes)';
+  String get contentReportText => 'What’s wrong?';
 
   @override
-  String get contentReportSent => 'Report saved for the version you were viewing.';
+  String get contentReportSent => 'The problem was recorded.';
 
   @override
-  String get contentReports => 'View reports';
+  String get contentReports => 'Reported problems';
 
   @override
-  String get contentHistory => 'View change history';
+  String get contentHistory => 'Earlier versions';
 
   @override
-  String get contentEvidenceMissing => 'No source details were kept for this earlier version';
+  String get contentEvidenceMissing => 'That version wasn’t kept';
 
   @override
   String get contentCorrected => 'Fixed in version';
 
   @override
-  String get contentCorrect => 'Edit to correct this report';
+  String get contentCorrect => 'Fix it';
 
   @override
-  String get contentCorrecting => 'Saving will also resolve report';
+  String get contentCorrecting => 'Saving also marks the reported problem as fixed.';
 
   @override
-  String get contentError =>
-      'That didn’t work. Check your connection, permissions or input and try again. Nothing on the server is overwritten automatically.';
+  String get contentError => 'That didn’t work. Check what you entered and try again.';
 
   @override
   String get contentAgentRecipe =>
@@ -2074,10 +2052,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contentDeleteCard => 'Delete card';
 
   @override
-  String get contentDeleteCardConfirm => 'Delete this card permanently? This can’t be undone.';
+  String get contentDeleteCardConfirm => 'This deletes the card and its review progress for good.';
 
   @override
-  String get contentCardDeleted => 'Card deleted.';
+  String get contentCardDeleted => 'Card deleted';
 
   @override
   String get usageTitle => 'This month’s usage';
@@ -2118,14 +2096,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contentChooseFile => 'Choose file';
 
   @override
-  String get contentFileChosen => 'Ready to import. Import as drafts or add to study below.';
-
-  @override
-  String get contentClearFile => 'Remove file and paste instead';
+  String get contentClearFile => 'Remove the file';
 
   @override
   String contentFileTooLarge(int megabytes) {
-    return 'This file is larger than $megabytes MiB, so it can’t be imported.';
+    return 'This file is larger than $megabytes MB, so it can’t be imported.';
   }
 
   @override
@@ -2135,10 +2110,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contentFileUnreadable => 'The file couldn’t be read. Try choosing it again.';
 
   @override
-  String get contentExportFile => 'Export as file';
+  String get contentExportFile => 'Save as a file';
 
   @override
-  String get contentExported => 'Deck file ready to share';
+  String get contentExported => 'The deck file is ready';
 
   @override
   String get explainStillPreparing => 'The full explanation is still being prepared. This is a quick summary for now.';
@@ -2219,11 +2194,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String contentDeleteDeckConfirm(String title) {
-    return 'Permanently delete “$title” and all its cards? Review progress for these cards is deleted too. This can’t be undone.';
+    return 'This deletes “$title”, all its cards and their review progress for good.';
   }
 
   @override
-  String get contentDeckDeleted => 'Deck deleted.';
+  String get contentDeckDeleted => 'Deck deleted';
 
   @override
   String get contentPaste => 'Paste a word list';
@@ -2535,7 +2510,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'The text in this file can’t be read. In your spreadsheet app, save it as “CSV UTF-8” and choose it again.';
 
   @override
-  String get contentImportJson => 'Paste a deck as JSON';
+  String get contentImportJson => 'Paste JSON instead';
 
   @override
   String get contentLanguageCode => 'Language code, such as en-US';
@@ -2547,7 +2522,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contentTwoWayHint => 'Adds a second card that shows the back first.';
 
   @override
-  String get contentSaveAnother => 'Save and add another';
+  String get contentSaveAnother => 'Save and next';
 
   @override
   String get contentSavedNext => 'Saved. Here’s the next card.';
@@ -3033,4 +3008,85 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get publicNameUnset => 'Not set yet';
+
+  @override
+  String get contentAdd => 'Add a deck';
+
+  @override
+  String get contentCreateHint => 'Write the cards yourself';
+
+  @override
+  String get contentPasteShort => 'One card on each line';
+
+  @override
+  String get contentImportShort => 'A spreadsheet, Anki or a Memoswish deck';
+
+  @override
+  String get contentStarterHint => 'Add one and start right away';
+
+  @override
+  String get contentAgentShort => 'With your own Claude or Codex';
+
+  @override
+  String get contentAgentSteps => 'The steps the assistant uses';
+
+  @override
+  String get contentCards => 'Cards';
+
+  @override
+  String get contentDeckEmpty => 'This deck has no cards yet.';
+
+  @override
+  String get contentCardsError => 'The cards didn’t load.';
+
+  @override
+  String get contentPublishDeck => 'Publish to the community';
+
+  @override
+  String get contentDeckTitleMissing => 'Give the deck a name.';
+
+  @override
+  String get contentEditCard => 'Edit card';
+
+  @override
+  String get contentCard => 'Card';
+
+  @override
+  String get contentFrontMissing => 'Write the front first.';
+
+  @override
+  String get contentStudyCard => 'Study this card';
+
+  @override
+  String get contentStudyCardOff => 'Kept as a draft, so it won’t come up in Study';
+
+  @override
+  String get contentImportJsonField => 'Deck JSON';
+
+  @override
+  String get contentPastePreview => 'Your cards will look like this';
+
+  @override
+  String get contentServerVersion => 'The other version';
+
+  @override
+  String get contentFormatError => 'This isn’t a deck Memoswish can read. Check the file or the text.';
+
+  @override
+  String get contentOriginHint => 'Fill this in if you used someone else’s material';
+
+  @override
+  String get contentProvenanceHint => 'One per line, starting with https://, up to 8';
+
+  @override
+  String get contentReportSend => 'Send';
+
+  @override
+  String get contentReportsEmpty => 'Nobody has reported a problem.';
+
+  @override
+  String get contentHistoryEmpty => 'There are no earlier versions.';
+
+  @override
+  String get mcpHelpEntryHint => 'The address and the steps';
 }

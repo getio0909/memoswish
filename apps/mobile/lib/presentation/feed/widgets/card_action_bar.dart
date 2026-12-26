@@ -37,6 +37,7 @@ class CardActionBar extends StatelessWidget {
     this.docked = false,
     this.scrolled = false,
     this.onReportCard,
+    this.onEditCard,
     this.explanationLabel,
     this.onCheckSentence,
     this.recall,
@@ -58,6 +59,7 @@ class CardActionBar extends StatelessWidget {
   final bool scrolled;
   final ScrollController? scrollController;
   final VoidCallback? onReportCard;
+  final VoidCallback? onEditCard;
   final String? explanationLabel;
   final VoidCallback? onCheckSentence;
   final RecallAction? recall;
@@ -147,6 +149,7 @@ class CardActionBar extends StatelessWidget {
                     if (onCheckSentence != null) (strings.byoAiCheck, Icons.spellcheck, onCheckSentence),
                     (muted ? strings.unmute : strings.mute, muted ? Icons.volume_off : Icons.volume_up, onMute),
                     if (onReplay != null) (strings.replay, Icons.replay, onReplay),
+                    if (onEditCard != null) (strings.contentEditCard, Icons.edit_outlined, onEditCard),
                     if (callbacks[StudyAction.hide] case final hide?) (strings.hideCard, Icons.visibility_off, hide),
                   ];
               return SafeArea(

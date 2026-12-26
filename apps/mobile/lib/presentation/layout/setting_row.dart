@@ -38,10 +38,12 @@ Widget? _icon(BuildContext context, IconData? icon, {bool danger = false}) => ic
         color: danger ? Theme.of(context).colorScheme.error : Theme.of(context).colorScheme.onSurfaceVariant,
       );
 
-Widget? _hint(BuildContext context, String? hint) => hint == null
+Widget? _hint(BuildContext context, String? hint, {int? lines}) => hint == null
     ? null
     : Text(
         hint,
+        maxLines: lines,
+        overflow: lines == null ? null : TextOverflow.ellipsis,
         style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
       );
 
@@ -57,6 +59,7 @@ class SettingRow extends StatelessWidget {
     this.leading,
     required this.title,
     this.hint,
+    this.hintLines,
     this.value,
     this.trailing,
     this.action,
@@ -70,6 +73,9 @@ class SettingRow extends StatelessWidget {
   final Widget? leading;
   final String title;
   final String? hint;
+
+  /// 说明来自用户内容、长短不定时限制行数；界面自己的说明不限。
+  final int? hintLines;
 
   /// 当前的值，不点进去也能看到。
   final String? value;
@@ -96,7 +102,11 @@ class SettingRow extends StatelessWidget {
     final below = value != null && _stacked(context, value);
     final muted = theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant);
     final wide = MediaQuery.textScalerOf(context).scale(1) <= 1.3;
-    final subtitle = [?_hint(context, hint), if (below) Text(value, style: muted), if (!wide) ?action];
+    final subtitle = [
+      ?_hint(context, hint, lines: hintLines),
+      if (below) Text(value, style: muted),
+      if (!wide) ?action,
+    ];
     final arrow = onTap == null || danger
         ? null
         : Icon(external ? Icons.open_in_new : Icons.chevron_right, size: external ? 18 : 20, color: scheme.outline);

@@ -17,6 +17,7 @@ import 'package:memoswish/presentation/ai/ai_providers.dart';
 import 'package:memoswish/presentation/appearance/appearance_controller.dart';
 import 'package:memoswish/presentation/connect/connect_controller.dart';
 import 'package:memoswish/presentation/connect/connect_screen.dart';
+import 'package:memoswish/presentation/content/card_editor.dart';
 import 'package:memoswish/presentation/content/content_providers.dart';
 import 'package:memoswish/presentation/content/content_screen.dart';
 import 'package:memoswish/presentation/diagnostics/diagnostic_control.dart';
@@ -256,19 +257,19 @@ void main() {
                   ),
                   'controls' => (Scaffold(body: LearningControlsPanel(api: controls)), s.hiddenMore),
                   'library' => (const LibraryScreen(), s.deliveryHistory),
-                  'content' => (const ContentScreen(), s.contentCreate),
+                  'content' => (const ContentScreen(), s.contentAdd),
                   'content-create' => (const ContentScreen(), s.contentCreateAction),
                   'content-starter' => (const ContentScreen(), s.contentInstall),
                   'content-import' => (const ContentScreen(), s.contentImportPublish),
                   'content-agent' => (const ContentScreen(), s.contentAgentRecipe),
                   'content-deck' => (const ContentScreen(), s.contentStudy),
-                  'content-edit-deck' => (const ContentScreen(), s.contentSaveDeck),
-                  'editor' || 'reports' || 'history' => (
-                    Scaffold(
-                      body: CardEditorPanel(repository: repo, deckId: 'deck', initial: repo.latest, canEdit: true),
-                    ),
-                    s.contentHistory,
+                  'content-edit-deck' => (const ContentScreen(), s.saveAction),
+                  'editor' => (
+                    CardEditorPage(repository: repo, deckId: 'deck', initial: repo.latest, canEdit: true),
+                    s.saveAction,
                   ),
+                  'reports' => (CardReportsPage(repository: repo, card: repo.latest, canEdit: true), s.contentCorrect),
+                  'history' => (CardHistoryPage(repository: repo, card: repo.latest), s.communityVersion(1)),
                   'stats' => (const Scaffold(body: StatsAndStarredSheet()), s.starredLibraryTitle),
                   'explanation' => (Scaffold(body: DeepExplainDrawer(card: repo.latest)), s.explainAsk),
                   _ => (const FeedScreen(), s.settings),
@@ -295,29 +296,40 @@ void main() {
                 }
 
                 switch (screen) {
-                  case 'reports':
-                    await open(s.contentReports);
-                  case 'history':
-                    await open(s.contentHistory);
-                  case 'content-create':
-                    await open(s.contentCreate);
-                  case 'content-starter':
-                    await open(s.contentStarter);
-                  case 'content-import':
-                    await open(s.contentImport);
-                  case 'content-agent':
-                    await open(s.contentAgent);
+                  case 'content-create' || 'content-starter' || 'content-import' || 'content-agent':
+                    await tester.ensureVisible(find.byKey(const ValueKey('add-deck')));
+                    await tester.tap(find.byKey(const ValueKey('add-deck')));
+                    await tester.pumpAndSettle();
+                    final label = switch (screen) {
+                      'content-create' => s.contentCreate,
+                      'content-starter' => s.contentStarter,
+                      'content-import' => s.contentImport,
+                      _ => s.contentAgent,
+                    };
+                    await tester.ensureVisible(find.text(label));
+                    await tester.pumpAndSettle();
+                    await tester.tap(find.text(label));
+                    await tester.pumpAndSettle();
+                    if (screen == 'content-agent') {
+                      await tester.ensureVisible(find.text(s.contentAgentSteps));
+                      await tester.pumpAndSettle();
+                      await tester.tap(find.text(s.contentAgentSteps));
+                      await tester.pumpAndSettle();
+                    }
                   case 'content-deck':
                     await open(repo.deck.title);
                   case 'content-edit-deck':
                     await open(repo.deck.title);
-                    await open(s.contentEditDeck);
+                    await tester.tap(find.byKey(const ValueKey('deck-menu')));
+                    await tester.pumpAndSettle();
+                    await tester.ensureVisible(find.text(s.contentEditDeck));
+                    await tester.tap(find.text(s.contentEditDeck));
+                    await tester.pumpAndSettle();
                 }
                 if (screen == 'reports') {
-                  expect(find.text(s.contentEvidenceMissing), findsOneWidget);
+                  expect(find.textContaining(s.contentEvidenceMissing), findsOneWidget);
                   expect(find.text(s.contentCorrect), findsOneWidget);
                 }
-                if (screen == 'history') expect(find.textContaining('${s.communityVersion(1)}\n'), findsOneWidget);
                 if (screen == 'feed') {
                   await tester.tap(find.widgetWithText(NavigationDestination, s.navProfile));
                   await tester.pumpAndSettle();

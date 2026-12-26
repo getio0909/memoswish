@@ -100,6 +100,42 @@ Future<SheetOption<T>?> showChoiceSheet<T>(
   ),
 );
 
+/// 收在“更多”里的一项操作。
+class SheetAction {
+  const SheetAction(this.label, this.onTap, {this.key, this.icon, this.hint, this.danger = false});
+
+  final String label;
+  final VoidCallback onTap;
+  final Key? key;
+  final IconData? icon;
+  final String? hint;
+  final bool danger;
+}
+
+/// “更多”打开的操作面板；先关闭面板再执行，焦点回到原来的页面。
+Future<void> showActionSheet(BuildContext context, {required String title, required List<SheetAction> actions}) async {
+  final chosen = await showAppSheet<SheetAction>(
+    context,
+    title: title,
+    builder: (context) => Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 2,
+      children: [
+        for (final action in actions)
+          SheetRow(
+            key: action.key,
+            icon: action.icon,
+            label: action.label,
+            hint: action.hint,
+            danger: action.danger,
+            onTap: () => Navigator.of(context).pop(action),
+          ),
+      ],
+    ),
+  );
+  if (context.mounted) chosen?.onTap();
+}
+
 /// 面板里的一行。
 class SheetRow extends StatelessWidget {
   const SheetRow({

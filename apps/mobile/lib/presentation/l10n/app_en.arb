@@ -779,35 +779,35 @@
   "@contentTitle": {
     "description": "私有内容管理：title"
   },
-  "contentUnavailable": "You need a newer server to create and edit cards. Demo content can’t be saved to a workspace.",
+  "contentUnavailable": "You need a newer server to write cards. Demo content can’t be saved.",
   "@contentUnavailable": {
     "description": "私有内容管理：unavailable"
   },
-  "contentCreate": "Create deck",
+  "contentCreate": "New deck",
   "@contentCreate": {
     "description": "私有内容管理：create"
   },
-  "contentStarter": "Choose a starter deck",
+  "contentStarter": "Pick a ready-made deck",
   "@contentStarter": {
     "description": "私有内容管理：starter"
   },
-  "contentImport": "Import a deck",
+  "contentImport": "Import a file",
   "@contentImport": {
     "description": "私有内容管理：import"
   },
-  "contentAgent": "Create with an AI agent",
+  "contentAgent": "Let an AI assistant make it",
   "@contentAgent": {
     "description": "私有内容管理：agent"
   },
-  "contentAddCard": "Add card",
+  "contentAddCard": "Add a card",
   "@contentAddCard": {
     "description": "私有内容管理：addCard"
   },
-  "contentDeckTitle": "Deck name",
+  "contentDeckTitle": "Name",
   "@contentDeckTitle": {
     "description": "私有内容管理：deckTitle"
   },
-  "contentDescription": "Description",
+  "contentDescription": "Description (optional)",
   "@contentDescription": {
     "description": "私有内容管理：description"
   },
@@ -827,23 +827,19 @@
   "@contentMore": {
     "description": "私有内容管理：more"
   },
-  "contentCheckCurrentDeck": "Compare with the server’s version",
-  "@contentCheckCurrentDeck": {
-    "description": "私有内容管理：checkCurrentDeck"
-  },
   "contentEditDeck": "Edit deck details",
   "@contentEditDeck": {
     "description": "私有内容管理：editDeck"
   },
-  "contentEmpty": "No cards to study yet. Choose a starter deck, import one, or create your first card.",
+  "contentEmpty": "No decks yet. Write a few cards, import a word list or pick a ready-made deck.",
   "@contentEmpty": {
     "description": "私有内容管理：empty"
   },
-  "contentPrivate": "Only this workspace can see this content. Cards appear in your study feed once you add them to study.",
+  "contentPrivate": "Nobody else sees a deck until you publish it.",
   "@contentPrivate": {
     "description": "私有内容管理：private"
   },
-  "contentStudy": "Start studying",
+  "contentStudy": "Study",
   "@contentStudy": {
     "description": "私有内容管理：study"
   },
@@ -851,23 +847,23 @@
   "@contentInstall": {
     "description": "私有内容管理：install"
   },
-  "contentImportHint": "CSV or text from a spreadsheet, an Anki .apkg file, or a .json deck file. Up to 4 MiB for lists, 10 MiB for .apkg and 12 MiB for .json. Trying again won’t import cards twice.",
+  "contentImportHint": "CSV or text from a spreadsheet, an Anki .apkg or a .json deck. Up to 4 MB for spreadsheets and text, 10 MB for Anki and 12 MB for .json.",
   "@contentImportHint": {
     "description": "私有内容管理：importHint"
   },
-  "contentImportDraft": "Import as drafts",
+  "contentImportDraft": "Keep as drafts",
   "@contentImportDraft": {
     "description": "私有内容管理：importDraft"
   },
-  "contentImportPublish": "Import and add to study",
+  "contentImportPublish": "Add to study",
   "@contentImportPublish": {
     "description": "私有内容管理：importPublish"
   },
-  "contentImportedCardsError": "Deck imported. Could not load cards.",
+  "contentImportedCardsError": "The deck was imported, but its cards didn’t load.",
   "@contentImportedCardsError": {
     "description": "私有内容管理：卡组已导入，首次读取导入卡片失败"
   },
-  "contentAgentHint": "Follow these steps in an AI agent that’s already connected to {brand} over MCP. This screen doesn’t connect an agent, and the steps contain no passwords or keys.",
+  "contentAgentHint": "First connect the assistant to {brand}, then tell it which deck you want.",
   "@contentAgentHint": {
     "description": "私有内容管理：agentHint",
     "placeholders": {
@@ -896,43 +892,23 @@
   "@contentDraft": {
     "description": "私有内容管理：draft"
   },
-  "contentPublished": "In study",
-  "@contentPublished": {
-    "description": "私有内容管理：published"
-  },
-  "contentUnknown": "Unknown origin",
-  "@contentUnknown": {
-    "description": "私有内容管理：unknown"
-  },
-  "contentSaveDraft": "Save draft",
-  "@contentSaveDraft": {
-    "description": "私有内容管理：saveDraft"
-  },
-  "contentSavePublish": "Save and add to study",
-  "@contentSavePublish": {
-    "description": "私有内容管理：savePublish"
-  },
-  "contentWithdraw": "Remove from study",
-  "@contentWithdraw": {
-    "description": "私有内容管理：withdraw"
-  },
   "contentSaved": "Saved",
   "@contentSaved": {
     "description": "私有内容管理：saved"
   },
-  "contentConflict": "This was changed somewhere else, and your input is still here. Compare the server’s version, then reload it or apply your changes to it.",
+  "contentConflict": "This was also changed somewhere else. What you typed is still here. Look at the other version, then choose which one to keep.",
   "@contentConflict": {
     "description": "私有内容管理：conflict"
   },
-  "contentReload": "Load the server’s version",
+  "contentReload": "Use the other version",
   "@contentReload": {
     "description": "私有内容管理：reload"
   },
-  "contentReapply": "Apply my changes to this version",
+  "contentReapply": "Keep mine",
   "@contentReapply": {
     "description": "私有内容管理：reapply"
   },
-  "contentRich": "This card contains rich content. Only titles can be edited here; original blocks are preserved.",
+  "contentRich": "This card has pictures, code or other content. You can change its titles here, and the rest stays as it is.",
   "@contentRich": {
     "description": "私有内容管理：rich"
   },
@@ -940,43 +916,43 @@
   "@contentOrigin": {
     "description": "私有内容管理：origin"
   },
-  "contentClaims": "Sources, rights and references are what the author entered and haven’t been verified. AI-generated content doesn’t come with a license.",
+  "contentClaims": "The author entered this. Nobody has checked it.",
   "@contentClaims": {
     "description": "私有内容管理：claims"
   },
-  "contentProvenance": "Source links (HTTPS, one per line, up to 8)",
+  "contentProvenance": "Source links",
   "@contentProvenance": {
     "description": "私有内容管理：provenance"
   },
-  "contentAttribution": "Attribution",
+  "contentAttribution": "Who made it",
   "@contentAttribution": {
     "description": "私有内容管理：attribution"
   },
-  "contentRights": "Rights statement",
+  "contentRights": "License or permission",
   "@contentRights": {
     "description": "私有内容管理：rights"
   },
-  "contentReport": "Report a content issue",
+  "contentReport": "Report a problem",
   "@contentReport": {
     "description": "私有内容管理：report"
   },
-  "contentReportText": "Issue description (up to 2048 UTF-8 bytes)",
+  "contentReportText": "What’s wrong?",
   "@contentReportText": {
     "description": "私有内容管理：reportText"
   },
-  "contentReportSent": "Report saved for the version you were viewing.",
+  "contentReportSent": "The problem was recorded.",
   "@contentReportSent": {
     "description": "私有内容管理：reportSent"
   },
-  "contentReports": "View reports",
+  "contentReports": "Reported problems",
   "@contentReports": {
     "description": "私有内容管理：reports"
   },
-  "contentHistory": "View change history",
+  "contentHistory": "Earlier versions",
   "@contentHistory": {
     "description": "私有内容管理：history"
   },
-  "contentEvidenceMissing": "No source details were kept for this earlier version",
+  "contentEvidenceMissing": "That version wasn’t kept",
   "@contentEvidenceMissing": {
     "description": "私有内容管理：evidenceMissing"
   },
@@ -984,15 +960,15 @@
   "@contentCorrected": {
     "description": "私有内容管理：corrected"
   },
-  "contentCorrect": "Edit to correct this report",
+  "contentCorrect": "Fix it",
   "@contentCorrect": {
     "description": "私有内容管理：correct"
   },
-  "contentCorrecting": "Saving will also resolve report",
+  "contentCorrecting": "Saving also marks the reported problem as fixed.",
   "@contentCorrecting": {
     "description": "私有内容管理：correcting"
   },
-  "contentError": "That didn’t work. Check your connection, permissions or input and try again. Nothing on the server is overwritten automatically.",
+  "contentError": "That didn’t work. Check what you entered and try again.",
   "@contentError": {
     "description": "私有内容管理：error"
   },
@@ -2783,11 +2759,11 @@
   "@contentDeleteCard": {
     "description": "Content editor: delete card action"
   },
-  "contentDeleteCardConfirm": "Delete this card permanently? This can’t be undone.",
+  "contentDeleteCardConfirm": "This deletes the card and its review progress for good.",
   "@contentDeleteCardConfirm": {
     "description": "Content editor: delete card confirmation"
   },
-  "contentCardDeleted": "Card deleted.",
+  "contentCardDeleted": "Card deleted",
   "@contentCardDeleted": {
     "description": "Content editor: card deleted notice"
   },
@@ -2854,15 +2830,11 @@
   "@contentChooseFile": {
     "description": "Button that opens the system file picker for a deck file to import."
   },
-  "contentFileChosen": "Ready to import. Import as drafts or add to study below.",
-  "@contentFileChosen": {
-    "description": "Subtitle under the chosen deck file name."
-  },
-  "contentClearFile": "Remove file and paste instead",
+  "contentClearFile": "Remove the file",
   "@contentClearFile": {
     "description": "Tooltip of the button that removes the chosen import file."
   },
-  "contentFileTooLarge": "This file is larger than {megabytes} MiB, so it can’t be imported.",
+  "contentFileTooLarge": "This file is larger than {megabytes} MB, so it can’t be imported.",
   "@contentFileTooLarge": {
     "description": "Shown when the chosen import file exceeds the size limit.",
     "placeholders": {
@@ -2879,11 +2851,11 @@
   "@contentFileUnreadable": {
     "description": "Shown when the chosen import file could not be read."
   },
-  "contentExportFile": "Export as file",
+  "contentExportFile": "Save as a file",
   "@contentExportFile": {
     "description": "Button that exports the open deck as a portable JSON file and opens the share sheet."
   },
-  "contentExported": "Deck file ready to share",
+  "contentExported": "The deck file is ready",
   "@contentExported": {
     "description": "Confirmation after the deck export file was handed to the share sheet."
   },
@@ -2981,7 +2953,7 @@
   "@contentDeleteDeck": {
     "description": "Button that permanently deletes the open deck."
   },
-  "contentDeleteDeckConfirm": "Permanently delete “{title}” and all its cards? Review progress for these cards is deleted too. This can’t be undone.",
+  "contentDeleteDeckConfirm": "This deletes “{title}”, all its cards and their review progress for good.",
   "@contentDeleteDeckConfirm": {
     "description": "Confirmation before deleting a deck.",
     "placeholders": {
@@ -2990,7 +2962,7 @@
       }
     }
   },
-  "contentDeckDeleted": "Deck deleted.",
+  "contentDeckDeleted": "Deck deleted",
   "@contentDeckDeleted": {
     "description": "Shown after a deck was deleted."
   },
@@ -3388,7 +3360,7 @@
   "@contentFileEncoding": {
     "description": "Making and importing cards."
   },
-  "contentImportJson": "Paste a deck as JSON",
+  "contentImportJson": "Paste JSON instead",
   "@contentImportJson": {
     "description": "Making and importing cards."
   },
@@ -3404,7 +3376,7 @@
   "@contentTwoWayHint": {
     "description": "Making and importing cards."
   },
-  "contentSaveAnother": "Save and add another",
+  "contentSaveAnother": "Save and next",
   "@contentSaveAnother": {
     "description": "Making and importing cards."
   },
@@ -4045,5 +4017,113 @@
   "publicNameUnset": "Not set yet",
   "@publicNameUnset": {
     "description": "分享卡组页里还没有公开名字"
+  },
+  "contentAdd": "Add a deck",
+  "@contentAdd": {
+    "description": "我的内容底部的主要按钮和选择面板标题"
+  },
+  "contentCreateHint": "Write the cards yourself",
+  "@contentCreateHint": {
+    "description": "新建卡组的说明"
+  },
+  "contentPasteShort": "One card on each line",
+  "@contentPasteShort": {
+    "description": "粘贴词表的说明"
+  },
+  "contentImportShort": "A spreadsheet, Anki or a Memoswish deck",
+  "@contentImportShort": {
+    "description": "导入文件的说明"
+  },
+  "contentStarterHint": "Add one and start right away",
+  "@contentStarterHint": {
+    "description": "现成卡组的说明"
+  },
+  "contentAgentShort": "With your own Claude or Codex",
+  "@contentAgentShort": {
+    "description": "AI 助手创建的说明"
+  },
+  "contentAgentSteps": "The steps the assistant uses",
+  "@contentAgentSteps": {
+    "description": "AI 助手命令一组的标题"
+  },
+  "contentCards": "Cards",
+  "@contentCards": {
+    "description": "卡组页卡片清单的标题"
+  },
+  "contentDeckEmpty": "This deck has no cards yet.",
+  "@contentDeckEmpty": {
+    "description": "空卡组的说明"
+  },
+  "contentCardsError": "The cards didn’t load.",
+  "@contentCardsError": {
+    "description": "卡组页读取卡片失败"
+  },
+  "contentPublishDeck": "Publish to the community",
+  "@contentPublishDeck": {
+    "description": "卡组菜单里公开卡组"
+  },
+  "contentDeckTitleMissing": "Give the deck a name.",
+  "@contentDeckTitleMissing": {
+    "description": "卡组名称留空的提示"
+  },
+  "contentEditCard": "Edit card",
+  "@contentEditCard": {
+    "description": "修改卡片页的标题"
+  },
+  "contentCard": "Card",
+  "@contentCard": {
+    "description": "只读卡片页的标题"
+  },
+  "contentFrontMissing": "Write the front first.",
+  "@contentFrontMissing": {
+    "description": "正面留空的提示"
+  },
+  "contentStudyCard": "Study this card",
+  "@contentStudyCard": {
+    "description": "卡片是否加入学习的开关"
+  },
+  "contentStudyCardOff": "Kept as a draft, so it won’t come up in Study",
+  "@contentStudyCardOff": {
+    "description": "关闭学习这张卡片时的说明"
+  },
+  "contentImportJsonField": "Deck JSON",
+  "@contentImportJsonField": {
+    "description": "粘贴 JSON 的输入框"
+  },
+  "contentPastePreview": "Your cards will look like this",
+  "@contentPastePreview": {
+    "description": "词表预览的标题"
+  },
+  "contentServerVersion": "The other version",
+  "@contentServerVersion": {
+    "description": "冲突时服务器上的内容"
+  },
+  "contentFormatError": "This isn’t a deck Memoswish can read. Check the file or the text.",
+  "@contentFormatError": {
+    "description": "导入内容无法解析"
+  },
+  "contentOriginHint": "Fill this in if you used someone else’s material",
+  "@contentOriginHint": {
+    "description": "来源与署名的说明"
+  },
+  "contentProvenanceHint": "One per line, starting with https://, up to 8",
+  "@contentProvenanceHint": {
+    "description": "来源链接的格式说明"
+  },
+  "contentReportSend": "Send",
+  "@contentReportSend": {
+    "description": "发送问题报告"
+  },
+  "contentReportsEmpty": "Nobody has reported a problem.",
+  "@contentReportsEmpty": {
+    "description": "没有问题报告"
+  },
+  "contentHistoryEmpty": "There are no earlier versions.",
+  "@contentHistoryEmpty": {
+    "description": "没有修改记录"
+  },
+  "mcpHelpEntryHint": "The address and the steps",
+  "@mcpHelpEntryHint": {
+    "description": "我的内容里前往连接说明的提示"
   }
 }

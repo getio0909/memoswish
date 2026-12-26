@@ -595,28 +595,28 @@ class AppLocalizationsZh extends AppLocalizations {
   String get contentTitle => '我的内容';
 
   @override
-  String get contentUnavailable => '当前连接不支持编辑内容，请升级服务器。演示内容不能保存到工作区。';
+  String get contentUnavailable => '需要更新的服务器才能写卡片。演示内容不能保存。';
 
   @override
-  String get contentCreate => '创建卡组';
+  String get contentCreate => '新建卡组';
 
   @override
-  String get contentStarter => '选择入门卡组';
+  String get contentStarter => '选现成的卡组';
 
   @override
-  String get contentImport => '导入卡组';
+  String get contentImport => '导入文件';
 
   @override
-  String get contentAgent => '通过 AI 助手创建';
+  String get contentAgent => '让 AI 助手来做';
 
   @override
   String get contentAddCard => '添加卡片';
 
   @override
-  String get contentDeckTitle => '卡组名称';
+  String get contentDeckTitle => '名称';
 
   @override
-  String get contentDescription => '说明';
+  String get contentDescription => '说明（可选）';
 
   @override
   String get contentLanguage => '语言';
@@ -631,16 +631,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get contentMore => '加载更多';
 
   @override
-  String get contentCheckCurrentDeck => '查看服务器上的卡组';
+  String get contentEditDeck => '修改卡组信息';
 
   @override
-  String get contentEditDeck => '编辑卡组信息';
+  String get contentEmpty => '还没有卡组。写几张卡片、导入一份词表，或选一个现成的卡组。';
 
   @override
-  String get contentEmpty => '还没有可学的卡片。选择入门卡组、导入内容，或创建第一张卡。';
-
-  @override
-  String get contentPrivate => '内容只在当前工作区内使用。把卡片加入学习后，它才会出现在学习流里。';
+  String get contentPrivate => '公开之前，别人看不到。';
 
   @override
   String get contentStudy => '开始学习';
@@ -649,21 +646,20 @@ class AppLocalizationsZh extends AppLocalizations {
   String get contentInstall => '加入并学习';
 
   @override
-  String get contentImportHint =>
-      '可选表格导出的 CSV 或文本、Anki 的 .apkg 文件，或 .json 卡组文件。清单最大 4 MiB，.apkg 最大 10 MiB，.json 最大 12 MiB。重试不会重复导入。';
+  String get contentImportHint => '表格导出的 CSV 或文本、Anki 的 .apkg，或 .json 卡组文件。最大 4 MB（表格和文本）、10 MB（Anki）或 12 MB（.json）。';
 
   @override
-  String get contentImportDraft => '导入为草稿';
+  String get contentImportDraft => '存为草稿';
 
   @override
-  String get contentImportPublish => '导入并加入学习';
+  String get contentImportPublish => '加入学习';
 
   @override
-  String get contentImportedCardsError => '卡组已导入，但卡片加载失败。';
+  String get contentImportedCardsError => '卡组已经导入，但卡片没有加载出来。';
 
   @override
   String contentAgentHint(String brand) {
-    return '在已连接 $brand 的 AI 助手（MCP）中按以下步骤操作。这里不会替你连接助手，步骤中也没有任何密码或密钥。';
+    return '先把助手连接到 $brand，再告诉它想要什么卡组。';
   }
 
   @override
@@ -682,79 +678,64 @@ class AppLocalizationsZh extends AppLocalizations {
   String get contentDraft => '草稿';
 
   @override
-  String get contentPublished => '学习中';
-
-  @override
-  String get contentUnknown => '未知来源';
-
-  @override
-  String get contentSaveDraft => '保存草稿';
-
-  @override
-  String get contentSavePublish => '保存并加入学习';
-
-  @override
-  String get contentWithdraw => '移出学习';
-
-  @override
   String get contentSaved => '已保存';
 
   @override
-  String get contentConflict => '这张卡片在别处被改过，你的输入仍然保留。请比较服务器上的版本，然后重新载入，或把你的修改用到新版本上。';
+  String get contentConflict => '别处也改过，你的内容还在。看看服务器上的版本，再决定用哪一份。';
 
   @override
-  String get contentReload => '载入服务器版本';
+  String get contentReload => '用那个版本';
 
   @override
-  String get contentReapply => '把我的修改用到此版本';
+  String get contentReapply => '保留我的';
 
   @override
-  String get contentRich => '此卡包含复杂内容：这里只编辑标题，原始内容块会完整保留。';
+  String get contentRich => '这张卡片包含图片、代码等内容，这里只能改标题，其余保持原样。';
 
   @override
   String get contentOrigin => '来源与署名';
 
   @override
-  String get contentClaims => '来源、权利和引用由作者填写，未经核实。AI 生成的内容不代表已获得使用许可。';
+  String get contentClaims => '这些信息由作者填写，未经核实。';
 
   @override
-  String get contentProvenance => '来源链接（HTTPS，每行一个，最多 8 个）';
+  String get contentProvenance => '来源链接';
 
   @override
-  String get contentAttribution => '署名';
+  String get contentAttribution => '作者或出处';
 
   @override
-  String get contentRights => '使用权利说明';
+  String get contentRights => '使用许可';
 
   @override
-  String get contentReport => '报告内容问题';
+  String get contentReport => '报告问题';
 
   @override
-  String get contentReportText => '问题说明（最多 2048 UTF-8 字节）';
+  String get contentReportText => '哪里不对？';
 
   @override
-  String get contentReportSent => '问题报告已保存，对应你看到的版本。';
+  String get contentReportSent => '已经记下这个问题。';
 
   @override
-  String get contentReports => '查看问题报告';
+  String get contentReports => '报告过的问题';
 
   @override
-  String get contentHistory => '查看修改记录';
+  String get contentHistory => '以前的版本';
 
   @override
-  String get contentEvidenceMissing => '没有保存这个历史版本的来源信息';
+  String get contentEvidenceMissing => '那个版本没有保存下来';
 
   @override
-  String get contentCorrected => '已在此版本修正';
+  String get contentCorrected => '已在此版本改好：';
 
   @override
-  String get contentCorrect => '编辑并纠正此报告';
+  String get contentCorrect => '去修改';
 
   @override
-  String get contentCorrecting => '保存后会同时解决此报告';
+  String get contentCorrecting => '保存后，这个问题会标记为已解决。';
 
   @override
-  String get contentError => '操作没有完成。请检查网络、权限或输入后重试，服务器上的内容不会被自动覆盖。';
+  String get contentError => '没有成功。检查一下填写的内容，再试一次。';
 
   @override
   String get contentAgentRecipe =>
@@ -2002,10 +1983,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get contentDeleteCard => '删除卡片';
 
   @override
-  String get contentDeleteCardConfirm => '要永久删除这张卡片吗？此操作无法撤销。';
+  String get contentDeleteCardConfirm => '这张卡片和它的复习进度会永久删除，无法恢复。';
 
   @override
-  String get contentCardDeleted => '卡片已删除。';
+  String get contentCardDeleted => '卡片已删除';
 
   @override
   String get usageTitle => '本月用量';
@@ -2046,14 +2027,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get contentChooseFile => '选择文件';
 
   @override
-  String get contentFileChosen => '可以导入了，请在下方选择导入为草稿，或直接加入学习。';
-
-  @override
-  String get contentClearFile => '移除文件，改为粘贴';
+  String get contentClearFile => '移除文件';
 
   @override
   String contentFileTooLarge(int megabytes) {
-    return '文件超过 $megabytes MiB，无法导入。';
+    return '文件超过 $megabytes MB，无法导入。';
   }
 
   @override
@@ -2063,10 +2041,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get contentFileUnreadable => '无法读取该文件，请重新选择。';
 
   @override
-  String get contentExportFile => '导出为文件';
+  String get contentExportFile => '存成文件';
 
   @override
-  String get contentExported => '卡组文件已准备好分享';
+  String get contentExported => '卡组文件已经准备好';
 
   @override
   String get explainStillPreparing => '完整解释仍在生成，先显示要点整理。';
@@ -2134,11 +2112,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String contentDeleteDeckConfirm(String title) {
-    return '要永久删除“$title”和其中的全部卡片吗？这些卡片的复习进度也会删除，此操作无法撤销。';
+    return '“$title”和其中全部卡片、复习进度会永久删除，无法恢复。';
   }
 
   @override
-  String get contentDeckDeleted => '卡组已删除。';
+  String get contentDeckDeleted => '卡组已删除';
 
   @override
   String get contentPaste => '粘贴词表';
@@ -2390,7 +2368,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get contentFileEncoding => '无法读取这个文件里的文字。请在表格软件中另存为“CSV UTF-8”，再重新选择。';
 
   @override
-  String get contentImportJson => '粘贴 JSON 卡组';
+  String get contentImportJson => '改为粘贴 JSON';
 
   @override
   String get contentLanguageCode => '语言代码，例如 en-US';
@@ -2402,7 +2380,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get contentTwoWayHint => '再加一张先显示背面的卡片。';
 
   @override
-  String get contentSaveAnother => '保存并继续添加';
+  String get contentSaveAnother => '保存，写下一张';
 
   @override
   String get contentSavedNext => '已保存，继续写下一张。';
@@ -2868,4 +2846,85 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get publicNameUnset => '还没有设置';
+
+  @override
+  String get contentAdd => '添加卡组';
+
+  @override
+  String get contentCreateHint => '自己写卡片';
+
+  @override
+  String get contentPasteShort => '一行一张卡片';
+
+  @override
+  String get contentImportShort => '表格、Anki 或 Memoswish 卡组';
+
+  @override
+  String get contentStarterHint => '加入后马上可以学';
+
+  @override
+  String get contentAgentShort => '用你自己的 Claude 或 Codex';
+
+  @override
+  String get contentAgentSteps => '助手会用到的步骤';
+
+  @override
+  String get contentCards => '卡片';
+
+  @override
+  String get contentDeckEmpty => '这个卡组还没有卡片。';
+
+  @override
+  String get contentCardsError => '卡片没有加载出来。';
+
+  @override
+  String get contentPublishDeck => '公开到社区';
+
+  @override
+  String get contentDeckTitleMissing => '给卡组起个名字。';
+
+  @override
+  String get contentEditCard => '修改卡片';
+
+  @override
+  String get contentCard => '卡片';
+
+  @override
+  String get contentFrontMissing => '先写正面。';
+
+  @override
+  String get contentStudyCard => '学习这张卡片';
+
+  @override
+  String get contentStudyCardOff => '先存成草稿，学习时不会出现';
+
+  @override
+  String get contentImportJsonField => '卡组 JSON';
+
+  @override
+  String get contentPastePreview => '会变成这样的卡片';
+
+  @override
+  String get contentServerVersion => '服务器上的版本';
+
+  @override
+  String get contentFormatError => '这不是能识别的卡组。检查一下文件或文字。';
+
+  @override
+  String get contentOriginHint => '用了别人的材料时填写';
+
+  @override
+  String get contentProvenanceHint => '每行一个，以 https:// 开头，最多 8 个';
+
+  @override
+  String get contentReportSend => '发送';
+
+  @override
+  String get contentReportsEmpty => '没有人报告过问题。';
+
+  @override
+  String get contentHistoryEmpty => '还没有以前的版本。';
+
+  @override
+  String get mcpHelpEntryHint => '地址和步骤';
 }

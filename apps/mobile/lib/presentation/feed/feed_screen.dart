@@ -3,6 +3,7 @@ library;
 
 /// 信息流页面。
 
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -809,6 +810,17 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
                     await showDeepExplainDrawer(context, item.card, deck: deck, sentence: sentence);
                   }
                 : null,
+            onEdit:
+                online &&
+                    session?.user?.role != 'learner' &&
+                    session?.mode != ConnectionMode.demo &&
+                    (session?.serverInfo.contentLifecycle ?? false)
+                ? () {
+                    if (controller.canInteract(logicalIndex, generation: viewportGeneration)) {
+                      unawaited(_openContent(card: item.card));
+                    }
+                  }
+                : null,
             onHide: () async {
               if (!controller.canInteract(logicalIndex, generation: viewportGeneration)) return;
               if (!online ||
@@ -1076,14 +1088,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
           : () => Navigator.of(context).push(
               motionPageRoute<void>(context, builder: (_) => LibraryScreen(onReaderOpened: controller.openReader)),
             ),
-      onContent: !online
-          ? null
-          : () => _openContent(
-              card: switch (state.entries.elementAtOrNull(state.currentIndex - state.baseOffset)) {
-                MixedLearningItem(:final learning) => learning.card,
-                _ => null,
-              },
-            ),
+      onContent: !online ? null : _openContent,
       onPublish: online && ref.watch(communityAccountProvider) && {'owner', 'admin'}.contains(session?.user?.role)
           ? () => _act(CommunityAction.publish)
           : null,
