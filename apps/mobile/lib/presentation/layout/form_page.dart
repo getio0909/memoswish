@@ -32,40 +32,42 @@ class FormPage extends StatelessWidget {
   final Key? scrollKey;
 
   @override
-  Widget build(BuildContext context) {
-    final media = MediaQuery.of(context);
-    final keyboard = media.viewInsets.bottom;
-    // 横屏或字号很大时，固定按钮会挤掉内容，改为跟在内容后面。
-    final pinned =
-        media.size.height - keyboard - media.padding.vertical - kToolbarHeight >= 320 &&
-        media.textScaler.scale(1) <= 1.6;
-    final bar = primary == null && error == null
-        ? null
-        : _Actions(primary: primary, secondary: secondary, error: error, pinned: pinned);
-    return Scaffold(
-      appBar: ReadingLayout.appBar(context, title: title, leading: leading, actions: actions),
-      // 放在底栏的位置，短通知就会浮在按钮上方；键盘弹出时跟着上移。
-      bottomNavigationBar: bar == null || !pinned
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final media = MediaQuery.of(context);
+      final keyboard = media.viewInsets.bottom;
+      // 横屏或字号很大时，固定按钮会挤掉内容，改为跟在内容后面。
+      final pinned =
+          constraints.maxHeight - keyboard - media.padding.vertical - kToolbarHeight >=
+          320 * (media.textScaler.scale(1) / 1.25).clamp(1, 4);
+      final bar = primary == null && error == null
           ? null
-          : Padding(
-              padding: EdgeInsets.only(bottom: keyboard),
-              child: bar,
+          : _Actions(primary: primary, secondary: secondary, error: error, pinned: pinned);
+      return Scaffold(
+        appBar: ReadingLayout.appBar(context, title: title, leading: leading, actions: actions),
+        // 放在底栏的位置，短通知就会浮在按钮上方；键盘弹出时跟着上移。
+        bottomNavigationBar: bar == null || !pinned
+            ? null
+            : Padding(
+                padding: EdgeInsets.only(bottom: keyboard),
+                child: bar,
+              ),
+        body: Column(
+          children: [
+            SizedBox(height: 3, child: busy ? const LinearProgressIndicator(minHeight: 3) : null),
+            Expanded(
+              child: ScreenList(
+                key: scrollKey,
+                padding: const EdgeInsets.fromLTRB(16, 9, 16, 24),
+                spacing: ReadingLayout.sectionGap,
+                children: [...children, if (!pinned) ?bar],
+              ),
             ),
-      body: Column(
-        children: [
-          SizedBox(height: 3, child: busy ? const LinearProgressIndicator(minHeight: 3) : null),
-          Expanded(
-            child: ScreenList(
-              key: scrollKey,
-              padding: const EdgeInsets.fromLTRB(16, 9, 16, 24),
-              spacing: ReadingLayout.sectionGap,
-              children: [...children, if (!pinned) ?bar],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+          ],
+        ),
+      );
+    },
+  );
 }
 
 class _Actions extends StatelessWidget {

@@ -150,20 +150,22 @@ const _dark = ColorScheme(
 ThemeData buildMemoswishTheme({Brightness brightness = Brightness.dark}) {
   final scheme = brightness == Brightness.dark ? _dark : _light;
   final base = ThemeData(useMaterial3: true, colorScheme: scheme);
-  // 字号沿用 Material，排版测量与大字号规则不受影响；去掉默认的额外字距，标题加重。
+  // 字号沿用 Material，排版测量与大字号规则不受影响；去掉默认的额外字距。
+  // 全 App 只用常规和粗体两种字重：很多手机的中文字体没有中间字重，用 500、600 时
+  // 同一行里的数字和字母会比汉字粗一截。
   TextStyle? tight(TextStyle? style, [FontWeight? weight]) => style?.copyWith(letterSpacing: 0, fontWeight: weight);
   final m = base.textTheme;
   final text = m.copyWith(
     headlineSmall: tight(m.headlineSmall, FontWeight.w700),
     titleLarge: tight(m.titleLarge, FontWeight.w700),
-    titleMedium: tight(m.titleMedium, FontWeight.w600),
-    titleSmall: tight(m.titleSmall, FontWeight.w600),
+    titleMedium: tight(m.titleMedium, FontWeight.w700),
+    titleSmall: tight(m.titleSmall, FontWeight.w700),
     bodyLarge: tight(m.bodyLarge),
     bodyMedium: tight(m.bodyMedium),
     bodySmall: tight(m.bodySmall),
-    labelLarge: tight(m.labelLarge, FontWeight.w600),
-    labelMedium: tight(m.labelMedium),
-    labelSmall: tight(m.labelSmall),
+    labelLarge: tight(m.labelLarge, FontWeight.w700),
+    labelMedium: tight(m.labelMedium, FontWeight.w400),
+    labelSmall: tight(m.labelSmall, FontWeight.w400),
   );
   final dark = scheme.brightness == Brightness.dark;
   final corner = BorderRadius.circular(ReadingLayout.fieldRadius);
@@ -173,6 +175,8 @@ ThemeData buildMemoswishTheme({Brightness brightness = Brightness.dark}) {
   final button = ReadingLayout.buttonStyle.copyWith(
     shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: corner)),
     animationDuration: const Duration(milliseconds: 120),
+    // 大字号下折成几行时仍然居中。
+    foregroundBuilder: (context, _, child) => DefaultTextStyle.merge(textAlign: TextAlign.center, child: child!),
   );
   final field = OutlineInputBorder(
     borderRadius: corner,
@@ -235,7 +239,8 @@ ThemeData buildMemoswishTheme({Brightness brightness = Brightness.dark}) {
     chipTheme: ChipThemeData(
       backgroundColor: scheme.surfaceContainerLowest,
       selectedColor: scheme.secondaryContainer,
-      checkmarkColor: scheme.onSecondaryContainer,
+      // 选中靠底色和深色边框表示；不加对勾，选择时其他选项不会移动。
+      showCheckmark: false,
       side: WidgetStateBorderSide.resolveWith(
         (states) => BorderSide(
           color: states.contains(WidgetState.selected)
@@ -278,7 +283,14 @@ ThemeData buildMemoswishTheme({Brightness brightness = Brightness.dark}) {
       fillColor: scheme.surfaceContainerLowest,
       border: field,
       enabledBorder: field,
-      focusedBorder: field.copyWith(borderSide: BorderSide(color: scheme.primary, width: 2)),
+      // 正在填写用墨色粗边；红色只表示这一栏有问题。
+      focusedBorder: field.copyWith(borderSide: BorderSide(color: scheme.onSurface, width: 2)),
+      errorBorder: field.copyWith(borderSide: BorderSide(color: scheme.error)),
+      focusedErrorBorder: field.copyWith(borderSide: BorderSide(color: scheme.error, width: 2)),
+      // 名称写在框的上方，框内上下留白相等，文字居中。
+      isDense: true,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+      hintStyle: text.bodyLarge?.copyWith(color: scheme.onSurfaceVariant),
     ),
     textButtonTheme: TextButtonThemeData(style: button),
     filledButtonTheme: FilledButtonThemeData(style: button),

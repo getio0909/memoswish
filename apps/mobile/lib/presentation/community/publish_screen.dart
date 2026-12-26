@@ -16,6 +16,7 @@ import '../layout/app_sheet.dart';
 import '../layout/confirm.dart';
 import '../layout/deck_labels.dart';
 import '../layout/form_page.dart';
+import '../layout/labeled_field.dart';
 import '../layout/notice.dart';
 import '../layout/reading_layout.dart';
 import '../layout/section_card.dart';
@@ -370,7 +371,9 @@ class _PublishScreenState extends ConsumerState<PublishScreen> {
         else ...[
           Text(s.publishIntro, style: variant),
           SectionCard.rows(
+            key: _deckKey,
             title: s.publishDeck,
+            error: _missing && deck == null ? s.publishDeckMissing : null,
             children: [
               SettingRow(
                 key: const ValueKey('publish-deck'),
@@ -387,7 +390,6 @@ class _PublishScreenState extends ConsumerState<PublishScreen> {
               ),
             ],
           ),
-          if (_missing && deck == null) _FieldError(s.publishDeckMissing, key: _deckKey),
           if (blocked)
             Notice(message: s.communityNoSource, tone: NoticeTone.warning)
           else if (deck != null && ready != null && ready > publicDeckCardLimit)
@@ -397,21 +399,20 @@ class _PublishScreenState extends ConsumerState<PublishScreen> {
           if (existing != null) Notice(message: s.publishUpdateHint(existing.publicVersion)),
           KeyedSubtree(
             key: _nameKey,
-            child: TextField(
-              key: const ValueKey('publish-name'),
-              focusNode: _nameFocus,
-              controller: _name,
-              enabled: !_busy && _loaded,
-              maxLength: 80,
-              textInputAction: TextInputAction.done,
-              decoration: InputDecoration(
-                labelText: s.communityName,
-                helperText: s.publishNameHint,
-                helperMaxLines: 8,
-                counterText: '',
-                errorText: _missing && _name.text.trim().isEmpty ? s.publishNameMissing : null,
+            child: LabeledField(
+              label: s.communityName,
+              helper: s.publishNameHint,
+              error: _missing && _name.text.trim().isEmpty ? s.publishNameMissing : null,
+              child: TextField(
+                key: const ValueKey('publish-name'),
+                focusNode: _nameFocus,
+                controller: _name,
+                enabled: !_busy && _loaded,
+                maxLength: 80,
+                textInputAction: TextInputAction.done,
+                buildCounter: LabeledField.counter,
+                onChanged: (_) => setState(() {}),
               ),
-              onChanged: (_) => setState(() {}),
             ),
           ),
           RadioGroup<_Origin>(
@@ -425,7 +426,9 @@ class _PublishScreenState extends ConsumerState<PublishScreen> {
               }
             },
             child: SectionCard.rows(
+              key: _originKey,
               title: s.publishOrigin,
+              error: _missing && _origin == null ? s.publishOriginMissing : null,
               children: [
                 for (final (value, key, title, hint) in [
                   (_Origin.mine, 'publish-mine', s.publishOriginMine, null),
@@ -442,42 +445,39 @@ class _PublishScreenState extends ConsumerState<PublishScreen> {
               ],
             ),
           ),
-          if (_missing && _origin == null) _FieldError(s.publishOriginMissing, key: _originKey),
           if (_origin == _Origin.others) ...[
             KeyedSubtree(
               key: _sourcesKey,
-              child: TextField(
-                key: const ValueKey('publish-sources'),
-                focusNode: _sourcesFocus,
-                controller: _sources,
-                enabled: !_busy,
-                minLines: 2,
-                maxLines: 5,
-                decoration: InputDecoration(
-                  labelText: s.communitySources,
-                  alignLabelWithHint: true,
-                  helperText: s.publishSourcesHint,
-                  helperMaxLines: 8,
-                  errorText: _missing && _sourceLines.isEmpty ? s.publishSourcesMissing : null,
+              child: LabeledField(
+                label: s.communitySources,
+                error: _missing && _sourceLines.isEmpty ? s.publishSourcesMissing : null,
+                child: TextField(
+                  key: const ValueKey('publish-sources'),
+                  focusNode: _sourcesFocus,
+                  controller: _sources,
+                  enabled: !_busy,
+                  minLines: 2,
+                  maxLines: 5,
+                  decoration: InputDecoration(hintText: s.publishSourcesHint),
+                  onChanged: (_) => setState(() {}),
                 ),
-                onChanged: (_) => setState(() {}),
               ),
             ),
-            TextField(
-              key: const ValueKey('publish-credits'),
-              controller: _credits,
-              enabled: !_busy,
-              decoration: InputDecoration(labelText: s.publishCredits),
+            LabeledField(
+              label: s.publishCredits,
+              child: TextField(key: const ValueKey('publish-credits'), controller: _credits, enabled: !_busy),
             ),
           ],
           if (existing != null)
-            TextField(
-              key: const ValueKey('publish-changes'),
-              controller: _changes,
-              enabled: !_busy,
-              minLines: 1,
-              maxLines: 3,
-              decoration: InputDecoration(labelText: s.publishChanges),
+            LabeledField(
+              label: s.publishChanges,
+              child: TextField(
+                key: const ValueKey('publish-changes'),
+                controller: _changes,
+                enabled: !_busy,
+                minLines: 1,
+                maxLines: 3,
+              ),
             ),
         ],
       ],
@@ -535,6 +535,8 @@ class _PublishScreenState extends ConsumerState<PublishScreen> {
           ],
         ),
         SectionCard.rows(
+          key: _rightsKey,
+          error: _missing && !_rights ? s.publishRightsMissing : null,
           children: [
             CheckboxListTile(
               key: const ValueKey('publish-rights'),
@@ -546,7 +548,6 @@ class _PublishScreenState extends ConsumerState<PublishScreen> {
             ),
           ],
         ),
-        if (_missing && !_rights) _FieldError(s.publishRightsMissing, key: _rightsKey),
       ],
     );
   }
@@ -608,23 +609,6 @@ class _PublishScreenState extends ConsumerState<PublishScreen> {
       ],
     );
   }
-}
-
-class _FieldError extends StatelessWidget {
-  const _FieldError(this.message, {super.key});
-  final String message;
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-    liveRegion: true,
-    child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Text(
-        message,
-        style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.error),
-      ),
-    ),
-  );
 }
 
 /// 会公开的卡组信息，按读者看到的样子排列。

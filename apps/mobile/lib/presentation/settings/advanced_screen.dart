@@ -37,7 +37,7 @@ class AdvancedScreen extends ConsumerWidget {
 
     Future<void> renew() async {
       try {
-        await ref.read(sessionProvider.notifier).refreshSession();
+        await ref.read(sessionProvider.notifier).renewNow();
         if (context.mounted) {
           ScaffoldMessenger.of(context)
               .showMotionSnackBar(SnackBar(content: LocalizedText((s) => s.tokenRefreshed)), tone: MessageTone.success);

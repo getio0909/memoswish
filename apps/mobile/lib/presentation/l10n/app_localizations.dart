@@ -233,7 +233,7 @@ abstract class AppLocalizations {
   /// 界面文案 privacySaveFailed
   ///
   /// In zh, this message translates to:
-  /// **'没能读取或保存你的选择，所以没有视为同意。请重试。'**
+  /// **'没能读取或保存你的选择。请重试，再看看保存了什么。'**
   String get privacySaveFailed;
 
   /// 界面文案 privacyOldPurpose
@@ -281,13 +281,13 @@ abstract class AppLocalizations {
   /// 界面文案 resumeAudio
   ///
   /// In zh, this message translates to:
-  /// **'继续播放'**
+  /// **'继续播放声音'**
   String get resumeAudio;
 
   /// 界面文案 audioInterrupted
   ///
   /// In zh, this message translates to:
-  /// **'音频已暂停，请点击继续播放'**
+  /// **'声音已暂停。'**
   String get audioInterrupted;
 
   /// 界面文案 appName
@@ -317,7 +317,7 @@ abstract class AppLocalizations {
   /// 界面文案 serverUrlHint
   ///
   /// In zh, this message translates to:
-  /// **'例如 learn.example.com（HTTPS）或 127.0.0.1:8787（HTTP）'**
+  /// **'例如 learn.example.com'**
   String get serverUrlHint;
 
   /// 界面文案 connect
@@ -353,13 +353,13 @@ abstract class AppLocalizations {
   /// 界面文案 switchToRegister
   ///
   /// In zh, this message translates to:
-  /// **'没有账号？注册新账号'**
+  /// **'注册新账号'**
   String get switchToRegister;
 
   /// 界面文案 switchToLogin
   ///
   /// In zh, this message translates to:
-  /// **'已有账号？返回登录'**
+  /// **'我已有账号'**
   String get switchToLogin;
 
   /// 界面文案 displayName
@@ -503,7 +503,7 @@ abstract class AppLocalizations {
   /// 界面文案 pendingFavorites
   ///
   /// In zh, this message translates to:
-  /// **'本机待同步收藏'**
+  /// **'等待同步的收藏'**
   String get pendingFavorites;
 
   /// 界面文案 statsLoadFailed
@@ -521,7 +521,7 @@ abstract class AppLocalizations {
   /// 界面文案 learningStatsTitle
   ///
   /// In zh, this message translates to:
-  /// **'学习统计与收藏'**
+  /// **'学习统计'**
   String get learningStatsTitle;
 
   /// 界面文案 statsTotalCards
@@ -569,7 +569,7 @@ abstract class AppLocalizations {
   /// 界面文案 emptyStarredCards
   ///
   /// In zh, this message translates to:
-  /// **'双击卡片即可收藏'**
+  /// **'双击卡片，或点「收藏」，卡片就会出现在这里'**
   String get emptyStarredCards;
 
   /// 界面文案 deepExplainTitle
@@ -605,7 +605,7 @@ abstract class AppLocalizations {
   /// 界面文案 explainQuestionHint
   ///
   /// In zh, this message translates to:
-  /// **'输入你的追问（例如：怎么造句？有什么易错点？）'**
+  /// **'问问这张卡片'**
   String get explainQuestionHint;
 
   /// 界面文案 explainAsk
@@ -941,7 +941,7 @@ abstract class AppLocalizations {
   /// 界面文案 plainSource
   ///
   /// In zh, this message translates to:
-  /// **'原始内容'**
+  /// **'不带格式'**
   String get plainSource;
 
   /// 界面文案 renderFallback
@@ -959,14 +959,8 @@ abstract class AppLocalizations {
   /// 界面文案 cachedAt
   ///
   /// In zh, this message translates to:
-  /// **'缓存采集于 {acquiredAt}'**
+  /// **'保存于 {acquiredAt}'**
   String cachedAt(DateTime acquiredAt);
-
-  /// 界面文案 retainedCards
-  ///
-  /// In zh, this message translates to:
-  /// **'{count, plural, =0{没有保留卡片} other{保留 {count} 张卡片}}'**
-  String retainedCards(int count);
 
   /// 界面文案 hitRate
   ///
@@ -977,7 +971,7 @@ abstract class AppLocalizations {
   /// 界面文案 networkError
   ///
   /// In zh, this message translates to:
-  /// **'无法连接服务器，请检查地址与网络'**
+  /// **'无法连接服务器，请检查网络后重试'**
   String get networkError;
 
   /// 界面文案 genericError
@@ -1757,7 +1751,7 @@ abstract class AppLocalizations {
   /// Learning scheduling control: suspendCard
   ///
   /// In zh, this message translates to:
-  /// **'一直隐藏，直到我恢复'**
+  /// **'一直隐藏'**
   String get suspendCard;
 
   /// Learning scheduling control: buryCard
@@ -1795,12 +1789,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'隐藏这张卡片'**
   String get hideChoice;
-
-  /// Learning scheduling control: controlsCancel
-  ///
-  /// In zh, this message translates to:
-  /// **'取消'**
-  String get controlsCancel;
 
   /// 调试面板本地化状态
   ///
@@ -2003,7 +1991,7 @@ abstract class AppLocalizations {
   /// 社区提案的授权和本人确认流程
   ///
   /// In zh, this message translates to:
-  /// **'助手要准备公开卡组时，需要你单独同意，并先在“分享卡组”里设置公开名字。准备好的卡组在“分享卡组”里等你确认后才公开。'**
+  /// **'助手要准备公开卡组时，需要你单独同意，并先在“公开的卡组”里设置公开名字。准备好的卡组在“公开的卡组”里等你确认后才公开。'**
   String get mcpCommunityPublishHelp;
 
   /// 打开「Agent 授权」查看已连接的客户端，可逐项撤销授权。
@@ -2189,13 +2177,13 @@ abstract class AppLocalizations {
   /// 举报此版本
   ///
   /// In zh, this message translates to:
-  /// **'举报此版本'**
+  /// **'举报卡组'**
   String get communityReport;
 
   /// 举报原因
   ///
   /// In zh, this message translates to:
-  /// **'举报原因'**
+  /// **'有什么问题？'**
   String get communityReason;
 
   /// 已保存
@@ -2219,7 +2207,7 @@ abstract class AppLocalizations {
   /// 连接 MCP Agent
   ///
   /// In zh, this message translates to:
-  /// **'连接 MCP Agent'**
+  /// **'连接 AI 助手'**
   String get communityAgent;
 
   /// 复制链接
@@ -2309,7 +2297,7 @@ abstract class AppLocalizations {
   /// 选择可写工作区。该工作区的成员可以看到副本。
   ///
   /// In zh, this message translates to:
-  /// **'选择可写工作区。该工作区的成员可以看到副本。'**
+  /// **'加入到哪个工作区？'**
   String get communityDestination;
 
   /// 没有可写的工作区。
@@ -2375,7 +2363,7 @@ abstract class AppLocalizations {
   /// Community feed, settings, and attribution
   ///
   /// In zh, this message translates to:
-  /// **'你还没有关注任何社区卡组。'**
+  /// **'关注的卡组会列在这里，有新版本时会提示你。'**
   String get communityFollowingEmpty;
 
   /// Community feed, settings, and attribution
@@ -2471,7 +2459,7 @@ abstract class AppLocalizations {
   /// 导航菜单
   ///
   /// In zh, this message translates to:
-  /// **'导航菜单'**
+  /// **'更多'**
   String get navigationMenu;
 
   /// navStudy
@@ -2486,10 +2474,10 @@ abstract class AppLocalizations {
   /// **'我的'**
   String get navProfile;
 
-  /// navUnavailable
+  /// 服务器未开放社区时的说明
   ///
   /// In zh, this message translates to:
-  /// **'当前连接无法浏览社区。'**
+  /// **'这台服务器没有开放社区。'**
   String get navUnavailable;
 
   /// settingsAccount
@@ -2527,12 +2515,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'外观'**
   String get settingsAppearance;
-
-  /// closeDeckPicker
-  ///
-  /// In zh, this message translates to:
-  /// **'关闭卡组选择'**
-  String get closeDeckPicker;
 
   /// catalogAllLanguages
   ///
@@ -2759,7 +2741,7 @@ abstract class AppLocalizations {
   /// 原地更新结果计数
   ///
   /// In zh, this message translates to:
-  /// **'已更新 {updated} 张，新增 {added} 张，归档 {archived} 张，保留本地版本 {keptLocal} 张。'**
+  /// **'已更新 {updated} 张，新增 {added} 张，移除 {archived} 张，保留你改过的 {keptLocal} 张。'**
   String catalogUpdateSummary(int updated, int added, int archived, int keptLocal);
 
   /// 学习卡片停靠操作栏中的重点按钮
@@ -2870,12 +2852,6 @@ abstract class AppLocalizations {
   /// **'返回题目'**
   String get previewShowPrompt;
 
-  /// 社区目录及卡组预览 previewStartLearning
-  ///
-  /// In zh, this message translates to:
-  /// **'开始学习'**
-  String get previewStartLearning;
-
   /// 社区目录及卡组预览 previewViewAll
   ///
   /// In zh, this message translates to:
@@ -2915,7 +2891,7 @@ abstract class AppLocalizations {
   /// 界面文案 communityDiffTitle
   ///
   /// In zh, this message translates to:
-  /// **'卡片变更'**
+  /// **'更新了什么'**
   String get communityDiffTitle;
 
   /// 界面文案 communityDiffVersions
@@ -2939,13 +2915,13 @@ abstract class AppLocalizations {
   /// 界面文案 communityDiffArchivedCount
   ///
   /// In zh, this message translates to:
-  /// **'归档 {count} 张'**
+  /// **'移除 {count} 张'**
   String communityDiffArchivedCount(int count);
 
   /// 界面文案 communityDiffKeptCount
   ///
   /// In zh, this message translates to:
-  /// **'保留本地 {count} 张'**
+  /// **'保留你改过的 {count} 张'**
   String communityDiffKeptCount(int count);
 
   /// 界面文案 communityDiffUnchangedCount
@@ -2969,13 +2945,13 @@ abstract class AppLocalizations {
   /// 界面文案 communityDiffArchived
   ///
   /// In zh, this message translates to:
-  /// **'归档 · 从学习流移除，保留复习历史'**
+  /// **'移除 · 不再出现在学习里，复习记录保留'**
   String get communityDiffArchived;
 
   /// 界面文案 communityDiffKept
   ///
   /// In zh, this message translates to:
-  /// **'保留本地 · 保留你的更改和复习历史'**
+  /// **'保留你改过的内容和复习记录'**
   String get communityDiffKept;
 
   /// 界面文案 communityDiffLegacy
@@ -3914,12 +3890,6 @@ abstract class AppLocalizations {
   /// **'调整每天的新卡'**
   String get feedEmptyAdjustLimit;
 
-  /// Button that saves edited deck details.
-  ///
-  /// In zh, this message translates to:
-  /// **'保存'**
-  String get contentSaveDeck;
-
   /// Button that permanently deletes the open deck.
   ///
   /// In zh, this message translates to:
@@ -3947,7 +3917,7 @@ abstract class AppLocalizations {
   /// Explains the accepted plain-text list formats.
   ///
   /// In zh, this message translates to:
-  /// **'每行一张卡片：正面和背面之间用 Tab、“ :: ”、“ — ”或“ - ”隔开。也可以用“Q:”和“A:”分两行写。'**
+  /// **'每行一张卡片，先写正面，再写背面，中间用 - 隔开，两边各空一格。也认得制表符、:: 和 —，或用 Q: 和 A: 分两行写。'**
   String get contentPasteHint;
 
   /// Label of the plain-text list field.
@@ -4127,7 +4097,7 @@ abstract class AppLocalizations {
   /// Button that starts selecting decks to add together.
   ///
   /// In zh, this message translates to:
-  /// **'选择多个卡组'**
+  /// **'选几个一起加入'**
   String get catalogSelect;
 
   /// Screen reader action that ticks one deck while selecting.
@@ -4517,7 +4487,7 @@ abstract class AppLocalizations {
   /// 来源填写提示
   ///
   /// In zh, this message translates to:
-  /// **'书名、网址或作者。'**
+  /// **'书名、网址或作者'**
   String get publishSourcesHint;
 
   /// 未填写来源
@@ -5204,7 +5174,7 @@ abstract class AppLocalizations {
   /// **'保存'**
   String get saveAction;
 
-  /// 分享卡组页里还没有公开名字
+  /// 公开的卡组页里还没有公开名字
   ///
   /// In zh, this message translates to:
   /// **'还没有设置'**
@@ -5407,6 +5377,120 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'复习过的卡片会出现在这里。'**
   String get libraryHistoryEmpty;
+
+  /// 社区目录里自己公开的卡组
+  ///
+  /// In zh, this message translates to:
+  /// **'你的卡组 · 学习'**
+  String get catalogOwn;
+
+  /// 关注为空时的按钮
+  ///
+  /// In zh, this message translates to:
+  /// **'去发现卡组'**
+  String get communityFindDecks;
+
+  /// 隐藏卡组的说明
+  ///
+  /// In zh, this message translates to:
+  /// **'不再出现在你的社区里。'**
+  String get communityHideHint;
+
+  /// 屏蔽作者的说明
+  ///
+  /// In zh, this message translates to:
+  /// **'不再看到这位作者的任何卡组。'**
+  String get communityBlockHint;
+
+  /// 隐藏或屏蔽后的提示
+  ///
+  /// In zh, this message translates to:
+  /// **'已隐藏。可以在「设置」的「隐藏的卡组和作者」里恢复。'**
+  String get communityHidden;
+
+  /// 举报卡组后的提示
+  ///
+  /// In zh, this message translates to:
+  /// **'已举报，会有人查看。'**
+  String get communityReported;
+
+  /// 一直隐藏的说明
+  ///
+  /// In zh, this message translates to:
+  /// **'可以在「设置」的「已隐藏的卡片」里恢复'**
+  String get suspendCardHint;
+
+  /// 隐藏一天的说明
+  ///
+  /// In zh, this message translates to:
+  /// **'之后会自动回来'**
+  String get buryCardHint;
+
+  /// 卡组选择器的说明
+  ///
+  /// In zh, this message translates to:
+  /// **'关掉开关，这个卡组就不会出现在「全部卡组」里。'**
+  String get studyListHint;
+
+  /// 社区卡组页的标题
+  ///
+  /// In zh, this message translates to:
+  /// **'卡组'**
+  String get communityDeck;
+
+  /// 社区页菜单：逐张浏览
+  ///
+  /// In zh, this message translates to:
+  /// **'一张张浏览卡片'**
+  String get communitySwipe;
+
+  /// 邮箱输入框里的示例
+  ///
+  /// In zh, this message translates to:
+  /// **'name@example.com'**
+  String get emailExample;
+
+  /// 词表输入框里的示例
+  ///
+  /// In zh, this message translates to:
+  /// **'apple - 苹果\nbread - 面包'**
+  String get contentPasteExample;
+
+  /// 卡组名称输入框里的示例
+  ///
+  /// In zh, this message translates to:
+  /// **'例如：厨房单词'**
+  String get contentDeckTitleExample;
+
+  /// 服务器地址框下方的说明
+  ///
+  /// In zh, this message translates to:
+  /// **'不知道地址，可以问管理服务器的人'**
+  String get serverUrlHelp;
+
+  /// 服务器地址格式不对
+  ///
+  /// In zh, this message translates to:
+  /// **'地址写得不对，应该像 learn.example.com 这样'**
+  String get serverUrlInvalid;
+
+  /// 演示模式下社区页的说明
+  ///
+  /// In zh, this message translates to:
+  /// **'登录服务器后，就能看到大家分享的卡组。'**
+  String get communityNeedsServer;
+
+  /// 未登录时某项功能的说明
+  ///
+  /// In zh, this message translates to:
+  /// **'登录后可用'**
+  String get guestAfterSignIn;
+
+  /// 社区页在本人关闭社区后的说明
+  ///
+  /// In zh, this message translates to:
+  /// **'你在设置里关闭了社区。'**
+  String get communityTurnedOff;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

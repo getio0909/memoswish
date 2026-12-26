@@ -92,7 +92,7 @@
   "@privacyTransfer": {
     "description": "界面文案 privacyTransfer"
   },
-  "privacySaveFailed": "没能读取或保存你的选择，所以没有视为同意。请重试。",
+  "privacySaveFailed": "没能读取或保存你的选择。请重试，再看看保存了什么。",
   "@privacySaveFailed": {
     "description": "界面文案 privacySaveFailed"
   },
@@ -124,11 +124,11 @@
   "@oldestHistory": {
     "description": "界面文案 oldestHistory"
   },
-  "resumeAudio": "继续播放",
+  "resumeAudio": "继续播放声音",
   "@resumeAudio": {
     "description": "界面文案 resumeAudio"
   },
-  "audioInterrupted": "音频已暂停，请点击继续播放",
+  "audioInterrupted": "声音已暂停。",
   "@audioInterrupted": {
     "description": "界面文案 audioInterrupted"
   },
@@ -148,7 +148,7 @@
   "@serverUrl": {
     "description": "界面文案 serverUrl"
   },
-  "serverUrlHint": "例如 learn.example.com（HTTPS）或 127.0.0.1:8787（HTTP）",
+  "serverUrlHint": "例如 learn.example.com",
   "@serverUrlHint": {
     "description": "界面文案 serverUrlHint"
   },
@@ -172,11 +172,11 @@
   "@register": {
     "description": "界面文案 register"
   },
-  "switchToRegister": "没有账号？注册新账号",
+  "switchToRegister": "注册新账号",
   "@switchToRegister": {
     "description": "界面文案 switchToRegister"
   },
-  "switchToLogin": "已有账号？返回登录",
+  "switchToLogin": "我已有账号",
   "@switchToLogin": {
     "description": "界面文案 switchToLogin"
   },
@@ -272,7 +272,7 @@
   "@emptyDecks": {
     "description": "界面文案 emptyDecks"
   },
-  "pendingFavorites": "本机待同步收藏",
+  "pendingFavorites": "等待同步的收藏",
   "@pendingFavorites": {
     "description": "界面文案 pendingFavorites"
   },
@@ -284,7 +284,7 @@
   "@starredLoadFailed": {
     "description": "界面文案 starredLoadFailed"
   },
-  "learningStatsTitle": "学习统计与收藏",
+  "learningStatsTitle": "学习统计",
   "@learningStatsTitle": {
     "description": "界面文案 learningStatsTitle"
   },
@@ -316,7 +316,7 @@
   "@starredLibraryTitle": {
     "description": "界面文案 starredLibraryTitle"
   },
-  "emptyStarredCards": "双击卡片即可收藏",
+  "emptyStarredCards": "双击卡片，或点「收藏」，卡片就会出现在这里",
   "@emptyStarredCards": {
     "description": "界面文案 emptyStarredCards"
   },
@@ -340,7 +340,7 @@
   "@explainFollowUps": {
     "description": "界面文案 explainFollowUps"
   },
-  "explainQuestionHint": "输入你的追问（例如：怎么造句？有什么易错点？）",
+  "explainQuestionHint": "问问这张卡片",
   "@explainQuestionHint": {
     "description": "界面文案 explainQuestionHint"
   },
@@ -574,7 +574,7 @@
   "@mathFallback": {
     "description": "界面文案 mathFallback"
   },
-  "plainSource": "原始内容",
+  "plainSource": "不带格式",
   "@plainSource": {
     "description": "界面文案 plainSource"
   },
@@ -591,23 +591,13 @@
       }
     }
   },
-  "cachedAt": "缓存采集于 {acquiredAt}",
+  "cachedAt": "保存于 {acquiredAt}",
   "@cachedAt": {
     "description": "界面文案 cachedAt",
     "placeholders": {
       "acquiredAt": {
         "type": "DateTime",
         "format": "yMd"
-      }
-    }
-  },
-  "retainedCards": "{count, plural, =0{没有保留卡片} other{保留 {count} 张卡片}}",
-  "@retainedCards": {
-    "description": "界面文案 retainedCards",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "format": "decimalPattern"
       }
     }
   },
@@ -621,7 +611,7 @@
       }
     }
   },
-  "networkError": "无法连接服务器，请检查地址与网络",
+  "networkError": "无法连接服务器，请检查网络后重试",
   "@networkError": {
     "description": "界面文案 networkError"
   },
@@ -1158,14 +1148,13 @@
   "controlsDefault": "恢复推荐设置",
   "hiddenCards": "已隐藏的卡片",
   "hiddenEmpty": "没有隐藏的卡片",
-  "suspendCard": "一直隐藏，直到我恢复",
+  "suspendCard": "一直隐藏",
   "buryCard": "隐藏 24 小时",
   "resumeCard": "恢复学习",
   "hiddenSuspended": "已隐藏，需手动恢复",
   "hiddenBuried": "24 小时后自动恢复",
   "hiddenMore": "显示更多",
   "hideChoice": "隐藏这张卡片",
-  "controlsCancel": "取消",
   "@learningControls": {
     "description": "Learning scheduling control: learningControls"
   },
@@ -1219,9 +1208,6 @@
   },
   "@hideChoice": {
     "description": "Learning scheduling control: hideChoice"
-  },
-  "@controlsCancel": {
-    "description": "Learning scheduling control: controlsCancel"
   },
   "hudAudio": "状态 {lifecycle} · 语音闪避 {duck} · 背景音量 {bgm}",
   "@hudAudio": {
@@ -1416,7 +1402,7 @@
   "@mcpCli": {
     "description": "Codex CLI（终端）"
   },
-  "mcpCommunityPublishHelp": "助手要准备公开卡组时，需要你单独同意，并先在“分享卡组”里设置公开名字。准备好的卡组在“分享卡组”里等你确认后才公开。",
+  "mcpCommunityPublishHelp": "助手要准备公开卡组时，需要你单独同意，并先在“公开的卡组”里设置公开名字。准备好的卡组在“公开的卡组”里等你确认后才公开。",
   "@mcpCommunityPublishHelp": {
     "description": "社区提案的授权和本人确认流程"
   },
@@ -1545,11 +1531,11 @@
   "@cardReportSignIn": {
     "description": "Community card reporting: SignIn"
   },
-  "communityReport": "举报此版本",
+  "communityReport": "举报卡组",
   "@communityReport": {
     "description": "举报此版本"
   },
-  "communityReason": "举报原因",
+  "communityReason": "有什么问题？",
   "@communityReason": {
     "description": "举报原因"
   },
@@ -1565,7 +1551,7 @@
   "@communityEmpty": {
     "description": "这里暂时没有公开卡片。"
   },
-  "communityAgent": "连接 MCP Agent",
+  "communityAgent": "连接 AI 助手",
   "@communityAgent": {
     "description": "连接 MCP Agent"
   },
@@ -1625,7 +1611,7 @@
   "@communityPreview": {
     "description": "预览卡组"
   },
-  "communityDestination": "选择可写工作区。该工作区的成员可以看到副本。",
+  "communityDestination": "加入到哪个工作区？",
   "@communityDestination": {
     "description": "选择可写工作区。该工作区的成员可以看到副本。"
   },
@@ -1679,7 +1665,7 @@
   "@communityAttributionUnavailable": {
     "description": "Community feed, settings, and attribution"
   },
-  "communityFollowingEmpty": "你还没有关注任何社区卡组。",
+  "communityFollowingEmpty": "关注的卡组会列在这里，有新版本时会提示你。",
   "@communityFollowingEmpty": {
     "description": "Community feed, settings, and attribution"
   },
@@ -1748,7 +1734,7 @@
   "@searchDecks": {
     "description": "搜索卡组"
   },
-  "navigationMenu": "导航菜单",
+  "navigationMenu": "更多",
   "@navigationMenu": {
     "description": "导航菜单"
   },
@@ -1760,9 +1746,9 @@
   "@navProfile": {
     "description": "navProfile"
   },
-  "navUnavailable": "当前连接无法浏览社区。",
+  "navUnavailable": "这台服务器没有开放社区。",
   "@navUnavailable": {
-    "description": "navUnavailable"
+    "description": "服务器未开放社区时的说明"
   },
   "settingsAccount": "账号与数据",
   "@settingsAccount": {
@@ -1787,10 +1773,6 @@
   "settingsAppearance": "外观",
   "@settingsAppearance": {
     "description": "settingsAppearance"
-  },
-  "closeDeckPicker": "关闭卡组选择",
-  "@closeDeckPicker": {
-    "description": "closeDeckPicker"
   },
   "catalogAllLanguages": "全部语言",
   "@catalogAllLanguages": {
@@ -1997,7 +1979,7 @@
   "@catalogUpdateHint": {
     "description": "卡组原地更新的确认提示"
   },
-  "catalogUpdateSummary": "已更新 {updated} 张，新增 {added} 张，归档 {archived} 张，保留本地版本 {keptLocal} 张。",
+  "catalogUpdateSummary": "已更新 {updated} 张，新增 {added} 张，移除 {archived} 张，保留你改过的 {keptLocal} 张。",
   "@catalogUpdateSummary": {
     "description": "原地更新结果计数",
     "placeholders": {
@@ -2108,10 +2090,6 @@
   "@previewShowPrompt": {
     "description": "社区目录及卡组预览 previewShowPrompt"
   },
-  "previewStartLearning": "开始学习",
-  "@previewStartLearning": {
-    "description": "社区目录及卡组预览 previewStartLearning"
-  },
   "previewViewAll": "查看全部 {count} 张",
   "@previewViewAll": {
     "description": "社区目录及卡组预览 previewViewAll",
@@ -2141,7 +2119,7 @@
   "@previewRetryFollowing": {
     "description": "社区目录及卡组预览 previewRetryFollowing"
   },
-  "communityDiffTitle": "卡片变更",
+  "communityDiffTitle": "更新了什么",
   "@communityDiffTitle": {
     "description": "界面文案 communityDiffTitle"
   },
@@ -2175,7 +2153,7 @@
       }
     }
   },
-  "communityDiffArchivedCount": "归档 {count} 张",
+  "communityDiffArchivedCount": "移除 {count} 张",
   "@communityDiffArchivedCount": {
     "description": "界面文案 communityDiffArchivedCount",
     "placeholders": {
@@ -2184,7 +2162,7 @@
       }
     }
   },
-  "communityDiffKeptCount": "保留本地 {count} 张",
+  "communityDiffKeptCount": "保留你改过的 {count} 张",
   "@communityDiffKeptCount": {
     "description": "界面文案 communityDiffKeptCount",
     "placeholders": {
@@ -2210,11 +2188,11 @@
   "@communityDiffEdited": {
     "description": "界面文案 communityDiffEdited"
   },
-  "communityDiffArchived": "归档 · 从学习流移除，保留复习历史",
+  "communityDiffArchived": "移除 · 不再出现在学习里，复习记录保留",
   "@communityDiffArchived": {
     "description": "界面文案 communityDiffArchived"
   },
-  "communityDiffKept": "保留本地 · 保留你的更改和复习历史",
+  "communityDiffKept": "保留你改过的内容和复习记录",
   "@communityDiffKept": {
     "description": "界面文案 communityDiffKept"
   },
@@ -2945,10 +2923,6 @@
   "@feedEmptyAdjustLimit": {
     "description": "Button that opens the study schedule from an empty feed."
   },
-  "contentSaveDeck": "保存",
-  "@contentSaveDeck": {
-    "description": "Button that saves edited deck details."
-  },
   "contentDeleteDeck": "删除卡组",
   "@contentDeleteDeck": {
     "description": "Button that permanently deletes the open deck."
@@ -2970,7 +2944,7 @@
   "@contentPaste": {
     "description": "Button that opens the plain-text list importer."
   },
-  "contentPasteHint": "每行一张卡片：正面和背面之间用 Tab、“ :: ”、“ — ”或“ - ”隔开。也可以用“Q:”和“A:”分两行写。",
+  "contentPasteHint": "每行一张卡片，先写正面，再写背面，中间用 - 隔开，两边各空一格。也认得制表符、:: 和 —，或用 Q: 和 A: 分两行写。",
   "@contentPasteHint": {
     "description": "Explains the accepted plain-text list formats."
   },
@@ -3133,7 +3107,7 @@
   "@catalogAdded": {
     "description": "Shown on the community button right after adding a deck, while it is being saved."
   },
-  "catalogSelect": "选择多个卡组",
+  "catalogSelect": "选几个一起加入",
   "@catalogSelect": {
     "description": "Button that starts selecting decks to add together."
   },
@@ -3494,7 +3468,7 @@
   "@publishOriginMissing": {
     "description": "未选择来源"
   },
-  "publishSourcesHint": "书名、网址或作者。",
+  "publishSourcesHint": "书名、网址或作者",
   "@publishSourcesHint": {
     "description": "来源填写提示"
   },
@@ -4016,7 +3990,7 @@
   },
   "publicNameUnset": "还没有设置",
   "@publicNameUnset": {
-    "description": "分享卡组页里还没有公开名字"
+    "description": "公开的卡组页里还没有公开名字"
   },
   "contentAdd": "添加卡组",
   "@contentAdd": {
@@ -4149,5 +4123,81 @@
   "libraryHistoryEmpty": "复习过的卡片会出现在这里。",
   "@libraryHistoryEmpty": {
     "description": "复习历史为空"
+  },
+  "catalogOwn": "你的卡组 · 学习",
+  "@catalogOwn": {
+    "description": "社区目录里自己公开的卡组"
+  },
+  "communityFindDecks": "去发现卡组",
+  "@communityFindDecks": {
+    "description": "关注为空时的按钮"
+  },
+  "communityHideHint": "不再出现在你的社区里。",
+  "@communityHideHint": {
+    "description": "隐藏卡组的说明"
+  },
+  "communityBlockHint": "不再看到这位作者的任何卡组。",
+  "@communityBlockHint": {
+    "description": "屏蔽作者的说明"
+  },
+  "communityHidden": "已隐藏。可以在「设置」的「隐藏的卡组和作者」里恢复。",
+  "@communityHidden": {
+    "description": "隐藏或屏蔽后的提示"
+  },
+  "communityReported": "已举报，会有人查看。",
+  "@communityReported": {
+    "description": "举报卡组后的提示"
+  },
+  "suspendCardHint": "可以在「设置」的「已隐藏的卡片」里恢复",
+  "@suspendCardHint": {
+    "description": "一直隐藏的说明"
+  },
+  "buryCardHint": "之后会自动回来",
+  "@buryCardHint": {
+    "description": "隐藏一天的说明"
+  },
+  "studyListHint": "关掉开关，这个卡组就不会出现在「全部卡组」里。",
+  "@studyListHint": {
+    "description": "卡组选择器的说明"
+  },
+  "communityDeck": "卡组",
+  "@communityDeck": {
+    "description": "社区卡组页的标题"
+  },
+  "communitySwipe": "一张张浏览卡片",
+  "@communitySwipe": {
+    "description": "社区页菜单：逐张浏览"
+  },
+  "emailExample": "name@example.com",
+  "@emailExample": {
+    "description": "邮箱输入框里的示例"
+  },
+  "contentPasteExample": "apple - 苹果\nbread - 面包",
+  "@contentPasteExample": {
+    "description": "词表输入框里的示例"
+  },
+  "contentDeckTitleExample": "例如：厨房单词",
+  "@contentDeckTitleExample": {
+    "description": "卡组名称输入框里的示例"
+  },
+  "serverUrlHelp": "不知道地址，可以问管理服务器的人",
+  "@serverUrlHelp": {
+    "description": "服务器地址框下方的说明"
+  },
+  "serverUrlInvalid": "地址写得不对，应该像 learn.example.com 这样",
+  "@serverUrlInvalid": {
+    "description": "服务器地址格式不对"
+  },
+  "communityNeedsServer": "登录服务器后，就能看到大家分享的卡组。",
+  "@communityNeedsServer": {
+    "description": "演示模式下社区页的说明"
+  },
+  "guestAfterSignIn": "登录后可用",
+  "@guestAfterSignIn": {
+    "description": "未登录时某项功能的说明"
+  },
+  "communityTurnedOff": "你在设置里关闭了社区。",
+  "@communityTurnedOff": {
+    "description": "社区页在本人关闭社区后的说明"
   }
 }

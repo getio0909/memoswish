@@ -53,17 +53,21 @@ Test both themes, highlighted code, pressed/selected/focused states and black/wh
 
 | Type | Size / line height at 1.0 | Weight and behavior |
 |---|---|---|
-| Prompt, prose | 30 → 26 → 22 / 1.2× | 600, start-aligned. Study fronts try 64 → 56 → 48 sp for one to four CJK characters or a short English word that fits on one line at the combined card scale. Other prompts use the first size that fits two measured lines at the current width, locale and system scale. At 22 sp, wrap and scroll as needed. |
-| Prompt, command | 28 → 26 → 24 / 1.2× | 600 mono, zero tracking. Measure with actual width, locale, direction and scaler. Use 20 / 24 for the compact repeated back heading. |
+| Prompt, prose | 30 → 26 → 22 / 1.2× | 700, start-aligned. Study fronts try 64 → 56 → 48 sp for one to four CJK characters or a short English word that fits on one line at the combined card scale. Other prompts use the first size that fits two measured lines at the current width, locale and system scale. At 22 sp, wrap and scroll as needed. |
+| Prompt, command | 28 → 26 → 24 / 1.2× | 700 mono, zero tracking. Measure with actual width, locale, direction and scaler. Use 20 / 24 for the compact repeated back heading. |
 | Page heading | 22 / 28 | Material 3 `titleLarge` in the top app bar. It grows with the system text size up to 1.4×, so a long word stays whole and the title leaves room for the page. |
-| Group heading | 14 / 20 | `ReadingLayout.groupHeading` in onSurfaceVariant, above a card of rows or fields. It groups and stays quiet. Use 18 sp for the preview overview. |
+| Group heading and field label | 14 / 20 | 700 in onSurface, `ReadingLayout.groupHeading`. One style and one left edge for the name of a group and the name of a text box, so a page has a single kind of small heading. Use 18 sp for a sheet title and the preview overview. |
 | Reader body / card description | 16 / 24 | 400, ragged trailing edge. Use 8 dp between paragraphs. |
-| Example explanation / code | 15 / 22 and 14 / 20 | 400 sans / 600 mono. Preserve indentation and full original text for Copy. |
-| Action / metadata | 14 / 20 and 12 / 16 | 600 / 500. Metadata includes small state labels, tags and bylines. |
+| Example explanation / code | 15 / 22 and 14 / 20 | 400 sans / 700 mono. Preserve indentation and full original text for Copy. |
+| Action / metadata | 14 / 20 and 12 / 16 | 700 on buttons, 400 on metadata. Metadata includes small state labels, tags and bylines. |
+
+Use only the weights 400 and 700. Android’s Chinese font has no weights between them, so 500 and 600 come out regular in Chinese and bold in English. Take sizes from this table instead of setting one on a screen.
 
 For continuous prose, target **35–75 Latin characters per line**, about **35–40 full-width CJK characters** where space permits. Use a reading column of at most 760 dp, with a 640 dp target for continuous prose and cap it further using measured glyph widths for the current font and script. At 360 dp with 16 dp gutters, a 328 dp column holds about 20 ideographs at 16 sp. That shorter line is appropriate. Keep type size at the chosen scale and let lines shorten on phones or at 200%. Follow locale line-breaking rules, respect grapheme clusters, avoid full justification. WCAG’s 80-character / 40-CJK measure appears in the AAA visual-presentation criterion; the ranges here are reading goals. [WCAG visual presentation](https://www.w3.org/TR/WCAG22/#visual-presentation)
 
 **Chrome density.** Use a compact Material 3 segmented selector for Discover and Following. Give its segments and the repeated tonal catalog action a 40 dp visual height at 100% with padded 48 dp targets. Use approximately 32 dp visuals for filter chips and a 48 dp search field. Give the clear action its own target and 8 dp clearance. Use `SettingRow` in My space and Settings.
+
+Give every search box the shared `SearchField`: the magnifier first, a clear button inside the box once something is typed, and results that change while typing. Hide the bottom navigation while the keyboard covers it.
 
 Allow rows and controls to grow as localized labels wrap. Keep the catalog title and summary full width. Put the action beside the metadata when the pane and text scale allow, and stack them when the columns become too narrow. At 360 × 800 dp and 100%, show four complete cards in the Community fixture. At 100% and 200%, the preview fixture shows the first prompt and both deck actions in the initial viewport.
 
@@ -101,9 +105,11 @@ Play a verified recording from the card asset cache first. If playback fails, tr
 
 Keep each learning card’s face and vertical reading offsets while it remains in Study’s loaded window. Discard them when the card leaves that window or a new feed starts. Restoring the face leaves exposure admission and gesture attribution to the existing Study lifecycle.
 
-**Actions and reader.** In portrait, dock **收藏 · 翻转 · 更多** in a 56 dp bar directly above the bottom navigation on both faces. When the server supports protocol 2.37, the back adds a **没记住 / Forgot** toggle beside 收藏, so 翻转 stays centered on both faces; other layouts put it first in More. Use equal-width tonal pills with Flip centered, hit targets at least 48 dp and 8 dp clearance. Keep the dock on surface and navigation on surfaceContainer. Add a 1 dp top hairline when the back scrolls. Above 1.3× text scale, stack icons above their labels and grow the dock to fit. Keep the trailing rail beside the reading column when the window is wider than it is tall and under 480 dp tall.
+**Actions and reader.** In portrait, dock **收藏 · 翻转 · 更多** in a 56 dp bar directly above the bottom navigation on both faces. When the server supports protocol 2.37, the back adds a **没记住 / Forgot** toggle beside 收藏, so 翻转 stays centered on both faces; other layouts put it first in More. Use equal-width tonal buttons with Flip centered, hit targets at least 48 dp and 8 dp clearance. Keep the dock on surface and navigation on surfaceContainer. Add a 1 dp top hairline when the back scrolls. Put each icon above its label at every text size, so the three buttons always look alike, and grow the dock to fit. Keep the trailing rail beside the reading column when the window is wider than it is tall and under 480 dp tall.
 
 Study community previews use the same header slot and dock. Their first pill is the primary-colored **加入学习 / Join to learn**. For an existing copy, offer **继续学习 / Continue** or **有新版本 · 更新 / New version · Update** according to the available version and update permissions. A narrow pill may show a shorter label and retain the full action name for assistive technology. **更多 / More** includes Follow or Unfollow and the report action where eligible.
+
+A menu named **更多 / More** or shown as “…” opens a sheet with one row per action, everywhere in the app. A page has one such menu.
 
 On the portrait back, **更多 / More** offers the deck picker, Study menu actions and available cache or update status. In compact landscape, **更多 → 显示顶部栏 / More → Show top bar** restores the deck picker and Study overflow. Focus the deck picker when enabled. **隐藏顶部栏 / Hide top bar** returns the space to the reading area.
 
@@ -118,8 +124,8 @@ The face remains a broad flip target for either hand. The reader offers a select
   - For newer source versions, use the same confirmation in Study, catalog and deck preview. Owners on supported servers can update the existing deck and keep review history. Admins and editors can add the latest version as a separate copy, preserving earlier copies and their history.
   - In Study, place the version notice below the header and outside the card. Use an icon, the short deck name, **有新版本**, an **更新** button and a labeled dismiss target. Keep it actionable until dismissed or successfully updated, then suppress that version for the account and workspace on this installation.
   - In deck preview, show the title, a one-line outcome and author, language and count before the first prompt. Offer up to three cards in deck order. Swipe across the samples or use Previous and Next. Tap the face or use the labeled action to flip. Separate prompt, answer and explanation, and keep code copy available.
-  - Place Start learning and View all cards below the sample. In a catalog preview with a newer source version, use Update in the Start learning position to open the version confirmation. At 360 × 800 dp with 24 dp safe insets, the first prompt and both actions should fit at 100% and 200% on the phone fixture.
-  - Keep the full description, source links, credits, rights statement and changes in the expandable Source & licence section. Put Follow, Copy link and available moderation actions in More.
+  - Pin View all cards and Add to study in a bar at the bottom, side by side, and stacked when the labels need the room. With a newer source version, Update takes the place of Add to study and opens the version confirmation. At 360 × 800 dp with 24 dp safe insets, the first prompt and both actions should fit at 100% and 200% on the phone fixture.
+  - Keep the full description, source links, credits, rights statement and changes in the expandable Source & license section. Put Follow, Copy link and available moderation actions in More.
   - Guests can try the cards in the anonymous snapshot and sign in when they choose to join. Trying cards leaves learning progress unchanged, including after joining. Stop preview narration when its tab or route is hidden. Debounce search and keep pagination reachable while filtering. Preserve guest pending intent and existing account, workspace, visibility, publication and moderation checks.
 - **My.** Show the account name, server display name and available learning counts. Label the configured public server by its localized name and use server-info for other instances. List your own content, the study library, shared decks and Settings, in that order. Technical entries such as MCP, server details and API keys live in Settings › Advanced.
 - **Settings.** Group controls by what a learner wants to do: **学习 / Study**, **声音 / Sound**, **外观 / Appearance**, **社区 / Community**, **账号与数据 / Account and data** and **其他 / More**, with sign out alone at the end. Each row names the thing in everyday words and shows its current value, so the page answers “how is this set?” without opening anything. Explain a setting in one short line only where the name leaves a doubt.
@@ -132,14 +138,19 @@ The face remains a broad flip target for either hand. The reader offers a select
 
   Let labels and values stack at large scales. Keep switch rows as a single labeled target. Confirm sign-out and say what stays on the server.
 
+- **Text boxes.** Put the label above the box in one fixed place and size. It never moves, whether the box is empty, tapped, filled or refused. Use `LabeledField`. The gray text inside the box is only an example of what to type and never the name of the box. A search box may use it as its name because the magnifier says the rest.
+
+  Below the box, at its left edge, goes one line of help. When something is wrong the reason replaces it in the error color, and the box edge turns to that color too. A box you are typing in has a dark 2 dp edge, so red always means a mistake. Say what is wrong at the box itself, as soon as it can be known, and keep what was typed.
+
+  Give a box as many lines as people usually write and let it grow. Show the character count only from 80% of the limit. A password box has a button that shows the password. The keyboard’s Next key goes to the next box, and Done or Send does what the main button does. With the keyboard open, the box, its error and the main button stay reachable at 200% text.
 - **Sheets.** Use 16 dp horizontal and bottom padding inside safe insets, 20 dp top corners, a heading and 48 dp Close target. A 32 × 4 dp drag handle is decorative. Initial height follows content up to 80% of available safe height; allow full safe height with keyboard or large text. Keep a single vertical scroll owner, move focus to the heading/first field, contain traversal, and return focus to the invoking control after dismissal. Place action rows 8 dp apart. [Material 3 bottom sheets](https://m3.material.io/components/bottom-sheets/guidelines)
 - **Toasts.** Use a floating Material snackbar for “已复制” and reversible acknowledgments, drawn as a bordered card in the theme colors with a green check for success or a red mark for an error and any action as a tonal pill. Show every one through `showMotionSnackBar`. Place it 16 dp from the sides and 8 dp above dock/keyboard, 48 dp minimum height. Announce once as a live region without stealing focus. A non-actionable acknowledgment lasts 4 s or longer per system accessibility preference. Keep an actionable snackbar available under accessible navigation until acted on or explicitly dismissed. Keep errors that require a decision visible at the affected control.
 
 | State | Required behavior |
 |---|---|
 | Loading | Keep shell, dock geometry and current usable content stable. For the first request, show the scoped cached prompt with its capture date while the live page loads. With an empty cache, show a static card skeleton and announce loading once. Enable study actions once the repository admits a live or offline page. |
-| Empty | Say which collection is empty. An empty study deck offers 选择卡组 or the existing content entry. An empty search offers 清除搜索. Use one primary recovery action. |
-| Error | Give a localized reason and a nearby 重试 for the failed operation. Preserve current card, query, input and position. Keep audio interruption’s explicit resume action distinct from network retry. |
+| Empty | Use `EmptyState`. Say which collection is empty and why, for example nothing added yet, turned off in Settings, or not offered by this server. Never say something is empty when it could not be read. An empty study deck offers 选择卡组 or the existing content entry. An empty search offers 清除搜索. Use one primary recovery action. |
+| Error | Give a localized reason and a nearby 重试 for the failed operation in a `Notice`. When one cause stops several parts of a page, say it once. Preserve current card, query, input and position. Keep audio interruption’s explicit resume action distinct from network retry. |
 | Offline / cache | Keep cached card and reader usable. Show 离线 plus snapshot time when known. Distinguish demo, stale cache, unsaved snapshot and queued feedback. Acknowledge a local save after durable enqueue. Never imply server sync until acknowledged. Without a usable cache show an explicit empty-offline state and retry. |
 
 ## 6. Adaptation, semantics and feedback
@@ -213,6 +224,10 @@ Build screens from these parts in `apps/mobile/lib/presentation/layout`. They ca
 | `SettingRow` | One thing you can open or do: icon, name, optional hint, current value. A chevron opens a page, an outward arrow leaves the app, red marks a destructive action. |
 | `SettingSwitch`, `SettingSlider`, `SettingChoice` | On or off, an amount, one of a few options. Choices open a sheet, mark the current one with a tick and apply on tap. A slider saves on release. |
 | `confirmAction` | Only for what can’t be undone or reaches other people. The title is the question, the button repeats the verb, and Cancel is always there. Don’t confirm what can be undone; offer Undo. |
+| `LabeledField`, `PasswordField` | Every text box: a fixed label above, help or the reason for a mistake below. A test keeps labels that float out of the app. |
+| `SearchField` | Every search box. |
+| `showChoiceSheet`, `showActionSheet` | Picking one of a few options, and every “…” menu. |
+| `EmptyState` | A list or page with nothing to show: an icon, one sentence and at most one next step. |
 | `Notice` | Something that stays true on this page, next to what it concerns: an error with its retry, a server without e-mail. |
 | `showMotionSnackBar` | The result of something you just did. |
 

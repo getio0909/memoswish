@@ -92,7 +92,7 @@
   "@privacyTransfer": {
     "description": "界面文案 privacyTransfer"
   },
-  "privacySaveFailed": "Couldn’t load or save your choices, so nothing counts as agreed. Try again.",
+  "privacySaveFailed": "Couldn’t load or save your choices. Try again to see what’s saved.",
   "@privacySaveFailed": {
     "description": "界面文案 privacySaveFailed"
   },
@@ -124,11 +124,11 @@
   "@oldestHistory": {
     "description": "界面文案 oldestHistory"
   },
-  "resumeAudio": "Resume audio",
+  "resumeAudio": "Resume sound",
   "@resumeAudio": {
     "description": "界面文案 resumeAudio"
   },
-  "audioInterrupted": "Audio paused. Select Resume audio to continue.",
+  "audioInterrupted": "Sound is paused.",
   "@audioInterrupted": {
     "description": "界面文案 audioInterrupted"
   },
@@ -144,11 +144,11 @@
   "@slogan": {
     "description": "界面文案 slogan"
   },
-  "serverUrl": "Server URL",
+  "serverUrl": "Server address",
   "@serverUrl": {
     "description": "界面文案 serverUrl"
   },
-  "serverUrlHint": "learn.example.com (HTTPS) or 127.0.0.1:8787 (HTTP)",
+  "serverUrlHint": "learn.example.com",
   "@serverUrlHint": {
     "description": "界面文案 serverUrlHint"
   },
@@ -168,7 +168,7 @@
   "@login": {
     "description": "界面文案 login"
   },
-  "register": "Register",
+  "register": "Create account",
   "@register": {
     "description": "界面文案 register"
   },
@@ -176,7 +176,7 @@
   "@switchToRegister": {
     "description": "界面文案 switchToRegister"
   },
-  "switchToLogin": "Already registered? Sign in",
+  "switchToLogin": "I have an account",
   "@switchToLogin": {
     "description": "界面文案 switchToLogin"
   },
@@ -272,19 +272,19 @@
   "@emptyDecks": {
     "description": "界面文案 emptyDecks"
   },
-  "pendingFavorites": "Favorites awaiting sync",
+  "pendingFavorites": "Saved cards waiting to sync",
   "@pendingFavorites": {
     "description": "界面文案 pendingFavorites"
   },
-  "statsLoadFailed": "Cannot load learning statistics",
+  "statsLoadFailed": "Couldn’t load your study stats",
   "@statsLoadFailed": {
     "description": "界面文案 statsLoadFailed"
   },
-  "starredLoadFailed": "Couldn’t load favorites",
+  "starredLoadFailed": "Couldn’t load your saved cards",
   "@starredLoadFailed": {
     "description": "界面文案 starredLoadFailed"
   },
-  "learningStatsTitle": "Study statistics and favorites",
+  "learningStatsTitle": "Study stats",
   "@learningStatsTitle": {
     "description": "界面文案 learningStatsTitle"
   },
@@ -300,7 +300,7 @@
   "@statsDueCards": {
     "description": "界面文案 statsDueCards"
   },
-  "statsStarredCards": "Favorites",
+  "statsStarredCards": "Saved",
   "@statsStarredCards": {
     "description": "界面文案 statsStarredCards"
   },
@@ -316,7 +316,7 @@
   "@starredLibraryTitle": {
     "description": "界面文案 starredLibraryTitle"
   },
-  "emptyStarredCards": "Double-tap a card to add it to favorites",
+  "emptyStarredCards": "Double-tap a card, or tap Save, and it shows up here",
   "@emptyStarredCards": {
     "description": "界面文案 emptyStarredCards"
   },
@@ -340,7 +340,7 @@
   "@explainFollowUps": {
     "description": "界面文案 explainFollowUps"
   },
-  "explainQuestionHint": "Ask a question about examples or common mistakes",
+  "explainQuestionHint": "Ask about this card",
   "@explainQuestionHint": {
     "description": "界面文案 explainQuestionHint"
   },
@@ -461,7 +461,7 @@
   "@cancelAction": {
     "description": "界面文案 cancelAction"
   },
-  "socialError": "Login cancelled or validation failed. Please start again.",
+  "socialError": "Sign-in was canceled or didn’t go through. Please start again.",
   "@socialError": {
     "description": "界面文案 socialError"
   },
@@ -574,7 +574,7 @@
   "@mathFallback": {
     "description": "界面文案 mathFallback"
   },
-  "plainSource": "Plain source",
+  "plainSource": "Without formatting",
   "@plainSource": {
     "description": "界面文案 plainSource"
   },
@@ -591,23 +591,13 @@
       }
     }
   },
-  "cachedAt": "Cached on {acquiredAt}",
+  "cachedAt": "Saved {acquiredAt}",
   "@cachedAt": {
     "description": "界面文案 cachedAt",
     "placeholders": {
       "acquiredAt": {
         "type": "DateTime",
         "format": "yMd"
-      }
-    }
-  },
-  "retainedCards": "{count, plural, =0{No retained cards} =1{One retained card} other{{count} retained cards}}",
-  "@retainedCards": {
-    "description": "界面文案 retainedCards",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "format": "decimalPattern"
       }
     }
   },
@@ -621,7 +611,7 @@
       }
     }
   },
-  "networkError": "Cannot connect. Check the server address and network.",
+  "networkError": "Can’t reach the server. Check your connection and try again.",
   "@networkError": {
     "description": "界面文案 networkError"
   },
@@ -1101,7 +1091,7 @@
   "@reviewHistory": {
     "description": "资料库与耐久待办界面"
   },
-  "deliveryHistory": "Sync log",
+  "deliveryHistory": "Upload history",
   "@deliveryHistory": {
     "description": "资料库与耐久待办界面"
   },
@@ -1165,7 +1155,6 @@
   "hiddenBuried": "Hidden for 24 hours",
   "hiddenMore": "Show more",
   "hideChoice": "Hide this card",
-  "controlsCancel": "Cancel",
   "@learningControls": {
     "description": "Learning scheduling control: learningControls"
   },
@@ -1219,9 +1208,6 @@
   },
   "@hideChoice": {
     "description": "Learning scheduling control: hideChoice"
-  },
-  "@controlsCancel": {
-    "description": "Learning scheduling control: controlsCancel"
   },
   "hudAudio": "State {lifecycle} · Duck {duck} · BGM {bgm}",
   "@hudAudio": {
@@ -1489,7 +1475,7 @@
   "@cardReportUnclear": {
     "description": "Community card reporting: Unclear"
   },
-  "cardReportLicence": "Licence or attribution problem",
+  "cardReportLicence": "License or credit problem",
   "@cardReportLicence": {
     "description": "Community card reporting: Licence"
   },
@@ -1545,11 +1531,11 @@
   "@cardReportSignIn": {
     "description": "Community card reporting: SignIn"
   },
-  "communityReport": "Report this version",
+  "communityReport": "Report this deck",
   "@communityReport": {
     "description": "举报此版本"
   },
-  "communityReason": "Reason for reporting",
+  "communityReason": "What’s wrong with it?",
   "@communityReason": {
     "description": "举报原因"
   },
@@ -1565,7 +1551,7 @@
   "@communityEmpty": {
     "description": "这里暂时没有公开卡片。"
   },
-  "communityAgent": "Connect an MCP agent",
+  "communityAgent": "Connect an AI assistant",
   "@communityAgent": {
     "description": "连接 MCP Agent"
   },
@@ -1625,7 +1611,7 @@
   "@communityPreview": {
     "description": "预览卡组"
   },
-  "communityDestination": "Choose a writable workspace. Its members can see the copy.",
+  "communityDestination": "Add to which workspace?",
   "@communityDestination": {
     "description": "选择可写工作区。该工作区的成员可以看到副本。"
   },
@@ -1679,7 +1665,7 @@
   "@communityAttributionUnavailable": {
     "description": "Community feed, settings, and attribution"
   },
-  "communityFollowingEmpty": "You haven’t followed any community decks yet.",
+  "communityFollowingEmpty": "Decks you follow are listed here, and you’ll see when there’s a new version.",
   "@communityFollowingEmpty": {
     "description": "Community feed, settings, and attribution"
   },
@@ -1748,7 +1734,7 @@
   "@searchDecks": {
     "description": "搜索卡组"
   },
-  "navigationMenu": "Navigation menu",
+  "navigationMenu": "More",
   "@navigationMenu": {
     "description": "导航菜单"
   },
@@ -1760,9 +1746,9 @@
   "@navProfile": {
     "description": "navProfile"
   },
-  "navUnavailable": "Community is unavailable for this connection.",
+  "navUnavailable": "This server has no community.",
   "@navUnavailable": {
-    "description": "navUnavailable"
+    "description": "服务器未开放社区时的说明"
   },
   "settingsAccount": "Account and data",
   "@settingsAccount": {
@@ -1788,10 +1774,6 @@
   "@settingsAppearance": {
     "description": "settingsAppearance"
   },
-  "closeDeckPicker": "Close deck picker",
-  "@closeDeckPicker": {
-    "description": "closeDeckPicker"
-  },
   "catalogAllLanguages": "All languages",
   "@catalogAllLanguages": {
     "description": "catalogAllLanguages"
@@ -1809,7 +1791,7 @@
       }
     }
   },
-  "catalogMatchingCards": "{count, plural, one{1 card practises {query}} other{{count} cards practise {query}}}",
+  "catalogMatchingCards": "{count, plural, one{1 card practices {query}} other{{count} cards practice {query}}}",
   "@catalogMatchingCards": {
     "description": "catalogMatchingCards",
     "placeholders": {
@@ -1957,7 +1939,7 @@
       }
     }
   },
-  "studyPreviewJoinShort": "Join",
+  "studyPreviewJoinShort": "Add",
   "@studyPreviewJoinShort": {
     "description": "Visible label for the Study preview join dock action"
   },
@@ -1997,7 +1979,7 @@
   "@catalogUpdateHint": {
     "description": "卡组原地更新的确认提示"
   },
-  "catalogUpdateSummary": "Updated {updated}, added {added}, archived {archived}, kept {keptLocal} local.",
+  "catalogUpdateSummary": "Updated {updated}, added {added}, removed {archived}, kept {keptLocal} you edited.",
   "@catalogUpdateSummary": {
     "description": "原地更新结果计数",
     "placeholders": {
@@ -2031,7 +2013,7 @@
   "@communityUpdateAction": {
     "description": "communityUpdateAction"
   },
-  "communityDismissUpdate": "Dismiss version notice",
+  "communityDismissUpdate": "Hide this notice",
   "@communityDismissUpdate": {
     "description": "communityDismissUpdate"
   },
@@ -2108,10 +2090,6 @@
   "@previewShowPrompt": {
     "description": "社区目录及卡组预览 previewShowPrompt"
   },
-  "previewStartLearning": "Start learning",
-  "@previewStartLearning": {
-    "description": "社区目录及卡组预览 previewStartLearning"
-  },
   "previewViewAll": "{count, plural, =1{View 1 card} other{View all {count} cards}}",
   "@previewViewAll": {
     "description": "社区目录及卡组预览 previewViewAll",
@@ -2121,7 +2099,7 @@
       }
     }
   },
-  "previewSourceLicence": "Source & licence",
+  "previewSourceLicence": "Source & license",
   "@previewSourceLicence": {
     "description": "社区目录及卡组预览 previewSourceLicence"
   },
@@ -2141,7 +2119,7 @@
   "@previewRetryFollowing": {
     "description": "社区目录及卡组预览 previewRetryFollowing"
   },
-  "communityDiffTitle": "Card changes",
+  "communityDiffTitle": "What’s changing",
   "@communityDiffTitle": {
     "description": "界面文案 communityDiffTitle"
   },
@@ -2175,7 +2153,7 @@
       }
     }
   },
-  "communityDiffArchivedCount": "Archived: {count}",
+  "communityDiffArchivedCount": "Removed: {count}",
   "@communityDiffArchivedCount": {
     "description": "界面文案 communityDiffArchivedCount",
     "placeholders": {
@@ -2184,7 +2162,7 @@
       }
     }
   },
-  "communityDiffKeptCount": "Kept as is: {count}",
+  "communityDiffKeptCount": "Your edits kept: {count}",
   "@communityDiffKeptCount": {
     "description": "界面文案 communityDiffKeptCount",
     "placeholders": {
@@ -2210,11 +2188,11 @@
   "@communityDiffEdited": {
     "description": "界面文案 communityDiffEdited"
   },
-  "communityDiffArchived": "Archived · Leaves Study, review history is kept",
+  "communityDiffArchived": "Removed · Leaves Study, review history is kept",
   "@communityDiffArchived": {
     "description": "界面文案 communityDiffArchived"
   },
-  "communityDiffKept": "Kept as is · Your changes and review history are preserved",
+  "communityDiffKept": "Your version is kept, with its review history",
   "@communityDiffKept": {
     "description": "界面文案 communityDiffKept"
   },
@@ -2945,10 +2923,6 @@
   "@feedEmptyAdjustLimit": {
     "description": "Button that opens the study schedule from an empty feed."
   },
-  "contentSaveDeck": "Save",
-  "@contentSaveDeck": {
-    "description": "Button that saves edited deck details."
-  },
   "contentDeleteDeck": "Delete deck",
   "@contentDeleteDeck": {
     "description": "Button that permanently deletes the open deck."
@@ -2970,7 +2944,7 @@
   "@contentPaste": {
     "description": "Button that opens the plain-text list importer."
   },
-  "contentPasteHint": "One card per line. Put a tab, “ :: ”, “ — ” or “ - ” between the front and the back, or use “Q:” and “A:” on separate lines.",
+  "contentPasteHint": "One card per line: the front, then a dash with a space on each side, then the back. A tab, :: or — works too, and so do Q: and A: on separate lines.",
   "@contentPasteHint": {
     "description": "Explains the accepted plain-text list formats."
   },
@@ -3070,7 +3044,7 @@
   "@studyNextDueTomorrow": {
     "description": "The next cards are due on the next study day."
   },
-  "studyPractice": "Keep practising",
+  "studyPractice": "Keep practicing",
   "@studyPractice": {
     "description": "Practises cards that are not due yet. Each answer still counts as a review."
   },
@@ -3078,7 +3052,7 @@
   "@studyPracticeHint": {
     "description": "Explains practice below the finished state."
   },
-  "practiceDone": "You’ve practised every card",
+  "practiceDone": "You’ve practiced every card",
   "@practiceDone": {
     "description": "Title when every card has been practised once."
   },
@@ -3133,7 +3107,7 @@
   "@catalogAdded": {
     "description": "Shown on the community button right after adding a deck, while it is being saved."
   },
-  "catalogSelect": "Select several decks",
+  "catalogSelect": "Pick several to add",
   "@catalogSelect": {
     "description": "Button that starts selecting decks to add together."
   },
@@ -3494,7 +3468,7 @@
   "@publishOriginMissing": {
     "description": "未选择来源"
   },
-  "publishSourcesHint": "A title, link or author.",
+  "publishSourcesHint": "A title, link or author",
   "@publishSourcesHint": {
     "description": "来源填写提示"
   },
@@ -4149,5 +4123,81 @@
   "libraryHistoryEmpty": "Cards you’ve reviewed show up here.",
   "@libraryHistoryEmpty": {
     "description": "复习历史为空"
+  },
+  "catalogOwn": "Yours · Study",
+  "@catalogOwn": {
+    "description": "社区目录里自己公开的卡组"
+  },
+  "communityFindDecks": "Find decks",
+  "@communityFindDecks": {
+    "description": "关注为空时的按钮"
+  },
+  "communityHideHint": "You won’t see it in the community any more.",
+  "@communityHideHint": {
+    "description": "隐藏卡组的说明"
+  },
+  "communityBlockHint": "You won’t see any decks by this person.",
+  "@communityBlockHint": {
+    "description": "屏蔽作者的说明"
+  },
+  "communityHidden": "Hidden. You can undo this in Settings, under Hidden decks and authors.",
+  "@communityHidden": {
+    "description": "隐藏或屏蔽后的提示"
+  },
+  "communityReported": "Reported. Someone will look at it.",
+  "@communityReported": {
+    "description": "举报卡组后的提示"
+  },
+  "suspendCardHint": "Bring it back in Settings, under Hidden cards",
+  "@suspendCardHint": {
+    "description": "一直隐藏的说明"
+  },
+  "buryCardHint": "It comes back by itself",
+  "@buryCardHint": {
+    "description": "隐藏一天的说明"
+  },
+  "studyListHint": "Switch a deck off to leave it out of All decks.",
+  "@studyListHint": {
+    "description": "卡组选择器的说明"
+  },
+  "communityDeck": "Deck",
+  "@communityDeck": {
+    "description": "社区卡组页的标题"
+  },
+  "communitySwipe": "Swipe through single cards",
+  "@communitySwipe": {
+    "description": "社区页菜单：逐张浏览"
+  },
+  "emailExample": "name@example.com",
+  "@emailExample": {
+    "description": "邮箱输入框里的示例"
+  },
+  "contentPasteExample": "apple - manzana\nbread - pan",
+  "@contentPasteExample": {
+    "description": "词表输入框里的示例"
+  },
+  "contentDeckTitleExample": "For example: Kitchen words",
+  "@contentDeckTitleExample": {
+    "description": "卡组名称输入框里的示例"
+  },
+  "serverUrlHelp": "Ask the person who runs your server if you don’t know it",
+  "@serverUrlHelp": {
+    "description": "服务器地址框下方的说明"
+  },
+  "serverUrlInvalid": "That isn’t an address. It looks like learn.example.com.",
+  "@serverUrlInvalid": {
+    "description": "服务器地址格式不对"
+  },
+  "communityNeedsServer": "Sign in to a server to see the decks people share.",
+  "@communityNeedsServer": {
+    "description": "演示模式下社区页的说明"
+  },
+  "guestAfterSignIn": "After you sign in",
+  "@guestAfterSignIn": {
+    "description": "未登录时某项功能的说明"
+  },
+  "communityTurnedOff": "You turned the community off in Settings.",
+  "@communityTurnedOff": {
+    "description": "社区页在本人关闭社区后的说明"
   }
 }

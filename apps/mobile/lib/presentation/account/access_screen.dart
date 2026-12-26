@@ -170,6 +170,7 @@ class _AccessScreenState extends ConsumerState<AccessScreen> {
           if (!_devices)
             Wrap(
               spacing: ReadingLayout.gap,
+              runSpacing: 4,
               children: [
                 for (final (kind, label) in [
                   (AccessKind.grants, s.accessGrants),

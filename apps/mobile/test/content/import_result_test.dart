@@ -21,6 +21,7 @@ import 'package:memoswish/presentation/layout/file_target.dart';
 import 'package:memoswish/presentation/providers.dart';
 
 import '../support/fakes.dart';
+import '../support/fields.dart';
 import '../support/repository_http.dart';
 
 class _ImportRepository implements ContentRepository {
@@ -450,7 +451,7 @@ void main() {
     final submit = find.widgetWithText(FilledButton, strings.contentImportPublish);
     expect(tester.widget<FilledButton>(submit).onPressed, isNull);
 
-    await tester.enterText(find.widgetWithText(TextField, strings.contentDeckTitle), 'Kitchen words');
+    await tester.enterText(fieldLabeled(strings.contentDeckTitle), 'Kitchen words');
     await tester.enterText(find.byKey(const ValueKey('word-list')), 'whisk :: 打蛋器\nladle - 汤勺\nno back here');
     await tester.pumpAndSettle();
     expect(find.text('2 cards found 1 line has no back and will be skipped.'), findsOneWidget);
@@ -525,7 +526,7 @@ void main() {
     await tester.tap(find.widgetWithText(ListTile, repository.imported.title));
     await tester.pumpAndSettle();
     await _menu(tester, 'deck-menu', 'edit-deck');
-    await tester.enterText(find.widgetWithText(TextField, strings.contentDeckTitle), 'Renamed');
+    await tester.enterText(fieldLabeled(strings.contentDeckTitle), 'Renamed');
     await _tap(tester, strings.saveAction);
     expect(find.text('Renamed'), findsOneWidget);
     expect(find.text(repository.importedCard.front.title), findsOneWidget);

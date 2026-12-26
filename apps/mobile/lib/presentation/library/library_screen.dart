@@ -13,13 +13,13 @@ import '../accessibility/study_actions.dart';
 import '../feed/reader_screen.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/localization.dart';
+import '../layout/empty_state.dart';
 import '../layout/form_page.dart';
 import '../layout/notice.dart';
 import '../layout/reading_layout.dart';
 import '../layout/search_field.dart';
 import '../layout/section_card.dart';
 import '../layout/setting_row.dart';
-import '../layout/status_badge.dart';
 import '../providers.dart';
 
 class LibraryScreen extends ConsumerStatefulWidget {
@@ -224,12 +224,15 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
             onAction: () => _load(next: _cursor != null),
           )
         else if (empty && !_busy)
-          _Empty(switch (_tab) {
-            _Tab.history => s.libraryHistoryEmpty,
-            _ when _search.text.trim().isNotEmpty => s.libraryNoMatch,
-            _Tab.saved => s.librarySavedEmpty,
-            _Tab.all => s.libraryEmpty,
-          }),
+          EmptyState(
+            icon: Icons.style_outlined,
+            message: switch (_tab) {
+              _Tab.history => s.libraryHistoryEmpty,
+              _ when _search.text.trim().isNotEmpty => s.libraryNoMatch,
+              _Tab.saved => s.librarySavedEmpty,
+              _Tab.all => s.libraryEmpty,
+            },
+          ),
         if (_cards.isNotEmpty)
           SectionCard.rows(
             children: [
@@ -281,21 +284,4 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
 String? _join(List<String> parts) {
   final text = parts.where((part) => part.isNotEmpty).join(' · ');
   return text.isEmpty ? null : text;
-}
-
-class _Empty extends StatelessWidget {
-  const _Empty(this.message);
-  final String message;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 24),
-    child: Column(
-      spacing: 16,
-      children: [
-        const StatusBadge(Icons.style_outlined),
-        Text(message, style: ReadingLayout.description, textAlign: TextAlign.center),
-      ],
-    ),
-  );
 }

@@ -36,34 +36,53 @@ class AppSheet extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Center(
-            child: Container(
-              margin: const EdgeInsets.only(top: 8),
-              width: 32,
-              height: 4,
-              decoration: ShapeDecoration(
-                color: Theme.of(context).colorScheme.outlineVariant,
-                shape: const StadiumBorder(),
-              ),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 8, 4),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Semantics(header: true, child: Text(title, style: ReadingLayout.sectionHeading)),
-                ),
-                const CloseButton(),
-              ],
-            ),
-          ),
+          SheetHeader(title: title),
           Flexible(
             child: SingleChildScrollView(padding: const EdgeInsets.fromLTRB(8, 0, 8, 12), child: child),
           ),
         ],
       ),
     ),
+  );
+}
+
+/// 所有底部面板的开头：拖动条、标题和关闭。
+class SheetHeader extends StatelessWidget {
+  const SheetHeader({super.key, required this.title, this.closeKey, this.inset = 0});
+
+  final String title;
+  final Key? closeKey;
+
+  /// 面板内容已经留出的左右边距，标题据此对齐。
+  final double inset;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Center(
+        child: Container(
+          margin: const EdgeInsets.only(top: 8),
+          width: 32,
+          height: 4,
+          decoration: ShapeDecoration(
+            color: Theme.of(context).colorScheme.outlineVariant,
+            shape: const StadiumBorder(),
+          ),
+        ),
+      ),
+      Padding(
+        padding: EdgeInsetsDirectional.fromSTEB(20 - inset, 8, (8 - inset).clamp(0, 8), 4),
+        child: Row(
+          children: [
+            Expanded(
+              child: Semantics(header: true, child: Text(title, style: ReadingLayout.sectionHeading)),
+            ),
+            CloseButton(key: closeKey, onPressed: () => Navigator.of(context).pop()),
+          ],
+        ),
+      ),
+    ],
   );
 }
 

@@ -44,6 +44,7 @@ import '../support/appearance.dart';
 import '../support/card_finders.dart';
 import '../support/fakes.dart';
 import '../support/session_fakes.dart';
+import '../support/theme.dart';
 
 class _Catalog extends Fake implements CommunityRepository {
   _Catalog({this.withUpdate = false, this.longDetail = false});
@@ -438,13 +439,10 @@ Future<ProviderContainer> _feed(
           locale: locale,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          theme: theme.copyWith(
-            // Ahem 不含汉字，另备一款把汉字都画成实心方块的测试字体，否则回退到真实字体又会采到笔画边缘。
-            textTheme: theme.textTheme.apply(
-              fontFamily: useSolidGlyphs ? 'Ahem' : 'Card Golden SC',
-              fontFamilyFallback: useSolidGlyphs ? const ['Solid CJK'] : null,
-            ),
-          ),
+          // Ahem 不含汉字，另备一款把汉字都画成实心方块的测试字体，否则回退到真实字体又会采到笔画边缘。
+          theme: useSolidGlyphs
+              ? withFont(theme, 'Ahem', fallback: const ['Solid CJK'])
+              : withFont(theme, 'Card Golden SC'),
           builder: (context, child) => MediaQuery(
             data: MediaQuery.of(context)
                 .copyWith(textScaler: TextScaler.linear(scale), disableAnimations: disableAnimations),
@@ -607,7 +605,7 @@ void _expectBackChrome(WidgetTester tester, AppLocalizations s, Rect frontHeader
   final color = tester.widget<Container>(find.byKey(const ValueKey('study-action-dock'))).color;
   final scheme = Theme.of(tester.element(find.byType(CardActionBar).hitTestable())).colorScheme;
   expect(color, scheme.surface);
-  expect(tester.widget<NavigationBar>(find.byType(NavigationBar)).backgroundColor, scheme.surfaceContainer);
+  expect(tester.widget<NavigationBar>(find.byType(NavigationBar)).backgroundColor, scheme.surface);
 }
 
 void main() {
@@ -994,7 +992,7 @@ void main() {
             final row = find.byKey(const ValueKey('deck-option-deck'));
             expect(find.descendant(of: row, matching: find.text(displayedDeckName)), findsOneWidget);
             expect(find.bySemanticsLabel(RegExp(RegExp.escape(deckName))), findsOneWidget);
-            await tester.tap(find.byTooltip(s.closeDeckPicker));
+            await tester.tap(find.byKey(const ValueKey('deck-picker-close')));
             await tester.pumpAndSettle();
             await tester.tap(find.widgetWithText(NavigationDestination, s.communityTitle));
             await capture('catalog');
@@ -1086,10 +1084,9 @@ void main() {
               expect(prompt.hitTestable(), findsOneWidget);
               expect(tester.getRect(prompt).bottom, lessThanOrEqualTo(tester.getRect(sample).bottom));
               final flip = find.byKey(const ValueKey('deck-sample-flip'));
-              final primary = find.widgetWithText(
-                FilledButton,
-                english ? s.previewStartLearning : s.communityUpdateAction,
-              );
+              await tester.ensureVisible(flip);
+              await tester.pumpAndSettle();
+              final primary = find.widgetWithText(FilledButton, english ? s.catalogJoin : s.communityUpdateAction);
               final secondary = find.widgetWithText(OutlinedButton, s.previewViewAll(26));
               for (final target in [flip, primary, secondary]) {
                 expect(target.hitTestable(), findsOneWidget);
@@ -1097,7 +1094,8 @@ void main() {
                 expect(tester.getRect(target).bottom, lessThanOrEqualTo(776));
               }
               expect(tester.getRect(primary).top - tester.getRect(flip).bottom, greaterThanOrEqualTo(8));
-              expect(tester.getRect(secondary).top - tester.getRect(primary).bottom, greaterThanOrEqualTo(8));
+              // 两个按钮并排，放不下时上下叠放；怎么摆都隔开 8。
+              expect(tester.getRect(secondary).inflate(4).overlaps(tester.getRect(primary).inflate(3.9)), isFalse);
             }
             await tester.binding.handlePopRoute();
             await tester.pumpAndSettle();
@@ -1122,7 +1120,8 @@ void main() {
             await capture('catalog-search');
             final clear = tester.getRect(find.byTooltip(s.catalogClearSearch));
             expect(clear.shortestSide, greaterThanOrEqualTo(48));
-            expect(clear.left - tester.getRect(searchField).right, greaterThanOrEqualTo(8));
+            // 清除在搜索框里面，不再另占一列。
+            expect(clear.right, lessThanOrEqualTo(tester.getRect(searchField).right));
             await tester.tap(find.byTooltip(s.catalogClearSearch));
             await tester.pumpAndSettle();
             await tester.tap(find.widgetWithText(NavigationDestination, s.navProfile));
@@ -1663,10 +1662,10 @@ void main() {
 
     await _tabTo(tester, find.widgetWithText(TextButton, s.cardMore));
     await _tabTo(tester, find.widgetWithText(ListTile, s.selectDeck));
-    expect(find.byTooltip(s.closeDeckPicker), findsOneWidget);
+    expect(find.byKey(const ValueKey('deck-picker-close')), findsOneWidget);
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);
     await tester.pumpAndSettle();
-    expect(find.byTooltip(s.closeDeckPicker), findsNothing);
+    expect(find.byKey(const ValueKey('deck-picker-close')), findsNothing);
 
     await _tabTo(tester, find.widgetWithText(TextButton, s.cardMore));
     await _tabTo(tester, find.widgetWithText(ListTile, s.debugHud));
@@ -1717,7 +1716,7 @@ void main() {
     }
     activate(chooseDeck);
     await tester.pumpAndSettle();
-    expect(find.byTooltip(s.closeDeckPicker), findsOneWidget);
+    expect(find.byKey(const ValueKey('deck-picker-close')), findsOneWidget);
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('study-back')).hitTestable(), findsOneWidget);
@@ -2136,7 +2135,14 @@ void main() {
         expect(updateMenu, findsNothing);
         await tester.tap(find.byTooltip('更多操作'));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('显示顶部栏'));
+        final showTopBar = find.text(lookupAppLocalizations(const Locale('zh')).showStudyTopBar);
+        await tester.scrollUntilVisible(
+          showTopBar,
+          80,
+          scrollable: find.descendant(of: find.byType(BottomSheet), matching: find.byType(Scrollable)).first,
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(showTopBar);
         await tester.pumpAndSettle();
         expect(updateMenu.hitTestable(), findsOneWidget);
         expect(tester.getSemantics(updateMenu).getSemanticsData().tooltip, '有新版本：$shortDeckName');

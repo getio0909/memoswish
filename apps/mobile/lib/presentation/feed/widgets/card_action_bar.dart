@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../accessibility/motion.dart';
 import '../../accessibility/study_actions.dart';
 import '../../l10n/localization.dart';
+import '../../layout/app_sheet.dart';
 import '../../layout/reading_layout.dart';
 
 /// 卡片背面的「没记住」标记；离开卡片前可以撤销。
@@ -86,7 +87,6 @@ class CardActionBar extends StatelessWidget {
     );
     final favorite = _RailButton(
       docked: docked,
-      stacked: recall != null,
       iconOnly: iconOnly,
       width: width,
       label: docked ? (isFavorite ? s.studyDockSaved : s.studyDockSave) : (favoriteLabel ?? s.favorite),
@@ -113,7 +113,6 @@ class CardActionBar extends StatelessWidget {
         : _RailButton(
             key: const ValueKey('recall-failed'),
             docked: docked,
-            stacked: true,
             iconOnly: iconOnly,
             width: width,
             label: s.recallFailedShort,
@@ -156,19 +155,9 @@ class CardActionBar extends StatelessWidget {
                 top: false,
                 child: ListView(
                   shrinkWrap: true,
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                  padding: const EdgeInsets.fromLTRB(8, 0, 8, 12),
                   children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Semantics(
-                            header: true,
-                            child: Text(strings.cardMoreActions, style: Theme.of(sheet).textTheme.titleLarge),
-                          ),
-                        ),
-                        CloseButton(onPressed: () => Navigator.pop(sheet)),
-                      ],
-                    ),
+                    SheetHeader(title: strings.cardMoreActions, inset: 8),
                     for (final (label, icon, callback) in [
                       // 停靠栏直接显示标记；其他布局把它放在菜单首项。
                       if (recall case final mark? when !docked)
@@ -177,15 +166,14 @@ class CardActionBar extends StatelessWidget {
                           mark.failed ? Icons.replay_circle_filled : Icons.replay,
                           mark.onPressed,
                         ),
-                      ...studyActions,
+                      // 先是这张卡片能做的事，再是换卡组这类与卡片无关的。
                       ...secondary,
                       if (onReportCard != null) (strings.cardReportAction, Icons.flag_outlined, onReportCard),
+                      ...studyActions,
                     ])
-                      ListTile(
-                        title: Text(label),
-                        leading: Icon(icon),
-                        enabled: callback != null,
-                        minTileHeight: 48,
+                      SheetRow(
+                        label: label,
+                        icon: icon,
                         onTap: callback == null ? null : () => Navigator.pop(sheet, callback),
                       ),
                   ],
@@ -266,7 +254,7 @@ class _MoreSheetRoute extends ModalBottomSheetRoute<VoidCallback> {
             .scrimOnTapHint(MaterialLocalizations.of(context).bottomSheetLabel),
         modalBarrierColor: Theme.of(context).bottomSheetTheme.modalBarrierColor,
         useSafeArea: true,
-        showDragHandle: true,
+        showDragHandle: false,
         isScrollControlled: true,
       );
 
@@ -308,7 +296,6 @@ class _RailButton extends StatelessWidget {
     this.tooltip,
     this.emphasized = false,
     this.docked = false,
-    this.stacked = false,
   });
 
   final String label;
@@ -321,9 +308,6 @@ class _RailButton extends StatelessWidget {
   final double? width;
   final bool emphasized;
   final bool docked;
-
-  /// 停靠栏内把图标放在标签上方，供窄按钮使用；大字号下所有按钮都如此。
-  final bool stacked;
 
   @override
   Widget build(BuildContext context) {
@@ -391,10 +375,7 @@ class _RailButton extends StatelessWidget {
     final colors = theme.colorScheme;
     final saved = selected == true;
     final stackLabels = CardActionBar.stacksLabels(context);
-    // 大字号下按钮变高，胶囊形会挤压标签，改用固定圆角。
-    final shape = stackLabels
-        ? RoundedRectangleBorder(borderRadius: BorderRadius.circular(ReadingLayout.groupRadius))
-        : const StadiumBorder();
+    final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(ReadingLayout.fieldRadius));
     // 每个界面只有一个红色按钮：学习时是翻转，社区预览时是加入。
     final filled = primary || emphasized;
     final background = filled
@@ -410,7 +391,7 @@ class _RailButton extends StatelessWidget {
     final textStyle = theme.textTheme.labelLarge!.copyWith(
       fontSize: 13,
       height: 1.2,
-      fontWeight: filled || saved ? FontWeight.w600 : FontWeight.w500,
+      fontWeight: filled || saved ? FontWeight.w700 : FontWeight.w400,
     );
     return Tooltip(
       message: tooltip ?? label,
@@ -436,11 +417,10 @@ class _RailButton extends StatelessWidget {
                 textStyle: textStyle,
               ),
               onPressed: onPressed,
-              child: Flex(
-                direction: stackLabels || stacked ? Axis.vertical : Axis.horizontal,
+              // 停靠栏的按钮都是图标在上、名称在下，翻面后多出一个也不换样子。
+              child: Column(
                 mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.center,
-                spacing: stackLabels || stacked ? 2 : 6,
+                spacing: 2,
                 children: [
                   Icon(icon, size: 20),
                   Flexible(

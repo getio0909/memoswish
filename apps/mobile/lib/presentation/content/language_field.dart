@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../l10n/localization.dart';
 import '../layout/app_sheet.dart';
 import '../layout/deck_labels.dart';
+import '../layout/labeled_field.dart';
 import '../layout/section_card.dart';
 import '../layout/setting_row.dart';
 
@@ -48,11 +49,14 @@ class _LanguageFieldState extends State<LanguageField> {
           ],
         ),
         if (_other)
-          TextField(
-            key: const ValueKey('deck-language-code'),
-            controller: widget.controller,
-            decoration: InputDecoration(labelText: s.contentLanguageCode, counterText: ''),
-            maxLength: 64,
+          LabeledField(
+            label: s.contentLanguageCode,
+            child: TextField(
+              key: const ValueKey('deck-language-code'),
+              controller: widget.controller,
+              maxLength: 64,
+              buildCounter: LabeledField.counter,
+            ),
           ),
       ],
     );

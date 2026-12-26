@@ -9,6 +9,7 @@ import '../l10n/localization.dart';
 import '../layout/app_sheet.dart';
 import '../layout/confirm.dart';
 import '../layout/form_page.dart';
+import '../layout/labeled_field.dart';
 import '../layout/section_card.dart';
 import '../layout/setting_row.dart';
 import 'ai_providers.dart';
@@ -241,29 +242,24 @@ class _AiSettingsFormState extends ConsumerState<_AiSettingsForm>
     final theme = Theme.of(context);
     final idle = _busy == null;
     final editable = idle && !widget.readFailed;
-    final keyField = IgnorePointer(
-      ignoring: !editable,
-      child: _keyGestures.buildGestureDetector(
-        behavior: HitTestBehavior.translucent,
-        child: ListenableBuilder(
-          key: const ValueKey('byo-ai-key'),
-          listenable: _keyFocus,
-          builder: (context, child) => InputDecorator(
-            isEmpty: _key.text.isEmpty,
-            isFocused: _keyFocus.hasFocus,
-            decoration: InputDecoration(
-              enabled: editable,
-              label: ExcludeSemantics(child: Text(s.byoAiKey)),
-              hintText: widget.initial.hasKey ? s.byoAiKeySaved : null,
-              helperText: s.byoAiKeyHint,
-              helperMaxLines: 8,
+    final keyField = LabeledField(
+      label: s.byoAiKey,
+      helper: s.byoAiKeyHint,
+      child: IgnorePointer(
+        ignoring: !editable,
+        child: _keyGestures.buildGestureDetector(
+          behavior: HitTestBehavior.translucent,
+          child: ListenableBuilder(
+            key: const ValueKey('byo-ai-key'),
+            listenable: _keyFocus,
+            builder: (context, child) => InputDecorator(
+              isEmpty: _key.text.isEmpty,
+              isFocused: _keyFocus.hasFocus,
+              decoration: InputDecoration(enabled: editable, hintText: widget.initial.hasKey ? s.byoAiKeySaved : null),
+              child: child,
             ),
-            child: child,
-          ),
-          child: ExcludeFocus(
-            excluding: !editable,
-            child: Semantics(
-              label: s.byoAiKey,
+            child: ExcludeFocus(
+              excluding: !editable,
               child: _ApiKeyEditableText(
                 key: editableTextKey,
                 controller: _key,
@@ -308,35 +304,43 @@ class _AiSettingsFormState extends ConsumerState<_AiSettingsForm>
           padding: const EdgeInsets.all(16),
           spacing: 16,
           children: [
-            TextField(
-              key: const ValueKey('byo-ai-base'),
-              controller: _base,
-              enabled: editable,
-              keyboardType: TextInputType.url,
-              autocorrect: false,
-              enableSuggestions: false,
-              decoration: InputDecoration(labelText: s.byoAiBase, helperText: s.byoAiBaseHint, helperMaxLines: 8),
-              onChanged: (_) => setState(() => _approvedOrigin = null),
+            LabeledField(
+              label: s.byoAiBase,
+              helper: s.byoAiBaseHint,
+              child: TextField(
+                key: const ValueKey('byo-ai-base'),
+                controller: _base,
+                enabled: editable,
+                keyboardType: TextInputType.url,
+                autocorrect: false,
+                enableSuggestions: false,
+                onChanged: (_) => setState(() => _approvedOrigin = null),
+              ),
             ),
             keyField,
-            TextField(
-              key: const ValueKey('byo-ai-model'),
-              controller: _model,
-              enabled: editable,
-              autocorrect: false,
-              enableSuggestions: false,
-              decoration: InputDecoration(labelText: s.byoAiModel),
+            LabeledField(
+              label: s.byoAiModel,
+              child: TextField(
+                key: const ValueKey('byo-ai-model'),
+                controller: _model,
+                enabled: editable,
+                autocorrect: false,
+                enableSuggestions: false,
+              ),
             ),
             OutlinedButton(
               onPressed: editable && _canProbe ? () => _perform(_SettingsAction.models) : null,
               child: Text(s.byoAiFetchModels),
             ),
-            TextField(
-              key: const ValueKey('byo-ai-cap'),
-              controller: _cap,
-              enabled: editable,
-              keyboardType: TextInputType.number,
-              decoration: InputDecoration(labelText: s.byoAiDailyCap, helperText: s.byoAiCapHint, helperMaxLines: 8),
+            LabeledField(
+              label: s.byoAiDailyCap,
+              helper: s.byoAiCapHint,
+              child: TextField(
+                key: const ValueKey('byo-ai-cap'),
+                controller: _cap,
+                enabled: editable,
+                keyboardType: TextInputType.number,
+              ),
             ),
             OutlinedButton(
               onPressed: editable && _canProbe ? () => _perform(_SettingsAction.test) : null,

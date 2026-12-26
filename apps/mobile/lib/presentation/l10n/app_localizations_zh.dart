@@ -79,7 +79,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get privacyTransfer => '每一项都可以随时关闭，关闭后不再发送新的内容；已经发出的内容无法收回。这些选择只对当前工作区有效。接收方、所在地区和保存时间见隐私政策。';
 
   @override
-  String get privacySaveFailed => '没能读取或保存你的选择，所以没有视为同意。请重试。';
+  String get privacySaveFailed => '没能读取或保存你的选择。请重试，再看看保存了什么。';
 
   @override
   String get privacyOldPurpose => '你同意的是旧版政策。关闭后再打开，表示同意新版。';
@@ -103,10 +103,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get oldestHistory => '已到达本次保留历史的起点';
 
   @override
-  String get resumeAudio => '继续播放';
+  String get resumeAudio => '继续播放声音';
 
   @override
-  String get audioInterrupted => '音频已暂停，请点击继续播放';
+  String get audioInterrupted => '声音已暂停。';
 
   @override
   String get appName => 'Memoswish';
@@ -121,7 +121,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get serverUrl => '服务器地址';
 
   @override
-  String get serverUrlHint => '例如 learn.example.com（HTTPS）或 127.0.0.1:8787（HTTP）';
+  String get serverUrlHint => '例如 learn.example.com';
 
   @override
   String get connect => '连接';
@@ -139,10 +139,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get register => '注册';
 
   @override
-  String get switchToRegister => '没有账号？注册新账号';
+  String get switchToRegister => '注册新账号';
 
   @override
-  String get switchToLogin => '已有账号？返回登录';
+  String get switchToLogin => '我已有账号';
 
   @override
   String get displayName => '你的称呼';
@@ -214,7 +214,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get emptyDecks => '暂无卡组';
 
   @override
-  String get pendingFavorites => '本机待同步收藏';
+  String get pendingFavorites => '等待同步的收藏';
 
   @override
   String get statsLoadFailed => '学习统计加载失败';
@@ -223,7 +223,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get starredLoadFailed => '收藏加载失败';
 
   @override
-  String get learningStatsTitle => '学习统计与收藏';
+  String get learningStatsTitle => '学习统计';
 
   @override
   String get statsTotalCards => '总卡片';
@@ -247,7 +247,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get starredLibraryTitle => '收藏';
 
   @override
-  String get emptyStarredCards => '双击卡片即可收藏';
+  String get emptyStarredCards => '双击卡片，或点「收藏」，卡片就会出现在这里';
 
   @override
   String get deepExplainTitle => 'AI 深度解析';
@@ -265,7 +265,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get explainFollowUps => '点击继续追问';
 
   @override
-  String get explainQuestionHint => '输入你的追问（例如：怎么造句？有什么易错点？）';
+  String get explainQuestionHint => '问问这张卡片';
 
   @override
   String get explainAsk => '提问';
@@ -437,7 +437,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mathFallback => '公式无法渲染，显示原文';
 
   @override
-  String get plainSource => '原始内容';
+  String get plainSource => '不带格式';
 
   @override
   String get renderFallback => '内容较长，已按原文显示';
@@ -459,16 +459,7 @@ class AppLocalizationsZh extends AppLocalizations {
     final intl.DateFormat acquiredAtDateFormat = intl.DateFormat.yMd(localeName);
     final String acquiredAtString = acquiredAtDateFormat.format(acquiredAt);
 
-    return '缓存采集于 $acquiredAtString';
-  }
-
-  @override
-  String retainedCards(int count) {
-    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '保留 $countString 张卡片', zero: '没有保留卡片');
-    return '$_temp0';
+    return '保存于 $acquiredAtString';
   }
 
   @override
@@ -480,7 +471,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get networkError => '无法连接服务器，请检查地址与网络';
+  String get networkError => '无法连接服务器，请检查网络后重试';
 
   @override
   String get genericError => '出错了，请稍后重试';
@@ -907,7 +898,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get hiddenEmpty => '没有隐藏的卡片';
 
   @override
-  String get suspendCard => '一直隐藏，直到我恢复';
+  String get suspendCard => '一直隐藏';
 
   @override
   String get buryCard => '隐藏 24 小时';
@@ -926,9 +917,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get hideChoice => '隐藏这张卡片';
-
-  @override
-  String get controlsCancel => '取消';
 
   @override
   String hudAudio(String lifecycle, double duck, double bgm) {
@@ -1065,7 +1053,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mcpCli => 'Codex CLI（终端）';
 
   @override
-  String get mcpCommunityPublishHelp => '助手要准备公开卡组时，需要你单独同意，并先在“分享卡组”里设置公开名字。准备好的卡组在“分享卡组”里等你确认后才公开。';
+  String get mcpCommunityPublishHelp => '助手要准备公开卡组时，需要你单独同意，并先在“公开的卡组”里设置公开名字。准备好的卡组在“公开的卡组”里等你确认后才公开。';
 
   @override
   String get mcpGrantHelp => '查看已连接的助手';
@@ -1160,10 +1148,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cardReportSignIn => '请登录后报告这张卡的问题。';
 
   @override
-  String get communityReport => '举报此版本';
+  String get communityReport => '举报卡组';
 
   @override
-  String get communityReason => '举报原因';
+  String get communityReason => '有什么问题？';
 
   @override
   String get communityDone => '已保存';
@@ -1175,7 +1163,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get communityEmpty => '这里暂时没有公开卡片。';
 
   @override
-  String get communityAgent => '连接 MCP Agent';
+  String get communityAgent => '连接 AI 助手';
 
   @override
   String get communityCopy => '复制链接';
@@ -1220,7 +1208,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get communityPreview => '预览卡组';
 
   @override
-  String get communityDestination => '选择可写工作区。该工作区的成员可以看到副本。';
+  String get communityDestination => '加入到哪个工作区？';
 
   @override
   String get communityNoWorkspace => '没有可写的工作区。';
@@ -1257,7 +1245,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get communityAttributionUnavailable => '暂时无法查看完整署名。';
 
   @override
-  String get communityFollowingEmpty => '你还没有关注任何社区卡组。';
+  String get communityFollowingEmpty => '关注的卡组会列在这里，有新版本时会提示你。';
 
   @override
   String get communityDeckUnavailable => '这个卡组已无法在社区查看。';
@@ -1307,7 +1295,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get searchDecks => '搜索卡组';
 
   @override
-  String get navigationMenu => '导航菜单';
+  String get navigationMenu => '更多';
 
   @override
   String get navStudy => '学习';
@@ -1316,7 +1304,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get navProfile => '我的';
 
   @override
-  String get navUnavailable => '当前连接无法浏览社区。';
+  String get navUnavailable => '这台服务器没有开放社区。';
 
   @override
   String get settingsAccount => '账号与数据';
@@ -1335,9 +1323,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsAppearance => '外观';
-
-  @override
-  String get closeDeckPicker => '关闭卡组选择';
 
   @override
   String get catalogAllLanguages => '全部语言';
@@ -1470,7 +1455,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String catalogUpdateSummary(int updated, int added, int archived, int keptLocal) {
-    return '已更新 $updated 张，新增 $added 张，归档 $archived 张，保留本地版本 $keptLocal 张。';
+    return '已更新 $updated 张，新增 $added 张，移除 $archived 张，保留你改过的 $keptLocal 张。';
   }
 
   @override
@@ -1534,9 +1519,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get previewShowPrompt => '返回题目';
 
   @override
-  String get previewStartLearning => '开始学习';
-
-  @override
   String previewViewAll(int count) {
     return '查看全部 $count 张';
   }
@@ -1557,7 +1539,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get previewRetryFollowing => '重新加载关注状态';
 
   @override
-  String get communityDiffTitle => '卡片变更';
+  String get communityDiffTitle => '更新了什么';
 
   @override
   String communityDiffVersions(int from, int to) {
@@ -1576,12 +1558,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String communityDiffArchivedCount(int count) {
-    return '归档 $count 张';
+    return '移除 $count 张';
   }
 
   @override
   String communityDiffKeptCount(int count) {
-    return '保留本地 $count 张';
+    return '保留你改过的 $count 张';
   }
 
   @override
@@ -1596,10 +1578,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get communityDiffEdited => '修改 · 保留复习历史';
 
   @override
-  String get communityDiffArchived => '归档 · 从学习流移除，保留复习历史';
+  String get communityDiffArchived => '移除 · 不再出现在学习里，复习记录保留';
 
   @override
-  String get communityDiffKept => '保留本地 · 保留你的更改和复习历史';
+  String get communityDiffKept => '保留你改过的内容和复习记录';
 
   @override
   String get communityDiffLegacy => '原副本的卡片会保留，此版本的卡片会加入卡组。';
@@ -2105,9 +2087,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get feedEmptyAdjustLimit => '调整每天的新卡';
 
   @override
-  String get contentSaveDeck => '保存';
-
-  @override
   String get contentDeleteDeck => '删除卡组';
 
   @override
@@ -2122,7 +2101,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get contentPaste => '粘贴词表';
 
   @override
-  String get contentPasteHint => '每行一张卡片：正面和背面之间用 Tab、“ :: ”、“ — ”或“ - ”隔开。也可以用“Q:”和“A:”分两行写。';
+  String get contentPasteHint => '每行一张卡片，先写正面，再写背面，中间用 - 隔开，两边各空一格。也认得制表符、:: 和 —，或用 Q: 和 A: 分两行写。';
 
   @override
   String get contentPasteField => '词表';
@@ -2229,7 +2208,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get catalogAdded => '已加入';
 
   @override
-  String get catalogSelect => '选择多个卡组';
+  String get catalogSelect => '选几个一起加入';
 
   @override
   String get catalogPick => '选择';
@@ -2457,7 +2436,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get publishOriginMissing => '选一项，别人才知道内容从哪来。';
 
   @override
-  String get publishSourcesHint => '书名、网址或作者。';
+  String get publishSourcesHint => '书名、网址或作者';
 
   @override
   String get publishSourcesMissing => '至少写一个来源。';
@@ -2945,4 +2924,61 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get libraryHistoryEmpty => '复习过的卡片会出现在这里。';
+
+  @override
+  String get catalogOwn => '你的卡组 · 学习';
+
+  @override
+  String get communityFindDecks => '去发现卡组';
+
+  @override
+  String get communityHideHint => '不再出现在你的社区里。';
+
+  @override
+  String get communityBlockHint => '不再看到这位作者的任何卡组。';
+
+  @override
+  String get communityHidden => '已隐藏。可以在「设置」的「隐藏的卡组和作者」里恢复。';
+
+  @override
+  String get communityReported => '已举报，会有人查看。';
+
+  @override
+  String get suspendCardHint => '可以在「设置」的「已隐藏的卡片」里恢复';
+
+  @override
+  String get buryCardHint => '之后会自动回来';
+
+  @override
+  String get studyListHint => '关掉开关，这个卡组就不会出现在「全部卡组」里。';
+
+  @override
+  String get communityDeck => '卡组';
+
+  @override
+  String get communitySwipe => '一张张浏览卡片';
+
+  @override
+  String get emailExample => 'name@example.com';
+
+  @override
+  String get contentPasteExample => 'apple - 苹果\nbread - 面包';
+
+  @override
+  String get contentDeckTitleExample => '例如：厨房单词';
+
+  @override
+  String get serverUrlHelp => '不知道地址，可以问管理服务器的人';
+
+  @override
+  String get serverUrlInvalid => '地址写得不对，应该像 learn.example.com 这样';
+
+  @override
+  String get communityNeedsServer => '登录服务器后，就能看到大家分享的卡组。';
+
+  @override
+  String get guestAfterSignIn => '登录后可用';
+
+  @override
+  String get communityTurnedOff => '你在设置里关闭了社区。';
 }

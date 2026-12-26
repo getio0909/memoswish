@@ -93,6 +93,9 @@ class _LearningControlsPanelState extends State<LearningControlsPanel> {
   String? after;
   double value = 0.9;
   bool busy = false, failed = false;
+
+  /// 读取失败的原因；保存结果不明时为空。
+  Object? loadError;
   final resuming = <String>{};
 
   /// 读取期间恢复的卡片；较早的响应里可能还有它们。
@@ -128,10 +131,11 @@ class _LearningControlsPanelState extends State<LearningControlsPanel> {
         hidden = [if (more) ...hidden, ...items];
         after = page.nextAfter;
       });
-    } catch (_) {
+    } catch (error) {
       if (mounted && own == generation) {
         setState(() {
           failed = true;
+          loadError = error;
         });
       }
     } finally {
@@ -162,6 +166,7 @@ class _LearningControlsPanelState extends State<LearningControlsPanel> {
       if (mounted && own == generation) {
         setState(() {
           failed = true;
+          loadError = null;
           busy = false;
         });
       }
@@ -223,7 +228,15 @@ class _LearningControlsPanelState extends State<LearningControlsPanel> {
             spacing: ReadingLayout.sectionGap,
             children: [
               if (failed)
-                Notice(message: s.controlsUnsaved, tone: NoticeTone.error, action: s.controlsReload, onAction: _load),
+                Notice(
+                  message: switch (loadError) {
+                    final error? => localizedError(s, error),
+                    null => s.controlsUnsaved,
+                  },
+                  tone: NoticeTone.error,
+                  action: s.controlsReload,
+                  onAction: _load,
+                ),
               // 旧服务端不返回今日新卡数，也就不支持每日上限。
               if (p case LearnerPreferences(:final newCardsToday?, :final newCardsPerDay))
                 SectionCard(
@@ -234,6 +247,7 @@ class _LearningControlsPanelState extends State<LearningControlsPanel> {
                   children: [
                     Wrap(
                       spacing: ReadingLayout.gap,
+                      runSpacing: 4,
                       children: [
                         for (final limit in <int?>{null, 5, 10, 20, 50, newCardsPerDay})
                           ChoiceChip(
@@ -286,33 +300,35 @@ class _LearningControlsPanelState extends State<LearningControlsPanel> {
                       ),
                   ],
                 ),
-              SectionCard.rows(
-                title: s.hiddenCards,
-                footnote: hidden.isEmpty ? s.hiddenHint : null,
-                children: [
-                  if (hidden.isEmpty) SettingRow(title: busy ? s.loading : s.hiddenEmpty, enabled: false),
-                  for (final control in hidden)
-                    SettingRow(
-                      title: control.cardTitle ?? control.cardId,
-                      hint: control.suspended ? s.hiddenSuspended : s.hiddenBuried,
-                      action: Tooltip(
-                        message: s.resumeCardNamed(control.cardTitle ?? control.cardId),
-                        child: OutlinedButton(
-                          style: ReadingLayout.compactButtonStyle,
-                          onPressed: locked || resuming.contains(control.cardId) ? null : () => _resume(control),
-                          child: Text(s.resumeCard),
+              // 没读到时不说「没有隐藏的卡片」。
+              if (p != null || !failed)
+                SectionCard.rows(
+                  title: s.hiddenCards,
+                  footnote: hidden.isEmpty ? s.hiddenHint : null,
+                  children: [
+                    if (hidden.isEmpty) SettingRow(title: busy ? s.loading : s.hiddenEmpty, enabled: false),
+                    for (final control in hidden)
+                      SettingRow(
+                        title: control.cardTitle ?? control.cardId,
+                        hint: control.suspended ? s.hiddenSuspended : s.hiddenBuried,
+                        action: Tooltip(
+                          message: s.resumeCardNamed(control.cardTitle ?? control.cardId),
+                          child: OutlinedButton(
+                            style: ReadingLayout.compactButtonStyle,
+                            onPressed: locked || resuming.contains(control.cardId) ? null : () => _resume(control),
+                            child: Text(s.resumeCard),
+                          ),
                         ),
                       ),
-                    ),
-                  if (after != null)
-                    SettingRow(
-                      title: s.hiddenMore,
-                      enabled: !locked,
-                      trailing: const SizedBox.shrink(),
-                      onTap: () => _load(more: true),
-                    ),
-                ],
-              ),
+                    if (after != null)
+                      SettingRow(
+                        title: s.hiddenMore,
+                        enabled: !locked,
+                        trailing: const SizedBox.shrink(),
+                        onTap: () => _load(more: true),
+                      ),
+                  ],
+                ),
             ],
           ),
         ),

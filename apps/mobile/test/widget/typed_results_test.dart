@@ -264,7 +264,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(container.read(feedControllerProvider).provenance, isA<Live<FeedPage>>());
     expect(find.text(testZh.offlineModeBadge), findsNothing);
-    expect(find.byTooltip('${testZh.startupSavedCard} · ${testZh.cachedAt(acquired)}'), findsOneWidget);
+    expect(find.byKey(const ValueKey('study-status')), findsNothing);
   });
 
   testWidgets('HTTP error remains visible with cached data available and no fabricated decks', (tester) async {

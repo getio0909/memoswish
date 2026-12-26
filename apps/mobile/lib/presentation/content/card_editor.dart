@@ -14,6 +14,7 @@ import '../l10n/localization.dart';
 import '../layout/app_sheet.dart';
 import '../layout/confirm.dart';
 import '../layout/form_page.dart';
+import '../layout/labeled_field.dart';
 import '../layout/notice.dart';
 import '../layout/reading_layout.dart';
 import '../layout/section_card.dart';
@@ -349,7 +350,7 @@ class CardEditorPageState extends State<CardEditorPage> {
           Column(
             key: key,
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: 12,
+            spacing: 16,
             children: [
               _field(
                 title,
@@ -405,22 +406,23 @@ class CardEditorPageState extends State<CardEditorPage> {
     bool body = false,
     bool locked = false,
     String? error,
-  }) => TextField(
-    key: key,
-    controller: controller,
-    focusNode: controller == _front ? _frontFocus : null,
-    autofocus: controller == _front && widget.initial == null,
-    readOnly: !widget.canEdit,
-    enabled: !locked,
-    textInputAction: body ? TextInputAction.newline : TextInputAction.next,
-    minLines: 1,
-    maxLines: body ? 5 : 2,
-    maxLength: body ? 8000 : 200,
-    // 快写满时才显示字数。
-    buildCounter: (_, {required currentLength, required isFocused, required maxLength}) =>
-        currentLength < maxLength! * 0.8 ? null : Text('$currentLength/$maxLength'),
-    decoration: InputDecoration(labelText: label, errorText: error),
-    onChanged: _missing && controller == _front ? (_) => setState(() {}) : null,
+  }) => LabeledField(
+    label: label,
+    error: error,
+    child: TextField(
+      key: key,
+      controller: controller,
+      focusNode: controller == _front ? _frontFocus : null,
+      autofocus: controller == _front && widget.initial == null,
+      readOnly: !widget.canEdit,
+      enabled: !locked,
+      textInputAction: body ? TextInputAction.newline : TextInputAction.next,
+      minLines: 1,
+      maxLines: body ? 5 : 2,
+      maxLength: body ? 8000 : 200,
+      buildCounter: LabeledField.counter,
+      onChanged: _missing && controller == _front ? (_) => setState(() {}) : null,
+    ),
   );
 
   Widget _origin(AppLocalizations s, LearnCard? card) {
@@ -440,33 +442,30 @@ class CardEditorPageState extends State<CardEditorPage> {
       children: [
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: 12,
+          spacing: 16,
           children: [
             Text(s.contentClaims, style: style),
             if (content?.observedGeneration case final value?) Text(s.contentServerGeneration(value), style: style),
             if (content?.provenance.sourceGenerationClaim case final value?)
               Text(s.contentImportedGeneration(value), style: style),
-            TextField(
-              key: const ValueKey('card-sources'),
-              controller: _sources,
-              readOnly: !widget.canEdit,
-              minLines: 1,
-              maxLines: 3,
-              decoration: InputDecoration(
-                labelText: s.contentProvenance,
-                helperText: s.contentProvenanceHint,
-                helperMaxLines: 8,
+            LabeledField(
+              label: s.contentProvenance,
+              helper: s.contentProvenanceHint,
+              child: TextField(
+                key: const ValueKey('card-sources'),
+                controller: _sources,
+                readOnly: !widget.canEdit,
+                minLines: 1,
+                maxLines: 3,
               ),
             ),
-            TextField(
-              controller: _attribution,
-              readOnly: !widget.canEdit,
-              decoration: InputDecoration(labelText: s.contentAttribution),
+            LabeledField(
+              label: s.contentAttribution,
+              child: TextField(controller: _attribution, readOnly: !widget.canEdit),
             ),
-            TextField(
-              controller: _rights,
-              readOnly: !widget.canEdit,
-              decoration: InputDecoration(labelText: s.contentRights),
+            LabeledField(
+              label: s.contentRights,
+              child: TextField(controller: _rights, readOnly: !widget.canEdit),
             ),
           ],
         ),
@@ -577,21 +576,22 @@ class _ReportFormState extends State<_ReportForm> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 16,
         children: [
-          TextField(
-            key: const ValueKey('card-report-text'),
-            controller: _text,
-            autofocus: true,
-            minLines: 2,
-            maxLines: 5,
-            // 服务端上限是 2048 字节，全用汉字也不会超出。
-            maxLength: 680,
-            buildCounter: (_, {required currentLength, required isFocused, required maxLength}) =>
-                currentLength < maxLength! * 0.8 ? null : Text('$currentLength/$maxLength'),
-            decoration: InputDecoration(labelText: s.contentReportText),
-            onChanged: (text) {
-              widget.onChanged(text);
-              setState(() {});
-            },
+          LabeledField(
+            label: s.contentReportText,
+            child: TextField(
+              key: const ValueKey('card-report-text'),
+              controller: _text,
+              autofocus: true,
+              minLines: 2,
+              maxLines: 5,
+              // 服务端上限是 2048 字节，全用汉字也不会超出。
+              maxLength: 680,
+              buildCounter: LabeledField.counter,
+              onChanged: (text) {
+                widget.onChanged(text);
+                setState(() {});
+              },
+            ),
           ),
           FilledButton(
             key: const ValueKey('card-report-send'),

@@ -12,23 +12,26 @@ abstract final class ReadingLayout {
   static const descriptionGap = 6.0;
   static const commandSizes = [28.0, 26.0, 24.0];
   static const proseSizes = [30.0, 26.0, 22.0];
-  static const titleStyle = TextStyle(fontSize: 30, height: 1.2, fontWeight: FontWeight.w600);
-  static const sectionHeading = TextStyle(fontSize: 18, height: 4 / 3, fontWeight: FontWeight.w600);
+  static const titleStyle = TextStyle(fontSize: 30, height: 1.2, fontWeight: FontWeight.w700);
+  static const sectionHeading = TextStyle(fontSize: 18, height: 4 / 3, fontWeight: FontWeight.w700);
   static const commandStyle = TextStyle(
     fontFamily: 'monospace',
-    fontWeight: FontWeight.w600,
+    fontWeight: FontWeight.w700,
     height: 1.2,
     letterSpacing: 0,
   );
-  static const description = TextStyle(fontSize: 16, height: 1.4, fontWeight: FontWeight.normal);
-  static const metadata = TextStyle(fontSize: 12, fontWeight: FontWeight.w500);
+  static const description = TextStyle(fontSize: 16, height: 1.4, fontWeight: FontWeight.w400);
+
+  /// 输入框上方的名称。
+  static const fieldLabel = TextStyle(fontSize: 14, height: 20 / 14, fontWeight: FontWeight.w700);
+  static const metadata = TextStyle(fontSize: 12, fontWeight: FontWeight.w400);
   static const explanation = TextStyle(fontSize: 15, height: 1.45, fontWeight: FontWeight.w400);
   static const stripCode = TextStyle(
     fontFamily: 'monospace',
     fontSize: 14,
     height: 1.4,
     letterSpacing: 0,
-    fontWeight: FontWeight.w600,
+    fontWeight: FontWeight.w700,
   );
   static double textWidth(BuildContext context, String text, TextStyle style, {TextScaler? scaler}) {
     final painter = _textPainter(context, text, style, scaler: scaler)..layout();
@@ -89,9 +92,9 @@ abstract final class ReadingLayout {
     padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 12, vertical: 6)),
   );
 
-  /// 分组标题：小号、安静，只负责分组，不与内容抢注意力。
+  /// 分组标题与输入框名称同一字号、粗细和左边线，一页里只有一种小标题。
   static TextStyle groupHeading(BuildContext context) =>
-      Theme.of(context).textTheme.labelLarge!.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant);
+      fieldLabel.copyWith(color: Theme.of(context).colorScheme.onSurface);
 
   static ListTileThemeData compactListTiles(BuildContext context) {
     final text = Theme.of(context).textTheme;

@@ -11,19 +11,21 @@ import 'package:memoswish/presentation/settings/learning_controls_screen.dart';
 class ControlsApi extends MemoswishApi {
   ControlsApi() : super(baseUrl: 'https://learn.invalid');
   int revision = 0;
-  bool fail = false;
+  bool fail = false, offline = false;
   final mutations = <RetentionCommand>[];
   final actions = <CardControlCommand>[];
   final cursors = <String?>[];
   int? newCardsPerDay, newCardsToday;
   Completer<void>? gate, pageGate;
   @override
-  Future<LearnerPreferences> learnerPreferences() async => LearnerPreferences(
-    revision: revision,
-    effectiveRetention: 0.9,
-    newCardsPerDay: newCardsPerDay,
-    newCardsToday: newCardsToday,
-  );
+  Future<LearnerPreferences> learnerPreferences() async => offline
+      ? throw const NetworkException('Offline')
+      : LearnerPreferences(
+          revision: revision,
+          effectiveRetention: 0.9,
+          newCardsPerDay: newCardsPerDay,
+          newCardsToday: newCardsToday,
+        );
   @override
   Future<HiddenCardsPage> hiddenCards({String? after}) async {
     cursors.add(after);
@@ -210,6 +212,20 @@ void main() {
     final slider = tester.widget<Slider>(find.byType(Slider));
     expect(slider.onChanged, isNotNull);
     expect(slider.value, 0.9);
+  });
+  testWidgets('a plan that cannot be read says so and does not claim there are no hidden cards', (tester) async {
+    final api = ControlsApi()..offline = true;
+    addTearDown(api.close);
+    await tester.pumpWidget(app(api));
+    await tester.pumpAndSettle();
+    expect(find.text('Can’t reach the server. Check your connection and try again.'), findsOneWidget);
+    expect(find.textContaining('saved'), findsNothing);
+    expect(find.text('No hidden cards'), findsNothing);
+    api.offline = false;
+    await tester.tap(find.text('Load again'));
+    await tester.pumpAndSettle();
+    expect(find.byType(Slider), findsOneWidget);
+    expect(find.text('hidden-first'), findsOneWidget);
   });
   testWidgets('late completion after scope panel disposal cannot publish success', (tester) async {
     final api = ControlsApi()..gate = Completer<void>();

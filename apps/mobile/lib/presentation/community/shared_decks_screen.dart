@@ -11,25 +11,18 @@ import '../accessibility/motion.dart';
 import '../l10n/localization.dart';
 import '../layout/deck_labels.dart';
 import '../layout/form_page.dart';
+import '../layout/labeled_field.dart';
 import '../layout/notice.dart';
 import '../layout/reading_layout.dart';
 import '../layout/section_card.dart';
 import '../layout/setting_row.dart';
 import '../layout/status_badge.dart';
 import '../providers.dart';
-import '../settings/server_info_provider.dart';
 import 'community_common.dart';
 import 'community_providers.dart';
 import 'deck_preview_screen.dart';
 import 'owner_reports_screen.dart';
 import 'publish_screen.dart';
-
-/// 已公开的卡组；旧服务端不能列出时为空。
-final publishedDecksProvider = FutureProvider.autoDispose<List<PublishedDeck>?>((ref) async {
-  ref.watch(communityRevisionProvider);
-  if (ref.watch(currentServerInfoProvider)?.supportsPublishedDecks != true) return null;
-  return ref.watch(communityRepositoryProvider).published();
-}, retry: (_, _) => null);
 
 final _pendingProposalsProvider = FutureProvider.autoDispose<List<CommunityProposalPreview>>((ref) {
   ref.watch(communityRevisionProvider);
@@ -189,14 +182,18 @@ class _NameDialogState extends State<_NameDialog> {
     return AlertDialog(
       scrollable: true,
       title: Text(s.communityName),
-      content: TextField(
-        key: const ValueKey('public-name-field'),
-        controller: _name,
-        autofocus: true,
-        maxLength: 80,
-        decoration: InputDecoration(helperText: s.publishNameHint, helperMaxLines: 8, counterText: ''),
-        onChanged: (_) => setState(() {}),
-        onSubmitted: name.isEmpty ? null : (value) => Navigator.pop(context, value.trim()),
+      content: LabeledField(
+        label: null,
+        helper: s.publishNameHint,
+        child: TextField(
+          key: const ValueKey('public-name-field'),
+          controller: _name,
+          autofocus: true,
+          maxLength: 80,
+          buildCounter: LabeledField.counter,
+          onChanged: (_) => setState(() {}),
+          onSubmitted: name.isEmpty ? null : (value) => Navigator.pop(context, value.trim()),
+        ),
       ),
       actions: [
         TextButton(onPressed: () => Navigator.pop(context), child: Text(s.cancelAction)),

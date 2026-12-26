@@ -7,6 +7,7 @@ import '../../core/errors.dart';
 import '../../data/api/memoswish_api.dart';
 import '../../domain/domain.dart';
 import '../l10n/localization.dart';
+import '../layout/labeled_field.dart';
 import '../layout/notice.dart';
 import '../layout/reading_layout.dart';
 import '../layout/screen_list.dart';
@@ -136,26 +137,19 @@ class _PasswordScreenState extends ConsumerState<PasswordScreen> {
 
   Widget _secret(String key, TextEditingController controller, String label, {bool isNew = false}) {
     final s = stringsOf(context);
-    return TextField(
-      key: ValueKey(key),
+    return PasswordField(
+      fieldKey: ValueKey(key),
+      label: label,
       controller: controller,
-      obscureText: true,
-      enableSuggestions: false,
-      autocorrect: false,
-      decoration: InputDecoration(
-        labelText: label,
-        helperText: isNew ? s.passwordRule : null,
-        errorText: isNew && _short == key ? s.passwordTooShort : null,
-      ),
+      isNew: isNew,
+      helper: isNew ? s.passwordRule : null,
+      error: isNew && _short == key ? s.passwordTooShort : null,
     );
   }
 
-  Widget _codeField(String key, TextEditingController controller) => TextField(
-    key: ValueKey(key),
-    controller: controller,
-    autocorrect: false,
-    enableSuggestions: false,
-    decoration: InputDecoration(labelText: stringsOf(context).passwordCode),
+  Widget _codeField(String key, TextEditingController controller) => LabeledField(
+    label: stringsOf(context).passwordCode,
+    child: TextField(key: ValueKey(key), controller: controller, autocorrect: false, enableSuggestions: false),
   );
 
   @override
@@ -170,19 +164,22 @@ class _PasswordScreenState extends ConsumerState<PasswordScreen> {
       title: title,
       footnote: footnote,
       padding: const EdgeInsets.all(16),
-      spacing: 12,
+      spacing: 16,
       children: children,
     );
     Widget button(String key, String label, VoidCallback action, {bool primary = false}) => primary
         ? FilledButton(key: ValueKey(key), onPressed: idle ? action : null, child: Text(label))
         : OutlinedButton(key: ValueKey(key), onPressed: idle ? action : null, child: Text(label));
-    final email = TextField(
-      key: const ValueKey('password-email'),
-      controller: _email,
-      readOnly: signedIn,
-      keyboardType: TextInputType.emailAddress,
-      autocorrect: false,
-      decoration: InputDecoration(labelText: s.passwordEmail),
+    final email = LabeledField(
+      label: s.passwordEmail,
+      child: TextField(
+        key: const ValueKey('password-email'),
+        controller: _email,
+        readOnly: signedIn,
+        keyboardType: TextInputType.emailAddress,
+        autocorrect: false,
+        decoration: InputDecoration(hintText: s.emailExample),
+      ),
     );
     return Scaffold(
       appBar: ReadingLayout.appBar(context, title: signedIn ? s.passwordTitle : s.passwordResetTitle),

@@ -33,7 +33,7 @@ import 'undo_answer_button.dart';
 enum _CardScroll { front, back, actions }
 
 TextStyle _studyContextTitleStyle(bool command) =>
-    TextStyle(fontFamily: command ? 'monospace' : null, fontSize: 20, height: 1.2, fontWeight: FontWeight.w600);
+    TextStyle(fontFamily: command ? 'monospace' : null, fontSize: 20, height: 1.2, fontWeight: FontWeight.w700);
 
 double _studyHeaderHeight(
   BuildContext context,
@@ -745,7 +745,7 @@ class _FaceView extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
                         child: Text(
                           reason,
-                          style: ReadingLayout.metadata.copyWith(fontWeight: FontWeight.w600, color: accent),
+                          style: ReadingLayout.metadata.copyWith(fontWeight: FontWeight.w700, color: accent),
                         ),
                       ),
                     ),

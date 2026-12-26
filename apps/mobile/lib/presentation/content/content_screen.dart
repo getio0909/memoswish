@@ -27,6 +27,7 @@ import '../layout/confirm.dart';
 import '../layout/deck_labels.dart';
 import '../layout/file_target.dart';
 import '../layout/form_page.dart';
+import '../layout/labeled_field.dart';
 import '../layout/notice.dart';
 import '../layout/reading_layout.dart';
 import '../layout/section_card.dart';
@@ -798,30 +799,27 @@ class _WorkspaceState extends State<_Workspace> {
         ),
       ],
       _titleField(s, autofocus: create),
-      TextField(
-        key: const ValueKey('deck-description'),
-        controller: description,
-        decoration: InputDecoration(labelText: s.contentDescription),
-        minLines: 1,
-        maxLines: 4,
+      LabeledField(
+        label: s.contentDescription,
+        child: TextField(key: const ValueKey('deck-description'), controller: description, minLines: 1, maxLines: 4),
       ),
       LanguageField(key: ValueKey(('language', deck?.revision, create)), controller: language),
     ],
   );
 
-  Widget _titleField(AppLocalizations s, {bool autofocus = false}) => TextField(
-    key: const ValueKey('deck-title'),
-    controller: title,
-    autofocus: autofocus,
-    textInputAction: TextInputAction.next,
-    onChanged: (_) => setState(() {}),
-    decoration: InputDecoration(
-      labelText: s.contentDeckTitle,
-      errorText: _missing && title.text.trim().isEmpty ? s.contentDeckTitleMissing : null,
+  Widget _titleField(AppLocalizations s, {bool autofocus = false}) => LabeledField(
+    label: s.contentDeckTitle,
+    error: _missing && title.text.trim().isEmpty ? s.contentDeckTitleMissing : null,
+    child: TextField(
+      key: const ValueKey('deck-title'),
+      controller: title,
+      autofocus: autofocus,
+      textInputAction: TextInputAction.next,
+      onChanged: (_) => setState(() {}),
+      decoration: InputDecoration(hintText: s.contentDeckTitleExample),
+      maxLength: 200,
+      buildCounter: LabeledField.counter,
     ),
-    maxLength: 200,
-    buildCounter: (_, {required currentLength, required isFocused, required maxLength}) =>
-        currentLength < maxLength! * 0.8 ? null : Text('$currentLength/$maxLength'),
   );
 
   Widget _starterPage(AppLocalizations s) {
@@ -939,12 +937,14 @@ class _WorkspaceState extends State<_Workspace> {
                 collapsedShape: const Border(),
                 maintainState: true,
                 children: [
-                  TextField(
-                    controller: packText,
-                    onChanged: (_) => setState(() {}),
-                    minLines: 6,
-                    maxLines: 12,
-                    decoration: InputDecoration(labelText: s.contentImportJsonField, alignLabelWithHint: true),
+                  LabeledField(
+                    label: s.contentImportJsonField,
+                    child: TextField(
+                      controller: packText,
+                      onChanged: (_) => setState(() {}),
+                      minLines: 6,
+                      maxLines: 12,
+                    ),
                   ),
                 ],
               ),
@@ -974,13 +974,16 @@ class _WorkspaceState extends State<_Workspace> {
           _fileRow(s, 'list-file', file, () => setState(_clearList))
         else ...[
           Text(s.contentPasteHint, style: variant),
-          TextField(
-            key: const ValueKey('word-list'),
-            controller: listText,
-            onChanged: (text) => setState(() => wordList = parseWordList(text)),
-            minLines: 5,
-            maxLines: 12,
-            decoration: InputDecoration(labelText: s.contentPasteField, alignLabelWithHint: true),
+          LabeledField(
+            label: s.contentPasteField,
+            child: TextField(
+              key: const ValueKey('word-list'),
+              controller: listText,
+              onChanged: (text) => setState(() => wordList = parseWordList(text)),
+              minLines: 5,
+              maxLines: 12,
+              decoration: InputDecoration(hintText: s.contentPasteExample),
+            ),
           ),
         ],
         Semantics(

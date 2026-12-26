@@ -278,6 +278,7 @@ void main() {
     expect(tester.widget<TextField>(front).focusNode!.hasFocus, isTrue);
 
     await tester.enterText(front, 'la casa');
+    await tester.pumpAndSettle();
     await tap('card-two-way');
     await tap('card-save');
     expect(repo.calls.last.card.front.title, 'la casa');

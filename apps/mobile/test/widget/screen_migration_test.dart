@@ -600,7 +600,7 @@ void main() {
             await tester.pumpAndSettle();
             expect(find.text(label).hitTestable(), findsOneWidget);
           }
-          await _tapVisible(tester, find.text(s.controlsCancel));
+          await _tapVisible(tester, find.byType(CloseButton));
         }
         if (viaStats) {
           await _tapVisible(tester, find.byKey(const ValueKey('stats-starred-button')));
@@ -805,8 +805,11 @@ void main() {
         await tester.pumpAndSettle();
         await tester.enterText(field, 'synthetic-retained-input');
         await tester.pumpAndSettle();
-        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
-        await tester.pumpAndSettle();
+        // 先经过密码框里的「显示密码」。
+        for (var i = 0; i < 2; i++) {
+          await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+          await tester.pumpAndSettle();
+        }
         final reset = find.byKey(const ValueKey('password-reset-confirm'));
         expect(Focus.of(tester.element(find.descendant(of: reset, matching: find.byType(Text)))).hasPrimaryFocus, true);
         await tester.ensureVisible(reset);

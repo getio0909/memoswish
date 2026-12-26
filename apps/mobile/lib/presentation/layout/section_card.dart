@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'labeled_field.dart';
 import 'reading_layout.dart';
 
 /// 一组相关内容共用的圆角底板。标题放在底板上方，[footnote] 是底板下方的小字说明。
@@ -10,17 +11,21 @@ class SectionCard extends StatelessWidget {
     super.key,
     this.title,
     this.footnote,
+    this.error,
     this.padding,
     this.spacing = ReadingLayout.gap,
     required this.children,
   });
 
-  const SectionCard.rows({super.key, this.title, this.footnote, required this.children})
+  const SectionCard.rows({super.key, this.title, this.footnote, this.error, required this.children})
     : padding = EdgeInsets.zero,
       spacing = 0;
 
   final String? title;
   final String? footnote;
+
+  /// 这一组还缺什么；出现时取代 [footnote]。
+  final String? error;
   final EdgeInsetsGeometry? padding;
   final double spacing;
   final List<Widget> children;
@@ -34,7 +39,7 @@ class SectionCard extends StatelessWidget {
       children: [
         if (title case final title?)
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+            padding: const EdgeInsets.only(bottom: 6),
             child: Semantics(header: true, child: Text(title, style: ReadingLayout.groupHeading(context))),
           ),
         Material(
@@ -49,10 +54,10 @@ class SectionCard extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: spacing, children: children),
           ),
         ),
-        if (footnote case final footnote?)
+        if (error ?? footnote case final note?)
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-            child: Text(footnote, style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
+            padding: const EdgeInsets.only(top: 6),
+            child: FieldNote(note, error: error != null),
           ),
       ],
     );
