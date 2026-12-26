@@ -5510,6 +5510,12 @@ abstract class AppLocalizations {
   /// **'没有成功。请重试；如果还不行，重新登录后再试。最后一种登录方式不能断开。'**
   String get unlinkError;
 
+  /// Deleting an account that owns a workspace other people use
+  ///
+  /// In zh, this message translates to:
+  /// **'还有其他人在用这个工作区。请先删除工作区，再删除账号。'**
+  String get closeSharedError;
+
   /// 界面文案 leaveOwnerError
   ///
   /// In zh, this message translates to:

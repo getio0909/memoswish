@@ -950,7 +950,12 @@ class FeedController extends Notifier<FeedViewState> {
       }
       if (!untouched()) return;
       final page = await _fetchPage(requestId: ref.read(feedRequestIdGeneratorProvider)());
-      if (page is! Live<FeedPage> || !untouched()) return;
+      if (page is! Live<FeedPage>) {
+        // 断网时仓库返回本机旧页或失败，不抛出错误。
+        if (!_disposed && generation == _generation) _stale = true;
+        return;
+      }
+      if (!untouched()) return;
       _tracker.discard();
       _refreshedPage = page;
       retry();

@@ -47,6 +47,7 @@ class _LossyApi extends MemoswishApi {
     final draft = command.card;
     final card = LearnCard(
       id: 'card${saved.length}',
+      content: ContentMetadata(publication: command.publish ? 'published' : 'draft'),
       deckId: draft.deckId,
       language: 'en',
       front: draft.front,
@@ -91,6 +92,23 @@ void main() {
     await expectLater(repository.save(_card('last')), throwsA(isA<NetworkException>()));
     expect((await repository.save(_card('last'))).id, 'card60');
     expect(api.saved, hasLength(61));
+  });
+
+  test('an older draft with the same words is not taken for the card that was just added', () async {
+    final api = _LossyApi()..loseReply = false;
+    final repository = ApiContentRepository(api, onMutation: () async {});
+    await repository.createDeck('Verbs', '', 'en');
+    await repository.save(CardSave(card: _card('same').card));
+    api.loseReply = true;
+    await expectLater(repository.save(_card('same')), throwsA(isA<NetworkException>()));
+    expect((await repository.save(_card('same'))).id, 'card1');
+    // 请求没有到达服务器时，旧草稿也不能顶替要发布的卡片。
+    api.loseReply = true;
+    await expectLater(repository.save(_card('same')), throwsA(isA<NetworkException>()));
+    api.saved.removeRange(1, api.saved.length);
+    final added = await repository.save(_card('same'));
+    expect(added.published, isTrue);
+    expect(api.saved, hasLength(2));
   });
 
   test('a request that never reached the server is sent again', () async {

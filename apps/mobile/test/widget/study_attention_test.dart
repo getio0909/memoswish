@@ -21,6 +21,9 @@ class _Rounds extends FakeFeedRepository {
   _Rounds(super.pages);
   int rounds = 0;
   bool offline = false;
+
+  /// 断网时仓库返回失败结果，而不是抛出错误。
+  bool failsQuietly = false;
   final List<Deck> listed = [];
   Completer<void>? decksHeld;
 
@@ -38,7 +41,10 @@ class _Rounds extends FakeFeedRepository {
     int? limit,
     String? deckId,
   }) async {
-    if (offline) throw const NetworkException('offline');
+    if (offline) {
+      if (failsQuietly) return const Failed(NetworkException('offline'), StackTrace.empty);
+      throw const NetworkException('offline');
+    }
     if (cursor == null) return liveResult(pages[rounds++]);
     return liveResult(_page(const [], session: sessionId!));
   }
@@ -242,23 +248,28 @@ void main() {
       await study.close(tester);
     });
 
-    testWidgets('fetches the new round on the next return when there was no connection', (tester) async {
-      final study = _Study([first(), second()]);
-      await study.open(tester);
-      study.repository.offline = true;
-      study.controller.onAppPaused();
-      study.clock.advance(const Duration(minutes: 40));
-      study.controller.onAppResumed();
-      await study._settle(tester);
-      expect((study.state.entries.first as MixedLearningItem).learning.card.id, 'old0');
-      study.repository.offline = false;
-      study.controller.onAppPaused();
-      study.clock.advance(const Duration(minutes: 1));
-      study.controller.onAppResumed();
-      await study._settle(tester);
-      expect((study.state.entries.first as MixedLearningItem).learning.card.id, 'new0');
-      await study.close(tester);
-    });
+    for (final quiet in [true, false]) {
+      testWidgets('fetches the new round on the next return after no connection, reported quietly: $quiet', (
+        tester,
+      ) async {
+        final study = _Study([first(), second()]);
+        await study.open(tester);
+        study.repository.failsQuietly = quiet;
+        study.repository.offline = true;
+        study.controller.onAppPaused();
+        study.clock.advance(const Duration(minutes: 40));
+        study.controller.onAppResumed();
+        await study._settle(tester);
+        expect((study.state.entries.first as MixedLearningItem).learning.card.id, 'old0');
+        study.repository.offline = false;
+        study.controller.onAppPaused();
+        study.clock.advance(const Duration(minutes: 1));
+        study.controller.onAppResumed();
+        await study._settle(tester);
+        expect((study.state.entries.first as MixedLearningItem).learning.card.id, 'new0');
+        await study.close(tester);
+      });
+    }
 
     testWidgets('keeps the current cards after a short break or when the answer is already showing', (tester) async {
       final study = _Study([first(), second()]);

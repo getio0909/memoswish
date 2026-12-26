@@ -4212,6 +4212,10 @@
   "@unlinkError": {
     "description": "界面文案 unlinkError"
   },
+  "closeSharedError": "还有其他人在用这个工作区。请先删除工作区，再删除账号。",
+  "@closeSharedError": {
+    "description": "Deleting an account that owns a workspace other people use"
+  },
   "leaveOwnerError": "工作区需要有所有者，所以你不能退出这个工作区，但可以删除它。",
   "@leaveOwnerError": {
     "description": "界面文案 leaveOwnerError"

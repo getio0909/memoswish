@@ -5,6 +5,7 @@ import '../../core/errors.dart';
 import '../../domain/entities/account_lifecycle.dart';
 import '../../domain/entities/server.dart';
 import '../../domain/entities/session.dart';
+import '../../engine/auth/account_actions.dart';
 import '../../engine/auth/social_login.dart';
 import '../accessibility/motion.dart';
 import '../l10n/localization.dart';
@@ -20,7 +21,7 @@ import 'access_screen.dart';
 import 'password_screen.dart';
 
 /// 账户操作失败时要说明的原因。
-enum _AccountFailure { explicit, unlink, owner, other }
+enum _AccountFailure { explicit, unlink, owner, shared, other }
 
 /// 账户操作独立于刷流生命周期，保持服务端的成员和租户删除语义。
 class AccountScreen extends ConsumerStatefulWidget {
@@ -35,6 +36,9 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
 
   /// 这个账号加入的工作区数量；读到之前为 null。
   int? _workspaces;
+
+  /// 还有别人在用自己拥有的工作区，要先删除它才能删除账号。
+  bool _shared = false;
   bool _busy = false;
   bool _confirming = false;
   bool _linking = false;
@@ -74,6 +78,7 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
           () => _failure = switch (failure) {
             _ when code == 'use_explicit_command' => _AccountFailure.explicit,
             _AccountFailure.owner when code != 'conflict' => _AccountFailure.other,
+            _AccountFailure.other when code == 'conflict' && _shared => _AccountFailure.shared,
             _ => failure,
           },
         );
@@ -149,6 +154,17 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
     final sessions = ref.read(sessionProvider.notifier);
     final messenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context);
+    Future<AccountErasureResult> close(PersonalAccountExport preview, List<String> exclusive) async {
+      try {
+        return await actions.closeAccount(
+          CloseAccountRequest(confirmedUserId: preview.account.userId, confirmedExclusiveWorkspaces: exclusive),
+        );
+      } on ApiException catch (error) {
+        _shared = error.code == 'conflict' && preview.workspaces.length > exclusive.length;
+        rethrow;
+      }
+    }
+
     await _perform(() async {
       PersonalAccountExport? preview;
       if (command == 'close') preview = await actions.closurePreview();
@@ -186,9 +202,7 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
       if (mounted) setState(() => _confirming = false);
       if (!confirmed || !mounted || !identical(ref.read(sessionProvider), session)) return;
       final result = switch (command) {
-        'close' => await actions.closeAccount(
-          CloseAccountRequest(confirmedUserId: preview!.account.userId, confirmedExclusiveWorkspaces: exclusive),
-        ),
+        'close' => await close(preview!, exclusive),
         'delete' => await actions.deleteWorkspace(WorkspaceConfirmation(confirmedTenantId: tenant)),
         _ => await actions.leave(WorkspaceConfirmation(confirmedTenantId: tenant)),
       };
@@ -364,6 +378,7 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
                 _AccountFailure.explicit => s.explicitCommand,
                 _AccountFailure.unlink => s.unlinkError,
                 _AccountFailure.owner => s.leaveOwnerError,
+                _AccountFailure.shared => s.closeSharedError,
                 _AccountFailure.other => s.accountError,
               },
               tone: NoticeTone.error,
@@ -398,7 +413,9 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
           ),
           // 只有自己的一个工作区时，切换没有去处，退出必然失败，删除后账号就不能再用；这时只提供删除账号。
           if (multi &&
-              (session.isOpaque ? _workspaces != null && !(_workspaces == 1 && owner) : info.supportsLifecycle))
+              (session.isOpaque
+                  ? _workspaces != null && !(_workspaces == 1 && owner && !_shared)
+                  : info.supportsLifecycle))
             SectionCard.rows(
               title: s.workspaceSection,
               footnote: s.workspaceHint,

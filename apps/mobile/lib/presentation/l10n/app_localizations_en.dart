@@ -3151,6 +3151,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'That didn’t work. Try again, or sign in again first. The last way to sign in can’t be disconnected.';
 
   @override
+  String get closeSharedError => 'Other people use this workspace too. Delete the workspace first, then your account.';
+
+  @override
   String get leaveOwnerError => 'A workspace needs an owner, so you can’t leave this one. You can delete it instead.';
 
   @override

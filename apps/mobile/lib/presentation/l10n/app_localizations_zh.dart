@@ -2993,6 +2993,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get unlinkError => '没有成功。请重试；如果还不行，重新登录后再试。最后一种登录方式不能断开。';
 
   @override
+  String get closeSharedError => '还有其他人在用这个工作区。请先删除工作区，再删除账号。';
+
+  @override
   String get leaveOwnerError => '工作区需要有所有者，所以你不能退出这个工作区，但可以删除它。';
 
   @override

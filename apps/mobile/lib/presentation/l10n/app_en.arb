@@ -4212,6 +4212,10 @@
   "@unlinkError": {
     "description": "界面文案 unlinkError"
   },
+  "closeSharedError": "Other people use this workspace too. Delete the workspace first, then your account.",
+  "@closeSharedError": {
+    "description": "Deleting an account that owns a workspace other people use"
+  },
   "leaveOwnerError": "A workspace needs an owner, so you can’t leave this one. You can delete it instead.",
   "@leaveOwnerError": {
     "description": "界面文案 leaveOwnerError"

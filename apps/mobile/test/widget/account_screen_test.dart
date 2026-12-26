@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:memoswish/core/errors.dart';
 import 'package:memoswish/domain/domain.dart';
 import 'package:memoswish/engine/auth/account_actions.dart';
 import 'package:memoswish/presentation/account/account_screen.dart';
@@ -155,6 +156,21 @@ void main() {
     expect(leave, findsOneWidget);
     expect(delete, findsNothing);
   });
+  testWidgets('the owner of a workspace other people use is shown how to delete the account', (tester) async {
+    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await _openAccount(tester, role: 'owner', workspaces: 1, account: _SharedAccount());
+    expect(find.byKey(const ValueKey('delete-workspace')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('close-account')));
+    final confirm = find.byKey(const ValueKey('lifecycle-confirm'));
+    await settleUntil(tester, () => confirm.evaluate().isNotEmpty);
+    await tester.tap(confirm);
+    final message = find.text(testZh.closeSharedError);
+    await settleUntil(tester, () => message.evaluate().isNotEmpty);
+    expect(message, findsOneWidget);
+    expect(find.byKey(const ValueKey('delete-workspace')), findsOneWidget);
+  });
   testWidgets('modern account screen confirms a named workspace and never uses legacy erase', (tester) async {
     final repo = FakeLifecycleAccount();
     await setup(tester, screen: const AccountScreen(), repo: repo, lifecycle: true);
@@ -175,9 +191,33 @@ void main() {
   });
 }
 
+/// 工作区里还有别人时，服务器拒绝唯一的所有者删除账号。
+class _SharedAccount extends FakeLifecycleAccount {
+  @override
+  Future<PersonalAccountExport> exportPersonal() async {
+    final json = loadFixture('personal-account-export.json');
+    return PersonalAccountExport.fromJson({
+      ...json,
+      'workspaces': [
+        for (final workspace in json['workspaces']! as List) {...workspace as Map<String, Object?>, 'exclusive': false},
+      ],
+    });
+  }
+
+  @override
+  Future<int> closeAccount(CloseAccountRequest request) async =>
+      throw const ApiException(statusCode: 409, code: 'conflict', message: 'sole owner of shared workspace');
+}
+
 // 服务端会话的工作区数量决定能否离开或删除当前工作区。
-Future<void> _openAccount(WidgetTester tester, {required String role, required int workspaces}) async {
+Future<void> _openAccount(
+  WidgetTester tester, {
+  required String role,
+  required int workspaces,
+  FakeLifecycleAccount? account,
+}) async {
   final clock = FakeClock();
+  final repository = account ?? FakeLifecycleAccount();
   final base = opaque(clock, workspace: true);
   final selected = credential('workspace-a', tenant: 'one');
   final session = base.withCredentials(
@@ -202,7 +242,15 @@ Future<void> _openAccount(WidgetTester tester, {required String role, required i
     overrides: [
       sessionStoreProvider.overrideWithValue(MemorySessionStore(session: session)),
       clockProvider.overrideWithValue(clock),
-      accountRepositoryProvider.overrideWithValue(FakeLifecycleAccount()),
+      accountActionsProvider.overrideWithValue(
+        AccountActions(
+          repository: repository,
+          supportsLifecycle: true,
+          clearLocal: () async {},
+          destination: FakeExport(),
+        ),
+      ),
+      accountRepositoryProvider.overrideWithValue(repository),
       assetCacheDirectoryProvider.overrideWithValue(Directory.systemTemp),
       apiFactoryProvider.overrideWithValue(
         (url, {accessToken, mode = ConnectionMode.selfHosted}) =>

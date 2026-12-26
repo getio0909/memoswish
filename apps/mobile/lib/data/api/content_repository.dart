@@ -52,17 +52,26 @@ class ApiContentRepository implements ContentRepository, StudyBackupRepository {
       )
       .firstOrNull;
 
-  Future<LearnCard?> _sameCard(CardDraft draft) async {
+  Future<LearnCard?> _sameCard(CardSave command) async {
+    final draft = command.card;
     final deck = (await api.decks()).where((deck) => deck.id == draft.deckId).firstOrNull;
     if (deck == null) return null;
     final front = jsonEncode(draft.front.toJson()), back = jsonEncode(draft.back.toJson());
-    // 新卡片排在最后，只看末尾几张。
+    final tags = draft.tags.toSet();
+    LearnCard? newest;
+    // 新卡片排在最后，只看末尾几张；以前写过的同样内容排在前面，取最后一张。
     for (var offset = max(0, deck.cardCount - 20); ;) {
       final page = await api.contentCards(deck.id, offset: offset);
-      if (page.isEmpty) return null;
+      if (page.isEmpty) return newest;
       for (final card in page) {
-        if (card.revision == 1 && jsonEncode(card.front.toJson()) == front && jsonEncode(card.back.toJson()) == back) {
-          return card;
+        final publication = card.content?.publication;
+        if (card.revision == 1 &&
+            jsonEncode(card.front.toJson()) == front &&
+            jsonEncode(card.back.toJson()) == back &&
+            (publication == null || (publication == 'published') == command.publish) &&
+            card.tags.length == tags.length &&
+            tags.containsAll(card.tags)) {
+          newest = card;
         }
       }
       offset += page.length;
@@ -125,7 +134,7 @@ class ApiContentRepository implements ContentRepository, StudyBackupRepository {
   Future<LearnCard> save(CardSave command) => _run(
     () => command.card.id != null
         ? api.saveContentCard(command)
-        : _createOnce(jsonEncode(command.toJson()), () => _sameCard(command.card), () => api.saveContentCard(command)),
+        : _createOnce(jsonEncode(command.toJson()), () => _sameCard(command), () => api.saveContentCard(command)),
     mutation: true,
   );
   @override
