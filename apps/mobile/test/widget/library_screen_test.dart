@@ -7,6 +7,7 @@ import 'package:memoswish/engine/feedback/feedback_uploader.dart';
 import 'package:memoswish/engine/library/library_coordinator.dart';
 import 'package:memoswish/presentation/feed/reader_screen.dart';
 import 'package:memoswish/presentation/l10n/app_localizations.dart';
+import 'package:memoswish/presentation/l10n/app_localizations_en.dart';
 import 'package:memoswish/presentation/library/library_screen.dart';
 import 'package:memoswish/presentation/providers.dart';
 
@@ -140,5 +141,42 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(repo.reads, 0);
+  });
+  testWidgets('a new search never reuses the page mark of the old one', (tester) async {
+    final repo = LibraryFake()..nextCursor = 'page-2';
+    final sessions = MemorySessionStore()
+      ..session = Session(
+        mode: ConnectionMode.selfHosted,
+        baseUrl: 'http://local.example',
+        serverInfo: ServerInfo.fromJson({
+          ...loadFixture('server-info.json'),
+          'features': ['personal-library-v1'],
+        }),
+      );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sessionStoreProvider.overrideWithValue(sessions),
+          libraryRepositoryProvider.overrideWithValue(repo),
+          feedbackQueueStoreProvider.overrideWithValue(MemoryFeedbackQueueStore()),
+        ],
+        child: const MaterialApp(
+          locale: Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: LibraryScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final more = find.text(AppLocalizationsEn().libraryNext);
+    expect(more, findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'ho');
+    await tester.pump();
+    expect(more, findsNothing);
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pumpAndSettle();
+    expect((repo.queries.last.query, repo.queries.last.cursor), ('ho', null));
+    expect(more, findsOneWidget);
   });
 }

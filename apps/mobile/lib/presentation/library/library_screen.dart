@@ -75,6 +75,13 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
   /// 边写边找；停下来再发请求。
   void _searchChanged(String _) {
     _typing?.cancel();
+    // 旧搜索的翻页位置对新文字无效，正在路上的结果也作废。
+    _generation++;
+    setState(() {
+      _busy = true;
+      _error = null;
+      _next = null;
+    });
     _typing = Timer(const Duration(milliseconds: 300), _load);
   }
 

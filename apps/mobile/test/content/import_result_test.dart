@@ -52,6 +52,14 @@ class _ImportRepository implements ContentRepository {
     StarterDeck(id: 'one', title: 'Starter one', description: '', attribution: 'Memoswish', rights: 'MIT'),
   ];
 
+  Completer<void>? installGate;
+  @override
+  Future<Deck> install(String id, String idempotencyKey) async {
+    await installGate?.future;
+    listed = [imported];
+    return imported;
+  }
+
   @override
   Future<Deck> importPack(ContentImport input) async {
     packRequests.add(input);
@@ -719,5 +727,32 @@ void main() {
     gate.complete();
     await tester.pumpAndSettle();
     expect(find.text('Starter one'), findsOneWidget);
+  });
+
+  testWidgets('a starter deck that finishes late leaves the new deck form alone', (tester) async {
+    final repository = _ImportRepository()..installGate = Completer<void>();
+    final s = await _openContent(tester, repository, _Files());
+    Future<void> settle() async {
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    await tester.tap(find.byKey(const ValueKey('add-deck')));
+    await settle();
+    await tester.tap(find.text(s.contentStarter));
+    await settle();
+    await tester.tap(find.text(s.contentInstall));
+    await tester.pump();
+    await tester.tap(find.byType(BackButton));
+    await settle();
+    await tester.tap(find.byKey(const ValueKey('add-deck')));
+    await settle();
+    await tester.tap(find.text(s.contentCreate));
+    await settle();
+    await tester.enterText(find.byType(TextField).first, 'Half written');
+    repository.installGate!.complete();
+    await tester.pumpAndSettle();
+    expect(find.text('Half written'), findsOneWidget);
   });
 }

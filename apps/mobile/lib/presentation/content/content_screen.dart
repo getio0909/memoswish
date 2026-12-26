@@ -857,7 +857,11 @@ class _WorkspaceState extends State<_Workspace> {
                             item.id,
                             installKeys.putIfAbsent(item.id, () => const Uuid().v4()),
                           );
-                          if (mounted) Navigator.of(context).pop(result.id);
+                          if (!mounted) return;
+                          // 等待期间已经走开的，不打断手头的事，只把新卡组补进列表。
+                          if (_step == _Step.starter) return Navigator.of(context).pop(result.id);
+                          final latest = await widget.repository.decks();
+                          if (mounted) setState(() => decks = latest);
                         }),
                   child: Text(s.contentInstall),
                 ),
