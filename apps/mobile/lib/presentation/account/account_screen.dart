@@ -146,6 +146,7 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
   Future<void> _lifecycle(String command) async {
     final session = ref.read(sessionProvider);
     final actions = ref.read(accountActionsProvider);
+    final sessions = ref.read(sessionProvider.notifier);
     final messenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context);
     await _perform(() async {
@@ -202,6 +203,13 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
         ),
       );
       navigator.popUntil((route) => route.isFirst);
+      if (command == 'close' || !session.isOpaque) return;
+      // 离开或删除工作区不会撤销账号的登录；这里一并退出，不给学习者留下“尚未撤销”的错误。
+      try {
+        await sessions.logout();
+      } catch (_) {
+        // 断网时由会话保留待撤销记录并说明。
+      }
     }, failure: command == 'leave' ? _AccountFailure.owner : _AccountFailure.other);
   }
 

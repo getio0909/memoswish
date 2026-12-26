@@ -457,7 +457,7 @@ void main() {
     await tester.enterText(fieldLabeled(strings.contentDeckTitle), 'Kitchen words');
     await tester.enterText(find.byKey(const ValueKey('word-list')), 'whisk :: 打蛋器\nladle - 汤勺\nno back here');
     await tester.pumpAndSettle();
-    expect(find.text('2 cards found 1 line has no back and will be skipped.'), findsOneWidget);
+    expect(find.text('2 cards found. 1 line has no back and will be skipped.'), findsOneWidget);
     await _tap(tester, strings.contentImportPublish);
     expect(find.text(strings.networkError), findsOneWidget);
 
@@ -486,7 +486,7 @@ void main() {
 
     await _tap(tester, strings.contentChooseFile);
     expect(find.text('Spanish.csv'), findsOneWidget);
-    expect(find.text('2 cards found 1 line has no back and will be skipped.'), findsOneWidget);
+    expect(find.text('2 cards found. 1 line has no back and will be skipped.'), findsOneWidget);
     await tester.ensureVisible(find.byKey(const ValueKey('list-two-way')));
     await tester.tap(find.byKey(const ValueKey('list-two-way')));
     await tester.pumpAndSettle();
