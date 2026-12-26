@@ -175,7 +175,7 @@ class _CardReportFormState extends ConsumerState<_CardReportForm> {
                   decoration: InputDecoration(
                     labelText: s.cardReportNote,
                     helperText: s.cardReportNotePrivacy,
-                    helperMaxLines: 3,
+                    helperMaxLines: 8,
                     errorText: _validNote ? null : s.cardReportInvalidNote,
                     errorMaxLines: 3,
                   ),

@@ -150,16 +150,32 @@ const _dark = ColorScheme(
 ThemeData buildMemoswishTheme({Brightness brightness = Brightness.dark}) {
   final scheme = brightness == Brightness.dark ? _dark : _light;
   final base = ThemeData(useMaterial3: true, colorScheme: scheme);
-  // 只调整字重与行高；字号沿用 Material，排版测量与大字号规则不受影响。
-  final text = base.textTheme.copyWith(
-    headlineSmall: base.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
-    titleLarge: base.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
-    titleMedium: base.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600, letterSpacing: 0),
-    titleSmall: base.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600, letterSpacing: 0),
-    labelLarge: base.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600, letterSpacing: 0),
+  // 字号沿用 Material，排版测量与大字号规则不受影响；去掉默认的额外字距，标题加重。
+  TextStyle? tight(TextStyle? style, [FontWeight? weight]) => style?.copyWith(letterSpacing: 0, fontWeight: weight);
+  final m = base.textTheme;
+  final text = m.copyWith(
+    headlineSmall: tight(m.headlineSmall, FontWeight.w700),
+    titleLarge: tight(m.titleLarge, FontWeight.w700),
+    titleMedium: tight(m.titleMedium, FontWeight.w600),
+    titleSmall: tight(m.titleSmall, FontWeight.w600),
+    bodyLarge: tight(m.bodyLarge),
+    bodyMedium: tight(m.bodyMedium),
+    bodySmall: tight(m.bodySmall),
+    labelLarge: tight(m.labelLarge, FontWeight.w600),
+    labelMedium: tight(m.labelMedium),
+    labelSmall: tight(m.labelSmall),
+  );
+  final dark = scheme.brightness == Brightness.dark;
+  final corner = BorderRadius.circular(ReadingLayout.fieldRadius);
+  final edge = BorderSide(color: scheme.outlineVariant);
+  // 浮在页面上的菜单、短通知和对话框：同一种底色、细边和柔和阴影。
+  final floating = dark ? scheme.surfaceContainerHigh : scheme.surfaceContainerLowest;
+  final button = ReadingLayout.buttonStyle.copyWith(
+    shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: corner)),
+    animationDuration: const Duration(milliseconds: 120),
   );
   final field = OutlineInputBorder(
-    borderRadius: BorderRadius.circular(ReadingLayout.fieldRadius),
+    borderRadius: corner,
     borderSide: BorderSide(color: scheme.outline),
   );
   return base.copyWith(
@@ -170,17 +186,12 @@ ThemeData buildMemoswishTheme({Brightness brightness = Brightness.dark}) {
     // 短通知是一张浮起的小卡片，操作用中性胶囊按钮。
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
-      backgroundColor: scheme.brightness == Brightness.dark
-          ? scheme.surfaceContainerHigh
-          : scheme.surfaceContainerLowest,
+      backgroundColor: floating,
       actionTextColor: scheme.onSecondaryContainer,
       actionBackgroundColor: scheme.secondaryContainer,
       closeIconColor: scheme.onSurfaceVariant,
       elevation: 6,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(ReadingLayout.fieldRadius),
-        side: BorderSide(color: scheme.outlineVariant),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: corner, side: edge),
     ),
     tooltipTheme: TooltipThemeData(
       decoration: BoxDecoration(color: scheme.inverseSurface, borderRadius: BorderRadius.circular(8)),
@@ -189,10 +200,7 @@ ThemeData buildMemoswishTheme({Brightness brightness = Brightness.dark}) {
     cardTheme: CardThemeData(
       color: scheme.surfaceContainerLowest,
       elevation: 0,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(ReadingLayout.cardRadius),
-        side: BorderSide(color: scheme.outlineVariant),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(ReadingLayout.cardRadius), side: edge),
     ),
     bottomSheetTheme: BottomSheetThemeData(
       backgroundColor: scheme.surface,
@@ -202,14 +210,17 @@ ThemeData buildMemoswishTheme({Brightness brightness = Brightness.dark}) {
         borderRadius: BorderRadius.vertical(top: Radius.circular(ReadingLayout.sheetRadius)),
       ),
     ),
-    dialogTheme: DialogThemeData(backgroundColor: scheme.surface),
+    dialogTheme: DialogThemeData(
+      backgroundColor: floating,
+      elevation: 12,
+      titleTextStyle: text.titleLarge?.copyWith(fontSize: 18, height: 4 / 3, color: scheme.onSurface),
+      contentTextStyle: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(ReadingLayout.sheetRadius), side: edge),
+    ),
     popupMenuTheme: PopupMenuThemeData(
-      color: scheme.brightness == Brightness.dark ? scheme.surfaceContainerHigh : scheme.surfaceContainerLowest,
+      color: floating,
       elevation: 6,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(ReadingLayout.fieldRadius),
-        side: BorderSide(color: scheme.outlineVariant),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: corner, side: edge),
     ),
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: scheme.surfaceContainer,
@@ -234,7 +245,32 @@ ThemeData buildMemoswishTheme({Brightness brightness = Brightness.dark}) {
               : scheme.outline,
         ),
       ),
-      shape: const StadiumBorder(),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+    ),
+    // 开关只用颜色和圆点位置表示状态，不加描边；圆点大小不变。
+    switchTheme: SwitchThemeData(
+      thumbIcon: const WidgetStatePropertyAll(Icon(Icons.circle, color: Colors.transparent)),
+      thumbColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.disabled)
+            ? (dark ? scheme.surfaceContainerHighest : scheme.surfaceContainerLowest)
+            : states.contains(WidgetState.selected)
+            ? scheme.onPrimary
+            : (dark ? scheme.surface : scheme.surfaceContainerLowest),
+      ),
+      trackColor: WidgetStateProperty.resolveWith(
+        (states) => (states.contains(WidgetState.selected) ? scheme.primary : scheme.outline).withValues(
+          alpha: states.contains(WidgetState.disabled) ? 0.38 : 1,
+        ),
+      ),
+      trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
+    ),
+    sliderTheme: SliderThemeData(
+      trackHeight: 4,
+      inactiveTrackColor: scheme.outlineVariant,
+      activeTickMarkColor: Colors.transparent,
+      inactiveTickMarkColor: Colors.transparent,
+      valueIndicatorColor: scheme.inverseSurface,
+      valueIndicatorTextStyle: text.labelMedium?.copyWith(color: scheme.onInverseSurface),
     ),
     dividerTheme: DividerThemeData(color: scheme.outlineVariant, thickness: 1),
     inputDecorationTheme: InputDecorationTheme(
@@ -244,10 +280,10 @@ ThemeData buildMemoswishTheme({Brightness brightness = Brightness.dark}) {
       enabledBorder: field,
       focusedBorder: field.copyWith(borderSide: BorderSide(color: scheme.primary, width: 2)),
     ),
-    textButtonTheme: const TextButtonThemeData(style: ReadingLayout.buttonStyle),
-    filledButtonTheme: const FilledButtonThemeData(style: ReadingLayout.buttonStyle),
+    textButtonTheme: TextButtonThemeData(style: button),
+    filledButtonTheme: FilledButtonThemeData(style: button),
     outlinedButtonTheme: OutlinedButtonThemeData(
-      style: ReadingLayout.buttonStyle.copyWith(
+      style: button.copyWith(
         // 次要按钮用墨色文字，红色只留给主要操作。
         foregroundColor: WidgetStateProperty.resolveWith(
           (states) =>

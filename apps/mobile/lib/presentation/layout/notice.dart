@@ -6,12 +6,23 @@ enum NoticeTone { info, success, warning, error }
 
 /// 页面里的说明或错误，紧挨着它所说的内容；一闪而过的结果用短通知。
 class Notice extends StatelessWidget {
-  const Notice({super.key, required this.message, this.title, this.tone = NoticeTone.info, this.action, this.onAction});
+  const Notice({
+    super.key,
+    this.messageKey,
+    required this.message,
+    this.title,
+    this.tone = NoticeTone.info,
+    this.action,
+    this.actionKey,
+    this.onAction,
+  });
 
+  final Key? messageKey;
   final String message;
   final String? title;
   final NoticeTone tone;
   final String? action;
+  final Key? actionKey;
   final VoidCallback? onAction;
 
   @override
@@ -43,9 +54,14 @@ class Notice extends StatelessWidget {
                   spacing: 2,
                   children: [
                     if (title case final title?) Text(title, style: theme.textTheme.titleSmall?.copyWith(color: ink)),
-                    Text(message, style: theme.textTheme.bodyMedium?.copyWith(color: ink)),
+                    Text(
+                      message,
+                      key: messageKey,
+                      style: theme.textTheme.bodyMedium?.copyWith(color: ink),
+                    ),
                     if (action case final action?)
                       TextButton(
+                        key: actionKey,
                         style: ReadingLayout.inlineButtonStyle.copyWith(foregroundColor: WidgetStatePropertyAll(ink)),
                         onPressed: onAction,
                         child: Text(action),

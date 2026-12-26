@@ -65,3 +65,9 @@ final currentServerInfoProvider = Provider.autoDispose<ServerInfo?>((ref) {
       ref.watch(cachedServerInfoProvider)?.info ??
       ref.watch(sessionProvider)?.serverInfo;
 });
+
+/// 没有起名的服务端用地址称呼，不显示程序名。
+String serverLabel(ServerInfo info, String baseUrl) {
+  final authority = Uri.tryParse(baseUrl)?.authority ?? '';
+  return info.name == 'memoswishd' && authority.isNotEmpty ? authority : info.name;
+}

@@ -19,6 +19,7 @@ import '../layout/form_page.dart';
 import '../layout/notice.dart';
 import '../layout/reading_layout.dart';
 import '../layout/section_card.dart';
+import '../layout/setting_row.dart';
 import '../layout/status_badge.dart';
 import '../providers.dart';
 import '../settings/server_info_provider.dart';
@@ -276,12 +277,11 @@ class _PublishScreenState extends ConsumerState<PublishScreen> {
   }
 
   Future<void> _discard() async {
-    final s = stringsOf(context);
     if (!await confirmAction(
           context,
-          title: s.publishDiscardTitle,
-          message: s.publishDiscardMessage,
-          action: s.communityDiscardProposal,
+          title: (s) => s.publishDiscardTitle,
+          message: (s) => s.publishDiscardMessage,
+          action: (s) => s.communityDiscardProposal,
         ) ||
         !mounted) {
       return;
@@ -290,7 +290,7 @@ class _PublishScreenState extends ConsumerState<PublishScreen> {
       await _repo.discardProposal(_preview!.receipt.proposalId);
       if (!mounted) return;
       ref.read(communityRevisionProvider.notifier).changed();
-      communityToast(context, s.communityProposalDiscarded);
+      communityToast(context, stringsOf(context).communityProposalDiscarded);
       Navigator.of(context).pop();
     });
   }
@@ -360,22 +360,20 @@ class _PublishScreenState extends ConsumerState<PublishScreen> {
           Notice(message: s.publishNoDecks)
         else ...[
           Text(s.publishIntro, style: variant),
-          SectionCard(
+          SectionCard.rows(
             title: s.publishDeck,
             children: [
-              ListTile(
+              SettingRow(
                 key: const ValueKey('publish-deck'),
-                leading: const Icon(Icons.style_outlined),
-                title: Text(deck == null ? s.selectDeck : shortDeckTitle(context, deck.title)),
-                subtitle: deck == null
+                icon: Icons.style_outlined,
+                title: deck == null ? s.selectDeck : shortDeckTitle(context, deck.title),
+                hint: deck == null
                     ? null
-                    : Text(
-                        [
-                          s.deckCardCount(ready == null || ready == 0 ? deck.cardCount : ready),
-                          deckLanguageLabel(context, deck.language),
-                        ].join(' · '),
-                      ),
-                trailing: const Icon(Icons.unfold_more),
+                    : [
+                        s.deckCardCount(ready == null || ready == 0 ? deck.cardCount : ready),
+                        deckLanguageLabel(context, deck.language),
+                      ].join(' · '),
+                trailing: const Icon(Icons.unfold_more, size: 20),
                 onTap: _busy || !_loaded ? null : _chooseDeck,
               ),
             ],
@@ -400,7 +398,7 @@ class _PublishScreenState extends ConsumerState<PublishScreen> {
               decoration: InputDecoration(
                 labelText: s.communityName,
                 helperText: s.publishNameHint,
-                helperMaxLines: 3,
+                helperMaxLines: 8,
                 counterText: '',
                 errorText: _missing && _name.text.trim().isEmpty ? s.publishNameMissing : null,
               ),
@@ -417,18 +415,20 @@ class _PublishScreenState extends ConsumerState<PublishScreen> {
                 });
               }
             },
-            child: SectionCard(
+            child: SectionCard.rows(
               title: s.publishOrigin,
               children: [
                 for (final (value, key, title, hint) in [
                   (_Origin.mine, 'publish-mine', s.publishOriginMine, null),
                   (_Origin.others, 'publish-others', s.publishOriginOthers, s.publishOriginOthersHint),
                 ])
-                  RadioListTile<_Origin>(
-                    key: ValueKey(key),
-                    value: value,
-                    title: Text(title),
-                    subtitle: hint == null ? null : Text(hint),
+                  RowLine(
+                    child: RadioListTile<_Origin>(
+                      key: ValueKey(key),
+                      value: value,
+                      title: Text(title),
+                      subtitle: hint == null ? null : Text(hint),
+                    ),
                   ),
               ],
             ),
@@ -448,7 +448,7 @@ class _PublishScreenState extends ConsumerState<PublishScreen> {
                   labelText: s.communitySources,
                   alignLabelWithHint: true,
                   helperText: s.publishSourcesHint,
-                  helperMaxLines: 3,
+                  helperMaxLines: 8,
                   errorText: _missing && _sourceLines.isEmpty ? s.publishSourcesMissing : null,
                 ),
                 onChanged: (_) => setState(() {}),
@@ -525,7 +525,7 @@ class _PublishScreenState extends ConsumerState<PublishScreen> {
             ],
           ],
         ),
-        SectionCard(
+        SectionCard.rows(
           children: [
             CheckboxListTile(
               key: const ValueKey('publish-rights'),
@@ -578,20 +578,20 @@ class _PublishScreenState extends ConsumerState<PublishScreen> {
             ],
           ),
         ),
-        SectionCard(
+        SectionCard.rows(
           children: [
-            ListTile(
+            SettingRow(
               key: const ValueKey('publish-copy'),
-              leading: const Icon(Icons.link),
-              title: Text(s.communityCopy),
+              icon: Icons.link,
+              title: s.communityCopy,
+              trailing: const SizedBox.shrink(),
               onTap: () => copyCommunityLink(context, link),
             ),
             if (ref.watch(communityVisibleProvider))
-              ListTile(
+              SettingRow(
                 key: const ValueKey('publish-open'),
-                leading: const Icon(Icons.groups_outlined),
-                title: Text(s.publishOpen),
-                trailing: const Icon(Icons.chevron_right),
+                icon: Icons.groups_outlined,
+                title: s.publishOpen,
                 onTap: () => openCommunityDetail(context, deck.publicDeckId),
               ),
           ],

@@ -968,13 +968,10 @@ void main() {
     await tester.tap(find.text('Settings').hitTestable());
     await tester.pumpAndSettle();
     expect(find.byType(SettingsScreen), findsOneWidget);
-    final setting = find.widgetWithText(SwitchListTile, 'Hide the community');
+    final setting = find.widgetWithText(SwitchListTile, 'Show the community');
     await tester.scrollUntilVisible(setting, 150);
     expect(setting.hitTestable(), findsOneWidget);
-    expect(
-      find.text('Stop showing community decks and cards. Decks you added stay in your study list.'),
-      findsOneWidget,
-    );
+    expect(find.text('Turn this off to see only your own cards. Decks you added stay'), findsOneWidget);
     await tester.tap(setting);
     await tester.pumpAndSettle();
     expect(repo.own, isTrue);
@@ -1798,15 +1795,27 @@ void main() {
     expect(find.bySemanticsLabel(RegExp(r'^Studied [0-9]+$')), findsOneWidget);
     expect(find.text('Review history and favorites'), findsOneWidget);
     expect(find.text('Create and edit decks'), findsOneWidget);
-    expect(find.widgetWithText(ListTile, 'Manage access'), findsOneWidget);
-    final mcp = find.widgetWithText(ListTile, 'AI agents (MCP)');
+    // 技术性的入口不在“我的”和设置首页，都在“高级”里。
+    expect(find.textContaining('MCP'), findsNothing);
     final settings = find.widgetWithText(ListTile, 'Settings');
-    expect(tester.getTopLeft(settings).dy, greaterThan(tester.getTopLeft(mcp).dy));
     await tester.ensureVisible(settings);
     await tester.tap(settings);
     await tester.pumpAndSettle();
     expect(find.byType(SettingsScreen), findsOneWidget);
+    expect(find.textContaining('MCP'), findsNothing);
+    expect(find.textContaining(session.baseUrl), findsNothing);
+    final advanced = find.byKey(const ValueKey('advanced-settings'));
+    await tester.scrollUntilVisible(advanced, 200, scrollable: find.byType(Scrollable).last);
+    await tester.ensureVisible(advanced);
+    await tester.pumpAndSettle();
+    await tester.tap(advanced);
+    await tester.pumpAndSettle();
+    for (final entry in ['byo-ai-settings', 'mcp-help', 'connected-apps', 'server-info', 'plan-usage']) {
+      expect(find.byKey(ValueKey(entry)), findsOneWidget, reason: entry);
+    }
     expect(find.textContaining(session.baseUrl), findsOneWidget);
+    expect(await tester.binding.handlePopRoute(), isTrue);
+    await tester.pumpAndSettle();
     expect(await tester.binding.handlePopRoute(), isTrue);
     await tester.pumpAndSettle();
     expect(destination(tester), MainDestination.profile);
@@ -1860,7 +1869,7 @@ void main() {
       const FeedScreen(),
       intent: (server: session.baseUrl, action: CommunityAction.agent, deckId: null, version: null, cardId: null),
     );
-    expect(find.text('AI agents (MCP)'), findsOneWidget);
+    expect(find.text('Connect an AI assistant (MCP)'), findsOneWidget);
     expect(find.text('https://example.com/instance/mcp'), findsOneWidget);
   });
   for (final sameServer in [true, false]) {
@@ -2389,7 +2398,7 @@ void main() {
   testWidgets('a second client reads the account setting and writes its next value', (tester) async {
     repo.own = true;
     await show(tester, const Scaffold(body: CommunityPreferenceTile()));
-    expect(tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value, isTrue);
+    expect(tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value, isFalse);
     await tester.tap(find.byType(SwitchListTile));
     await tester.pumpAndSettle();
     expect(repo.own, isFalse);

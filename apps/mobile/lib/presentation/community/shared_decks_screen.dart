@@ -14,6 +14,7 @@ import '../layout/form_page.dart';
 import '../layout/notice.dart';
 import '../layout/reading_layout.dart';
 import '../layout/section_card.dart';
+import '../layout/setting_row.dart';
 import '../layout/status_badge.dart';
 import '../providers.dart';
 import '../settings/server_info_provider.dart';
@@ -78,36 +79,32 @@ class SharedDecksScreen extends ConsumerWidget {
             onAction: () => ref.read(communityRevisionProvider.notifier).changed(),
           ),
         if (proposals.isNotEmpty)
-          SectionCard(
+          SectionCard.rows(
             title: s.communityPending,
             children: [
               for (final proposal in proposals)
-                ListTile(
-                  leading: const Icon(Icons.pending_actions_outlined),
-                  title: Text(shortDeckTitle(context, proposal.snapshot.title)),
-                  subtitle: proposal.clientLabel == null ? null : Text(s.publishPreparedBy(proposal.clientLabel!)),
-                  trailing: const Icon(Icons.chevron_right),
+                SettingRow(
+                  icon: Icons.pending_actions_outlined,
+                  title: shortDeckTitle(context, proposal.snapshot.title),
+                  hint: proposal.clientLabel == null ? null : s.publishPreparedBy(proposal.clientLabel!),
                   onTap: () => unawaited(publish(proposal: proposal)),
                 ),
             ],
           ),
         if (published != null && published.isNotEmpty)
-          SectionCard(
+          SectionCard.rows(
             title: s.sharedDecksPublic,
             children: [
               for (final deck in published)
-                ListTile(
+                SettingRow(
                   key: ValueKey(('published', deck.publicDeckId)),
-                  leading: const Icon(Icons.public),
-                  title: Text(shortDeckTitle(context, deck.title)),
-                  subtitle: Text(
-                    [
-                      s.deckCardCount(deck.cardCount),
-                      if (deck.addedByCount > 0) s.communityAddedCount(deck.addedByCount),
-                      s.communityVersion(deck.publicVersion),
-                    ].join(' · '),
-                  ),
-                  trailing: const Icon(Icons.chevron_right),
+                  icon: Icons.public,
+                  title: shortDeckTitle(context, deck.title),
+                  hint: [
+                    s.deckCardCount(deck.cardCount),
+                    if (deck.addedByCount > 0) s.communityAddedCount(deck.addedByCount),
+                    s.communityVersion(deck.publicVersion),
+                  ].join(' · '),
                   onTap: () => openCommunityDetail(context, deck.publicDeckId),
                 ),
             ],
@@ -122,13 +119,12 @@ class SharedDecksScreen extends ConsumerWidget {
           ),
         ],
         if (ref.watch(communityCardReportsProvider).asData?.value == true)
-          SectionCard(
+          SectionCard.rows(
             children: [
-              ListTile(
+              SettingRow(
                 key: const ValueKey('owner-card-reports'),
-                leading: const Icon(Icons.flag_outlined),
-                title: Text(s.communityOwnerReports),
-                trailing: const Icon(Icons.chevron_right),
+                icon: Icons.flag_outlined,
+                title: s.communityOwnerReports,
                 onTap: () => openOwnerCardReports(context),
               ),
             ],

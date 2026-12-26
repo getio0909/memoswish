@@ -107,7 +107,7 @@ abstract class AppLocalizations {
   /// 界面文案 privacyTitle
   ///
   /// In zh, this message translates to:
-  /// **'隐私与数据用途'**
+  /// **'隐私'**
   String get privacyTitle;
 
   /// 界面文案 privacyPolicy
@@ -137,49 +137,49 @@ abstract class AppLocalizations {
   /// 界面文案 privacyLinkFailed
   ///
   /// In zh, this message translates to:
-  /// **'无法打开政策链接，请检查运营方地址或浏览器后重试。'**
+  /// **'打不开这个页面，请稍后再试。'**
   String get privacyLinkFailed;
 
   /// 界面文案 privacyUnsupported
   ///
   /// In zh, this message translates to:
-  /// **'此服务器未提供隐私设置，请联系运营方查看政策。'**
+  /// **'这台服务器没有隐私选项。有疑问请联系管理员。'**
   String get privacyUnsupported;
 
   /// 界面文案 privacyNoticeChoice
   ///
   /// In zh, this message translates to:
-  /// **'我已阅读当前隐私告知'**
+  /// **'我已阅读隐私政策'**
   String get privacyNoticeChoice;
 
   /// 界面文案 privacyTermsChoice
   ///
   /// In zh, this message translates to:
-  /// **'我接受当前服务条款'**
+  /// **'我同意服务条款'**
   String get privacyTermsChoice;
 
   /// 界面文案 privacyAge
   ///
   /// In zh, this message translates to:
-  /// **'年龄与地区'**
+  /// **'年龄和地区'**
   String get privacyAge;
 
   /// 界面文案 privacyRegion
   ///
   /// In zh, this message translates to:
-  /// **'请选择所在地区'**
+  /// **'所在地区'**
   String get privacyRegion;
 
   /// 界面文案 privacyOtherRegion
   ///
   /// In zh, this message translates to:
-  /// **'其他或未知地区'**
+  /// **'其他或不确定'**
   String get privacyOtherRegion;
 
   /// 界面文案 privacyAdult
   ///
   /// In zh, this message translates to:
-  /// **'我自述已达到所选地区的成年门槛'**
+  /// **'我已成年'**
   String get privacyAdult;
 
   /// 界面文案 privacyUnderage
@@ -191,25 +191,25 @@ abstract class AppLocalizations {
   /// 界面文案 privacyUnknownAge
   ///
   /// In zh, this message translates to:
-  /// **'年龄未知或暂不提供'**
+  /// **'不说明'**
   String get privacyUnknownAge;
 
   /// 界面文案 privacyAgeHint
   ///
   /// In zh, this message translates to:
-  /// **'年龄自述仅用于路由，不代表已完成年龄核验。未知、未成年或不支持的地区不能进入托管学习或外部传输。'**
+  /// **'由你自己填写，只用来判断能否在这里学习。'**
   String get privacyAgeHint;
 
   /// 界面文案 privacyAgeSave
   ///
   /// In zh, this message translates to:
-  /// **'保存年龄与地区选择'**
+  /// **'保存年龄和地区'**
   String get privacyAgeSave;
 
   /// 界面文案 privacyRouteBlocked
   ///
   /// In zh, this message translates to:
-  /// **'当前选择不能进入托管学习；可使用离线演示，已有账户仍可登录管理隐私、导出或删除数据。'**
+  /// **'按目前的选择，还不能在这台服务器上学习。你仍可以体验演示，或导出、删除自己的数据。'**
   String get privacyRouteBlocked;
 
   /// 注册时政策版本已变化
@@ -227,44 +227,32 @@ abstract class AppLocalizations {
   /// 界面文案 privacyTransfer
   ///
   /// In zh, this message translates to:
-  /// **'外部 AI 可能传输卡片正文、问题和语言；外部语音可能传输待朗读文本。请先查看运营方政策中的接收方、地区及保留说明，再分别选择。用途授权仅适用于本人当前工作区；通知、条款和年龄记录属于账户。'**
+  /// **'每一项都可以随时关闭，关闭后不再发送新的内容；已经发出的内容无法收回。这些选择只对当前工作区有效。接收方、所在地区和保存时间见隐私政策。'**
   String get privacyTransfer;
-
-  /// 界面文案 privacyWithdrawal
-  ///
-  /// In zh, this message translates to:
-  /// **'关闭开关即可撤回。服务器确认后阻止后续准入，已准入的传输可能已开始，无法召回；失效结果不再发布，费用和清理证据可能保留。历史内容与备份按运营方保留和恢复政策处理，不承诺立即清除全部副本。'**
-  String get privacyWithdrawal;
 
   /// 界面文案 privacySaveFailed
   ///
   /// In zh, this message translates to:
-  /// **'无法确认当前隐私状态或保存结果。请重新获取服务器状态再选择；冲突或离线不会被视为已授权。'**
+  /// **'没能读取或保存你的选择，所以没有视为同意。请重试。'**
   String get privacySaveFailed;
 
   /// 界面文案 privacyOldPurpose
   ///
   /// In zh, this message translates to:
-  /// **'旧政策授权：请撤回后按当前政策重新选择'**
+  /// **'你同意的是旧版政策。关闭后再打开，表示同意新版。'**
   String get privacyOldPurpose;
 
   /// 界面文案 privacyRefresh
   ///
   /// In zh, this message translates to:
-  /// **'重新获取政策与状态'**
+  /// **'重试'**
   String get privacyRefresh;
 
   /// 界面文案 privacyRights
   ///
   /// In zh, this message translates to:
-  /// **'管理账户、导出或删除数据'**
+  /// **'管理账号，下载或删除数据'**
   String get privacyRights;
-
-  /// 界面文案 privacyDisconnect
-  ///
-  /// In zh, this message translates to:
-  /// **'断开连接'**
-  String get privacyDisconnect;
 
   /// 界面文案 privacyHeuristic
   ///
@@ -635,7 +623,7 @@ abstract class AppLocalizations {
   /// 界面文案 debugHud
   ///
   /// In zh, this message translates to:
-  /// **'实时调试 HUD'**
+  /// **'显示调试信息'**
   String get debugHud;
 
   /// 界面文案 server
@@ -644,58 +632,40 @@ abstract class AppLocalizations {
   /// **'服务器'**
   String get server;
 
-  /// 界面文案 deploymentMode
-  ///
-  /// In zh, this message translates to:
-  /// **'服务器类型'**
-  String get deploymentMode;
-
   /// 界面文案 singleUser
   ///
   /// In zh, this message translates to:
-  /// **'个人服务器（免登录）'**
+  /// **'个人使用，无需登录'**
   String get singleUser;
 
   /// 界面文案 multiTenant
   ///
   /// In zh, this message translates to:
-  /// **'多用户服务器'**
+  /// **'多人使用'**
   String get multiTenant;
-
-  /// 界面文案 account
-  ///
-  /// In zh, this message translates to:
-  /// **'账号'**
-  String get account;
 
   /// 界面文案 muteAll
   ///
   /// In zh, this message translates to:
-  /// **'静音（BGM 与发音）'**
+  /// **'全部静音'**
   String get muteAll;
 
   /// 界面文案 bgmVolume
   ///
   /// In zh, this message translates to:
-  /// **'背景音乐音量'**
+  /// **'背景音乐'**
   String get bgmVolume;
-
-  /// 界面文案 logout
-  ///
-  /// In zh, this message translates to:
-  /// **'断开连接 / 退出登录'**
-  String get logout;
 
   /// 界面文案 pendingFeedback
   ///
   /// In zh, this message translates to:
-  /// **'待上报学习行为'**
+  /// **'等待上传的作答'**
   String get pendingFeedback;
 
   /// 界面文案 prefetchHitRate
   ///
   /// In zh, this message translates to:
-  /// **'预加载命中率'**
+  /// **'卡片提前加载成功'**
   String get prefetchHitRate;
 
   /// 界面文案 languageLabel
@@ -713,13 +683,13 @@ abstract class AppLocalizations {
   /// 界面文案 refreshToken
   ///
   /// In zh, this message translates to:
-  /// **'续期登录'**
+  /// **'重新验证登录'**
   String get refreshToken;
 
   /// 界面文案 tokenRefreshed
   ///
   /// In zh, this message translates to:
-  /// **'登录已续期'**
+  /// **'登录正常'**
   String get tokenRefreshed;
 
   /// 界面文案 quotaExceededNotice
@@ -743,43 +713,37 @@ abstract class AppLocalizations {
   /// 界面文案 leaveWorkspace
   ///
   /// In zh, this message translates to:
-  /// **'离开当前工作区'**
+  /// **'离开工作区'**
   String get leaveWorkspace;
 
   /// 界面文案 deleteWorkspace
   ///
   /// In zh, this message translates to:
-  /// **'删除当前工作区'**
+  /// **'删除工作区'**
   String get deleteWorkspace;
 
   /// 界面文案 closeAccount
   ///
   /// In zh, this message translates to:
-  /// **'关闭账户'**
+  /// **'删除账号'**
   String get closeAccount;
 
   /// 界面文案 workspaceExport
   ///
   /// In zh, this message translates to:
-  /// **'导出当前工作区材料'**
+  /// **'下载工作区的卡片'**
   String get workspaceExport;
-
-  /// 界面文案 lifecycleWarning
-  ///
-  /// In zh, this message translates to:
-  /// **'离开会移除你在此工作区的学习数据，保留共享材料。删除工作区会删除所有成员共享的材料。关闭账户会删除此服务器全部工作区中的个人数据，并删除下列已确认的独占工作区。本机只清理能够确认归属的数据。'**
-  String get lifecycleWarning;
 
   /// 界面文案 explicitCommand
   ///
   /// In zh, this message translates to:
-  /// **'账户有多个工作区，请分别选择离开工作区、删除工作区或关闭账户。'**
+  /// **'你的账号在多个工作区里，请选择离开工作区、删除工作区或删除账号。'**
   String get explicitCommand;
 
   /// 界面文案 legacyLifecycle
   ///
   /// In zh, this message translates to:
-  /// **'此服务器使用旧版账户删除规则。请升级服务器后使用独立的工作区和账户操作。'**
+  /// **'这台服务器版本较旧，删除账号时会按旧规则处理。'**
   String get legacyLifecycle;
 
   /// 界面文案 secureUnavailable
@@ -821,31 +785,25 @@ abstract class AppLocalizations {
   /// 界面文案 accountTitle
   ///
   /// In zh, this message translates to:
-  /// **'账户管理'**
+  /// **'账号'**
   String get accountTitle;
 
   /// 界面文案 identitiesTitle
   ///
   /// In zh, this message translates to:
-  /// **'已关联身份'**
+  /// **'其他登录方式'**
   String get identitiesTitle;
 
-  /// 界面文案 noIdentities
+  /// Links an outside account for signing in
   ///
   /// In zh, this message translates to:
-  /// **'尚未关联第三方身份'**
-  String get noIdentities;
-
-  /// 界面文案 linkAction
-  ///
-  /// In zh, this message translates to:
-  /// **'关联 {name}'**
-  String linkAction(String name);
+  /// **'连接'**
+  String get linkAction;
 
   /// 界面文案 unlinkAction
   ///
   /// In zh, this message translates to:
-  /// **'解除关联'**
+  /// **'断开'**
   String get unlinkAction;
 
   /// 界面文案 recentAuth
@@ -857,49 +815,37 @@ abstract class AppLocalizations {
   /// 界面文案 exportAction
   ///
   /// In zh, this message translates to:
-  /// **'保存并分享完整账户资料'**
+  /// **'下载我的数据'**
   String get exportAction;
-
-  /// 界面文案 eraseAction
-  ///
-  /// In zh, this message translates to:
-  /// **'永久删除账户'**
-  String get eraseAction;
 
   /// 界面文案 eraseWarning
   ///
   /// In zh, this message translates to:
-  /// **'此操作无法撤销。所有者会删除整个工作区及全部成员；其他成员只删除本人账户与学习资料。服务器会撤销凭据，并可能在后台继续清理资产。本机缓存也将清除。'**
+  /// **'无法恢复。如果你是工作区的所有者，整个工作区和其中的成员会一起删除；否则只删除你的账号和学习记录。'**
   String get eraseWarning;
-
-  /// 界面文案 eraseConfirm
-  ///
-  /// In zh, this message translates to:
-  /// **'我确认永久删除'**
-  String get eraseConfirm;
 
   /// 界面文案 erasePending
   ///
   /// In zh, this message translates to:
-  /// **'账户已撤销，外部资产清理仍在后台进行'**
+  /// **'账号已删除。服务器还在清理剩下的文件。'**
   String get erasePending;
 
   /// 界面文案 eraseDone
   ///
   /// In zh, this message translates to:
-  /// **'账户已删除'**
+  /// **'账号已删除'**
   String get eraseDone;
 
   /// 界面文案 accountError
   ///
   /// In zh, this message translates to:
-  /// **'操作失败，请重试。关联或解绑被拒绝时，请先重新登录；最后一种登录方式不能解绑。'**
+  /// **'没有成功。请重试；如果还不行，重新登录后再试。最后一种登录方式不能断开。'**
   String get accountError;
 
   /// 界面文案 exportSaved
   ///
   /// In zh, this message translates to:
-  /// **'完整资料已保存到应用文档目录，可通过系统分享保存副本'**
+  /// **'文件已保存。想另存一份，可以用系统分享。'**
   String get exportSaved;
 
   /// 界面文案 workspaceTitle
@@ -911,19 +857,19 @@ abstract class AppLocalizations {
   /// 界面文案 noWorkspaces
   ///
   /// In zh, this message translates to:
-  /// **'此账户暂无工作区，可刷新列表或退出后使用其他账户。'**
+  /// **'此账号暂无工作区，可刷新列表或退出后使用其他账号。'**
   String get noWorkspaces;
 
   /// 界面文案 logoutEverywhere
   ///
   /// In zh, this message translates to:
-  /// **'退出此服务器的所有 App 会话'**
+  /// **'退出所有设备'**
   String get logoutEverywhere;
 
   /// 界面文案 logoutScope
   ///
   /// In zh, this message translates to:
-  /// **'包括本账户在此服务器上的 App 会话；API Token 和 MCP 授权保留。'**
+  /// **'登录过这个账号的所有设备都要重新登录。已连接的 AI 助手和密钥仍可使用。'**
   String get logoutScope;
 
   /// 界面文案 readFullContent
@@ -1007,7 +953,7 @@ abstract class AppLocalizations {
   /// 界面文案 privacyPurpose
   ///
   /// In zh, this message translates to:
-  /// **'{kind, select, external_ai{外部 AI 解析（可选）} external_tts{外部语音合成（可选）} diagnostics{诊断数据处理（可选）} research{研究处理（可选）} other{未知用途（仅支持撤回）}}'**
+  /// **'{kind, select, external_ai{AI 讲解} external_tts{更自然的朗读} diagnostics{错误报告} research{研究} other{其他用途}}'**
   String privacyPurpose(String kind);
 
   /// 界面文案 cachedAt
@@ -1091,7 +1037,7 @@ abstract class AppLocalizations {
   /// 密码与邮箱验证页面文案 title
   ///
   /// In zh, this message translates to:
-  /// **'密码与邮箱验证'**
+  /// **'密码和邮箱'**
   String get passwordTitle;
 
   /// 密码与邮箱验证页面文案 email
@@ -1109,25 +1055,25 @@ abstract class AppLocalizations {
   /// 密码与邮箱验证页面文案 next
   ///
   /// In zh, this message translates to:
-  /// **'新密码（至少 8 个字符）'**
+  /// **'新密码'**
   String get passwordNext;
 
   /// 密码与邮箱验证页面文案 code
   ///
   /// In zh, this message translates to:
-  /// **'邮件中的一次性验证码'**
+  /// **'邮件里的验证码'**
   String get passwordCode;
 
   /// 密码与邮箱验证页面文案 verify
   ///
   /// In zh, this message translates to:
-  /// **'发送验证邮件'**
+  /// **'发送验证码'**
   String get passwordVerify;
 
   /// 密码与邮箱验证页面文案 resend
   ///
   /// In zh, this message translates to:
-  /// **'重新发送验证邮件'**
+  /// **'重新发送验证码'**
   String get passwordResend;
 
   /// 密码与邮箱验证页面文案 confirm
@@ -1139,115 +1085,109 @@ abstract class AppLocalizations {
   /// 密码与邮箱验证页面文案 requestReset
   ///
   /// In zh, this message translates to:
-  /// **'发送密码重置邮件'**
+  /// **'发送重设验证码'**
   String get passwordRequestReset;
 
   /// 密码与邮箱验证页面文案 reset
   ///
   /// In zh, this message translates to:
-  /// **'重置密码'**
+  /// **'设置新密码'**
   String get passwordReset;
 
   /// 密码与邮箱验证页面文案 change
   ///
   /// In zh, this message translates to:
-  /// **'更改密码并退出所有访问'**
+  /// **'修改密码'**
   String get passwordChange;
 
   /// 密码与邮箱验证页面文案 accepted
   ///
   /// In zh, this message translates to:
-  /// **'若账户符合条件，邮件将发送至登录邮箱。验证码 30 分钟内有效；重发会替换旧码。未收到时可重试。'**
+  /// **'如果这个邮箱可以使用，几分钟内会收到验证码。重新发送后，旧的验证码会失效。'**
   String get passwordAccepted;
 
   /// 密码与邮箱验证页面文案 verified
   ///
   /// In zh, this message translates to:
-  /// **'邮箱验证成功，可用于密码恢复。'**
+  /// **'邮箱已验证，可以用来重设密码。'**
   String get passwordVerified;
 
   /// 密码与邮箱验证页面文案 resetDone
   ///
   /// In zh, this message translates to:
-  /// **'密码已重置，原 App、API 和 OAuth 访问已失效。请返回登录。'**
+  /// **'密码已更新，请用新密码登录。'**
   String get passwordResetDone;
 
   /// 密码与邮箱验证页面文案 error
   ///
   /// In zh, this message translates to:
-  /// **'操作未完成。请检查密码或验证码是否正确、是否过期。若更改密码时连接中断，请用新密码重新登录；不要自动重发。'**
+  /// **'没有成功。请检查密码或验证码，验证码可能已过期。如果修改密码时断线，请先试试新密码。'**
   String get passwordError;
 
   /// 密码与邮箱验证页面文案 noPassword
   ///
   /// In zh, this message translates to:
-  /// **'此账户未启用本地密码。'**
+  /// **'这个账号没有设置密码。'**
   String get passwordNoPassword;
 
   /// 密码与邮箱验证页面文案 noMail
   ///
   /// In zh, this message translates to:
-  /// **'此部署尚未启用邮件恢复。你仍可更改现有密码；恢复请联系本机操作员。'**
+  /// **'这台服务器不能发送邮件，忘记密码时请联系管理员。'**
   String get passwordNoMail;
-
-  /// 密码与邮箱验证页面文案 unverified
-  ///
-  /// In zh, this message translates to:
-  /// **'登录邮箱尚未验证，不能用于恢复。'**
-  String get passwordUnverified;
 
   /// 密码与邮箱验证页面文案 hint
   ///
   /// In zh, this message translates to:
-  /// **'旧邮箱不会自动成为恢复凭据。请先用当前密码发送验证邮件，再输入邮件中的验证码。改密或重置后须重新登录，所有 App、API 和 OAuth 访问都会撤销。'**
+  /// **'验证过的邮箱才能用来重设密码。先输入当前密码，再填写邮件里的验证码。'**
   String get passwordHint;
 
   /// 诊断界面文案 diagnosticTitle
   ///
   /// In zh, this message translates to:
-  /// **'发送错误诊断（可选）'**
+  /// **'发送错误报告'**
   String get diagnosticTitle;
 
   /// 诊断界面文案 diagnosticDescription
   ///
   /// In zh, this message translates to:
-  /// **'默认关闭，与当前工作区账号关联。仅发送构建版本、平台、错误类别和模块分类，不含异常正文、学习内容或原始调用栈。报告 7 天后失效，清理与备份期限见服务器政策；接收方以当前用途政策为准。'**
+  /// **'只发送 App 版本、平台和错误类型，不含卡片内容。报告关联到你的账号，7 天后删除。'**
   String get diagnosticDescription;
 
   /// 诊断界面文案 diagnosticUnavailable
   ///
   /// In zh, this message translates to:
-  /// **'当前未授权诊断。需先完成本服务器现行告知、条款及成年地区资格记录。'**
+  /// **'先在“隐私”里确认政策、年龄和地区，才能打开。'**
   String get diagnosticUnavailable;
 
   /// 诊断界面文案 diagnosticFailed
   ///
   /// In zh, this message translates to:
-  /// **'无法核验服务器诊断授权，采集已关闭'**
+  /// **'暂时无法确认，已关闭。'**
   String get diagnosticFailed;
 
   /// 诊断界面文案 diagnosticPolicy
   ///
   /// In zh, this message translates to:
-  /// **'诊断用途版本'**
-  String get diagnosticPolicy;
+  /// **'政策版本 {version}'**
+  String diagnosticPolicy(String version);
 
   /// 诊断界面文案 diagnosticNotice
   ///
   /// In zh, this message translates to:
-  /// **'查看服务器隐私政策及接收方说明'**
+  /// **'隐私政策'**
   String get diagnosticNotice;
 
   /// 诊断界面文案 diagnosticWithdraw
   ///
   /// In zh, this message translates to:
-  /// **'撤回此前的诊断授权'**
+  /// **'撤回之前的同意'**
   String get diagnosticWithdraw;
 
   /// 诊断界面文案 diagnosticRetry
   ///
   /// In zh, this message translates to:
-  /// **'重试授权核验或撤回'**
+  /// **'重试'**
   String get diagnosticRetry;
 
   /// 私有内容管理：title
@@ -1592,46 +1532,34 @@ abstract class AppLocalizations {
   /// **'导入来源的生成声明：{value}'**
   String contentImportedGeneration(String value);
 
-  /// 访问管理界面 accessTitle
-  ///
-  /// In zh, this message translates to:
-  /// **'访问管理'**
-  String get accessTitle;
-
   /// 访问管理界面 accessHint
   ///
   /// In zh, this message translates to:
-  /// **'查看此账户的登录会话、API 令牌与 Agent 授权。撤销只影响所选访问。'**
+  /// **'不认识的设备，请退出它，再修改密码。'**
   String get accessHint;
-
-  /// 访问管理界面 accessSessions
-  ///
-  /// In zh, this message translates to:
-  /// **'登录会话'**
-  String get accessSessions;
 
   /// 访问管理界面 accessTokens
   ///
   /// In zh, this message translates to:
-  /// **'API 令牌'**
+  /// **'API 密钥'**
   String get accessTokens;
 
   /// 访问管理界面 accessGrants
   ///
   /// In zh, this message translates to:
-  /// **'Agent 授权'**
+  /// **'AI 助手'**
   String get accessGrants;
 
   /// 访问管理界面 accessActive
   ///
   /// In zh, this message translates to:
-  /// **'有效'**
+  /// **'可以使用'**
   String get accessActive;
 
   /// 访问管理界面 accessRevoked
   ///
   /// In zh, this message translates to:
-  /// **'已撤销'**
+  /// **'已移除'**
   String get accessRevoked;
 
   /// 访问管理界面 accessExpired
@@ -1643,55 +1571,55 @@ abstract class AppLocalizations {
   /// 访问管理界面 accessInactive
   ///
   /// In zh, this message translates to:
-  /// **'已失效'**
+  /// **'未使用'**
   String get accessInactive;
 
   /// 访问管理界面 accessUnknown
   ///
   /// In zh, this message translates to:
-  /// **'未知状态'**
+  /// **'状态未知'**
   String get accessUnknown;
 
   /// 访问管理界面 accessCurrent
   ///
   /// In zh, this message translates to:
-  /// **'当前会话'**
+  /// **'这台设备'**
   String get accessCurrent;
 
   /// 访问管理界面 accessEmpty
   ///
   /// In zh, this message translates to:
-  /// **'此类别暂无访问记录'**
+  /// **'这里还没有内容'**
   String get accessEmpty;
 
   /// 访问管理界面 accessRevoke
   ///
   /// In zh, this message translates to:
-  /// **'撤销访问'**
+  /// **'移除'**
   String get accessRevoke;
 
   /// 访问管理界面 accessConfirm
   ///
   /// In zh, this message translates to:
-  /// **'撤销所选访问？'**
+  /// **'移除这项访问？'**
   String get accessConfirm;
 
   /// 访问管理界面 accessConfirmHint
   ///
   /// In zh, this message translates to:
-  /// **'此访问将无法继续使用或刷新。撤销当前会话会退出登录。'**
+  /// **'它将不能再操作你的卡片。以后需要时可以重新连接。'**
   String get accessConfirmHint;
 
   /// 访问管理界面 accessError
   ///
   /// In zh, this message translates to:
-  /// **'加载或撤销失败，请刷新列表确认当前状态。'**
+  /// **'没能读取或更新，请重试。'**
   String get accessError;
 
   /// 访问管理界面 accessChanged
   ///
   /// In zh, this message translates to:
-  /// **'会话已变更，请返回账户页面重新打开。'**
+  /// **'登录状态有变化，请返回后重新打开这一页。'**
   String get accessChanged;
 
   /// 访问管理界面 accessNext
@@ -1703,37 +1631,31 @@ abstract class AppLocalizations {
   /// 访问管理界面 accessRefresh
   ///
   /// In zh, this message translates to:
-  /// **'刷新列表'**
+  /// **'刷新'**
   String get accessRefresh;
 
   /// 访问管理界面 accessExpiry
   ///
   /// In zh, this message translates to:
-  /// **'到期：{date}'**
+  /// **'有效期至 {date}'**
   String accessExpiry(String date);
 
   /// 访问管理界面 accessAuthTime
   ///
   /// In zh, this message translates to:
-  /// **'登录：{date}'**
+  /// **'登录时间 {date}'**
   String accessAuthTime(String date);
-
-  /// 访问管理界面 accessTenant
-  ///
-  /// In zh, this message translates to:
-  /// **'工作区：{tenant}'**
-  String accessTenant(String tenant);
 
   /// 访问管理界面的角色权限受限提示
   ///
   /// In zh, this message translates to:
-  /// **'部分申请的权限已不再由当前角色授予。'**
+  /// **'其中部分权限已不适用于你现在的角色'**
   String get accessScopesLimited;
 
   /// 访问管理界面 accessScopes
   ///
   /// In zh, this message translates to:
-  /// **'权限：{scopes}'**
+  /// **'可以：{scopes}'**
   String accessScopes(String scopes);
 
   /// 资料库与耐久待办界面
@@ -1805,37 +1727,37 @@ abstract class AppLocalizations {
   /// Learning scheduling control: learningControls
   ///
   /// In zh, this message translates to:
-  /// **'学习安排'**
+  /// **'学习计划'**
   String get learningControls;
 
   /// Learning scheduling control: retentionLabel
   ///
   /// In zh, this message translates to:
-  /// **'目标记忆率'**
+  /// **'想记住多少'**
   String get retentionLabel;
 
   /// Learning scheduling control: retentionHelp
   ///
   /// In zh, this message translates to:
-  /// **'复习时希望还记得的卡片比例。调高会更常复习，调低则间隔更长；只影响之后的安排，不改动已有记录。'**
+  /// **'越高，复习越频繁，记得越牢；越低，每天的复习越少。只影响之后的安排。'**
   String get retentionHelp;
 
   /// Learning scheduling control: controlsUnavailable
   ///
   /// In zh, this message translates to:
-  /// **'暂时无法调整学习安排，修改没有保存。请联网后重试。'**
+  /// **'连上服务器后才能修改学习计划。'**
   String get controlsUnavailable;
 
   /// Learning scheduling control: controlsUnsaved
   ///
   /// In zh, this message translates to:
-  /// **'没有收到保存结果。请重新加载，查看当前设置。'**
+  /// **'没能确认是否已保存，重新读取后再改。'**
   String get controlsUnsaved;
 
   /// Learning scheduling control: controlsSaved
   ///
   /// In zh, this message translates to:
-  /// **'已保存，从接下来的卡片开始生效'**
+  /// **'已保存'**
   String get controlsSaved;
 
   /// Learning scheduling control: controlsSaving
@@ -1847,19 +1769,13 @@ abstract class AppLocalizations {
   /// Learning scheduling control: controlsReload
   ///
   /// In zh, this message translates to:
-  /// **'重新加载'**
+  /// **'重新读取'**
   String get controlsReload;
-
-  /// Learning scheduling control: controlsSave
-  ///
-  /// In zh, this message translates to:
-  /// **'保存目标记忆率'**
-  String get controlsSave;
 
   /// Learning scheduling control: controlsDefault
   ///
   /// In zh, this message translates to:
-  /// **'使用服务器默认值'**
+  /// **'恢复推荐设置'**
   String get controlsDefault;
 
   /// Learning scheduling control: hiddenCards
@@ -1907,7 +1823,7 @@ abstract class AppLocalizations {
   /// Learning scheduling control: hiddenMore
   ///
   /// In zh, this message translates to:
-  /// **'加载更多隐藏卡片'**
+  /// **'显示更多'**
   String get hiddenMore;
 
   /// Learning scheduling control: hideChoice
@@ -1991,49 +1907,49 @@ abstract class AppLocalizations {
   /// UI1 appearance control backgroundDefault
   ///
   /// In zh, this message translates to:
-  /// **'主题默认'**
+  /// **'纯色'**
   String get backgroundDefault;
 
   /// UI1 appearance control backgroundRose
   ///
   /// In zh, this message translates to:
-  /// **'玫瑰渐变'**
+  /// **'玫瑰'**
   String get backgroundRose;
 
   /// UI1 appearance control backgroundOcean
   ///
   /// In zh, this message translates to:
-  /// **'海洋渐变'**
+  /// **'海洋'**
   String get backgroundOcean;
 
   /// UI1 appearance control backgroundForest
   ///
   /// In zh, this message translates to:
-  /// **'森林绿'**
+  /// **'森林'**
   String get backgroundForest;
 
   /// UI1 appearance control backgroundImage
   ///
   /// In zh, this message translates to:
-  /// **'本机图片'**
+  /// **'我的照片'**
   String get backgroundImage;
 
   /// UI1 appearance control backgroundPick
   ///
   /// In zh, this message translates to:
-  /// **'选择图片'**
+  /// **'用自己的照片'**
   String get backgroundPick;
 
   /// UI1 appearance control backgroundLocalOnly
   ///
   /// In zh, this message translates to:
-  /// **'图片仅保存在此设备。重置背景、退出登录或切换身份时会删除。'**
+  /// **'照片只保存在这台设备上。换成其他背景、退出登录或切换账号后会删除。'**
   String get backgroundLocalOnly;
 
   /// UI1 appearance control backgroundDim
   ///
   /// In zh, this message translates to:
-  /// **'额外遮罩'**
+  /// **'调暗'**
   String get backgroundDim;
 
   /// UI1 appearance control backgroundBlur
@@ -2041,18 +1957,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'模糊'**
   String get backgroundBlur;
-
-  /// UI1 appearance control backgroundBlurValue
-  ///
-  /// In zh, this message translates to:
-  /// **'模糊程度 {value}'**
-  String backgroundBlurValue(int value);
-
-  /// UI1 appearance control backgroundReset
-  ///
-  /// In zh, this message translates to:
-  /// **'重置背景'**
-  String get backgroundReset;
 
   /// UI1 appearance control appearanceError
   ///
@@ -2084,52 +1988,46 @@ abstract class AppLocalizations {
   /// **'{name} 公共服务器'**
   String publicServer(String name);
 
-  /// 退出当前会话并返回服务器选择页
-  ///
-  /// In zh, this message translates to:
-  /// **'断开连接并更换服务器'**
-  String get disconnectToSwitch;
-
   /// AI 助手 / MCP
   ///
   /// In zh, this message translates to:
-  /// **'AI 助手（MCP）'**
+  /// **'连接 AI 助手（MCP）'**
   String get mcpHelpTitle;
 
   /// MCP 服务地址
   ///
   /// In zh, this message translates to:
-  /// **'MCP 服务地址'**
+  /// **'服务器地址'**
   String get mcpEndpoint;
 
   /// 如果 Claude 云端可以访问此服务器，可在 Claude Desktop 中用此地址添加自定义连接器，或使用下方的 Claude Code 命令。其他客户端选择 Streamable HTTP 和 OAuth。如需客户端 ID，请使用服务管理员预先注册的 ID。
   ///
   /// In zh, this message translates to:
-  /// **'如果 Claude 云端可以访问此服务器，可在 Claude Desktop 中用此地址添加自定义连接器，或使用下方的 Claude Code 命令。其他客户端选择 Streamable HTTP 和 OAuth。如需客户端 ID，请使用服务管理员预先注册的 ID。'**
+  /// **'在 Claude 里添加为自定义连接器，或运行上面的命令。其他应用选择“Streamable HTTP”和“OAuth”。如果要求填写客户端 ID，请向管理员索取。服务器需要能从互联网访问。'**
   String get mcpClientHelp;
 
   /// 工作区 ID
   ///
   /// In zh, this message translates to:
-  /// **'当前工作区 ID'**
+  /// **'工作区 ID'**
   String get mcpWorkspaceId;
 
   /// 在浏览器中用自己的账户密码登录，将下方工作区 ID 粘贴到登录表单。核对工作区和权限后再授权。之后在 App 中切换工作区，不会改变助手的授权范围。
   ///
   /// In zh, this message translates to:
-  /// **'在浏览器中用自己的账户密码登录，将下方工作区 ID 粘贴到登录表单。核对工作区和权限后再授权。之后在 App 中切换工作区，不会改变助手的授权范围。'**
+  /// **'用你的账号密码登录，把工作区 ID 粘贴到登录页，核对权限后再同意。以后在 App 里切换工作区，不影响助手。'**
   String get mcpConsentHint;
 
   /// 此服务器未声明支持选择 MCP 工作区。请向管理员确认是否启用了 MCP OAuth。旧版服务器会使用默认工作区，请在授权前核对。
   ///
   /// In zh, this message translates to:
-  /// **'此服务器未声明支持选择 MCP 工作区。请向管理员确认是否启用了 MCP OAuth。旧版服务器会使用默认工作区，请在授权前核对。'**
+  /// **'这台服务器没有说明是否支持选择工作区。同意前请核对页面上显示的工作区，或询问管理员。'**
   String get mcpUnconfirmed;
 
   /// 使用 Claude 账户的远程连接器命令
   ///
   /// In zh, this message translates to:
-  /// **'Claude Code（Claude 账户连接器）'**
+  /// **'Claude Code（Claude 账号连接器）'**
   String get mcpClaude;
 
   /// Codex CLI（终端）
@@ -2141,19 +2039,19 @@ abstract class AppLocalizations {
   /// 社区提案的授权和本人确认流程
   ///
   /// In zh, this message translates to:
-  /// **'如需让助手提议发布社区卡组，请在授权时明确授予 community:publish，并在社区发布页保存笔名。每个提案都须由你在 App 待审列表或浏览器确认链接中预览并批准。'**
+  /// **'助手要提交公开卡组，需要你单独同意。提交后会出现在“分享卡组”里，由你确认后才公开。'**
   String get mcpCommunityPublishHelp;
 
   /// 打开「Agent 授权」查看已连接的客户端，可逐项撤销授权。
   ///
   /// In zh, this message translates to:
-  /// **'打开「Agent 授权」查看已连接的客户端，可逐项撤销授权。'**
+  /// **'查看已连接的助手'**
   String get mcpGrantHelp;
 
   /// 当前会话无法在 App 内管理助手授权。可使用客户端提供的 OAuth 撤销功能，或联系服务管理员。
   ///
   /// In zh, this message translates to:
-  /// **'当前会话无法在 App 内管理助手授权。可使用客户端提供的 OAuth 撤销功能，或联系服务管理员。'**
+  /// **'请在助手的应用里断开连接，或联系管理员。'**
   String get mcpNoInventory;
 
   /// 复制{label}
@@ -2179,12 +2077,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'登录或注册'**
   String get communitySignIn;
-
-  /// 隐藏社区
-  ///
-  /// In zh, this message translates to:
-  /// **'隐藏社区'**
-  String get communityOwn;
 
   /// 已加入我的学习
   ///
@@ -2477,12 +2369,6 @@ abstract class AppLocalizations {
   /// Community feed, settings, and attribution
   ///
   /// In zh, this message translates to:
-  /// **'不再显示社区卡组和卡片。已加入的卡组仍在学习中。'**
-  String get communityOwnHint;
-
-  /// Community feed, settings, and attribution
-  ///
-  /// In zh, this message translates to:
   /// **'社区作品署名'**
   String get communityAttribution;
 
@@ -2645,7 +2531,7 @@ abstract class AppLocalizations {
   /// settingsAccount
   ///
   /// In zh, this message translates to:
-  /// **'账户'**
+  /// **'账号与数据'**
   String get settingsAccount;
 
   /// 本机学习卡片字号设置
@@ -2672,23 +2558,11 @@ abstract class AppLocalizations {
   /// **'较大'**
   String get cardTextLarger;
 
-  /// settingsLearning
-  ///
-  /// In zh, this message translates to:
-  /// **'学习偏好'**
-  String get settingsLearning;
-
   /// settingsAppearance
   ///
   /// In zh, this message translates to:
   /// **'外观'**
   String get settingsAppearance;
-
-  /// settingsAbout
-  ///
-  /// In zh, this message translates to:
-  /// **'关于'**
-  String get settingsAbout;
 
   /// closeDeckPicker
   ///
@@ -3281,19 +3155,19 @@ abstract class AppLocalizations {
   /// 界面文案 listenMode
   ///
   /// In zh, this message translates to:
-  /// **'听读模式'**
+  /// **'自动朗读'**
   String get listenMode;
 
   /// 界面文案 listenModeDescription
   ///
   /// In zh, this message translates to:
-  /// **'卡片停稳时朗读正面词句，翻面后朗读第一条例句。'**
+  /// **'打开卡片时读正面，翻面时读第一个例句'**
   String get listenModeDescription;
 
   /// 界面文案 pronunciationRate
   ///
   /// In zh, this message translates to:
-  /// **'朗读语速'**
+  /// **'朗读速度'**
   String get pronunciationRate;
 
   /// 界面文案 pronunciationSpeak
@@ -3323,7 +3197,7 @@ abstract class AppLocalizations {
   /// 外部语音用途的接收方说明
   ///
   /// In zh, this message translates to:
-  /// **'服务端发音会向 ElevenLabs 发送所选词句的文字和语言。'**
+  /// **'语音服务是 ElevenLabs。'**
   String get pronunciationRecipient;
 
   /// 界面文案 pronunciationSettings
@@ -3341,61 +3215,61 @@ abstract class AppLocalizations {
   /// AI 助手界面文案 byoAiTitle
   ///
   /// In zh, this message translates to:
-  /// **'AI 助手'**
+  /// **'使用自己的 AI'**
   String get byoAiTitle;
 
   /// AI 助手界面文案 byoAiEnable
   ///
   /// In zh, this message translates to:
-  /// **'使用我自己的 AI 服务'**
+  /// **'使用自己的 AI 服务'**
   String get byoAiEnable;
 
   /// AI 助手界面文案 byoAiSettingsHint
   ///
   /// In zh, this message translates to:
-  /// **'手机直接连接你配置的 OpenAI 兼容服务。更改后请保存。'**
+  /// **'讲解和例句由你选择的 AI 服务生成，手机直接连接它，费用由它向你收取。支持 OpenAI 格式的服务都可以用。'**
   String get byoAiSettingsHint;
 
   /// AI 助手界面文案 byoAiBase
   ///
   /// In zh, this message translates to:
-  /// **'API 基础网址'**
+  /// **'服务地址'**
   String get byoAiBase;
 
   /// AI 助手界面文案 byoAiKey
   ///
   /// In zh, this message translates to:
-  /// **'API 密钥'**
+  /// **'密钥'**
   String get byoAiKey;
 
   /// AI 助手界面文案 byoAiKeySaved
   ///
   /// In zh, this message translates to:
-  /// **'已保存，留空继续使用'**
+  /// **'已保存，留空则不变'**
   String get byoAiKeySaved;
 
   /// AI 助手界面文案 byoAiModel
   ///
   /// In zh, this message translates to:
-  /// **'模型 ID'**
+  /// **'模型'**
   String get byoAiModel;
 
   /// AI 助手界面文案 byoAiDailyCap
   ///
   /// In zh, this message translates to:
-  /// **'每日请求上限'**
+  /// **'每天最多使用次数'**
   String get byoAiDailyCap;
 
   /// AI 助手界面文案 byoAiCapHint
   ///
   /// In zh, this message translates to:
-  /// **'1–200 次，按 UTC 日期重置。获取模型和测试也计入。'**
+  /// **'1 到 200 次，防止费用超出预期。选模型和测试连接也计入。'**
   String get byoAiCapHint;
 
   /// AI 助手界面文案 byoAiFetchModels
   ///
   /// In zh, this message translates to:
-  /// **'获取模型列表'**
+  /// **'从列表里选模型'**
   String get byoAiFetchModels;
 
   /// AI 助手界面文案 byoAiTest
@@ -3407,13 +3281,13 @@ abstract class AppLocalizations {
   /// AI 助手界面文案 byoAiSave
   ///
   /// In zh, this message translates to:
-  /// **'保存设置'**
+  /// **'保存'**
   String get byoAiSave;
 
   /// AI 助手界面文案 byoAiWithdraw
   ///
   /// In zh, this message translates to:
-  /// **'撤回同意'**
+  /// **'停止使用'**
   String get byoAiWithdraw;
 
   /// AI 助手界面文案 byoAiDelete
@@ -3449,7 +3323,7 @@ abstract class AppLocalizations {
   /// AI 助手界面文案 byoAiInvalid
   ///
   /// In zh, this message translates to:
-  /// **'请检查网址、密钥、模型 ID 和每日上限。网址须使用 HTTPS，本机和受支持的局域网 IP 可使用 HTTP。'**
+  /// **'请检查地址、密钥、模型和每天的次数。地址要用 https，本机和局域网地址可以用 http。'**
   String get byoAiInvalid;
 
   /// AI 助手界面文案 byoAiLimitReached
@@ -3473,25 +3347,25 @@ abstract class AppLocalizations {
   /// AI 助手界面文案 byoAiConnected
   ///
   /// In zh, this message translates to:
-  /// **'连接测试成功。'**
+  /// **'连接正常'**
   String get byoAiConnected;
 
   /// AI 助手界面文案 byoAiSaved
   ///
   /// In zh, this message translates to:
-  /// **'AI 设置已保存。'**
+  /// **'已保存'**
   String get byoAiSaved;
 
   /// AI 助手界面文案 byoAiWithdrawn
   ///
   /// In zh, this message translates to:
-  /// **'已撤回同意并关闭自带 AI。'**
+  /// **'已停止使用'**
   String get byoAiWithdrawn;
 
   /// AI 助手界面文案 byoAiDeleted
   ///
   /// In zh, this message translates to:
-  /// **'已删除密钥、设置和同意记录。'**
+  /// **'已删除'**
   String get byoAiDeleted;
 
   /// AI 助手界面文案 byoAiExplain
@@ -3635,7 +3509,7 @@ abstract class AppLocalizations {
   /// 选择工作区页下方账户操作区的标题
   ///
   /// In zh, this message translates to:
-  /// **'账户'**
+  /// **'账号'**
   String get workspaceAccountSection;
 
   /// 设置页显示安装包版本的行标题
@@ -3755,7 +3629,7 @@ abstract class AppLocalizations {
   /// 服务器拒绝新注册（403）时的提示
   ///
   /// In zh, this message translates to:
-  /// **'此服务器当前不接受新账户注册。已有账户仍可登录。'**
+  /// **'此服务器当前不接受新账号注册。已有账号仍可登录。'**
   String get registerClosed;
 
   /// 登录或注册时服务器繁忙或暂时不可用的提示
@@ -3767,7 +3641,7 @@ abstract class AppLocalizations {
   /// Community controls: settings entry for hidden decks and blocked authors
   ///
   /// In zh, this message translates to:
-  /// **'已隐藏的卡组和已屏蔽的作者'**
+  /// **'隐藏的卡组和作者'**
   String get communityHiddenBlocked;
 
   /// Community controls: hidden decks heading
@@ -3791,7 +3665,7 @@ abstract class AppLocalizations {
   /// Community controls: blocked authors heading
   ///
   /// In zh, this message translates to:
-  /// **'已屏蔽的作者'**
+  /// **'屏蔽的作者'**
   String get communityBlockedAuthors;
 
   /// Community controls: no blocked authors
@@ -3887,25 +3761,25 @@ abstract class AppLocalizations {
   /// Usage: billing period label
   ///
   /// In zh, this message translates to:
-  /// **'统计周期：{period}'**
+  /// **'{period}'**
   String usagePeriod(String period);
 
   /// Usage: TTS characters metric
   ///
   /// In zh, this message translates to:
-  /// **'语音合成字符'**
+  /// **'生成语音的字数'**
   String get usageTtsChars;
 
   /// Usage: MCP calls metric
   ///
   /// In zh, this message translates to:
-  /// **'智能体（MCP）调用'**
+  /// **'AI 助手操作次数'**
   String get usageMcpCalls;
 
   /// Usage: card writes metric
   ///
   /// In zh, this message translates to:
-  /// **'卡片写入'**
+  /// **'新增和修改的卡片'**
   String get usageCardWrites;
 
   /// Usage: used of a monthly limit
@@ -3929,7 +3803,7 @@ abstract class AppLocalizations {
   /// Usage: load failed
   ///
   /// In zh, this message translates to:
-  /// **'暂时无法读取用量。'**
+  /// **'暂时读不到用量。'**
   String get usageUnavailable;
 
   /// Button that opens the system file picker for a deck file to import.
@@ -4055,7 +3929,7 @@ abstract class AppLocalizations {
   /// Explains the daily new-card limit.
   ///
   /// In zh, this message translates to:
-  /// **'只限制第一次出现的卡片。到期复习不受影响，每天零点按本机时区重新计数。'**
+  /// **'只限制没学过的卡片，复习不受影响。每天零点重新计算。'**
   String get dailyNewHelp;
 
   /// Choice that removes the daily new-card limit.
@@ -4361,7 +4235,7 @@ abstract class AppLocalizations {
   /// Back up or move your cards.
   ///
   /// In zh, this message translates to:
-  /// **'留一份备份，或把全部内容搬到另一个服务器'**
+  /// **'存一份副本，或搬到另一台服务器'**
   String get backupHint;
 
   /// Back up or move your cards.
@@ -4391,7 +4265,7 @@ abstract class AppLocalizations {
   /// Back up or move your cards.
   ///
   /// In zh, this message translates to:
-  /// **'连续天数、每日记录和你分享的卡组留在这个账户里。这个账户不会被更改或删除。'**
+  /// **'连续天数、每日记录和你分享的卡组留在这个账号里。这个账号不会被更改或删除。'**
   String get backupStays;
 
   /// Back up or move your cards.
@@ -4643,7 +4517,7 @@ abstract class AppLocalizations {
   /// 公开名字说明
   ///
   /// In zh, this message translates to:
-  /// **'会显示在卡组旁边。别人看不到你的账户名和邮箱。'**
+  /// **'会显示在卡组旁边。别人看不到你的账号名和邮箱。'**
   String get publishNameHint;
 
   /// 未填写公开名字
@@ -4837,6 +4711,534 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'改了什么（可不填）'**
   String get publishChanges;
+
+  /// Settings group for the study plan and reminders
+  ///
+  /// In zh, this message translates to:
+  /// **'学习'**
+  String get settingsStudy;
+
+  /// Settings group for reading aloud and music
+  ///
+  /// In zh, this message translates to:
+  /// **'声音'**
+  String get settingsSound;
+
+  /// Settings group for the community
+  ///
+  /// In zh, this message translates to:
+  /// **'社区'**
+  String get settingsCommunity;
+
+  /// Last settings group: advanced and about
+  ///
+  /// In zh, this message translates to:
+  /// **'其他'**
+  String get settingsMore;
+
+  /// Hint under Advanced in settings
+  ///
+  /// In zh, this message translates to:
+  /// **'AI 密钥、已连接的应用、服务器和故障排查'**
+  String get settingsAdvancedHint;
+
+  /// Current value of a setting that is on
+  ///
+  /// In zh, this message translates to:
+  /// **'已开启'**
+  String get settingOn;
+
+  /// Current value of a setting that is off
+  ///
+  /// In zh, this message translates to:
+  /// **'未开启'**
+  String get settingOff;
+
+  /// Hint under Study plan in settings
+  ///
+  /// In zh, this message translates to:
+  /// **'新卡、复习和隐藏的卡片'**
+  String get learningControlsHint;
+
+  /// Current daily new-card limit shown in settings
+  ///
+  /// In zh, this message translates to:
+  /// **'每天 {count} 张新卡'**
+  String studyPlanLimit(int count);
+
+  /// Shown in settings when there is no daily new-card limit
+  ///
+  /// In zh, this message translates to:
+  /// **'新卡不限'**
+  String get studyPlanNoLimit;
+
+  /// Hint under Mute everything
+  ///
+  /// In zh, this message translates to:
+  /// **'音乐和朗读都不出声'**
+  String get muteAllHint;
+
+  /// Switch that shows community decks and cards
+  ///
+  /// In zh, this message translates to:
+  /// **'显示社区'**
+  String get communityShow;
+
+  /// Hint under Show the community
+  ///
+  /// In zh, this message translates to:
+  /// **'关闭后只看自己的内容，已加入的卡组不受影响'**
+  String get communityShowHint;
+
+  /// Button that replaces the current background photo
+  ///
+  /// In zh, this message translates to:
+  /// **'换一张照片'**
+  String get backgroundChange;
+
+  /// Hint under Account in settings
+  ///
+  /// In zh, this message translates to:
+  /// **'登录方式、设备和你的数据'**
+  String get accountHint;
+
+  /// Group on the account page
+  ///
+  /// In zh, this message translates to:
+  /// **'登录'**
+  String get accountSignIn;
+
+  /// Group on the account page
+  ///
+  /// In zh, this message translates to:
+  /// **'你的数据'**
+  String get accountData;
+
+  /// Hint under Save a backup
+  ///
+  /// In zh, this message translates to:
+  /// **'把全部卡组和进度存成一个文件'**
+  String get backupSaveHint;
+
+  /// Hint under Restore a backup
+  ///
+  /// In zh, this message translates to:
+  /// **'从备份文件里取回卡组和进度'**
+  String get backupRestoreHint;
+
+  /// Hint under Privacy in settings
+  ///
+  /// In zh, this message translates to:
+  /// **'哪些内容会被共享，由你决定'**
+  String get privacyHint;
+
+  /// Button that signs out on this device
+  ///
+  /// In zh, this message translates to:
+  /// **'退出登录'**
+  String get signOut;
+
+  /// Title of the sign-out confirmation
+  ///
+  /// In zh, this message translates to:
+  /// **'{action}？'**
+  String signOutTitle(String action);
+
+  /// Sign-out confirmation text
+  ///
+  /// In zh, this message translates to:
+  /// **'卡片和进度都保存在服务器上。下次用邮箱和密码登录就能继续。'**
+  String get signOutMessage;
+
+  /// Leaves the built-in demo
+  ///
+  /// In zh, this message translates to:
+  /// **'退出演示'**
+  String get leaveDemo;
+
+  /// Disconnects from a server without accounts
+  ///
+  /// In zh, this message translates to:
+  /// **'断开连接'**
+  String get disconnectServer;
+
+  /// Confirmation text when disconnecting from a server without accounts
+  ///
+  /// In zh, this message translates to:
+  /// **'卡片和进度都保存在服务器上。下次输入服务器地址就能继续。'**
+  String get disconnectMessage;
+
+  /// Title of the confirmation before changing server
+  ///
+  /// In zh, this message translates to:
+  /// **'换一台服务器？'**
+  String get changeServerTitle;
+
+  /// Signs out and goes to the server address page
+  ///
+  /// In zh, this message translates to:
+  /// **'换一台服务器'**
+  String get changeServerAction;
+
+  /// Hint under Use a different server
+  ///
+  /// In zh, this message translates to:
+  /// **'会先退出登录，再输入新的服务器地址'**
+  String get changeServerHint;
+
+  /// Group on the Advanced page
+  ///
+  /// In zh, this message translates to:
+  /// **'AI'**
+  String get advancedAi;
+
+  /// Group on the Advanced page
+  ///
+  /// In zh, this message translates to:
+  /// **'故障排查'**
+  String get advancedTroubleshooting;
+
+  /// Hint under Use your own AI
+  ///
+  /// In zh, this message translates to:
+  /// **'用自己的密钥生成讲解和例句'**
+  String get byoAiHint;
+
+  /// Hint under Connect an AI assistant
+  ///
+  /// In zh, this message translates to:
+  /// **'让 Claude 或 Codex 替你做卡片'**
+  String get mcpHint;
+
+  /// Software version of the server
+  ///
+  /// In zh, this message translates to:
+  /// **'版本 {version}'**
+  String serverVersion(String version);
+
+  /// Note under the usage list
+  ///
+  /// In zh, this message translates to:
+  /// **'服务器可能为每个账号设有上限，每月重新计算。'**
+  String get usageHint;
+
+  /// Section title above the target recall slider
+  ///
+  /// In zh, this message translates to:
+  /// **'复习的频率'**
+  String get retentionTitle;
+
+  /// Note under the empty hidden-card list
+  ///
+  /// In zh, this message translates to:
+  /// **'学习时可以在“更多”里隐藏卡片，隐藏后会出现在这里。'**
+  String get hiddenHint;
+
+  /// Accessible name of the button that brings a hidden card back
+  ///
+  /// In zh, this message translates to:
+  /// **'恢复学习：{title}'**
+  String resumeCardNamed(String title);
+
+  /// Shown for a sign-in provider that is not linked
+  ///
+  /// In zh, this message translates to:
+  /// **'未连接'**
+  String get notLinked;
+
+  /// Hint under Download my data
+  ///
+  /// In zh, this message translates to:
+  /// **'账号信息、学习记录和设置'**
+  String get exportHint;
+
+  /// Hint under Download the workspace’s cards
+  ///
+  /// In zh, this message translates to:
+  /// **'包含这个工作区的全部卡组和素材'**
+  String get workspaceExportHint;
+
+  /// Group on the account page
+  ///
+  /// In zh, this message translates to:
+  /// **'工作区'**
+  String get workspaceSection;
+
+  /// Note under the workspace group
+  ///
+  /// In zh, this message translates to:
+  /// **'工作区是和别人共用卡片的地方。只有自己用时，不用理会这些选项。'**
+  String get workspaceHint;
+
+  /// Opens the workspace chooser
+  ///
+  /// In zh, this message translates to:
+  /// **'切换工作区'**
+  String get workspaceSwitch;
+
+  /// Confirmation title
+  ///
+  /// In zh, this message translates to:
+  /// **'离开这个工作区？'**
+  String get leaveWorkspaceTitle;
+
+  /// Confirmation text before leaving a workspace
+  ///
+  /// In zh, this message translates to:
+  /// **'你在这个工作区的学习进度会删除，且无法恢复。共用的卡片会留给其他成员。'**
+  String get leaveWorkspaceWarning;
+
+  /// Confirmation title
+  ///
+  /// In zh, this message translates to:
+  /// **'删除这个工作区？'**
+  String get deleteWorkspaceTitle;
+
+  /// Confirmation text before deleting a workspace
+  ///
+  /// In zh, this message translates to:
+  /// **'工作区里的全部卡片和素材会从所有成员那里删除，且无法恢复。'**
+  String get deleteWorkspaceWarning;
+
+  /// Confirmation title
+  ///
+  /// In zh, this message translates to:
+  /// **'删除你的账号？'**
+  String get closeAccountTitle;
+
+  /// Confirmation text before deleting an account
+  ///
+  /// In zh, this message translates to:
+  /// **'你的账号、学习进度，以及只有你在用的卡片会从这台服务器删除，且无法恢复。想保留的话，请先备份。'**
+  String get closeAccountWarning;
+
+  /// Extra line in the account deletion confirmation
+  ///
+  /// In zh, this message translates to:
+  /// **'{count, plural, other{只有你在用的 {count} 个工作区也会一起删除。}}'**
+  String closeAccountWorkspaces(int count);
+
+  /// Confirmation title
+  ///
+  /// In zh, this message translates to:
+  /// **'退出所有设备？'**
+  String get logoutEverywhereTitle;
+
+  /// Hint under Settings in My space
+  ///
+  /// In zh, this message translates to:
+  /// **'提醒、声音、外观和账号'**
+  String get profileSettingsHint;
+
+  /// Page listing devices that are signed in
+  ///
+  /// In zh, this message translates to:
+  /// **'登录过的设备'**
+  String get accessDevicesTitle;
+
+  /// Page listing AI assistants and API keys
+  ///
+  /// In zh, this message translates to:
+  /// **'已连接的应用和密钥'**
+  String get accessAppsTitle;
+
+  /// Hint under Connected apps and keys
+  ///
+  /// In zh, this message translates to:
+  /// **'查看或移除能操作你卡片的应用'**
+  String get accessAppsHint;
+
+  /// Intro on the connected apps page
+  ///
+  /// In zh, this message translates to:
+  /// **'这些应用和密钥可以操作你的卡片。不认识或不再使用的，可以移除。'**
+  String get accessAppsIntro;
+
+  /// Name of a signed-in device without a label
+  ///
+  /// In zh, this message translates to:
+  /// **'设备'**
+  String get accessDevice;
+
+  /// Name of a connected app without a label
+  ///
+  /// In zh, this message translates to:
+  /// **'应用'**
+  String get accessApp;
+
+  /// Signs one device out
+  ///
+  /// In zh, this message translates to:
+  /// **'退出'**
+  String get accessSignOut;
+
+  /// Confirmation title
+  ///
+  /// In zh, this message translates to:
+  /// **'让这台设备退出登录？'**
+  String get accessSignOutTitle;
+
+  /// Confirmation text
+  ///
+  /// In zh, this message translates to:
+  /// **'那台设备需要重新登录才能继续使用。'**
+  String get accessSignOutHint;
+
+  /// Confirmation text when signing out the current device
+  ///
+  /// In zh, this message translates to:
+  /// **'这是你正在使用的设备，你需要重新登录。'**
+  String get accessCurrentHint;
+
+  /// One permission of a connected app or key
+  ///
+  /// In zh, this message translates to:
+  /// **'{scope, select, content_read{查看卡片} content_write{新增和修改卡片} feed_read{查看学习内容} feedback_write{记录作答} media_read{查看图片和声音} media_write{添加图片和声音} tts_generate{生成语音} community_publish{提交公开卡组} other{其他操作}}'**
+  String accessScope(String scope);
+
+  /// Separator between items in a short list
+  ///
+  /// In zh, this message translates to:
+  /// **'、'**
+  String get listSeparator;
+
+  /// Title of the password reset page before signing in
+  ///
+  /// In zh, this message translates to:
+  /// **'忘记密码'**
+  String get passwordResetTitle;
+
+  /// Section title
+  ///
+  /// In zh, this message translates to:
+  /// **'修改密码'**
+  String get passwordChangeTitle;
+
+  /// Note under Change password
+  ///
+  /// In zh, this message translates to:
+  /// **'修改后，所有设备、AI 助手和密钥都要重新登录或连接。'**
+  String get passwordChangeHint;
+
+  /// Section title
+  ///
+  /// In zh, this message translates to:
+  /// **'用邮件重设密码'**
+  String get passwordForgotTitle;
+
+  /// Note under the reset section
+  ///
+  /// In zh, this message translates to:
+  /// **'验证码 30 分钟内有效。重设后，所有设备、AI 助手和密钥都要重新登录或连接。'**
+  String get passwordForgotHint;
+
+  /// Section title
+  ///
+  /// In zh, this message translates to:
+  /// **'验证邮箱'**
+  String get passwordVerifyTitle;
+
+  /// Group on the privacy page
+  ///
+  /// In zh, this message translates to:
+  /// **'政策与条款'**
+  String get privacyAgreements;
+
+  /// Version of a policy
+  ///
+  /// In zh, this message translates to:
+  /// **'版本 {version}'**
+  String privacyVersion(String version);
+
+  /// Row that asks whether the person is an adult
+  ///
+  /// In zh, this message translates to:
+  /// **'是否成年'**
+  String get privacyAgeQuestion;
+
+  /// Group on the privacy page
+  ///
+  /// In zh, this message translates to:
+  /// **'可以共享给其他服务的内容'**
+  String get privacyPurposes;
+
+  /// What a data-sharing choice sends
+  ///
+  /// In zh, this message translates to:
+  /// **'{kind, select, external_ai{把卡片内容、你的提问和语言发送给外部 AI 服务} external_tts{把要朗读的文字发送给外部语音服务} diagnostics{发送出错时的技术信息，不含卡片内容} research{用途见隐私政策} other{只能关闭，不能再打开}}'**
+  String privacyPurposeHint(String kind);
+
+  /// Shown when choices are required before studying
+  ///
+  /// In zh, this message translates to:
+  /// **'开始学习前，请先确认下面几项。'**
+  String get privacyGateHint;
+
+  /// Intro on the MCP page
+  ///
+  /// In zh, this message translates to:
+  /// **'连接后，AI 助手可以按你的要求新建、整理和修改卡片。'**
+  String get mcpIntro;
+
+  /// First step on the MCP page
+  ///
+  /// In zh, this message translates to:
+  /// **'1. 添加这个地址'**
+  String get mcpStepConnect;
+
+  /// Second step on the MCP page
+  ///
+  /// In zh, this message translates to:
+  /// **'2. 用浏览器登录'**
+  String get mcpStepSignIn;
+
+  /// Third step on the MCP page
+  ///
+  /// In zh, this message translates to:
+  /// **'3. 随时查看或移除'**
+  String get mcpStepManage;
+
+  /// Group of fields for the AI service
+  ///
+  /// In zh, this message translates to:
+  /// **'AI 服务'**
+  String get byoAiProvider;
+
+  /// Helper text under the service address
+  ///
+  /// In zh, this message translates to:
+  /// **'在服务的说明里通常叫 Base URL'**
+  String get byoAiBaseHint;
+
+  /// Helper text under the key
+  ///
+  /// In zh, this message translates to:
+  /// **'在服务的网站上创建，只保存在这台设备上'**
+  String get byoAiKeyHint;
+
+  /// Hint under Stop using it
+  ///
+  /// In zh, this message translates to:
+  /// **'不再向它发送内容，密钥仍会保留'**
+  String get byoAiWithdrawHint;
+
+  /// Confirmation title
+  ///
+  /// In zh, this message translates to:
+  /// **'删除密钥和设置？'**
+  String get byoAiDeleteTitle;
+
+  /// Confirmation text
+  ///
+  /// In zh, this message translates to:
+  /// **'想再使用时，需要重新填写。'**
+  String get byoAiDeleteMessage;
+
+  /// Shown when the server has no policy configured
+  ///
+  /// In zh, this message translates to:
+  /// **'这台服务器没有设置隐私政策，外部 AI 和语音服务因此保持关闭。有疑问请联系管理员。'**
+  String get privacyNoPolicy;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

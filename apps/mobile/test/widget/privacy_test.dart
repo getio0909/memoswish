@@ -9,6 +9,7 @@ import 'package:memoswish/domain/domain.dart';
 import 'package:memoswish/presentation/connect/connect_controller.dart';
 import 'package:memoswish/presentation/connect/connect_screen.dart';
 import 'package:memoswish/presentation/l10n/app_localizations.dart';
+import 'package:memoswish/presentation/layout/setting_row.dart';
 import 'package:memoswish/presentation/privacy/privacy_controller.dart';
 import 'package:memoswish/presentation/privacy/privacy_screen.dart';
 import 'package:memoswish/presentation/providers.dart';
@@ -228,7 +229,7 @@ void main() {
     await show(tester, c, const PrivacyGate(child: Text('private feed')));
     await tester.pumpAndSettle();
     expect(find.text('private feed'), findsNothing);
-    expect(find.text(testZh.privacyRouteBlocked), findsOneWidget);
+    expect(find.textContaining(testZh.privacyRouteBlocked), findsOneWidget);
     await tester.scrollUntilVisible(find.byKey(const ValueKey('privacy-account-rights')), 250);
     expect(find.byKey(const ValueKey('privacy-account-rights')), findsOneWidget);
     expect(find.byKey(const ValueKey('privacy-logout')), findsOneWidget);
@@ -321,8 +322,8 @@ void main() {
     final ai = find.byKey(const ValueKey('privacy-purpose-external_ai'));
     final tts = find.byKey(const ValueKey('privacy-purpose-external_tts'));
     await tester.scrollUntilVisible(tts, 250);
-    expect(tester.widget<SwitchListTile>(ai).value, true);
-    expect(tester.widget<SwitchListTile>(tts).value, false);
+    expect(tester.widget<SettingSwitch>(ai).value, true);
+    expect(tester.widget<SettingSwitch>(tts).value, false);
     await tester.ensureVisible(ai);
     await tester.tap(ai);
     await tester.pumpAndSettle();
@@ -393,7 +394,7 @@ void main() {
       await tester.ensureVisible(find.byKey(const ValueKey('privacy-reload')));
       await tester.tap(find.byKey(const ValueKey('privacy-reload')));
       await tester.pumpAndSettle();
-      expect(tester.widget<SwitchListTile>(ai).value, false);
+      expect(tester.widget<SettingSwitch>(ai).value, false);
     });
   }
   test('in-flight update serializes switching; A response cannot mutate B state', () async {

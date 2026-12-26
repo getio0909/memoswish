@@ -245,11 +245,11 @@ void main() {
                 final (page, target) = switch (screen) {
                   'connect' => (const ConnectScreen(), s.selectDemo),
                   'account' => (const AccountScreen(), s.closeAccount),
-                  'workspace' => (const WorkspaceScreen(), s.logout),
+                  'workspace' => (const WorkspaceScreen(), s.logoutEverywhere),
                   'password' => (const PasswordScreen(baseUrl: 'https://learn.example'), s.passwordReset),
                   'access' => (AccessScreen(session: session), s.accessNext),
-                  'privacy' => (const PrivacyScreen(), s.privacyDisconnect),
-                  'settings' => (const SettingsScreen(), s.logout),
+                  'privacy' => (const PrivacyScreen(), s.privacyPurpose('external_tts')),
+                  'settings' => (const SettingsScreen(), s.disconnectServer),
                   'diagnostics' => (
                     const Scaffold(body: ScreenList(children: [DiagnosticControl()])),
                     s.diagnosticNotice,
@@ -698,7 +698,7 @@ void main() {
         await tester.pumpAndSettle();
         final s = lookupAppLocalizations(Locale(language));
         final trigger = switch (command) {
-          'revoke' => find.text(s.accessRevoke),
+          'revoke' => find.text(s.accessSignOut),
           'leave' => find.byKey(const ValueKey('leave-workspace')),
           'delete' => find.byKey(const ValueKey('delete-workspace')),
           _ => find.byKey(const ValueKey('close-account')),
@@ -709,8 +709,12 @@ void main() {
           await tester.pumpAndSettle();
           final localized = lookupAppLocalizations(Locale(locale));
           final warning = command == 'revoke'
-              ? localized.accessConfirmHint
-              : tester.widget<Text>(find.textContaining(localized.lifecycleWarning)).data!;
+              ? localized.accessSignOutHint
+              : switch (command) {
+                  'leave' => localized.leaveWorkspaceWarning,
+                  'delete' => localized.deleteWorkspaceWarning,
+                  _ => localized.closeAccountWarning,
+                };
           await _readWarningEnd(tester, warning);
           final confirm = find.descendant(of: find.byType(AlertDialog), matching: find.byType(FilledButton));
           expect(confirm.hitTestable(), findsOneWidget);
@@ -802,14 +806,14 @@ void main() {
               '$locale reset rect: ${tester.getRect(reset)}; body: ${tester.getRect(find.byType(ScreenList))}; inset: ${MediaQuery.of(tester.element(find.byType(PasswordScreen))).viewInsets.bottom}',
         );
         expect(tester.getBottomRight(reset).dy, lessThanOrEqualTo(568 - 180));
-        expect(tester.widget<OutlinedButton>(reset).onPressed, isNotNull);
+        expect(tester.widget<FilledButton>(reset).onPressed, isNotNull);
         expect(find.bySemanticsLabel(lookupAppLocalizations(Locale(locale)).passwordReset), findsOneWidget);
         expect(tester.widget<TextField>(field).controller!.text, 'synthetic-retained-input');
         if (locale == 'en') {
-          final title = find.text(lookupAppLocalizations(const Locale('en')).passwordTitle);
-          final scroll = Scrollable.of(tester.element(title)).position;
+          final scroll = Scrollable.of(tester.element(reset)).position;
           expect(scroll.maxScrollExtent, greaterThan(0));
-          Focus.of(tester.element(title)).requestFocus();
+          scroll.jumpTo(0);
+          Focus.of(tester.element(find.descendant(of: reset, matching: find.byType(Text)))).requestFocus();
           await tester.pumpAndSettle();
           await tester.sendKeyEvent(LogicalKeyboardKey.pageDown);
           await tester.pumpAndSettle();

@@ -8,7 +8,7 @@
     "description": "Study status when the current privacy policy could not be verified"
   },
   "@@locale": "en",
-  "privacyTitle": "Privacy and data use",
+  "privacyTitle": "Privacy",
   "@privacyTitle": {
     "description": "界面文案 privacyTitle"
   },
@@ -28,19 +28,19 @@
   "@privacyUnavailable": {
     "description": "界面文案 privacyUnavailable"
   },
-  "privacyLinkFailed": "Cannot open the policy link. Check the operator address or browser and retry.",
+  "privacyLinkFailed": "Couldn’t open this page. Try again later.",
   "@privacyLinkFailed": {
     "description": "界面文案 privacyLinkFailed"
   },
-  "privacyUnsupported": "This server has no privacy settings. Contact the operator for its policy.",
+  "privacyUnsupported": "This server has no privacy settings. Ask the person who runs it about its policy.",
   "@privacyUnsupported": {
     "description": "界面文案 privacyUnsupported"
   },
-  "privacyNoticeChoice": "I have read the current privacy notice",
+  "privacyNoticeChoice": "I’ve read the privacy policy",
   "@privacyNoticeChoice": {
     "description": "界面文案 privacyNoticeChoice"
   },
-  "privacyTermsChoice": "I accept the current terms of service",
+  "privacyTermsChoice": "I accept the terms of service",
   "@privacyTermsChoice": {
     "description": "界面文案 privacyTermsChoice"
   },
@@ -48,27 +48,27 @@
   "@privacyAge": {
     "description": "界面文案 privacyAge"
   },
-  "privacyRegion": "Choose your region",
+  "privacyRegion": "Your region",
   "@privacyRegion": {
     "description": "界面文案 privacyRegion"
   },
-  "privacyOtherRegion": "Other or unknown region",
+  "privacyOtherRegion": "Another region, or not sure",
   "@privacyOtherRegion": {
     "description": "界面文案 privacyOtherRegion"
   },
-  "privacyAdult": "I declare that I meet the age of majority in my region",
+  "privacyAdult": "I’m an adult where I live",
   "@privacyAdult": {
     "description": "界面文案 privacyAdult"
   },
-  "privacyUnderage": "I am underage",
+  "privacyUnderage": "I’m under age",
   "@privacyUnderage": {
     "description": "界面文案 privacyUnderage"
   },
-  "privacyUnknownAge": "Age unknown or withheld",
+  "privacyUnknownAge": "I’d rather not say",
   "@privacyUnknownAge": {
     "description": "界面文案 privacyUnknownAge"
   },
-  "privacyAgeHint": "Age is self-declared for routing only. Unknown age, underage users and unsupported regions cannot enter hosted learning or external transfers.",
+  "privacyAgeHint": "You fill this in yourself. It only decides whether you can study here.",
   "@privacyAgeHint": {
     "description": "界面文案 privacyAgeHint"
   },
@@ -76,7 +76,7 @@
   "@privacyAgeSave": {
     "description": "界面文案 privacyAgeSave"
   },
-  "privacyRouteBlocked": "These choices cannot enter hosted learning. You can use the offline demo or sign in to manage privacy, export or delete data.",
+  "privacyRouteBlocked": "With these answers you can’t study on this server. You can still try the demo, or download and delete your data.",
   "@privacyRouteBlocked": {
     "description": "界面文案 privacyRouteBlocked"
   },
@@ -88,33 +88,25 @@
   "@privacyRegistrationClosed": {
     "description": "界面文案 privacyRegistrationClosed"
   },
-  "privacyTransfer": "External AI may receive card content, questions and language. External speech may receive text to read. Review recipients, regions and retention in the operator policy, then choose each purpose separately. Purpose consent applies to your current workspace. Notice, terms and age records belong to your account.",
+  "privacyTransfer": "You can turn each one off at any time. Nothing new is sent after that, but what was already sent can’t be called back. These choices apply to this workspace. The privacy policy says who receives the data, where, and for how long.",
   "@privacyTransfer": {
     "description": "界面文案 privacyTransfer"
   },
-  "privacyWithdrawal": "Turn off a switch to withdraw consent. Once confirmed, the server blocks new admissions. Admitted transfers may already have started and cannot be recalled. Invalid results are withheld. Billing and cleanup evidence may remain. Historical content and backups follow the operator retention and restoration policy.",
-  "@privacyWithdrawal": {
-    "description": "界面文案 privacyWithdrawal"
-  },
-  "privacySaveFailed": "Cannot confirm privacy state or save results. Reload the server state before choosing. Conflicts and offline state never count as consent.",
+  "privacySaveFailed": "Couldn’t load or save your choices, so nothing counts as agreed. Try again.",
   "@privacySaveFailed": {
     "description": "界面文案 privacySaveFailed"
   },
-  "privacyOldPurpose": "Consent for an older policy. Withdraw and choose again under the current policy.",
+  "privacyOldPurpose": "You agreed to an older policy. Turn this off and on again to agree to the current one.",
   "@privacyOldPurpose": {
     "description": "界面文案 privacyOldPurpose"
   },
-  "privacyRefresh": "Reload policy and state",
+  "privacyRefresh": "Try again",
   "@privacyRefresh": {
     "description": "界面文案 privacyRefresh"
   },
-  "privacyRights": "Manage account, export or delete data",
+  "privacyRights": "Manage your account, or download and delete your data",
   "@privacyRights": {
     "description": "界面文案 privacyRights"
-  },
-  "privacyDisconnect": "Disconnect",
-  "@privacyDisconnect": {
-    "description": "界面文案 privacyDisconnect"
   },
   "privacyHeuristic": "These key points come from built-in rules. A teacher hasn’t reviewed them, and they may contain mistakes.",
   "@privacyHeuristic": {
@@ -360,7 +352,7 @@
   "@explainLoading": {
     "description": "界面文案 explainLoading"
   },
-  "debugHud": "Live debug HUD",
+  "debugHud": "Show debug overlay",
   "@debugHud": {
     "description": "界面文案 debugHud"
   },
@@ -368,39 +360,27 @@
   "@server": {
     "description": "界面文案 server"
   },
-  "deploymentMode": "Server type",
-  "@deploymentMode": {
-    "description": "界面文案 deploymentMode"
-  },
-  "singleUser": "Personal (no sign-in)",
+  "singleUser": "Personal, no sign-in",
   "@singleUser": {
     "description": "界面文案 singleUser"
   },
-  "multiTenant": "Multiple users",
+  "multiTenant": "For several people",
   "@multiTenant": {
     "description": "界面文案 multiTenant"
   },
-  "account": "Account",
-  "@account": {
-    "description": "界面文案 account"
-  },
-  "muteAll": "Mute audio (BGM and speech)",
+  "muteAll": "Mute everything",
   "@muteAll": {
     "description": "界面文案 muteAll"
   },
-  "bgmVolume": "Background music volume",
+  "bgmVolume": "Background music",
   "@bgmVolume": {
     "description": "界面文案 bgmVolume"
   },
-  "logout": "Disconnect / Sign out",
-  "@logout": {
-    "description": "界面文案 logout"
-  },
-  "pendingFeedback": "Pending learning events",
+  "pendingFeedback": "Answers waiting to upload",
   "@pendingFeedback": {
     "description": "界面文案 pendingFeedback"
   },
-  "prefetchHitRate": "Prefetch hit rate",
+  "prefetchHitRate": "Cards loaded in advance",
   "@prefetchHitRate": {
     "description": "界面文案 prefetchHitRate"
   },
@@ -412,11 +392,11 @@
   "@localeZh": {
     "description": "界面文案 localeZh"
   },
-  "refreshToken": "Renew sign-in",
+  "refreshToken": "Check my sign-in",
   "@refreshToken": {
     "description": "界面文案 refreshToken"
   },
-  "tokenRefreshed": "Sign-in renewed",
+  "tokenRefreshed": "You’re signed in",
   "@tokenRefreshed": {
     "description": "界面文案 tokenRefreshed"
   },
@@ -440,23 +420,19 @@
   "@deleteWorkspace": {
     "description": "界面文案 deleteWorkspace"
   },
-  "closeAccount": "Close account",
+  "closeAccount": "Delete account",
   "@closeAccount": {
     "description": "界面文案 closeAccount"
   },
-  "workspaceExport": "Export workspace materials",
+  "workspaceExport": "Download the workspace’s cards",
   "@workspaceExport": {
     "description": "界面文案 workspaceExport"
   },
-  "lifecycleWarning": "Leaving removes your workspace learning data and preserves shared materials. Deleting a workspace removes shared materials for every member. Closing an account removes personal data across this server and deletes the confirmed exclusive workspaces listed below. Local cleanup covers data with verified ownership.",
-  "@lifecycleWarning": {
-    "description": "界面文案 lifecycleWarning"
-  },
-  "explicitCommand": "This account has multiple workspaces. Choose Leave workspace, Delete workspace or Close account explicitly.",
+  "explicitCommand": "Your account is in more than one workspace. Choose Leave workspace, Delete workspace or Delete account.",
   "@explicitCommand": {
     "description": "界面文案 explicitCommand"
   },
-  "legacyLifecycle": "This server uses legacy account deletion rules. Upgrade for separate workspace and account actions.",
+  "legacyLifecycle": "This server is older and uses its earlier rules for deleting accounts.",
   "@legacyLifecycle": {
     "description": "界面文案 legacyLifecycle"
   },
@@ -489,28 +465,19 @@
   "@socialError": {
     "description": "界面文案 socialError"
   },
-  "accountTitle": "Manage account",
+  "accountTitle": "Account",
   "@accountTitle": {
     "description": "界面文案 accountTitle"
   },
-  "identitiesTitle": "Linked identities",
+  "identitiesTitle": "Other ways to sign in",
   "@identitiesTitle": {
     "description": "界面文案 identitiesTitle"
   },
-  "noIdentities": "No linked identities",
-  "@noIdentities": {
-    "description": "界面文案 noIdentities"
-  },
-  "linkAction": "Link {name}",
+  "linkAction": "Connect",
   "@linkAction": {
-    "description": "界面文案 linkAction",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
+    "description": "Links an outside account for signing in"
   },
-  "unlinkAction": "Unlink",
+  "unlinkAction": "Disconnect",
   "@unlinkAction": {
     "description": "界面文案 unlinkAction"
   },
@@ -518,35 +485,27 @@
   "@recentAuth": {
     "description": "界面文案 recentAuth"
   },
-  "exportAction": "Save and share complete account export",
+  "exportAction": "Download my data",
   "@exportAction": {
     "description": "界面文案 exportAction"
   },
-  "eraseAction": "Permanently erase account",
-  "@eraseAction": {
-    "description": "界面文案 eraseAction"
-  },
-  "eraseWarning": "This cannot be undone. Owners erase the entire workspace and all members; other members erase their own account and learning data. Credentials are revoked and asset cleanup may continue in the background. Local caches will also be cleared.",
+  "eraseWarning": "This can’t be undone. If you own the workspace, the whole workspace and its members are deleted too. Otherwise only your account and study history are.",
   "@eraseWarning": {
     "description": "界面文案 eraseWarning"
   },
-  "eraseConfirm": "Confirm permanent erasure",
-  "@eraseConfirm": {
-    "description": "界面文案 eraseConfirm"
-  },
-  "erasePending": "Account revoked. External cleanup continues in the background.",
+  "erasePending": "Account deleted. The server is still removing the remaining files.",
   "@erasePending": {
     "description": "界面文案 erasePending"
   },
-  "eraseDone": "Account erased",
+  "eraseDone": "Account deleted",
   "@eraseDone": {
     "description": "界面文案 eraseDone"
   },
-  "accountError": "Operation failed. Retry, or sign in again if linking/unlinking was refused. The last login method cannot be removed.",
+  "accountError": "That didn’t work. Try again, or sign in again first. The last way to sign in can’t be disconnected.",
   "@accountError": {
     "description": "界面文案 accountError"
   },
-  "exportSaved": "Complete export saved in app documents. Use system sharing to save a copy.",
+  "exportSaved": "File saved. Use Share to keep another copy.",
   "@exportSaved": {
     "description": "界面文案 exportSaved"
   },
@@ -558,11 +517,11 @@
   "@noWorkspaces": {
     "description": "界面文案 noWorkspaces"
   },
-  "logoutEverywhere": "Sign out all App sessions on this server",
+  "logoutEverywhere": "Sign out everywhere",
   "@logoutEverywhere": {
     "description": "界面文案 logoutEverywhere"
   },
-  "logoutScope": "Covers this account’s App sessions on this server. API tokens and MCP grants remain active.",
+  "logoutScope": "Every device using this account has to sign in again. Connected AI assistants and keys keep working.",
   "@logoutScope": {
     "description": "界面文案 logoutScope"
   },
@@ -623,7 +582,7 @@
   "@renderFallback": {
     "description": "界面文案 renderFallback"
   },
-  "privacyPurpose": "{kind, select, external_ai{External AI parsing (optional)} external_tts{External speech synthesis (optional)} diagnostics{Diagnostics (optional)} research{Research (optional)} other{Unknown purpose (withdrawal only)}}",
+  "privacyPurpose": "{kind, select, external_ai{AI explanations} external_tts{More natural voices} diagnostics{Error reports} research{Research} other{Other use}}",
   "@privacyPurpose": {
     "description": "界面文案 privacyPurpose",
     "placeholders": {
@@ -707,11 +666,11 @@
   "@localeEn": {
     "description": "英文语言选项"
   },
-  "passwordTitle": "Password and email verification",
+  "passwordTitle": "Password and email",
   "@passwordTitle": {
     "description": "密码与邮箱验证页面文案 title"
   },
-  "passwordEmail": "Sign-in email",
+  "passwordEmail": "Email",
   "@passwordEmail": {
     "description": "密码与邮箱验证页面文案 email"
   },
@@ -719,19 +678,19 @@
   "@passwordCurrent": {
     "description": "密码与邮箱验证页面文案 current"
   },
-  "passwordNext": "New password (at least 8 characters)",
+  "passwordNext": "New password",
   "@passwordNext": {
     "description": "密码与邮箱验证页面文案 next"
   },
-  "passwordCode": "One-time code from email",
+  "passwordCode": "Code from the email",
   "@passwordCode": {
     "description": "密码与邮箱验证页面文案 code"
   },
-  "passwordVerify": "Send verification email",
+  "passwordVerify": "Send me a code",
   "@passwordVerify": {
     "description": "密码与邮箱验证页面文案 verify"
   },
-  "passwordResend": "Resend verification email",
+  "passwordResend": "Send a new code",
   "@passwordResend": {
     "description": "密码与邮箱验证页面文案 resend"
   },
@@ -739,79 +698,80 @@
   "@passwordConfirm": {
     "description": "密码与邮箱验证页面文案 confirm"
   },
-  "passwordRequestReset": "Send password reset email",
+  "passwordRequestReset": "Email me a reset code",
   "@passwordRequestReset": {
     "description": "密码与邮箱验证页面文案 requestReset"
   },
-  "passwordReset": "Reset password",
+  "passwordReset": "Set new password",
   "@passwordReset": {
     "description": "密码与邮箱验证页面文案 reset"
   },
-  "passwordChange": "Change password and revoke all access",
+  "passwordChange": "Change password",
   "@passwordChange": {
     "description": "密码与邮箱验证页面文案 change"
   },
-  "passwordAccepted": "If eligible, an email will be sent to the sign-in address. Codes expire in 30 minutes; resending replaces the old code. Retry if no email arrives.",
+  "passwordAccepted": "If this email can be used, a code arrives within a few minutes. Asking again cancels the earlier code.",
   "@passwordAccepted": {
     "description": "密码与邮箱验证页面文案 accepted"
   },
-  "passwordVerified": "Email verified and available for password recovery.",
+  "passwordVerified": "Your email is verified and can reset your password.",
   "@passwordVerified": {
     "description": "密码与邮箱验证页面文案 verified"
   },
-  "passwordResetDone": "Password reset. Previous App, API and OAuth access is revoked. Return to sign in.",
+  "passwordResetDone": "Password updated. Sign in with the new one.",
   "@passwordResetDone": {
     "description": "密码与邮箱验证页面文案 resetDone"
   },
-  "passwordError": "Could not complete the operation. Check the password or code and its expiry. If a password change lost its connection, sign in with the new password; do not replay automatically.",
+  "passwordError": "That didn’t work. Check the password or code; the code may have expired. If the connection dropped while you changed it, try the new password first.",
   "@passwordError": {
     "description": "密码与邮箱验证页面文案 error"
   },
-  "passwordNoPassword": "This account has no enabled local password.",
+  "passwordNoPassword": "This account has no password.",
   "@passwordNoPassword": {
     "description": "密码与邮箱验证页面文案 noPassword"
   },
-  "passwordNoMail": "Email recovery is not enabled on this deployment. You can change the existing password; contact the local operator for recovery.",
+  "passwordNoMail": "This server can’t send email. If you forget your password, ask the person who runs it.",
   "@passwordNoMail": {
     "description": "密码与邮箱验证页面文案 noMail"
   },
-  "passwordUnverified": "The sign-in email is unverified and cannot recover the account.",
-  "@passwordUnverified": {
-    "description": "密码与邮箱验证页面文案 unverified"
-  },
-  "passwordHint": "Legacy email addresses are unverified. Prove the current password and enter the emailed code first. Changing or resetting a password revokes all App, API and OAuth access and requires sign-in again.",
+  "passwordHint": "Only a verified email can reset your password. Enter your current password, then the code we send.",
   "@passwordHint": {
     "description": "密码与邮箱验证页面文案 hint"
   },
-  "diagnosticTitle": "Send error diagnostics (optional)",
+  "diagnosticTitle": "Send error reports",
   "@diagnosticTitle": {
     "description": "诊断界面文案 diagnosticTitle"
   },
-  "diagnosticDescription": "Off by default and linked to your account in this workspace. Sends only build version, platform, error category and module categories, without exception text, learning content or raw stack traces. Reports expire after 7 days. See the server policy for cleanup, backups and recipients.",
+  "diagnosticDescription": "Sends only the app version, platform and type of error, never your cards. Reports are linked to your account and deleted after 7 days.",
   "@diagnosticDescription": {
     "description": "诊断界面文案 diagnosticDescription"
   },
-  "diagnosticUnavailable": "Diagnostics are not authorized. First complete this server’s current notice, terms, and adult region eligibility records.",
+  "diagnosticUnavailable": "To turn this on, first confirm the policy, your age and region in Privacy.",
   "@diagnosticUnavailable": {
     "description": "诊断界面文案 diagnosticUnavailable"
   },
-  "diagnosticFailed": "Diagnostic authorization could not be verified. Collection is off.",
+  "diagnosticFailed": "Couldn’t confirm this just now, so it is off.",
   "@diagnosticFailed": {
     "description": "诊断界面文案 diagnosticFailed"
   },
-  "diagnosticPolicy": "Diagnostic purpose version",
+  "diagnosticPolicy": "Policy version {version}",
   "@diagnosticPolicy": {
-    "description": "诊断界面文案 diagnosticPolicy"
+    "description": "诊断界面文案 diagnosticPolicy",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
   },
-  "diagnosticNotice": "View the server privacy policy and recipients",
+  "diagnosticNotice": "Privacy policy",
   "@diagnosticNotice": {
     "description": "诊断界面文案 diagnosticNotice"
   },
-  "diagnosticWithdraw": "Withdraw previous diagnostic consent",
+  "diagnosticWithdraw": "Withdraw my earlier consent",
   "@diagnosticWithdraw": {
     "description": "诊断界面文案 diagnosticWithdraw"
   },
-  "diagnosticRetry": "Retry verification or withdrawal",
+  "diagnosticRetry": "Try again",
   "@diagnosticRetry": {
     "description": "诊断界面文案 diagnosticRetry"
   },
@@ -1058,26 +1018,24 @@
       }
     }
   },
-  "accessTitle": "Manage access",
-  "accessHint": "Review this account’s sessions, API tokens and Agent grants. Revoke only the selected access.",
-  "accessSessions": "Sessions",
-  "accessTokens": "API tokens",
-  "accessGrants": "Agent grants",
-  "accessActive": "Active",
-  "accessRevoked": "Revoked",
+  "accessHint": "If you see a device you don’t recognize, sign it out and change your password.",
+  "accessTokens": "API keys",
+  "accessGrants": "AI assistants",
+  "accessActive": "Has access",
+  "accessRevoked": "Removed",
   "accessExpired": "Expired",
-  "accessInactive": "Inactive",
-  "accessUnknown": "Unknown status",
-  "accessCurrent": "Current session",
-  "accessEmpty": "No access records in this category",
-  "accessRevoke": "Revoke access",
-  "accessConfirm": "Revoke selected access?",
-  "accessConfirmHint": "This access will no longer work or refresh. Revoking the current session signs you out.",
-  "accessError": "Could not load or revoke access. Refresh to check its current status.",
-  "accessChanged": "Your session changed. Reopen this page from your account.",
+  "accessInactive": "Not in use",
+  "accessUnknown": "Status unknown",
+  "accessCurrent": "This device",
+  "accessEmpty": "Nothing here yet",
+  "accessRevoke": "Remove",
+  "accessConfirm": "Remove this access?",
+  "accessConfirmHint": "It can no longer use your cards. You can connect it again later.",
+  "accessError": "Couldn’t load or update this. Try again.",
+  "accessChanged": "Your sign-in has changed. Go back and open this page again.",
   "accessNext": "Next page",
-  "accessRefresh": "Refresh list",
-  "accessExpiry": "Expires: {date}",
+  "accessRefresh": "Refresh",
+  "accessExpiry": "Until {date}",
   "@accessExpiry": {
     "description": "访问管理界面 accessExpiry",
     "placeholders": {
@@ -1086,7 +1044,7 @@
       }
     }
   },
-  "accessAuthTime": "Signed in: {date}",
+  "accessAuthTime": "Signed in {date}",
   "@accessAuthTime": {
     "description": "访问管理界面 accessAuthTime",
     "placeholders": {
@@ -1095,20 +1053,11 @@
       }
     }
   },
-  "accessTenant": "Workspace: {tenant}",
-  "@accessTenant": {
-    "description": "访问管理界面 accessTenant",
-    "placeholders": {
-      "tenant": {
-        "type": "String"
-      }
-    }
-  },
-  "accessScopesLimited": "Some requested permissions are no longer granted by your current role.",
+  "accessScopesLimited": "Some of these no longer apply to your role",
   "@accessScopesLimited": {
     "description": "访问管理界面的角色权限受限提示"
   },
-  "accessScopes": "Scopes: {scopes}",
+  "accessScopes": "Can: {scopes}",
   "@accessScopes": {
     "description": "访问管理界面 accessScopes",
     "placeholders": {
@@ -1117,14 +1066,8 @@
       }
     }
   },
-  "@accessTitle": {
-    "description": "访问管理界面 accessTitle"
-  },
   "@accessHint": {
     "description": "访问管理界面 accessHint"
-  },
-  "@accessSessions": {
-    "description": "访问管理界面 accessSessions"
   },
   "@accessTokens": {
     "description": "访问管理界面 accessTokens"
@@ -1228,24 +1171,23 @@
       }
     }
   },
-  "learningControls": "Study schedule",
-  "retentionLabel": "Target recall",
-  "retentionHelp": "The share of cards you want to still remember when they come up for review. Higher means more frequent reviews. Changes apply from now on and don’t alter your history.",
-  "controlsUnavailable": "Study schedule is unavailable, and changes aren’t saved. Reconnect and try again.",
-  "controlsUnsaved": "We couldn’t confirm that your change was saved. Reload to see the current settings.",
-  "controlsSaved": "Saved. This applies to the cards that come next",
+  "learningControls": "Study plan",
+  "retentionLabel": "How much to remember",
+  "retentionHelp": "Higher means more reviews and fewer forgotten cards. Lower means less to do each day. Applies from now on.",
+  "controlsUnavailable": "Connect to your server to change the study plan.",
+  "controlsUnsaved": "Couldn’t confirm that this was saved. Load it again before changing it.",
+  "controlsSaved": "Saved",
   "controlsSaving": "Saving, please wait",
-  "controlsReload": "Reload",
-  "controlsSave": "Save target recall",
-  "controlsDefault": "Use the server default",
+  "controlsReload": "Load again",
+  "controlsDefault": "Use the recommended setting",
   "hiddenCards": "Hidden cards",
   "hiddenEmpty": "No hidden cards",
   "suspendCard": "Hide until I bring it back",
   "buryCard": "Hide for 24 hours",
-  "resumeCard": "Resume learning",
+  "resumeCard": "Bring back",
   "hiddenSuspended": "Hidden until you bring it back",
   "hiddenBuried": "Hidden for 24 hours",
-  "hiddenMore": "Load more hidden cards",
+  "hiddenMore": "Show more",
   "hideChoice": "Hide this card",
   "controlsCancel": "Cancel",
   "@learningControls": {
@@ -1271,9 +1213,6 @@
   },
   "@controlsReload": {
     "description": "Learning scheduling control: controlsReload"
-  },
-  "@controlsSave": {
-    "description": "Learning scheduling control: controlsSave"
   },
   "@controlsDefault": {
     "description": "Learning scheduling control: controlsDefault"
@@ -1361,7 +1300,7 @@
       }
     }
   },
-  "serverProtocol": "Protocol {version}",
+  "serverProtocol": "protocol {version}",
   "@serverProtocol": {
     "description": "服务器协议版本标签",
     "placeholders": {
@@ -1403,54 +1342,41 @@
   "@customBackground": {
     "description": "UI1 appearance control customBackground"
   },
-  "backgroundDefault": "Theme default",
+  "backgroundDefault": "Plain",
   "@backgroundDefault": {
     "description": "UI1 appearance control backgroundDefault"
   },
-  "backgroundRose": "Rose gradient",
+  "backgroundRose": "Rose",
   "@backgroundRose": {
     "description": "UI1 appearance control backgroundRose"
   },
-  "backgroundOcean": "Ocean gradient",
+  "backgroundOcean": "Ocean",
   "@backgroundOcean": {
     "description": "UI1 appearance control backgroundOcean"
   },
-  "backgroundForest": "Forest green",
+  "backgroundForest": "Forest",
   "@backgroundForest": {
     "description": "UI1 appearance control backgroundForest"
   },
-  "backgroundImage": "Device image",
+  "backgroundImage": "My photo",
   "@backgroundImage": {
     "description": "UI1 appearance control backgroundImage"
   },
-  "backgroundPick": "Choose an image",
+  "backgroundPick": "Use my own photo",
   "@backgroundPick": {
     "description": "UI1 appearance control backgroundPick"
   },
-  "backgroundLocalOnly": "Saved only on this device. Removed when you reset the background, sign out or switch profiles.",
+  "backgroundLocalOnly": "Your photo stays on this device. It is removed when you pick another background, sign out or switch accounts.",
   "@backgroundLocalOnly": {
     "description": "UI1 appearance control backgroundLocalOnly"
   },
-  "backgroundDim": "Extra dimming",
+  "backgroundDim": "Darken",
   "@backgroundDim": {
     "description": "UI1 appearance control backgroundDim"
   },
   "backgroundBlur": "Blur",
   "@backgroundBlur": {
     "description": "UI1 appearance control backgroundBlur"
-  },
-  "backgroundBlurValue": "{value} blur units",
-  "@backgroundBlurValue": {
-    "description": "UI1 appearance control backgroundBlurValue",
-    "placeholders": {
-      "value": {
-        "type": "int"
-      }
-    }
-  },
-  "backgroundReset": "Reset background",
-  "@backgroundReset": {
-    "description": "UI1 appearance control backgroundReset"
   },
   "appearanceError": "Could not update appearance. Try again.",
   "@appearanceError": {
@@ -1482,31 +1408,27 @@
       }
     }
   },
-  "disconnectToSwitch": "Sign out and change server",
-  "@disconnectToSwitch": {
-    "description": "退出当前会话并返回服务器选择页"
-  },
-  "mcpHelpTitle": "AI agents (MCP)",
+  "mcpHelpTitle": "Connect an AI assistant (MCP)",
   "@mcpHelpTitle": {
     "description": "AI 助手 / MCP"
   },
-  "mcpEndpoint": "MCP server URL",
+  "mcpEndpoint": "Server address",
   "@mcpEndpoint": {
     "description": "MCP 服务地址"
   },
-  "mcpClientHelp": "For a server reachable from the Claude cloud, add this URL as a custom connector in Claude Desktop or use the Claude Code command below. In other clients, select Streamable HTTP and OAuth. If prompted for a client ID, use the one registered by your server operator.",
+  "mcpClientHelp": "In Claude, add it as a custom connector, or run a command above. In other apps, choose Streamable HTTP and OAuth. If asked for a client ID, get it from the person who runs the server. The server must be reachable from the internet.",
   "@mcpClientHelp": {
     "description": "如果 Claude 云端可以访问此服务器，可在 Claude Desktop 中用此地址添加自定义连接器，或使用下方的 Claude Code 命令。其他客户端选择 Streamable HTTP 和 OAuth。如需客户端 ID，请使用服务管理员预先注册的 ID。"
   },
-  "mcpWorkspaceId": "Current workspace ID",
+  "mcpWorkspaceId": "Workspace ID",
   "@mcpWorkspaceId": {
     "description": "工作区 ID"
   },
-  "mcpConsentHint": "Sign in with your account password in the browser. Paste this workspace ID into the login form. Check the workspace and permissions before approving. The agent stays in that workspace if you switch workspaces in the app.",
+  "mcpConsentHint": "Sign in with your account password, paste the workspace ID into the form, and check the permissions before you agree. Switching workspace in the app later doesn’t move the assistant.",
   "@mcpConsentHint": {
     "description": "在浏览器中用自己的账户密码登录，将下方工作区 ID 粘贴到登录表单。核对工作区和权限后再授权。之后在 App 中切换工作区，不会改变助手的授权范围。"
   },
-  "mcpUnconfirmed": "This server has not advertised workspace selection for MCP. Ask the operator whether MCP OAuth is enabled. On older servers, check the default workspace shown before approving.",
+  "mcpUnconfirmed": "This server doesn’t say whether you can choose a workspace. Check the one shown before you agree, or ask the person who runs it.",
   "@mcpUnconfirmed": {
     "description": "此服务器未声明支持选择 MCP 工作区。请向管理员确认是否启用了 MCP OAuth。旧版服务器会使用默认工作区，请在授权前核对。"
   },
@@ -1518,15 +1440,15 @@
   "@mcpCli": {
     "description": "Codex CLI（终端）"
   },
-  "mcpCommunityPublishHelp": "To propose a community deck, the assistant needs explicit community:publish consent. Save your public pseudonym in the publishing screen. Review each proposal in the app or at its browser confirmation link before publishing.",
+  "mcpCommunityPublishHelp": "To propose a public deck, the assistant needs your separate consent. The deck then waits in Shared decks until you publish it.",
   "@mcpCommunityPublishHelp": {
     "description": "社区提案的授权和本人确认流程"
   },
-  "mcpGrantHelp": "Open Agent grants to review connected clients and revoke their access.",
+  "mcpGrantHelp": "See the assistants you connected",
   "@mcpGrantHelp": {
     "description": "打开「Agent 授权」查看已连接的客户端，可逐项撤销授权。"
   },
-  "mcpNoInventory": "This session cannot manage agent grants in the app. Use client-side OAuth revocation if available, or ask your server operator for help.",
+  "mcpNoInventory": "Disconnect in the assistant’s own app, or ask the person who runs the server.",
   "@mcpNoInventory": {
     "description": "当前会话无法在 App 内管理助手授权。可使用客户端提供的 OAuth 撤销功能，或联系服务管理员。"
   },
@@ -1550,10 +1472,6 @@
   "communitySignIn": "Sign in or register",
   "@communitySignIn": {
     "description": "登录或注册"
-  },
-  "communityOwn": "Hide the community",
-  "@communityOwn": {
-    "description": "隐藏社区"
   },
   "communityAdded": "Added to your learning",
   "@communityAdded": {
@@ -1757,10 +1675,6 @@
       }
     }
   },
-  "communityOwnHint": "Stop showing community decks and cards. Decks you added stay in your study list.",
-  "@communityOwnHint": {
-    "description": "Community feed, settings, and attribution"
-  },
   "communityAttribution": "Community attribution",
   "@communityAttribution": {
     "description": "Community feed, settings, and attribution"
@@ -1874,7 +1788,7 @@
   "@navUnavailable": {
     "description": "navUnavailable"
   },
-  "settingsAccount": "Account",
+  "settingsAccount": "Account and data",
   "@settingsAccount": {
     "description": "settingsAccount"
   },
@@ -1894,17 +1808,9 @@
   "@cardTextLarger": {
     "description": "本机学习卡片字号设置"
   },
-  "settingsLearning": "Learning preferences",
-  "@settingsLearning": {
-    "description": "settingsLearning"
-  },
   "settingsAppearance": "Appearance",
   "@settingsAppearance": {
     "description": "settingsAppearance"
-  },
-  "settingsAbout": "About",
-  "@settingsAbout": {
-    "description": "settingsAbout"
   },
   "closeDeckPicker": "Close deck picker",
   "@closeDeckPicker": {
@@ -2454,15 +2360,15 @@
   "@serverInfoRefreshUnknown": {
     "description": "界面文案 serverInfoRefreshUnknown"
   },
-  "listenMode": "Listen mode",
+  "listenMode": "Read cards aloud",
   "@listenMode": {
     "description": "界面文案 listenMode"
   },
-  "listenModeDescription": "Hear the front title when a card settles and the first example when you flip it.",
+  "listenModeDescription": "Says the front when a card opens, and the first example when you turn it over",
   "@listenModeDescription": {
     "description": "界面文案 listenModeDescription"
   },
-  "pronunciationRate": "Pronunciation speed",
+  "pronunciationRate": "Reading speed",
   "@pronunciationRate": {
     "description": "界面文案 pronunciationRate"
   },
@@ -2476,7 +2382,7 @@
   "@pronunciationEnableServer": {
     "description": "前往隐私页启用服务端发音的入口"
   },
-  "pronunciationRecipient": "Server speech sends the selected card text and language to ElevenLabs.",
+  "pronunciationRecipient": "The speech service is ElevenLabs.",
   "@pronunciationRecipient": {
     "description": "外部语音用途的接收方说明"
   },
@@ -2504,23 +2410,23 @@
       }
     }
   },
-  "byoAiTitle": "AI assistant",
+  "byoAiTitle": "Use your own AI",
   "@byoAiTitle": {
     "description": "AI 助手界面文案 byoAiTitle"
   },
-  "byoAiEnable": "Use my own AI provider",
+  "byoAiEnable": "Use my own AI service",
   "@byoAiEnable": {
     "description": "AI 助手界面文案 byoAiEnable"
   },
-  "byoAiSettingsHint": "Your phone connects directly to the OpenAI-compatible provider you configure. Save to apply changes.",
+  "byoAiSettingsHint": "Explanations and examples come from the AI service you choose. Your phone connects to it directly, and it bills you. Any service that speaks the OpenAI format works.",
   "@byoAiSettingsHint": {
     "description": "AI 助手界面文案 byoAiSettingsHint"
   },
-  "byoAiBase": "API base URL",
+  "byoAiBase": "Service address",
   "@byoAiBase": {
     "description": "AI 助手界面文案 byoAiBase"
   },
-  "byoAiKey": "API key",
+  "byoAiKey": "Key",
   "@byoAiKey": {
     "description": "AI 助手界面文案 byoAiKey"
   },
@@ -2528,31 +2434,31 @@
   "@byoAiKeySaved": {
     "description": "AI 助手界面文案 byoAiKeySaved"
   },
-  "byoAiModel": "Model ID",
+  "byoAiModel": "Model",
   "@byoAiModel": {
     "description": "AI 助手界面文案 byoAiModel"
   },
-  "byoAiDailyCap": "Daily request limit",
+  "byoAiDailyCap": "Most uses a day",
   "@byoAiDailyCap": {
     "description": "AI 助手界面文案 byoAiDailyCap"
   },
-  "byoAiCapHint": "1–200 requests per UTC day, including model fetches and connection tests.",
+  "byoAiCapHint": "From 1 to 200, so the bill stays in check. Choosing a model and testing count too.",
   "@byoAiCapHint": {
     "description": "AI 助手界面文案 byoAiCapHint"
   },
-  "byoAiFetchModels": "Fetch models",
+  "byoAiFetchModels": "Choose a model from the list",
   "@byoAiFetchModels": {
     "description": "AI 助手界面文案 byoAiFetchModels"
   },
-  "byoAiTest": "Test connection",
+  "byoAiTest": "Test the connection",
   "@byoAiTest": {
     "description": "AI 助手界面文案 byoAiTest"
   },
-  "byoAiSave": "Save settings",
+  "byoAiSave": "Save",
   "@byoAiSave": {
     "description": "AI 助手界面文案 byoAiSave"
   },
-  "byoAiWithdraw": "Withdraw consent",
+  "byoAiWithdraw": "Stop using it",
   "@byoAiWithdraw": {
     "description": "AI 助手界面文案 byoAiWithdraw"
   },
@@ -2576,7 +2482,7 @@
   "@byoAiAgree": {
     "description": "AI 助手界面文案 byoAiAgree"
   },
-  "byoAiInvalid": "Check the URL, API key, model ID, and daily limit. Use HTTPS. HTTP is available for localhost and supported local IP addresses.",
+  "byoAiInvalid": "Check the address, key, model and daily number. The address needs https, except for this device or your local network.",
   "@byoAiInvalid": {
     "description": "AI 助手界面文案 byoAiInvalid"
   },
@@ -2592,19 +2498,19 @@
   "@byoAiModelsUnavailable": {
     "description": "AI 助手界面文案 byoAiModelsUnavailable"
   },
-  "byoAiConnected": "Connection test passed.",
+  "byoAiConnected": "The connection works",
   "@byoAiConnected": {
     "description": "AI 助手界面文案 byoAiConnected"
   },
-  "byoAiSaved": "AI settings saved.",
+  "byoAiSaved": "Saved",
   "@byoAiSaved": {
     "description": "AI 助手界面文案 byoAiSaved"
   },
-  "byoAiWithdrawn": "Consent withdrawn. Your AI provider is turned off.",
+  "byoAiWithdrawn": "Your AI service is turned off",
   "@byoAiWithdrawn": {
     "description": "AI 助手界面文案 byoAiWithdrawn"
   },
-  "byoAiDeleted": "Key, settings, and consent deleted.",
+  "byoAiDeleted": "Deleted",
   "@byoAiDeleted": {
     "description": "AI 助手界面文案 byoAiDeleted"
   },
@@ -2801,7 +2707,7 @@
   "@authServiceUnavailable": {
     "description": "登录或注册时服务器繁忙或暂时不可用的提示"
   },
-  "communityHiddenBlocked": "Hidden decks and blocked authors",
+  "communityHiddenBlocked": "Hidden decks and authors",
   "@communityHiddenBlocked": {
     "description": "Community controls: settings entry for hidden decks and blocked authors"
   },
@@ -2885,11 +2791,11 @@
   "@contentCardDeleted": {
     "description": "Content editor: card deleted notice"
   },
-  "usageTitle": "Usage this month",
+  "usageTitle": "This month’s usage",
   "@usageTitle": {
     "description": "Settings: plan usage screen title"
   },
-  "usagePeriod": "Period: {period}",
+  "usagePeriod": "{period}",
   "@usagePeriod": {
     "description": "Usage: billing period label",
     "placeholders": {
@@ -2898,15 +2804,15 @@
       }
     }
   },
-  "usageTtsChars": "Speech characters",
+  "usageTtsChars": "Characters turned into speech",
   "@usageTtsChars": {
     "description": "Usage: TTS characters metric"
   },
-  "usageMcpCalls": "Agent (MCP) calls",
+  "usageMcpCalls": "AI assistant actions",
   "@usageMcpCalls": {
     "description": "Usage: MCP calls metric"
   },
-  "usageCardWrites": "Card writes",
+  "usageCardWrites": "Cards added or changed",
   "@usageCardWrites": {
     "description": "Usage: card writes metric"
   },
@@ -2940,7 +2846,7 @@
       }
     }
   },
-  "usageUnavailable": "Usage isn’t available right now.",
+  "usageUnavailable": "Couldn’t load your usage.",
   "@usageUnavailable": {
     "description": "Usage: load failed"
   },
@@ -3038,11 +2944,11 @@
   "@activityUnavailable": {
     "description": "Shown when the activity request failed."
   },
-  "dailyNewTitle": "New cards per day",
+  "dailyNewTitle": "New cards a day",
   "@dailyNewTitle": {
     "description": "Heading of the daily new-card limit."
   },
-  "dailyNewHelp": "Only limits cards you haven’t seen before. Reviews are never held back, and the count restarts at midnight on this device.",
+  "dailyNewHelp": "Only limits cards you haven’t seen. Reviews are never held back. Starts again at midnight.",
   "@dailyNewHelp": {
     "description": "Explains the daily new-card limit."
   },
@@ -3327,7 +3233,7 @@
   "@backupTitle": {
     "description": "Back up or move your cards."
   },
-  "backupHint": "Keep a copy, or take everything to another server",
+  "backupHint": "Keep a copy, or move to another server",
   "@backupHint": {
     "description": "Back up or move your cards."
   },
@@ -3739,5 +3645,397 @@
   "publishChanges": "What changed (optional)",
   "@publishChanges": {
     "description": "Optional field describing what changed in a new public version"
+  },
+  "settingsStudy": "Study",
+  "@settingsStudy": {
+    "description": "Settings group for the study plan and reminders"
+  },
+  "settingsSound": "Sound",
+  "@settingsSound": {
+    "description": "Settings group for reading aloud and music"
+  },
+  "settingsCommunity": "Community",
+  "@settingsCommunity": {
+    "description": "Settings group for the community"
+  },
+  "settingsMore": "More",
+  "@settingsMore": {
+    "description": "Last settings group: advanced and about"
+  },
+  "settingsAdvancedHint": "AI keys, connected apps, server and troubleshooting",
+  "@settingsAdvancedHint": {
+    "description": "Hint under Advanced in settings"
+  },
+  "settingOn": "On",
+  "@settingOn": {
+    "description": "Current value of a setting that is on"
+  },
+  "settingOff": "Off",
+  "@settingOff": {
+    "description": "Current value of a setting that is off"
+  },
+  "learningControlsHint": "New cards, reviews and hidden cards",
+  "@learningControlsHint": {
+    "description": "Hint under Study plan in settings"
+  },
+  "studyPlanLimit": "{count} new a day",
+  "@studyPlanLimit": {
+    "description": "Current daily new-card limit shown in settings",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "studyPlanNoLimit": "No daily limit",
+  "@studyPlanNoLimit": {
+    "description": "Shown in settings when there is no daily new-card limit"
+  },
+  "muteAllHint": "No music and no reading aloud",
+  "@muteAllHint": {
+    "description": "Hint under Mute everything"
+  },
+  "communityShow": "Show the community",
+  "@communityShow": {
+    "description": "Switch that shows community decks and cards"
+  },
+  "communityShowHint": "Turn this off to see only your own cards. Decks you added stay",
+  "@communityShowHint": {
+    "description": "Hint under Show the community"
+  },
+  "backgroundChange": "Choose another photo",
+  "@backgroundChange": {
+    "description": "Button that replaces the current background photo"
+  },
+  "accountHint": "Sign-in, devices and your data",
+  "@accountHint": {
+    "description": "Hint under Account in settings"
+  },
+  "accountSignIn": "Sign-in",
+  "@accountSignIn": {
+    "description": "Group on the account page"
+  },
+  "accountData": "Your data",
+  "@accountData": {
+    "description": "Group on the account page"
+  },
+  "backupSaveHint": "Puts all your decks and progress in one file",
+  "@backupSaveHint": {
+    "description": "Hint under Save a backup"
+  },
+  "backupRestoreHint": "Brings decks and progress back from a file",
+  "@backupRestoreHint": {
+    "description": "Hint under Restore a backup"
+  },
+  "privacyHint": "What is shared, and your choices",
+  "@privacyHint": {
+    "description": "Hint under Privacy in settings"
+  },
+  "signOut": "Sign out",
+  "@signOut": {
+    "description": "Button that signs out on this device"
+  },
+  "signOutTitle": "{action}?",
+  "@signOutTitle": {
+    "description": "Title of the sign-out confirmation",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "signOutMessage": "Your cards and progress are kept on the server. Sign in with your email and password to continue.",
+  "@signOutMessage": {
+    "description": "Sign-out confirmation text"
+  },
+  "leaveDemo": "Leave the demo",
+  "@leaveDemo": {
+    "description": "Leaves the built-in demo"
+  },
+  "disconnectServer": "Disconnect",
+  "@disconnectServer": {
+    "description": "Disconnects from a server without accounts"
+  },
+  "disconnectMessage": "Your cards and progress are kept on the server. Enter its address to connect again.",
+  "@disconnectMessage": {
+    "description": "Confirmation text when disconnecting from a server without accounts"
+  },
+  "changeServerTitle": "Use a different server?",
+  "@changeServerTitle": {
+    "description": "Title of the confirmation before changing server"
+  },
+  "changeServerAction": "Use a different server",
+  "@changeServerAction": {
+    "description": "Signs out and goes to the server address page"
+  },
+  "changeServerHint": "Signs you out first, then asks for the new address",
+  "@changeServerHint": {
+    "description": "Hint under Use a different server"
+  },
+  "advancedAi": "AI",
+  "@advancedAi": {
+    "description": "Group on the Advanced page"
+  },
+  "advancedTroubleshooting": "Troubleshooting",
+  "@advancedTroubleshooting": {
+    "description": "Group on the Advanced page"
+  },
+  "byoAiHint": "Explanations and examples with your own key",
+  "@byoAiHint": {
+    "description": "Hint under Use your own AI"
+  },
+  "mcpHint": "Let Claude or Codex make cards for you",
+  "@mcpHint": {
+    "description": "Hint under Connect an AI assistant"
+  },
+  "serverVersion": "Version {version}",
+  "@serverVersion": {
+    "description": "Software version of the server",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "usageHint": "The server may set a limit for each account. Counts start again every month.",
+  "@usageHint": {
+    "description": "Note under the usage list"
+  },
+  "retentionTitle": "How often to review",
+  "@retentionTitle": {
+    "description": "Section title above the target recall slider"
+  },
+  "hiddenHint": "You can hide a card from More while studying. Hidden cards show up here.",
+  "@hiddenHint": {
+    "description": "Note under the empty hidden-card list"
+  },
+  "resumeCardNamed": "Bring back: {title}",
+  "@resumeCardNamed": {
+    "description": "Accessible name of the button that brings a hidden card back",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notLinked": "Not connected",
+  "@notLinked": {
+    "description": "Shown for a sign-in provider that is not linked"
+  },
+  "exportHint": "Account details, study history and settings",
+  "@exportHint": {
+    "description": "Hint under Download my data"
+  },
+  "workspaceExportHint": "All decks and files in this workspace",
+  "@workspaceExportHint": {
+    "description": "Hint under Download the workspace’s cards"
+  },
+  "workspaceSection": "Workspace",
+  "@workspaceSection": {
+    "description": "Group on the account page"
+  },
+  "workspaceHint": "A workspace is where people share cards. If you study on your own, you can ignore these.",
+  "@workspaceHint": {
+    "description": "Note under the workspace group"
+  },
+  "workspaceSwitch": "Switch workspace",
+  "@workspaceSwitch": {
+    "description": "Opens the workspace chooser"
+  },
+  "leaveWorkspaceTitle": "Leave this workspace?",
+  "@leaveWorkspaceTitle": {
+    "description": "Confirmation title"
+  },
+  "leaveWorkspaceWarning": "Your progress in this workspace is deleted and can’t be restored. Shared cards stay for the other members.",
+  "@leaveWorkspaceWarning": {
+    "description": "Confirmation text before leaving a workspace"
+  },
+  "deleteWorkspaceTitle": "Delete this workspace?",
+  "@deleteWorkspaceTitle": {
+    "description": "Confirmation title"
+  },
+  "deleteWorkspaceWarning": "Every card and file in it is deleted for all members. This can’t be undone.",
+  "@deleteWorkspaceWarning": {
+    "description": "Confirmation text before deleting a workspace"
+  },
+  "closeAccountTitle": "Delete your account?",
+  "@closeAccountTitle": {
+    "description": "Confirmation title"
+  },
+  "closeAccountWarning": "Your account, your progress and the cards only you use are deleted from this server. This can’t be undone. Save a backup first if you want to keep them.",
+  "@closeAccountWarning": {
+    "description": "Confirmation text before deleting an account"
+  },
+  "closeAccountWorkspaces": "{count, plural, one{{count} workspace that only you use is deleted too.} other{{count} workspaces that only you use are deleted too.}}",
+  "@closeAccountWorkspaces": {
+    "description": "Extra line in the account deletion confirmation",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "logoutEverywhereTitle": "Sign out everywhere?",
+  "@logoutEverywhereTitle": {
+    "description": "Confirmation title"
+  },
+  "profileSettingsHint": "Reminders, sound, look and account",
+  "@profileSettingsHint": {
+    "description": "Hint under Settings in My space"
+  },
+  "accessDevicesTitle": "Signed-in devices",
+  "@accessDevicesTitle": {
+    "description": "Page listing devices that are signed in"
+  },
+  "accessAppsTitle": "Connected apps and keys",
+  "@accessAppsTitle": {
+    "description": "Page listing AI assistants and API keys"
+  },
+  "accessAppsHint": "See or remove apps that can use your cards",
+  "@accessAppsHint": {
+    "description": "Hint under Connected apps and keys"
+  },
+  "accessAppsIntro": "These apps and keys can use your cards. Remove any you don’t recognize or no longer use.",
+  "@accessAppsIntro": {
+    "description": "Intro on the connected apps page"
+  },
+  "accessDevice": "Device",
+  "@accessDevice": {
+    "description": "Name of a signed-in device without a label"
+  },
+  "accessApp": "App",
+  "@accessApp": {
+    "description": "Name of a connected app without a label"
+  },
+  "accessSignOut": "Sign out",
+  "@accessSignOut": {
+    "description": "Signs one device out"
+  },
+  "accessSignOutTitle": "Sign this device out?",
+  "@accessSignOutTitle": {
+    "description": "Confirmation title"
+  },
+  "accessSignOutHint": "That device has to sign in again to continue.",
+  "@accessSignOutHint": {
+    "description": "Confirmation text"
+  },
+  "accessCurrentHint": "This is the device you are using. You’ll have to sign in again.",
+  "@accessCurrentHint": {
+    "description": "Confirmation text when signing out the current device"
+  },
+  "accessScope": "{scope, select, content_read{see your cards} content_write{add and change cards} feed_read{see what you study} feedback_write{record answers} media_read{see pictures and sound} media_write{add pictures and sound} tts_generate{make speech} community_publish{propose public decks} other{other actions}}",
+  "@accessScope": {
+    "description": "One permission of a connected app or key",
+    "placeholders": {
+      "scope": {
+        "type": "String"
+      }
+    }
+  },
+  "listSeparator": ", ",
+  "@listSeparator": {
+    "description": "Separator between items in a short list"
+  },
+  "passwordResetTitle": "Forgot password",
+  "@passwordResetTitle": {
+    "description": "Title of the password reset page before signing in"
+  },
+  "passwordChangeTitle": "Change password",
+  "@passwordChangeTitle": {
+    "description": "Section title"
+  },
+  "passwordChangeHint": "Afterwards every device, AI assistant and key has to sign in or connect again.",
+  "@passwordChangeHint": {
+    "description": "Note under Change password"
+  },
+  "passwordForgotTitle": "Reset it by email",
+  "@passwordForgotTitle": {
+    "description": "Section title"
+  },
+  "passwordForgotHint": "The code works for 30 minutes. Afterwards every device, AI assistant and key has to sign in or connect again.",
+  "@passwordForgotHint": {
+    "description": "Note under the reset section"
+  },
+  "passwordVerifyTitle": "Verify your email",
+  "@passwordVerifyTitle": {
+    "description": "Section title"
+  },
+  "privacyAgreements": "Policy and terms",
+  "@privacyAgreements": {
+    "description": "Group on the privacy page"
+  },
+  "privacyVersion": "Version {version}",
+  "@privacyVersion": {
+    "description": "Version of a policy",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyAgeQuestion": "Your age",
+  "@privacyAgeQuestion": {
+    "description": "Row that asks whether the person is an adult"
+  },
+  "privacyPurposes": "What may be shared with other services",
+  "@privacyPurposes": {
+    "description": "Group on the privacy page"
+  },
+  "privacyPurposeHint": "{kind, select, external_ai{Sends the card, your question and its language to an outside AI service} external_tts{Sends the text to read to an outside speech service} diagnostics{Sends technical details when something goes wrong, never your cards} research{Described in the privacy policy} other{You can only turn this off}}",
+  "@privacyPurposeHint": {
+    "description": "What a data-sharing choice sends",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyGateHint": "Before you start studying, confirm the points below.",
+  "@privacyGateHint": {
+    "description": "Shown when choices are required before studying"
+  },
+  "mcpIntro": "Once connected, an AI assistant can create, organize and change cards when you ask it to.",
+  "@mcpIntro": {
+    "description": "Intro on the MCP page"
+  },
+  "mcpStepConnect": "1. Add this address",
+  "@mcpStepConnect": {
+    "description": "First step on the MCP page"
+  },
+  "mcpStepSignIn": "2. Sign in from the browser",
+  "@mcpStepSignIn": {
+    "description": "Second step on the MCP page"
+  },
+  "mcpStepManage": "3. Check or remove it any time",
+  "@mcpStepManage": {
+    "description": "Third step on the MCP page"
+  },
+  "byoAiProvider": "AI service",
+  "@byoAiProvider": {
+    "description": "Group of fields for the AI service"
+  },
+  "byoAiBaseHint": "Often called the base URL in its documentation",
+  "@byoAiBaseHint": {
+    "description": "Helper text under the service address"
+  },
+  "byoAiKeyHint": "Create it on the service’s website. It stays on this device",
+  "@byoAiKeyHint": {
+    "description": "Helper text under the key"
+  },
+  "byoAiWithdrawHint": "Nothing more is sent to it. Your key is kept",
+  "@byoAiWithdrawHint": {
+    "description": "Hint under Stop using it"
+  },
+  "byoAiDeleteTitle": "Delete the key and settings?",
+  "@byoAiDeleteTitle": {
+    "description": "Confirmation title"
+  },
+  "byoAiDeleteMessage": "You’ll have to enter them again to use it.",
+  "@byoAiDeleteMessage": {
+    "description": "Confirmation text"
+  },
+  "privacyNoPolicy": "This server has no privacy policy, so outside AI and speech services stay off. Ask the person who runs it if you have questions.",
+  "@privacyNoPolicy": {
+    "description": "Shown when the server has no policy configured"
   }
 }

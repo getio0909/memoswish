@@ -67,12 +67,12 @@ abstract final class ReadingLayout {
 
   static const gap = 8.0;
 
-  /// 圆角分四级：输入框与代码条、分组、卡片和底部面板。按钮和筛选项用胶囊形。
-  static const fieldRadius = 14.0;
-  static const groupRadius = 20.0;
-  static const cardRadius = 20.0;
-  static const studyRadius = 28.0;
-  static const sheetRadius = 28.0;
+  /// 圆角分四级：按钮、输入框与筛选项、分组与列表卡片、底部面板与对话框、学习卡片。
+  static const fieldRadius = 12.0;
+  static const groupRadius = 16.0;
+  static const cardRadius = 16.0;
+  static const sheetRadius = 20.0;
+  static const studyRadius = 24.0;
   static const maxChromeFraction = 0.4;
   static const buttonStyle = ButtonStyle(minimumSize: WidgetStatePropertyAll(Size(touchTarget, touchTarget)));
 
@@ -89,6 +89,10 @@ abstract final class ReadingLayout {
     padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 12, vertical: 6)),
   );
 
+  /// 分组标题：小号、安静，只负责分组，不与内容抢注意力。
+  static TextStyle groupHeading(BuildContext context) =>
+      Theme.of(context).textTheme.labelLarge!.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant);
+
   static ListTileThemeData compactListTiles(BuildContext context) {
     final text = Theme.of(context).textTheme;
     return ListTileTheme.of(context).copyWith(
@@ -99,7 +103,11 @@ abstract final class ReadingLayout {
     );
   }
 
-  static EdgeInsets padding(double width) => EdgeInsets.all(width < 400 ? 12 : 24);
+  /// 所有页面左右留白一致：手机 16，宽屏 24。
+  static EdgeInsets padding(double width) => EdgeInsets.all(width < 600 ? 16 : 24);
+
+  /// 标题本来就比正文大，最多再放大到这个倍数，免得长词断成两截、标题占去半个屏幕。
+  static const maxTitleScale = 1.4;
 
   /// 标题按实际字号换行测量，窄屏不把页面名称裁成不可读的单行。
   static AppBar appBar(
@@ -109,11 +117,14 @@ abstract final class ReadingLayout {
     List<Widget>? actions,
     bool automaticallyImplyLeading = true,
   }) {
+    final scaler = MediaQuery.textScalerOf(context).clamp(maxScaleFactor: maxTitleScale);
+    // 返回键、标题两侧的间距和右侧按钮占去的宽度。
+    final taken = 88 + touchTarget * (actions?.length ?? 0);
     final text = TextPainter(
       text: TextSpan(text: title, style: Theme.of(context).textTheme.titleLarge),
       textDirection: Directionality.of(context),
-      textScaler: MediaQuery.textScalerOf(context),
-    )..layout(maxWidth: (MediaQuery.sizeOf(context).width - 112).clamp(48, double.infinity));
+      textScaler: scaler,
+    )..layout(maxWidth: (MediaQuery.sizeOf(context).width - taken).clamp(48, double.infinity));
     final desiredHeight = (text.height + 16).clamp(kToolbarHeight, double.infinity);
     text.dispose();
     final available =
@@ -122,12 +133,7 @@ abstract final class ReadingLayout {
         MediaQuery.paddingOf(context).vertical;
     final limit = (available * maxChromeFraction).clamp(kToolbarHeight, double.infinity);
     final height = desiredHeight.clamp(kToolbarHeight, limit);
-    final label = Text(
-      title,
-      softWrap: true,
-      overflow: TextOverflow.visible,
-      textScaler: MediaQuery.textScalerOf(context),
-    );
+    final label = Text(title, softWrap: true, overflow: TextOverflow.visible, textScaler: scaler);
     return AppBar(
       // 长标题可由读屏直接读取全文，也可聚焦后通过标准滚动键阅读。
       title: desiredHeight > height
