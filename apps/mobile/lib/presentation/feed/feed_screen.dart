@@ -270,6 +270,8 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
       final controller = ref.read(feedControllerProvider.notifier);
       if (selectedDeck != null) _selectDestination(MainDestination.study);
       if (selectedDeck != null && selectedDeck != ref.read(feedControllerProvider).selectedDeckId) {
+        // 卡组可能刚刚改名或新建。
+        unawaited(controller.loadDecks());
         controller.selectDeck(selectedDeck);
       } else {
         controller.start();
@@ -923,7 +925,11 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
                 brand: strings.appName,
                 deck: state.discovering
                     ? strings.communityBrowse
-                    : shortDeckTitle(context, state.selectedDeckTitle ?? strings.allDecks),
+                    : shortDeckTitle(
+                        context,
+                        state.selectedDeckTitle ??
+                            (state.selectedDeckId == null ? strings.allDecks : strings.communityDeck),
+                      ),
                 left: state.studyLeft,
                 selectDeck: online ? openDecks : null,
                 deckFocusNode: compact ? _deckPickerFocus : null,

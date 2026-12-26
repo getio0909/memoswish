@@ -139,7 +139,7 @@ class FeedViewState {
   /// 已产出的埋点条数（调试面板 / 测试观察）。
   final int emittedFeedback;
 
-  /// 当前选中卡组的展示名称（未选时为“全部卡组”）。
+  /// 当前选中卡组的展示名称；未选、或名称还没有取到时为空。
   String? get selectedDeckTitle {
     if (selectedDeckId == null) {
       return null;
@@ -149,7 +149,7 @@ class FeedViewState {
         return d.title;
       }
     }
-    return selectedDeckId!;
+    return null;
   }
 
   /// TTS 是否正在发声（用于字幕高亮与 UI 动效）。
@@ -977,7 +977,13 @@ class FeedController extends Notifier<FeedViewState> {
   }
 
   /// 切换卡组过滤并重新拉取首屏信息流（[deckId] 为 null 表示全部卡组）。
-  void selectDeck(String? deckId) => _selectSource(deckId: deckId);
+  void selectDeck(String? deckId) {
+    _selectSource(deckId: deckId);
+    // 刚建好的卡组还不在列表里，重新读取才有名称。
+    if (deckId != null && !state.decksLoading && state.decks.every((deck) => deck.id != deckId)) {
+      unawaited(loadDecks());
+    }
+  }
 
   /// 逐张浏览社区预览；加入卡组前不产生任何学习记录。
   void browseCommunity() => _selectSource(source: FeedSource.discover);

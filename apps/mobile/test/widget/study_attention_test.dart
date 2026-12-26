@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -19,6 +21,14 @@ class _Rounds extends FakeFeedRepository {
   _Rounds(super.pages);
   int rounds = 0;
   bool offline = false;
+  final List<Deck> listed = [];
+  Completer<void>? decksHeld;
+
+  @override
+  Future<RepositoryResult<List<Deck>>> fetchDecks() async {
+    await decksHeld?.future;
+    return liveResult([...listed]);
+  }
 
   @override
   Future<RepositoryResult<FeedPage>> fetchPage({
@@ -191,6 +201,25 @@ void main() {
     await study._settle(tester);
     expect(study.audio.activations, 2);
     expect(study.state.lifecycle, isA<FeedPlaying>());
+    await study.close(tester);
+  });
+
+  testWidgets('a deck made after the list was read shows its name and never its id', (tester) async {
+    final study = _Study([
+      _page([testCard('old')]),
+      _page([testCard('new')], session: 'sess_next'),
+    ]);
+    await study.open(tester);
+    study.repository
+      ..listed.add(Deck.fromJson({...loadFixture('deck.json'), 'id': 'deck-fresh', 'title': 'Fruit'}))
+      ..decksHeld = Completer<void>();
+    study.controller.selectDeck('deck-fresh');
+    await study._settle(tester);
+    expect(find.textContaining('deck-fresh'), findsNothing);
+    study.repository.decksHeld!.complete();
+    await study._settle(tester);
+    expect(find.text('Fruit'), findsOneWidget);
+    expect(find.textContaining('deck-fresh'), findsNothing);
     await study.close(tester);
   });
 
