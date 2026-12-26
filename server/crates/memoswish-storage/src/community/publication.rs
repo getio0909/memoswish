@@ -951,9 +951,10 @@ impl CommunityPublicationRepo for Repo {
              FROM community_source_decks s
              JOIN community_catalog c ON c.public_deck_id=s.public_deck_id
              JOIN community_versions v ON v.public_deck_id=c.public_deck_id AND v.public_version=c.current_version
+             JOIN community_authors a ON a.public_author_id=c.public_author_id
              JOIN community_author_bindings b ON b.public_author_id=c.public_author_id
              WHERE s.tenant_id=$1 AND b.tenant_id=$1 AND b.user_id=$2
-             AND c.visibility='published' AND c.taken_down=0
+             AND c.visibility='published' AND c.taken_down=0 AND v.taken_down=0 AND a.banned=0
              ORDER BY v.published_at_ms DESC,c.public_deck_id",
         )
         .bind(tenant)

@@ -36,6 +36,11 @@ final _pendingProposalsProvider = FutureProvider.autoDispose<List<CommunityPropo
   return ref.watch(communityRepositoryProvider).pending();
 }, retry: (_, _) => null);
 
+final _publicNameProvider = FutureProvider.autoDispose<String?>((ref) async {
+  ref.watch(communityRevisionProvider);
+  return (await ref.watch(communityRepositoryProvider).profile()).author?.pseudonym;
+}, retry: (_, _) => null);
+
 Future<void> openSharedDecks(BuildContext context) =>
     Navigator.of(context).push(motionPageRoute<void>(context, builder: (_) => const SharedDecksScreen()));
 
@@ -55,6 +60,24 @@ class SharedDecksScreen extends ConsumerWidget {
     final error = decks.error ?? pending.error;
     final published = decks.value;
     final proposals = pending.value ?? const <CommunityProposalPreview>[];
+
+    // AI 助手代为准备公开卡组前，要求先有公开名字，所以这里能单独设置，不必先发布一次。
+    final name = ref.watch(_publicNameProvider);
+    Future<void> rename() async {
+      final repository = ref.read(communityRepositoryProvider);
+      final chosen = await showDialog<String>(
+        context: context,
+        animationStyle: motionStyleOf(context),
+        builder: (_) => _NameDialog(name.value ?? ''),
+      );
+      if (chosen == null || !context.mounted) return;
+      try {
+        await repository.rememberAuthor(chosen);
+        if (context.mounted) ref.read(communityRevisionProvider.notifier).changed();
+      } catch (error) {
+        if (context.mounted) communityToast(context, communityError(context, error));
+      }
+    }
 
     Future<void> publish({CommunityProposalPreview? proposal}) async {
       await openPublishScreen(context, proposal: proposal);
@@ -118,17 +141,70 @@ class SharedDecksScreen extends ConsumerWidget {
             textAlign: TextAlign.center,
           ),
         ],
-        if (ref.watch(communityCardReportsProvider).asData?.value == true)
-          SectionCard.rows(
-            children: [
+        SectionCard.rows(
+          children: [
+            if (name.hasValue)
+              SettingRow(
+                key: const ValueKey('public-name'),
+                icon: Icons.badge_outlined,
+                title: s.communityName,
+                value: name.value ?? s.publicNameUnset,
+                onTap: rename,
+              ),
+            if (ref.watch(communityCardReportsProvider).asData?.value == true)
               SettingRow(
                 key: const ValueKey('owner-card-reports'),
                 icon: Icons.flag_outlined,
                 title: s.communityOwnerReports,
                 onTap: () => openOwnerCardReports(context),
               ),
-            ],
-          ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _NameDialog extends StatefulWidget {
+  const _NameDialog(this.name);
+  final String name;
+
+  @override
+  State<_NameDialog> createState() => _NameDialogState();
+}
+
+class _NameDialogState extends State<_NameDialog> {
+  late final _name = TextEditingController(text: widget.name);
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = stringsOf(context);
+    final name = _name.text.trim();
+    return AlertDialog(
+      scrollable: true,
+      title: Text(s.communityName),
+      content: TextField(
+        key: const ValueKey('public-name-field'),
+        controller: _name,
+        autofocus: true,
+        maxLength: 80,
+        decoration: InputDecoration(helperText: s.publishNameHint, helperMaxLines: 8, counterText: ''),
+        onChanged: (_) => setState(() {}),
+        onSubmitted: name.isEmpty ? null : (value) => Navigator.pop(context, value.trim()),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(s.cancelAction)),
+        FilledButton(
+          key: const ValueKey('public-name-save'),
+          onPressed: name.isEmpty ? null : () => Navigator.pop(context, name),
+          child: Text(s.saveAction),
+        ),
       ],
     );
   }

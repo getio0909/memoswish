@@ -1124,7 +1124,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mcpCommunityPublishHelp =>
-      'To propose a public deck, the assistant needs your separate consent. The deck then waits in Shared decks until you publish it.';
+      'To prepare a public deck, the assistant needs your separate consent and the public name you set in Shared decks. The deck then waits there until you publish it.';
 
   @override
   String get mcpGrantHelp => 'See the assistants you connected';
@@ -3027,4 +3027,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get privacyNoPolicy =>
       'This server has no privacy policy, so outside AI and speech services stay off. Ask the person who runs it if you have questions.';
+
+  @override
+  String get saveAction => 'Save';
+
+  @override
+  String get publicNameUnset => 'Not set yet';
 }

@@ -331,12 +331,17 @@ class _Community extends Fake implements CommunityRepository {
     return CommunityForkUpdateReceipt(copy: result, updated: 2, added: 3, archived: 1, keptLocal: 4);
   }
 
+  String? savedName = 'Paper Kite';
   @override
-  Future<CommunityAuthorProfile> profile() async =>
-      CommunityAuthorProfile(author: proposal.snapshot.attribution.author);
+  Future<CommunityAuthorProfile> profile() async => CommunityAuthorProfile(
+    author: savedName == null
+        ? null
+        : PublicAuthor(publicAuthorId: proposal.snapshot.attribution.author.publicAuthorId, pseudonym: savedName!),
+  );
   @override
   Future<void> rememberAuthor(String pseudonym) async {
     calls.add('remember:$pseudonym');
+    savedName = pseudonym;
   }
 
   @override
@@ -4101,6 +4106,39 @@ void main() {
       repo.proposeError = null;
       await tapVisible(tester, next);
       expect(approve, findsOneWidget);
+    });
+
+    testWidgets('previewing again after a change elsewhere reads the deck afresh', (tester) async {
+      await show(tester, const PublishScreen());
+      final exports = feed.exports.length;
+      await tapVisible(tester, find.byKey(const ValueKey('publish-mine')));
+      repo.proposeError = const ApiException(statusCode: 409, code: 'conflict', message: 'changed');
+      await tapVisible(tester, next);
+      expect(approve, findsNothing);
+      repo.proposeError = null;
+      await tapVisible(tester, next);
+      expect(approve, findsOneWidget);
+      expect(feed.exports.length, exports + 1);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      await tapVisible(tester, next);
+      expect(approve, findsOneWidget);
+      expect(feed.exports.length, exports + 2);
+    });
+
+    testWidgets('the public name can be set without publishing', (tester) async {
+      repo.savedName = null;
+      await show(tester, const SharedDecksScreen());
+      expect(find.text('Not set yet'), findsOneWidget);
+      await tapVisible(tester, find.byKey(const ValueKey('public-name')));
+      expect(tester.widget<FilledButton>(find.byKey(const ValueKey('public-name-save'))).onPressed, isNull);
+      await tester.enterText(find.byKey(const ValueKey('public-name-field')), ' Mia R. ');
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('public-name-save')));
+      await tester.pumpAndSettle();
+      expect(repo.calls, contains('remember:Mia R.'));
+      expect(find.text('Mia R.'), findsOneWidget);
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets('going back from the check returns to the form and leaves nothing waiting', (tester) async {

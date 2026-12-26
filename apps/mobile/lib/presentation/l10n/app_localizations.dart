@@ -2039,7 +2039,7 @@ abstract class AppLocalizations {
   /// 社区提案的授权和本人确认流程
   ///
   /// In zh, this message translates to:
-  /// **'助手要提交公开卡组，需要你单独同意。提交后会出现在“分享卡组”里，由你确认后才公开。'**
+  /// **'助手要准备公开卡组时，需要你单独同意，并先在“分享卡组”里设置公开名字。准备好的卡组在“分享卡组”里等你确认后才公开。'**
   String get mcpCommunityPublishHelp;
 
   /// 打开「Agent 授权」查看已连接的客户端，可逐项撤销授权。
@@ -5239,6 +5239,18 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'这台服务器没有设置隐私政策，外部 AI 和语音服务因此保持关闭。有疑问请联系管理员。'**
   String get privacyNoPolicy;
+
+  /// 通用的保存按钮
+  ///
+  /// In zh, this message translates to:
+  /// **'保存'**
+  String get saveAction;
+
+  /// 分享卡组页里还没有公开名字
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有设置'**
+  String get publicNameUnset;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

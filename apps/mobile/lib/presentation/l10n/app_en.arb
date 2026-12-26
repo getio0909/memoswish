@@ -1440,7 +1440,7 @@
   "@mcpCli": {
     "description": "Codex CLI（终端）"
   },
-  "mcpCommunityPublishHelp": "To propose a public deck, the assistant needs your separate consent. The deck then waits in Shared decks until you publish it.",
+  "mcpCommunityPublishHelp": "To prepare a public deck, the assistant needs your separate consent and the public name you set in Shared decks. The deck then waits there until you publish it.",
   "@mcpCommunityPublishHelp": {
     "description": "社区提案的授权和本人确认流程"
   },
@@ -4037,5 +4037,13 @@
   "privacyNoPolicy": "This server has no privacy policy, so outside AI and speech services stay off. Ask the person who runs it if you have questions.",
   "@privacyNoPolicy": {
     "description": "Shown when the server has no policy configured"
+  },
+  "saveAction": "Save",
+  "@saveAction": {
+    "description": "通用的保存按钮"
+  },
+  "publicNameUnset": "Not set yet",
+  "@publicNameUnset": {
+    "description": "分享卡组页里还没有公开名字"
   }
 }

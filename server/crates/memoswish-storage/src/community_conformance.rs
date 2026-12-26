@@ -263,6 +263,19 @@ async fn suite(
     let reports = repo.reports(&operator, None, 50).await.unwrap();
     assert_eq!(reports.len(), 3);
     assert!(reports.iter().all(|r| r.publisher_user_id.as_ref() == Some(&author.user_id)));
+    // 当前版本被下架后别人已看不到，不再列为已公开。
+    repo.moderate(
+        &operator,
+        &ModerationAction::TakeDown { public_deck_id: id.clone(), expected_version: 2 },
+        "review current version",
+    )
+    .await
+    .unwrap();
+    assert!(repo.published(source, &author).await.unwrap().is_empty());
+    repo.moderate(&operator, &ModerationAction::Restore { public_deck_id: id.clone(), expected_version: 2 }, "appeal")
+        .await
+        .unwrap();
+    assert_eq!(repo.published(source, &author).await.unwrap().len(), 1);
     repo.moderate(
         &operator,
         &ModerationAction::TakeDown { public_deck_id: id.clone(), expected_version: 1 },
