@@ -108,6 +108,7 @@ class _PublishScreenState extends ConsumerState<PublishScreen> {
     try {
       await work();
     } catch (error) {
+      if (error is ApiException && error.statusCode == 409) _pack = null;
       if (mounted) _error = error;
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -118,19 +119,22 @@ class _PublishScreenState extends ConsumerState<PublishScreen> {
     _loadFailed = true;
     final profile = await _repo.profile();
     final decks = (await ref.read(feedRepositoryProvider).fetchDecks()).requireValue();
-    final published = (ref.read(currentServerInfoProvider)?.supportsPublishedDecks ?? false)
-        ? await _repo.published()
-        : const <PublishedDeck>[];
+    await _loadPublished();
     if (!mounted) return;
     _loadFailed = false;
     if (_name.text.isEmpty) _name.text = profile.author?.pseudonym ?? '';
     _decks = decks.where((deck) => deck.cardCount > 0 && deck.revision != null).toList();
-    // 同一卡组公开过多次时，更新最近的那一份。
-    _published = {for (final item in published.reversed) item.sourceDeckId: item};
     _loaded = true;
     final wanted = _decks.where((deck) => deck.id == widget.deckId).firstOrNull;
     final chosen = wanted ?? (_decks.length == 1 ? _decks.single : null);
     if (chosen != null) await _select(chosen);
+  }
+
+  Future<void> _loadPublished() async {
+    if (!(ref.read(currentServerInfoProvider)?.supportsPublishedDecks ?? false)) return;
+    final published = await _repo.published();
+    // 同一卡组公开过多次时，更新最近的那一份。
+    if (mounted) _published = {for (final item in published.reversed) item.sourceDeckId: item};
   }
 
   /// 选中后就读取内容，草稿和张数上限在填写前说清楚。
@@ -206,7 +210,10 @@ class _PublishScreenState extends ConsumerState<PublishScreen> {
     }
     final s = stringsOf(context);
     await _run(() async {
-      if (_pack == null) await _select(_deck!);
+      if (_pack == null) {
+        await _loadPublished();
+        await _select(_deck!);
+      }
       final pack = _pack;
       if (!mounted || pack == null || _ready == 0 || pack.deck.revision == null) return;
       final name = _name.text.trim();
@@ -264,10 +271,12 @@ class _PublishScreenState extends ConsumerState<PublishScreen> {
   }
 
   /// 回去修改时撤掉刚才暂存的预览，不在待确认清单里留下一份。
+  /// 卡组可能同时在别处改过，再次预览时重新读取，不沿用旧的修订号。
   void _edit() {
     final staged = _preview!;
     setState(() {
       _preview = null;
+      _pack = null;
       _rights = false;
       _missing = false;
       _error = null;

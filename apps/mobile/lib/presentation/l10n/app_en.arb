@@ -1518,7 +1518,7 @@
   "@mcpCli": {
     "description": "Codex CLI（终端）"
   },
-  "mcpCommunityPublishHelp": "To propose a community deck, the assistant needs explicit community:publish consent. Save your public pseudonym in the publishing screen. Review each proposal in the app or at its browser confirmation link before publishing.",
+  "mcpCommunityPublishHelp": "To propose a community deck, the assistant needs explicit community:publish consent and the public name you set in Shared decks. Review each proposal in Shared decks or at its browser confirmation link before publishing.",
   "@mcpCommunityPublishHelp": {
     "description": "社区提案的授权和本人确认流程"
   },
@@ -3739,5 +3739,13 @@
   "publishChanges": "What changed (optional)",
   "@publishChanges": {
     "description": "Optional field describing what changed in a new public version"
+  },
+  "saveAction": "Save",
+  "@saveAction": {
+    "description": "通用的保存按钮"
+  },
+  "publicNameUnset": "Not set yet",
+  "@publicNameUnset": {
+    "description": "分享卡组页里还没有公开名字"
   }
 }

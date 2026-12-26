@@ -1144,7 +1144,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mcpCommunityPublishHelp =>
-      '如需让助手提议发布社区卡组，请在授权时明确授予 community:publish，并在社区发布页保存笔名。每个提案都须由你在 App 待审列表或浏览器确认链接中预览并批准。';
+      '如需让助手提议发布社区卡组，请在授权时明确授予 community:publish，并先在“分享卡组”里设置公开名字。每个提案都须由你在“分享卡组”或浏览器确认链接中预览并批准。';
 
   @override
   String get mcpGrantHelp => '打开「Agent 授权」查看已连接的客户端，可逐项撤销授权。';
@@ -2635,4 +2635,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get publishChanges => '改了什么（可不填）';
+
+  @override
+  String get saveAction => '保存';
+
+  @override
+  String get publicNameUnset => '还没有设置';
 }

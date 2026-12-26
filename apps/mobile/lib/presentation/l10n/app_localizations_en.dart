@@ -1187,7 +1187,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mcpCommunityPublishHelp =>
-      'To propose a community deck, the assistant needs explicit community:publish consent. Save your public pseudonym in the publishing screen. Review each proposal in the app or at its browser confirmation link before publishing.';
+      'To propose a community deck, the assistant needs explicit community:publish consent and the public name you set in Shared decks. Review each proposal in Shared decks or at its browser confirmation link before publishing.';
 
   @override
   String get mcpGrantHelp => 'Open Agent grants to review connected clients and revoke their access.';
@@ -2793,4 +2793,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get publishChanges => 'What changed (optional)';
+
+  @override
+  String get saveAction => 'Save';
+
+  @override
+  String get publicNameUnset => 'Not set yet';
 }

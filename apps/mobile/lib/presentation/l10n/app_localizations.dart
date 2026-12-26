@@ -2141,7 +2141,7 @@ abstract class AppLocalizations {
   /// 社区提案的授权和本人确认流程
   ///
   /// In zh, this message translates to:
-  /// **'如需让助手提议发布社区卡组，请在授权时明确授予 community:publish，并在社区发布页保存笔名。每个提案都须由你在 App 待审列表或浏览器确认链接中预览并批准。'**
+  /// **'如需让助手提议发布社区卡组，请在授权时明确授予 community:publish，并先在“分享卡组”里设置公开名字。每个提案都须由你在“分享卡组”或浏览器确认链接中预览并批准。'**
   String get mcpCommunityPublishHelp;
 
   /// 打开「Agent 授权」查看已连接的客户端，可逐项撤销授权。
@@ -4837,6 +4837,18 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'改了什么（可不填）'**
   String get publishChanges;
+
+  /// 通用的保存按钮
+  ///
+  /// In zh, this message translates to:
+  /// **'保存'**
+  String get saveAction;
+
+  /// 分享卡组页里还没有公开名字
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有设置'**
+  String get publicNameUnset;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
