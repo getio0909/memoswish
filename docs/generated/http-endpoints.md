@@ -181,6 +181,8 @@ GET 包含 Axum 自动提供的 HEAD。通配兜底也列入清单。注册不�
 | DELETE | `/v1/community/proposals/{id}` | `reject` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
 | GET | `/v1/community/proposals/{id}` | `proposal` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
 | HEAD | `/v1/community/proposals/{id}` | `proposal（GET 自动提供）` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| GET | `/v1/community/published` | `published` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
+| HEAD | `/v1/community/published` | `published（GET 自动提供）` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
 | POST | `/v1/community/reports` | `report` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
 | PUT | `/v1/community/subscription` | `subscribe` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |
 | GET | `/v1/community/subscriptions` | `subscriptions` | 所有构建，community.enabled 为 true | [源码](../../server/crates/memoswishd/src/community.rs) |

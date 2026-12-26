@@ -1,4 +1,4 @@
-# Memoswish 前后端通信协议（2.40）
+# Memoswish 前后端通信协议（2.41）
 
 ## 1. 通用约定
 
@@ -8,7 +8,7 @@
 | 时间 | 默认 RFC 3339 UTC 字符串，例如 `2026-09-21T13:33:20Z`；会话 `auth_time` 与隐私证据 `recorded_at` 使用服务端 Unix 秒 |
 | 时长 | 毫秒整数，字段名以 `_ms` 结尾 |
 | ID | 字符串（服务端使用 UUID v7），客户端不得假定格式 |
-| 版本 | `PROTOCOL_VERSION = 2.40.0`，通过 `GET /v1/server-info` 下发；主版本不同时 App 必须提示升级 |
+| 版本 | `PROTOCOL_VERSION = 2.41.0`，通过 `GET /v1/server-info` 下发；主版本不同时 App 必须提示升级 |
 | 认证 | App API 使用 `Authorization: Bearer <lts_at_ 不透明访问令牌、JWT 或 ltk_ API Token>`；MCP OAuth 启用时 `/mcp` 额外接受 `lto_at_` 访问令牌；单用户模式可省略 |
 | 错误 | App REST 非 2xx 返回 [`ApiError`](../protocol/schemas/api-error.schema.json)：`{"code": "...", "message": "..."}`；MCP 与标准 OAuth 端点使用各自错误格式 |
 | 资产 URL | 以 `/` 开头表示相对服务端 base URL；私有资产仅向配置 API 的精确 origin 及资产端点携带 `Authorization` |
@@ -175,6 +175,7 @@ Schema：[feedback-batch.schema.json](../protocol/schemas/feedback-batch.schema.
 | GET `v1/community/decks/{public_deck_id}` | 当前可见版本 | 200 PublicDeckDetail |
 | POST `v1/community/proposals` | 第一方 CommunityProposalRequest，target 指定首发或更新 | 201 CommunityProposalPreview |
 | GET `v1/community/proposals` | 本人在选定工作区的待审提案 | 200 CommunityProposalPreview 数组 |
+| GET `v1/community/published` | 本人从选定工作区公开、目前仍可见的卡组（2.41），最近发布的在前 | 200 [PublishedDeck](../protocol/fixtures/published-deck.json) 数组 |
 | GET `v1/community/proposals/{proposal_id}` | 本人登录后读取暂存预览 | 200 CommunityProposalPreview |
 | POST `v1/community/approvals` | 本人第一方 CommunityApproval | 200 PublicDeckDetail，同一批准重放返回原回执 |
 | DELETE `v1/community/proposals/{proposal_id}` | 本人拒绝待审提案 | 204 |
@@ -241,6 +242,7 @@ q 为 1–120 个 Unicode 字符，去掉首尾空白后须非空，禁止控制
 | 2.38.0 | 新增学习清单 `GET v1/learning/decks` 与 `POST v1/learning/decks/{id}/control`；信息流增加 `mode=study`，只学本人的卡片并先复习到期的，以及 `mode=discover`，登录后可以只浏览社区卡片；统计的到期数不再计入已隐藏或移出清单的卡片。 |
 | 2.39.0 | `mode=study` 学完到期和新卡后返回空页，刚才没记住的卡片约 10 分钟后或队列末尾再出现；新增 `mode=practice` 提前练习未到期的卡片；两者的响应带 `progress`。到期数与投放采用相同口径。手机时间比服务器快时，按上传时间校正复习时间。 |
 | 2.40.0 | 信息流、学习统计和学习清单接受 `utc_offset_minutes`，按本地学习日判断到期，学完当天的卡片后当天不再有新的到期卡片。朗读循环次数不再影响评分和收藏；看过答案或要点后停留超过 2 分钟也计为一次复习。不再返回 `recommended_retention`。新增 `GET`/`POST v1/learning/decks/{id}/progress`，备份和搬家时读取、恢复学习进度。社区目录接受 `sort`。 |
+| 2.41.0 | 新增 `GET v1/community/published`，列出本人公开的卡组和它们在工作区里的来源，App 据此更新已有作品，不再重复发布。服务端以 `published-decks-v1` 声明支持。 |
 | 2.37.0 | 反馈增加可选 `recall_failed`，长按改判为 Hard；学习偏好增加每日新卡上限与保持率建议；新增 `GET v1/stats/activity`、`DELETE v1/decks/{deck_id}`；解释增加可选 `task`（更多例句、检查句子）；复习历史、隐藏卡片、隐藏卡组和屏蔽作者返回可选名称。 |
 | 2.36.0 | 访客刷流 `GET v1/community/feed` 接受可选 `preferred_community_language`，同主要语言的卡组排在前面，其余随后。 |
 | 2.35.0 | 密码注册增加可选 consent，托管开户与告知、条款和成年地区声明同事务提交。 |
