@@ -166,14 +166,18 @@ class _PrivacyGateState extends ConsumerState<PrivacyGate> {
       fit: StackFit.expand,
       children: [
         Visibility(visible: !_decisionRequired, maintainState: true, child: widget.child),
-        if (_decisionRequired) const PrivacyScreen(),
+        if (_decisionRequired) const PrivacyScreen(gate: true),
       ],
     );
   }
 }
 
 class PrivacyScreen extends ConsumerWidget {
-  const PrivacyScreen({super.key});
+  const PrivacyScreen({super.key, this.gate = false});
+
+  /// 必须先做选择时，这一页是唯一的出口，请求失败也要留着账号与退出；平时从设置进来，这两项在上一页。
+  final bool gate;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final session = ref.watch(sessionProvider);
@@ -184,8 +188,6 @@ class PrivacyScreen extends ConsumerWidget {
     final view = state?.asData?.value;
     final s = stringsOf(context);
     final notifier = ref.read(privacyControllerProvider.notifier);
-    // 只有必须先做选择时，这一页才是唯一的出口；平时从设置进来，这两项在上一页。
-    final gate = ref.watch(studyAccessProvider) == StudyAccess.decision;
 
     final kinds = {
       ...?view?.policy.purposeVersions.keys,
