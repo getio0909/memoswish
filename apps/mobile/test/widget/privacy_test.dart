@@ -198,6 +198,18 @@ void main() {
       expect(seen, isNot(contains(StudyAccess.checking)));
     });
 
+    test('new terms on the server ask for consent again', () async {
+      network.deploymentPolicy = const PrivacyPolicy(
+        hosted: true,
+        noticeVersion: 'n1',
+        termsVersion: 't2',
+        allowedRegions: ['region-a'],
+      );
+      await renew();
+      await renew();
+      expect(container.read(studyAccessProvider), StudyAccess.decision);
+    });
+
     test('a lost connection keeps the last answer and a refusal does not', () async {
       network.stateFailure = const NetworkException('Offline');
       await renew();
