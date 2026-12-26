@@ -114,6 +114,19 @@ class Session {
     rotationPending: pending,
   );
 
+  /// 服务器升级后沿用同一登录，只换成最近读到的服务器信息。
+  Session withServerInfo(ServerInfo info) => Session(
+    mode: mode,
+    baseUrl: baseUrl,
+    serverInfo: info,
+    accessToken: accessToken,
+    expiresAt: expiresAt,
+    user: user,
+    accountCredentials: accountCredentials,
+    workspaceCredentials: workspaceCredentials,
+    rotationPending: rotationPending,
+  );
+
   /// 令牌是否已过期。
   bool isExpired(DateTime nowUtc) => expiresAt != null && !nowUtc.isBefore(expiresAt!);
 

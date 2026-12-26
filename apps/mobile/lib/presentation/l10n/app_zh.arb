@@ -1518,10 +1518,6 @@
   "@mcpCli": {
     "description": "Codex CLI（终端）"
   },
-  "communitySavePseudonym": "保存公开笔名",
-  "@communitySavePseudonym": {
-    "description": "保存本人用于社区提案的工作区公开笔名"
-  },
   "mcpCommunityPublishHelp": "如需让助手提议发布社区卡组，请在授权时明确授予 community:publish，并在社区发布页保存笔名。每个提案都须由你在 App 待审列表或浏览器确认链接中预览并批准。",
   "@mcpCommunityPublishHelp": {
     "description": "社区提案的授权和本人确认流程"
@@ -1687,15 +1683,15 @@
   "@communityLinkCopied": {
     "description": "链接已复制"
   },
-  "communityPublish": "公开发布卡组",
+  "communityPublish": "公开一个卡组",
   "@communityPublish": {
     "description": "公开发布卡组"
   },
-  "communityName": "公开笔名",
+  "communityName": "公开名字",
   "@communityName": {
     "description": "公开笔名"
   },
-  "communityRights": "我有权以 CC BY-SA 4.0 分享此版本，并允许本站存储、展示和分发。",
+  "communityRights": "我有权以 CC BY-SA 4.0 许可公开这些卡片，并同意本服务器保存、展示和分发它们。",
   "@communityRights": {
     "description": "我有权以 CC BY-SA 4.0 分享此版本，并允许本站存储、展示和分发。"
   },
@@ -1703,7 +1699,7 @@
   "@communityCredits": {
     "description": "贡献者与署名"
   },
-  "communitySources": "来源（每行一项）",
+  "communitySources": "来源（每行一个）",
   "@communitySources": {
     "description": "来源（每行一项）"
   },
@@ -1711,19 +1707,15 @@
   "@communityChanges": {
     "description": "修改说明"
   },
-  "communityStage": "预览将要发布的内容",
-  "@communityStage": {
-    "description": "预览待发布快照"
-  },
-  "communityApprove": "同意并发布此版本",
+  "communityApprove": "公开",
   "@communityApprove": {
     "description": "同意并发布此版本"
   },
-  "communityPending": "待我批准",
+  "communityPending": "等你确认",
   "@communityPending": {
     "description": "待我批准"
   },
-  "communityOmitted": "已从公开版中省略",
+  "communityOmitted": "有些卡片带有图片、声音或附加信息，这些内容不会公开。",
   "@communityOmitted": {
     "description": "已从公开版中省略"
   },
@@ -1738,10 +1730,6 @@
   "communityPreview": "预览卡组",
   "@communityPreview": {
     "description": "预览卡组"
-  },
-  "communityAudience": "本实例公开",
-  "@communityAudience": {
-    "description": "本实例公开"
   },
   "communityDestination": "选择可写工作区。该工作区的成员可以看到副本。",
   "@communityDestination": {
@@ -1809,7 +1797,7 @@
   "@communityDeckUnavailable": {
     "description": "Community feed, settings, and attribution"
   },
-  "communityNoSource": "此卡组没有正在学习的卡片，暂时不能公开发布。",
+  "communityNoSource": "这个卡组里的卡片都还是草稿。先把卡片加入学习，再来公开。",
   "@communityNoSource": {
     "description": "此卡组没有可公开的已发布卡片。"
   },
@@ -2845,31 +2833,31 @@
   "@communityLoadMore": {
     "description": "Community lists: load the next page"
   },
-  "communityDiscardProposal": "放弃",
+  "communityDiscardProposal": "不公开",
   "@communityDiscardProposal": {
     "description": "Publish sheet: discard a pending proposal"
   },
-  "communityProposalDiscarded": "已放弃此提案。",
+  "communityProposalDiscarded": "没有公开。",
   "@communityProposalDiscarded": {
     "description": "Publish sheet: proposal discarded notice"
   },
-  "communityUnpublish": "撤回发布",
+  "communityUnpublish": "停止公开",
   "@communityUnpublish": {
     "description": "Community: author removes a published deck"
   },
-  "communityUnpublishConfirm": "要从社区目录撤下此卡组吗？新的学习者将无法找到或加入它。",
+  "communityUnpublishConfirm": "别人将无法再找到或加入这个卡组。已经加入的人会保留自己的那一份。",
   "@communityUnpublishConfirm": {
     "description": "Community: unpublish confirmation"
   },
-  "communityUnpublished": "卡组已撤回发布。",
+  "communityUnpublished": "已停止公开。",
   "@communityUnpublished": {
     "description": "Community: unpublish done"
   },
-  "communityOwnerReports": "我发布的卡片收到的报告",
+  "communityOwnerReports": "别人反馈的问题",
   "@communityOwnerReports": {
     "description": "Community: open card reports on the author’s published decks"
   },
-  "communityOwnerReportsEmpty": "你发布的卡片暂无待处理报告。",
+  "communityOwnerReportsEmpty": "没有人反馈问题。",
   "@communityOwnerReportsEmpty": {
     "description": "Community: no open card reports"
   },
@@ -3529,5 +3517,227 @@
         "type": "int"
       }
     }
+  },
+  "sharedDecksTitle": "公开的卡组",
+  "@sharedDecksTitle": {
+    "description": "我公开的卡组页面标题"
+  },
+  "sharedDecksPublic": "所有人都能找到",
+  "@sharedDecksPublic": {
+    "description": "已公开卡组分组标题"
+  },
+  "sharedDecksEmpty": "还没有公开过卡组。公开后，别人可以找到它并一起学习。",
+  "@sharedDecksEmpty": {
+    "description": "尚未公开卡组"
+  },
+  "publishIntro": "公开后，社区里的人都能找到、学习和复制这个卡组。你的学习进度不会公开。",
+  "@publishIntro": {
+    "description": "公开卡组的说明"
+  },
+  "publishDeck": "卡组",
+  "@publishDeck": {
+    "description": "选择要公开的卡组"
+  },
+  "publishDeckMissing": "先选一个卡组。",
+  "@publishDeckMissing": {
+    "description": "未选择卡组"
+  },
+  "publishNoDecks": "还没有可以公开的卡组。先在“我的内容”里新建一个，或加几张卡片。",
+  "@publishNoDecks": {
+    "description": "没有可公开的卡组"
+  },
+  "publishAlreadyPublic": "已公开",
+  "@publishAlreadyPublic": {
+    "description": "卡组已公开的标记"
+  },
+  "publishTooMany": "公开的卡组最多 {limit} 张卡片。这里有 {count} 张，会公开前 {limit} 张。",
+  "@publishTooMany": {
+    "description": "超过公开张数上限",
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "publishDraftsStay": "{count} 张草稿不会公开。",
+  "@publishDraftsStay": {
+    "description": "草稿不公开",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "publishUpdateTitle": "更新公开的卡组",
+  "@publishUpdateTitle": {
+    "description": "更新已公开卡组的页面标题"
+  },
+  "publishUpdateHint": "这个卡组已经公开（版本 {version}）。这次会更新它，不会多出一份。",
+  "@publishUpdateHint": {
+    "description": "更新而不是重复公开",
+    "placeholders": {
+      "version": {
+        "type": "int"
+      }
+    }
+  },
+  "publishUpdateAction": "更新",
+  "@publishUpdateAction": {
+    "description": "确认更新公开卡组"
+  },
+  "publishNameHint": "会显示在卡组旁边。别人看不到你的账户名和邮箱。",
+  "@publishNameHint": {
+    "description": "公开名字说明"
+  },
+  "publishNameMissing": "填一个公开名字。",
+  "@publishNameMissing": {
+    "description": "未填写公开名字"
+  },
+  "publishOrigin": "这些卡片是哪来的？",
+  "@publishOrigin": {
+    "description": "卡片来源问题"
+  },
+  "publishOriginMine": "是我自己写的",
+  "@publishOriginMine": {
+    "description": "卡片由本人编写"
+  },
+  "publishOriginOthers": "用了别人的内容",
+  "@publishOriginOthers": {
+    "description": "卡片使用了他人内容"
+  },
+  "publishOriginOthersHint": "比如课本、网站或别人的卡组",
+  "@publishOriginOthersHint": {
+    "description": "他人内容举例"
+  },
+  "publishOriginMissing": "选一项，别人才知道内容从哪来。",
+  "@publishOriginMissing": {
+    "description": "未选择来源"
+  },
+  "publishSourcesHint": "书名、网址或作者。",
+  "@publishSourcesHint": {
+    "description": "来源填写提示"
+  },
+  "publishSourcesMissing": "至少写一个来源。",
+  "@publishSourcesMissing": {
+    "description": "未填写来源"
+  },
+  "publishOwnSource": "{name} 自己编写",
+  "@publishOwnSource": {
+    "description": "本人编写的来源说明",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "publishContinue": "预览",
+  "@publishContinue": {
+    "description": "进入公开前的核对"
+  },
+  "publishReviewTitle": "公开前看一遍",
+  "@publishReviewTitle": {
+    "description": "公开前核对页面标题"
+  },
+  "publishBy": "作者 {name}",
+  "@publishBy": {
+    "description": "公开作者",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "publishChangesLabel": "改动",
+  "@publishChangesLabel": {
+    "description": "改动说明标签"
+  },
+  "publishLicence": "别人可以复制和修改，但要写明来自你，并用同样的方式分享。",
+  "@publishLicence": {
+    "description": "CC BY-SA 的通俗说明"
+  },
+  "publishRightsMissing": "勾选后才能公开。",
+  "@publishRightsMissing": {
+    "description": "未勾选授权"
+  },
+  "publishPreparedBy": "由 {client} 准备",
+  "@publishPreparedBy": {
+    "description": "提案来自外部客户端",
+    "placeholders": {
+      "client": {
+        "type": "String"
+      }
+    }
+  },
+  "publishDiscardTitle": "不公开这个卡组？",
+  "@publishDiscardTitle": {
+    "description": "放弃提案的确认标题"
+  },
+  "publishDiscardMessage": "这份待公开的内容会被删除，你自己的卡组不受影响。",
+  "@publishDiscardMessage": {
+    "description": "放弃提案的确认说明"
+  },
+  "publishDoneTitle": "卡组已公开",
+  "@publishDoneTitle": {
+    "description": "公开成功"
+  },
+  "publishUpdatedTitle": "公开的卡组已更新",
+  "@publishUpdatedTitle": {
+    "description": "更新成功"
+  },
+  "publishDoneHint": "现在大家都能在社区里找到“{title}”。",
+  "@publishDoneHint": {
+    "description": "公开成功说明",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "publishOpen": "在社区里查看",
+  "@publishOpen": {
+    "description": "打开公开的卡组"
+  },
+  "publishRefused": "服务器没有接受这个卡组。检查来源和名字里有没有私人链接或编号，再试一次。",
+  "@publishRefused": {
+    "description": "服务器拒绝公开"
+  },
+  "publishChanged": "卡组刚刚有变化。返回后再预览一次。",
+  "@publishChanged": {
+    "description": "卡组版本已变化"
+  },
+  "doneAction": "完成",
+  "@doneAction": {
+    "description": "完成并关闭"
+  },
+  "unsavedTitle": "放弃没保存的内容？",
+  "@unsavedTitle": {
+    "description": "离开未保存页面的确认标题"
+  },
+  "unsavedMessage": "现在离开，刚才填的内容就没有了。",
+  "@unsavedMessage": {
+    "description": "离开未保存页面的确认说明"
+  },
+  "unsavedDiscard": "放弃",
+  "@unsavedDiscard": {
+    "description": "放弃未保存内容"
+  },
+  "unsavedKeep": "继续编辑",
+  "@unsavedKeep": {
+    "description": "返回继续编辑"
+  },
+  "profileSharedHint": "公开卡组给大家一起学",
+  "@profileSharedHint": {
+    "description": "我的页面：公开的卡组说明"
+  },
+  "publishCredits": "要感谢的人（可不填）",
+  "@publishCredits": {
+    "description": "Optional credits field when publishing a deck"
+  },
+  "publishChanges": "改了什么（可不填）",
+  "@publishChanges": {
+    "description": "Optional field describing what changed in a new public version"
   }
 }

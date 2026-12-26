@@ -1143,9 +1143,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mcpCli => 'Codex CLI（终端）';
 
   @override
-  String get communitySavePseudonym => '保存公开笔名';
-
-  @override
   String get mcpCommunityPublishHelp =>
       '如需让助手提议发布社区卡组，请在授权时明确授予 community:publish，并在社区发布页保存笔名。每个提案都须由你在 App 待审列表或浏览器确认链接中预览并批准。';
 
@@ -1269,34 +1266,31 @@ class AppLocalizationsZh extends AppLocalizations {
   String get communityLinkCopied => '链接已复制';
 
   @override
-  String get communityPublish => '公开发布卡组';
+  String get communityPublish => '公开一个卡组';
 
   @override
-  String get communityName => '公开笔名';
+  String get communityName => '公开名字';
 
   @override
-  String get communityRights => '我有权以 CC BY-SA 4.0 分享此版本，并允许本站存储、展示和分发。';
+  String get communityRights => '我有权以 CC BY-SA 4.0 许可公开这些卡片，并同意本服务器保存、展示和分发它们。';
 
   @override
   String get communityCredits => '贡献者与署名';
 
   @override
-  String get communitySources => '来源（每行一项）';
+  String get communitySources => '来源（每行一个）';
 
   @override
   String get communityChanges => '修改说明';
 
   @override
-  String get communityStage => '预览将要发布的内容';
+  String get communityApprove => '公开';
 
   @override
-  String get communityApprove => '同意并发布此版本';
+  String get communityPending => '等你确认';
 
   @override
-  String get communityPending => '待我批准';
-
-  @override
-  String get communityOmitted => '已从公开版中省略';
+  String get communityOmitted => '有些卡片带有图片、声音或附加信息，这些内容不会公开。';
 
   @override
   String get communityLanguage => '语言';
@@ -1306,9 +1300,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get communityPreview => '预览卡组';
-
-  @override
-  String get communityAudience => '本实例公开';
 
   @override
   String get communityDestination => '选择可写工作区。该工作区的成员可以看到副本。';
@@ -1357,7 +1348,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get communityDeckUnavailable => '这个卡组已无法在社区查看。';
 
   @override
-  String get communityNoSource => '此卡组没有正在学习的卡片，暂时不能公开发布。';
+  String get communityNoSource => '这个卡组里的卡片都还是草稿。先把卡片加入学习，再来公开。';
 
   @override
   String get cardMoreActions => '更多操作';
@@ -2054,25 +2045,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String get communityLoadMore => '加载更多';
 
   @override
-  String get communityDiscardProposal => '放弃';
+  String get communityDiscardProposal => '不公开';
 
   @override
-  String get communityProposalDiscarded => '已放弃此提案。';
+  String get communityProposalDiscarded => '没有公开。';
 
   @override
-  String get communityUnpublish => '撤回发布';
+  String get communityUnpublish => '停止公开';
 
   @override
-  String get communityUnpublishConfirm => '要从社区目录撤下此卡组吗？新的学习者将无法找到或加入它。';
+  String get communityUnpublishConfirm => '别人将无法再找到或加入这个卡组。已经加入的人会保留自己的那一份。';
 
   @override
-  String get communityUnpublished => '卡组已撤回发布。';
+  String get communityUnpublished => '已停止公开。';
 
   @override
-  String get communityOwnerReports => '我发布的卡片收到的报告';
+  String get communityOwnerReports => '别人反馈的问题';
 
   @override
-  String get communityOwnerReportsEmpty => '你发布的卡片暂无待处理报告。';
+  String get communityOwnerReportsEmpty => '没有人反馈问题。';
 
   @override
   String communityReportedCard(int position, int version) {
@@ -2492,4 +2483,156 @@ class AppLocalizationsZh extends AppLocalizations {
   String contentPasteSplit(int decks, int count) {
     return '会分成 $decks 个卡组，每个最多 $count 张。';
   }
+
+  @override
+  String get sharedDecksTitle => '公开的卡组';
+
+  @override
+  String get sharedDecksPublic => '所有人都能找到';
+
+  @override
+  String get sharedDecksEmpty => '还没有公开过卡组。公开后，别人可以找到它并一起学习。';
+
+  @override
+  String get publishIntro => '公开后，社区里的人都能找到、学习和复制这个卡组。你的学习进度不会公开。';
+
+  @override
+  String get publishDeck => '卡组';
+
+  @override
+  String get publishDeckMissing => '先选一个卡组。';
+
+  @override
+  String get publishNoDecks => '还没有可以公开的卡组。先在“我的内容”里新建一个，或加几张卡片。';
+
+  @override
+  String get publishAlreadyPublic => '已公开';
+
+  @override
+  String publishTooMany(int limit, int count) {
+    return '公开的卡组最多 $limit 张卡片。这里有 $count 张，会公开前 $limit 张。';
+  }
+
+  @override
+  String publishDraftsStay(int count) {
+    return '$count 张草稿不会公开。';
+  }
+
+  @override
+  String get publishUpdateTitle => '更新公开的卡组';
+
+  @override
+  String publishUpdateHint(int version) {
+    return '这个卡组已经公开（版本 $version）。这次会更新它，不会多出一份。';
+  }
+
+  @override
+  String get publishUpdateAction => '更新';
+
+  @override
+  String get publishNameHint => '会显示在卡组旁边。别人看不到你的账户名和邮箱。';
+
+  @override
+  String get publishNameMissing => '填一个公开名字。';
+
+  @override
+  String get publishOrigin => '这些卡片是哪来的？';
+
+  @override
+  String get publishOriginMine => '是我自己写的';
+
+  @override
+  String get publishOriginOthers => '用了别人的内容';
+
+  @override
+  String get publishOriginOthersHint => '比如课本、网站或别人的卡组';
+
+  @override
+  String get publishOriginMissing => '选一项，别人才知道内容从哪来。';
+
+  @override
+  String get publishSourcesHint => '书名、网址或作者。';
+
+  @override
+  String get publishSourcesMissing => '至少写一个来源。';
+
+  @override
+  String publishOwnSource(String name) {
+    return '$name 自己编写';
+  }
+
+  @override
+  String get publishContinue => '预览';
+
+  @override
+  String get publishReviewTitle => '公开前看一遍';
+
+  @override
+  String publishBy(String name) {
+    return '作者 $name';
+  }
+
+  @override
+  String get publishChangesLabel => '改动';
+
+  @override
+  String get publishLicence => '别人可以复制和修改，但要写明来自你，并用同样的方式分享。';
+
+  @override
+  String get publishRightsMissing => '勾选后才能公开。';
+
+  @override
+  String publishPreparedBy(String client) {
+    return '由 $client 准备';
+  }
+
+  @override
+  String get publishDiscardTitle => '不公开这个卡组？';
+
+  @override
+  String get publishDiscardMessage => '这份待公开的内容会被删除，你自己的卡组不受影响。';
+
+  @override
+  String get publishDoneTitle => '卡组已公开';
+
+  @override
+  String get publishUpdatedTitle => '公开的卡组已更新';
+
+  @override
+  String publishDoneHint(String title) {
+    return '现在大家都能在社区里找到“$title”。';
+  }
+
+  @override
+  String get publishOpen => '在社区里查看';
+
+  @override
+  String get publishRefused => '服务器没有接受这个卡组。检查来源和名字里有没有私人链接或编号，再试一次。';
+
+  @override
+  String get publishChanged => '卡组刚刚有变化。返回后再预览一次。';
+
+  @override
+  String get doneAction => '完成';
+
+  @override
+  String get unsavedTitle => '放弃没保存的内容？';
+
+  @override
+  String get unsavedMessage => '现在离开，刚才填的内容就没有了。';
+
+  @override
+  String get unsavedDiscard => '放弃';
+
+  @override
+  String get unsavedKeep => '继续编辑';
+
+  @override
+  String get profileSharedHint => '公开卡组给大家一起学';
+
+  @override
+  String get publishCredits => '要感谢的人（可不填）';
+
+  @override
+  String get publishChanges => '改了什么（可不填）';
 }

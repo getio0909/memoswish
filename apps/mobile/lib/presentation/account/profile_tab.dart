@@ -116,7 +116,13 @@ class ProfileTab extends ConsumerWidget {
                 onTap: onContent,
               ),
               if (onPublish != null)
-                ListTile(leading: const Icon(Icons.publish), title: Text(s.communityPublish), onTap: onPublish),
+                ListTile(
+                  key: const ValueKey('publish-entry'),
+                  leading: const Icon(Icons.public),
+                  title: Text(s.sharedDecksTitle),
+                  subtitle: Text(s.profileSharedHint),
+                  onTap: onPublish,
+                ),
               if (session != null && session.isOpaque && session.serverInfo.supportsAccessInventory)
                 ListTile(
                   leading: const Icon(Icons.security_outlined),

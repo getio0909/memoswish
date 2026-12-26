@@ -1186,9 +1186,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mcpCli => 'Codex CLI (shell)';
 
   @override
-  String get communitySavePseudonym => 'Save public pseudonym';
-
-  @override
   String get mcpCommunityPublishHelp =>
       'To propose a community deck, the assistant needs explicit community:publish consent. Save your public pseudonym in the publishing screen. Review each proposal in the app or at its browser confirmation link before publishing.';
 
@@ -1316,11 +1313,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communityPublish => 'Publish a deck';
 
   @override
-  String get communityName => 'Public pseudonym';
+  String get communityName => 'Your public name';
 
   @override
   String get communityRights =>
-      'I have the rights to share this version under CC BY-SA 4.0 and allow the instance to store, display and distribute it.';
+      'I have the right to share these cards under CC BY-SA 4.0, and this server may store, show and distribute them.';
 
   @override
   String get communityCredits => 'Contributors and credits';
@@ -1332,16 +1329,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communityChanges => 'Modifications';
 
   @override
-  String get communityStage => 'Review what will be public';
+  String get communityApprove => 'Publish';
 
   @override
-  String get communityApprove => 'Agree and publish this version';
+  String get communityPending => 'Waiting for your OK';
 
   @override
-  String get communityPending => 'Awaiting your approval';
-
-  @override
-  String get communityOmitted => 'Omitted from publication';
+  String get communityOmitted => 'Some cards have pictures, sound or extra details. Those parts stay private.';
 
   @override
   String get communityLanguage => 'Language';
@@ -1351,9 +1345,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get communityPreview => 'Preview deck';
-
-  @override
-  String get communityAudience => 'Public on this instance';
 
   @override
   String get communityDestination => 'Choose a writable workspace. Its members can see the copy.';
@@ -1402,7 +1393,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communityDeckUnavailable => 'This deck is no longer available in the community.';
 
   @override
-  String get communityNoSource => 'This deck has no cards in study, so there’s nothing to publish yet.';
+  String get communityNoSource => 'Every card in this deck is still a draft. Add cards to study first, then publish.';
 
   @override
   String get cardMoreActions => 'More actions';
@@ -2130,26 +2121,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communityLoadMore => 'Load more';
 
   @override
-  String get communityDiscardProposal => 'Discard';
+  String get communityDiscardProposal => 'Don’t publish';
 
   @override
-  String get communityProposalDiscarded => 'Proposal discarded.';
+  String get communityProposalDiscarded => 'Not published.';
 
   @override
-  String get communityUnpublish => 'Unpublish';
+  String get communityUnpublish => 'Stop sharing';
 
   @override
   String get communityUnpublishConfirm =>
-      'Remove this deck from the community catalog? New learners won’t be able to find or add it.';
+      'People won’t be able to find or add this deck any more. Those who already added it keep their copy.';
 
   @override
-  String get communityUnpublished => 'Deck unpublished.';
+  String get communityUnpublished => 'This deck is no longer public.';
 
   @override
-  String get communityOwnerReports => 'Reports on my published cards';
+  String get communityOwnerReports => 'Problems people reported';
 
   @override
-  String get communityOwnerReportsEmpty => 'No open reports on your published cards.';
+  String get communityOwnerReportsEmpty => 'Nobody has reported a problem.';
 
   @override
   String communityReportedCard(int position, int version) {
@@ -2642,4 +2633,164 @@ class AppLocalizationsEn extends AppLocalizations {
   String contentPasteSplit(int decks, int count) {
     return 'They’ll be split into $decks decks of up to $count cards.';
   }
+
+  @override
+  String get sharedDecksTitle => 'Shared decks';
+
+  @override
+  String get sharedDecksPublic => 'Everyone can find these';
+
+  @override
+  String get sharedDecksEmpty => 'You haven’t shared a deck yet. When you do, others can find it and learn with it.';
+
+  @override
+  String get publishIntro =>
+      'Anyone in the community will be able to find, study and copy this deck. Your own progress stays private.';
+
+  @override
+  String get publishDeck => 'Deck';
+
+  @override
+  String get publishDeckMissing => 'Choose a deck first.';
+
+  @override
+  String get publishNoDecks => 'You don’t have a deck to publish yet. Create one in My content and add a few cards.';
+
+  @override
+  String get publishAlreadyPublic => 'Already public';
+
+  @override
+  String publishTooMany(int limit, int count) {
+    return 'A public deck can hold $limit cards. This one has $count, so the first $limit will be published.';
+  }
+
+  @override
+  String publishDraftsStay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count drafts won’t be published.',
+      one: '$count draft won’t be published.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get publishUpdateTitle => 'Update your public deck';
+
+  @override
+  String publishUpdateHint(int version) {
+    return 'This deck is already public (version $version). Publishing updates it, so there won’t be a second copy.';
+  }
+
+  @override
+  String get publishUpdateAction => 'Update';
+
+  @override
+  String get publishNameHint => 'Shown next to the deck. Nobody sees your account name or email.';
+
+  @override
+  String get publishNameMissing => 'Enter a public name.';
+
+  @override
+  String get publishOrigin => 'Where are these cards from?';
+
+  @override
+  String get publishOriginMine => 'I wrote them myself';
+
+  @override
+  String get publishOriginOthers => 'I used someone else’s material';
+
+  @override
+  String get publishOriginOthersHint => 'A textbook, a website or another deck, for example';
+
+  @override
+  String get publishOriginMissing => 'Pick one so people know where the cards come from.';
+
+  @override
+  String get publishSourcesHint => 'A title, link or author.';
+
+  @override
+  String get publishSourcesMissing => 'Add at least one source.';
+
+  @override
+  String publishOwnSource(String name) {
+    return 'Written by $name';
+  }
+
+  @override
+  String get publishContinue => 'Preview';
+
+  @override
+  String get publishReviewTitle => 'Check before publishing';
+
+  @override
+  String publishBy(String name) {
+    return 'By $name';
+  }
+
+  @override
+  String get publishChangesLabel => 'Changes';
+
+  @override
+  String get publishLicence => 'Others may copy and change them if they credit you and share the result the same way.';
+
+  @override
+  String get publishRightsMissing => 'Tick this to publish.';
+
+  @override
+  String publishPreparedBy(String client) {
+    return 'Prepared by $client';
+  }
+
+  @override
+  String get publishDiscardTitle => 'Don’t publish this deck?';
+
+  @override
+  String get publishDiscardMessage => 'This prepared version is deleted. Your own deck stays as it is.';
+
+  @override
+  String get publishDoneTitle => 'Your deck is public';
+
+  @override
+  String get publishUpdatedTitle => 'Your public deck is updated';
+
+  @override
+  String publishDoneHint(String title) {
+    return 'Everyone can now find “$title” in the community.';
+  }
+
+  @override
+  String get publishOpen => 'See it in the community';
+
+  @override
+  String get publishRefused =>
+      'The server didn’t accept this deck. Check that the sources and name don’t contain private links or IDs, then try again.';
+
+  @override
+  String get publishChanged => 'The deck has just changed. Go back and preview it again.';
+
+  @override
+  String get doneAction => 'Done';
+
+  @override
+  String get unsavedTitle => 'Discard your changes?';
+
+  @override
+  String get unsavedMessage => 'If you leave now, what you entered is lost.';
+
+  @override
+  String get unsavedDiscard => 'Discard';
+
+  @override
+  String get unsavedKeep => 'Keep editing';
+
+  @override
+  String get profileSharedHint => 'Publish a deck for everyone';
+
+  @override
+  String get publishCredits => 'People to credit (optional)';
+
+  @override
+  String get publishChanges => 'What changed (optional)';
 }

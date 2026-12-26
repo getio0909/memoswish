@@ -75,6 +75,13 @@ abstract final class ReadingLayout {
   static const sheetRadius = 28.0;
   static const maxChromeFraction = 0.4;
   static const buttonStyle = ButtonStyle(minimumSize: WidgetStatePropertyAll(Size(touchTarget, touchTarget)));
+
+  /// 写在说明文字下面的按钮，左侧与文字对齐。
+  static const inlineButtonStyle = ButtonStyle(
+    minimumSize: WidgetStatePropertyAll(Size(touchTarget, touchTarget)),
+    padding: WidgetStatePropertyAll(EdgeInsetsDirectional.only(end: 12)),
+    alignment: AlignmentDirectional.centerStart,
+  );
   static const compactButtonStyle = ButtonStyle(
     minimumSize: WidgetStatePropertyAll(Size(touchTarget, 40)),
     tapTargetSize: MaterialTapTargetSize.padded,

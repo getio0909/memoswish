@@ -1518,10 +1518,6 @@
   "@mcpCli": {
     "description": "Codex CLI（终端）"
   },
-  "communitySavePseudonym": "Save public pseudonym",
-  "@communitySavePseudonym": {
-    "description": "保存本人用于社区提案的工作区公开笔名"
-  },
   "mcpCommunityPublishHelp": "To propose a community deck, the assistant needs explicit community:publish consent. Save your public pseudonym in the publishing screen. Review each proposal in the app or at its browser confirmation link before publishing.",
   "@mcpCommunityPublishHelp": {
     "description": "社区提案的授权和本人确认流程"
@@ -1691,11 +1687,11 @@
   "@communityPublish": {
     "description": "公开发布卡组"
   },
-  "communityName": "Public pseudonym",
+  "communityName": "Your public name",
   "@communityName": {
     "description": "公开笔名"
   },
-  "communityRights": "I have the rights to share this version under CC BY-SA 4.0 and allow the instance to store, display and distribute it.",
+  "communityRights": "I have the right to share these cards under CC BY-SA 4.0, and this server may store, show and distribute them.",
   "@communityRights": {
     "description": "我有权以 CC BY-SA 4.0 分享此版本，并允许本站存储、展示和分发。"
   },
@@ -1711,19 +1707,15 @@
   "@communityChanges": {
     "description": "修改说明"
   },
-  "communityStage": "Review what will be public",
-  "@communityStage": {
-    "description": "预览待发布快照"
-  },
-  "communityApprove": "Agree and publish this version",
+  "communityApprove": "Publish",
   "@communityApprove": {
     "description": "同意并发布此版本"
   },
-  "communityPending": "Awaiting your approval",
+  "communityPending": "Waiting for your OK",
   "@communityPending": {
     "description": "待我批准"
   },
-  "communityOmitted": "Omitted from publication",
+  "communityOmitted": "Some cards have pictures, sound or extra details. Those parts stay private.",
   "@communityOmitted": {
     "description": "已从公开版中省略"
   },
@@ -1738,10 +1730,6 @@
   "communityPreview": "Preview deck",
   "@communityPreview": {
     "description": "预览卡组"
-  },
-  "communityAudience": "Public on this instance",
-  "@communityAudience": {
-    "description": "本实例公开"
   },
   "communityDestination": "Choose a writable workspace. Its members can see the copy.",
   "@communityDestination": {
@@ -1809,7 +1797,7 @@
   "@communityDeckUnavailable": {
     "description": "Community feed, settings, and attribution"
   },
-  "communityNoSource": "This deck has no cards in study, so there’s nothing to publish yet.",
+  "communityNoSource": "Every card in this deck is still a draft. Add cards to study first, then publish.",
   "@communityNoSource": {
     "description": "此卡组没有可公开的已发布卡片。"
   },
@@ -2845,31 +2833,31 @@
   "@communityLoadMore": {
     "description": "Community lists: load the next page"
   },
-  "communityDiscardProposal": "Discard",
+  "communityDiscardProposal": "Don’t publish",
   "@communityDiscardProposal": {
     "description": "Publish sheet: discard a pending proposal"
   },
-  "communityProposalDiscarded": "Proposal discarded.",
+  "communityProposalDiscarded": "Not published.",
   "@communityProposalDiscarded": {
     "description": "Publish sheet: proposal discarded notice"
   },
-  "communityUnpublish": "Unpublish",
+  "communityUnpublish": "Stop sharing",
   "@communityUnpublish": {
     "description": "Community: author removes a published deck"
   },
-  "communityUnpublishConfirm": "Remove this deck from the community catalog? New learners won’t be able to find or add it.",
+  "communityUnpublishConfirm": "People won’t be able to find or add this deck any more. Those who already added it keep their copy.",
   "@communityUnpublishConfirm": {
     "description": "Community: unpublish confirmation"
   },
-  "communityUnpublished": "Deck unpublished.",
+  "communityUnpublished": "This deck is no longer public.",
   "@communityUnpublished": {
     "description": "Community: unpublish done"
   },
-  "communityOwnerReports": "Reports on my published cards",
+  "communityOwnerReports": "Problems people reported",
   "@communityOwnerReports": {
     "description": "Community: open card reports on the author’s published decks"
   },
-  "communityOwnerReportsEmpty": "No open reports on your published cards.",
+  "communityOwnerReportsEmpty": "Nobody has reported a problem.",
   "@communityOwnerReportsEmpty": {
     "description": "Community: no open card reports"
   },
@@ -3529,5 +3517,227 @@
         "type": "int"
       }
     }
+  },
+  "sharedDecksTitle": "Shared decks",
+  "@sharedDecksTitle": {
+    "description": "我公开的卡组页面标题"
+  },
+  "sharedDecksPublic": "Everyone can find these",
+  "@sharedDecksPublic": {
+    "description": "已公开卡组分组标题"
+  },
+  "sharedDecksEmpty": "You haven’t shared a deck yet. When you do, others can find it and learn with it.",
+  "@sharedDecksEmpty": {
+    "description": "尚未公开卡组"
+  },
+  "publishIntro": "Anyone in the community will be able to find, study and copy this deck. Your own progress stays private.",
+  "@publishIntro": {
+    "description": "公开卡组的说明"
+  },
+  "publishDeck": "Deck",
+  "@publishDeck": {
+    "description": "选择要公开的卡组"
+  },
+  "publishDeckMissing": "Choose a deck first.",
+  "@publishDeckMissing": {
+    "description": "未选择卡组"
+  },
+  "publishNoDecks": "You don’t have a deck to publish yet. Create one in My content and add a few cards.",
+  "@publishNoDecks": {
+    "description": "没有可公开的卡组"
+  },
+  "publishAlreadyPublic": "Already public",
+  "@publishAlreadyPublic": {
+    "description": "卡组已公开的标记"
+  },
+  "publishTooMany": "A public deck can hold {limit} cards. This one has {count}, so the first {limit} will be published.",
+  "@publishTooMany": {
+    "description": "超过公开张数上限",
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "publishDraftsStay": "{count, plural, one{{count} draft won’t be published.} other{{count} drafts won’t be published.}}",
+  "@publishDraftsStay": {
+    "description": "草稿不公开",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "publishUpdateTitle": "Update your public deck",
+  "@publishUpdateTitle": {
+    "description": "更新已公开卡组的页面标题"
+  },
+  "publishUpdateHint": "This deck is already public (version {version}). Publishing updates it, so there won’t be a second copy.",
+  "@publishUpdateHint": {
+    "description": "更新而不是重复公开",
+    "placeholders": {
+      "version": {
+        "type": "int"
+      }
+    }
+  },
+  "publishUpdateAction": "Update",
+  "@publishUpdateAction": {
+    "description": "确认更新公开卡组"
+  },
+  "publishNameHint": "Shown next to the deck. Nobody sees your account name or email.",
+  "@publishNameHint": {
+    "description": "公开名字说明"
+  },
+  "publishNameMissing": "Enter a public name.",
+  "@publishNameMissing": {
+    "description": "未填写公开名字"
+  },
+  "publishOrigin": "Where are these cards from?",
+  "@publishOrigin": {
+    "description": "卡片来源问题"
+  },
+  "publishOriginMine": "I wrote them myself",
+  "@publishOriginMine": {
+    "description": "卡片由本人编写"
+  },
+  "publishOriginOthers": "I used someone else’s material",
+  "@publishOriginOthers": {
+    "description": "卡片使用了他人内容"
+  },
+  "publishOriginOthersHint": "A textbook, a website or another deck, for example",
+  "@publishOriginOthersHint": {
+    "description": "他人内容举例"
+  },
+  "publishOriginMissing": "Pick one so people know where the cards come from.",
+  "@publishOriginMissing": {
+    "description": "未选择来源"
+  },
+  "publishSourcesHint": "A title, link or author.",
+  "@publishSourcesHint": {
+    "description": "来源填写提示"
+  },
+  "publishSourcesMissing": "Add at least one source.",
+  "@publishSourcesMissing": {
+    "description": "未填写来源"
+  },
+  "publishOwnSource": "Written by {name}",
+  "@publishOwnSource": {
+    "description": "本人编写的来源说明",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "publishContinue": "Preview",
+  "@publishContinue": {
+    "description": "进入公开前的核对"
+  },
+  "publishReviewTitle": "Check before publishing",
+  "@publishReviewTitle": {
+    "description": "公开前核对页面标题"
+  },
+  "publishBy": "By {name}",
+  "@publishBy": {
+    "description": "公开作者",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "publishChangesLabel": "Changes",
+  "@publishChangesLabel": {
+    "description": "改动说明标签"
+  },
+  "publishLicence": "Others may copy and change them if they credit you and share the result the same way.",
+  "@publishLicence": {
+    "description": "CC BY-SA 的通俗说明"
+  },
+  "publishRightsMissing": "Tick this to publish.",
+  "@publishRightsMissing": {
+    "description": "未勾选授权"
+  },
+  "publishPreparedBy": "Prepared by {client}",
+  "@publishPreparedBy": {
+    "description": "提案来自外部客户端",
+    "placeholders": {
+      "client": {
+        "type": "String"
+      }
+    }
+  },
+  "publishDiscardTitle": "Don’t publish this deck?",
+  "@publishDiscardTitle": {
+    "description": "放弃提案的确认标题"
+  },
+  "publishDiscardMessage": "This prepared version is deleted. Your own deck stays as it is.",
+  "@publishDiscardMessage": {
+    "description": "放弃提案的确认说明"
+  },
+  "publishDoneTitle": "Your deck is public",
+  "@publishDoneTitle": {
+    "description": "公开成功"
+  },
+  "publishUpdatedTitle": "Your public deck is updated",
+  "@publishUpdatedTitle": {
+    "description": "更新成功"
+  },
+  "publishDoneHint": "Everyone can now find “{title}” in the community.",
+  "@publishDoneHint": {
+    "description": "公开成功说明",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "publishOpen": "See it in the community",
+  "@publishOpen": {
+    "description": "打开公开的卡组"
+  },
+  "publishRefused": "The server didn’t accept this deck. Check that the sources and name don’t contain private links or IDs, then try again.",
+  "@publishRefused": {
+    "description": "服务器拒绝公开"
+  },
+  "publishChanged": "The deck has just changed. Go back and preview it again.",
+  "@publishChanged": {
+    "description": "卡组版本已变化"
+  },
+  "doneAction": "Done",
+  "@doneAction": {
+    "description": "完成并关闭"
+  },
+  "unsavedTitle": "Discard your changes?",
+  "@unsavedTitle": {
+    "description": "离开未保存页面的确认标题"
+  },
+  "unsavedMessage": "If you leave now, what you entered is lost.",
+  "@unsavedMessage": {
+    "description": "离开未保存页面的确认说明"
+  },
+  "unsavedDiscard": "Discard",
+  "@unsavedDiscard": {
+    "description": "放弃未保存内容"
+  },
+  "unsavedKeep": "Keep editing",
+  "@unsavedKeep": {
+    "description": "返回继续编辑"
+  },
+  "profileSharedHint": "Publish a deck for everyone",
+  "@profileSharedHint": {
+    "description": "我的页面：公开的卡组说明"
+  },
+  "publishCredits": "People to credit (optional)",
+  "@publishCredits": {
+    "description": "Optional credits field when publishing a deck"
+  },
+  "publishChanges": "What changed (optional)",
+  "@publishChanges": {
+    "description": "Optional field describing what changed in a new public version"
   }
 }

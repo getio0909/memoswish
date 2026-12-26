@@ -27,7 +27,8 @@ import 'package:memoswish/presentation/community/deck_preview_screen.dart';
 import 'package:memoswish/presentation/community/deck_sample_cards.dart';
 import 'package:memoswish/presentation/community/preference_tile.dart';
 import 'package:memoswish/presentation/community/preview_card.dart';
-import 'package:memoswish/presentation/community/publish_sheet.dart';
+import 'package:memoswish/presentation/community/publish_screen.dart';
+import 'package:memoswish/presentation/community/shared_decks_screen.dart';
 import 'package:memoswish/presentation/connect/connect_controller.dart';
 import 'package:memoswish/presentation/connect/connect_screen.dart';
 import 'package:memoswish/presentation/content/content_providers.dart';
@@ -340,8 +341,21 @@ class _Community extends Fake implements CommunityRepository {
 
   @override
   Future<List<CommunityProposalPreview>> pending() async => pendingProposals;
+  List<PublishedDeck> publishedDecks = [];
+  CommunityProposalRequest? proposed;
+  Object? proposeError;
+  @override
+  Future<List<PublishedDeck>> published() async => publishedDecks;
+  @override
+  Future<void> discardProposal(String proposalId) async {
+    calls.add('discard:$proposalId');
+    pendingProposals.removeWhere((proposal) => proposal.receipt.proposalId == proposalId);
+  }
+
   @override
   Future<CommunityProposalPreview> propose(CommunityProposalRequest request) async {
+    proposed = request;
+    if (proposeError case final error?) throw error;
     calls.add('propose:${request.sourceDeckId}:${request.cards.length}');
     return proposal;
   }
@@ -966,7 +980,7 @@ void main() {
     expect(repo.own, isTrue);
   });
 
-  testWidgets('320 dp feed opens the community catalog and publish sheet at 200%', (tester) async {
+  testWidgets('320 dp feed opens the community catalog and publishing at 200%', (tester) async {
     await tester.binding.setSurfaceSize(const Size(320, 568));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await show(tester, const FeedScreen(), textScale: 2);
@@ -975,11 +989,16 @@ void main() {
     expect(find.byType(CommunityCatalogScreen), findsOneWidget);
     await tester.tap(find.widgetWithText(NavigationDestination, 'My space'));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Publish a deck'));
-    await tester.tap(find.text('Publish a deck').hitTestable());
+    await tester.ensureVisible(find.text('Shared decks'));
+    await tester.tap(find.text('Shared decks').hitTestable());
     await tester.pumpAndSettle();
-    expect(find.byType(PublishSheet), findsOneWidget);
-    Navigator.of(tester.element(find.byType(PublishSheet))).pop();
+    expect(find.byType(SharedDecksScreen), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const ValueKey('publish-new')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('publish-new')));
+    await tester.pumpAndSettle();
+    expect(find.byType(PublishScreen), findsOneWidget);
+    Navigator.of(tester.element(find.byType(PublishScreen))).popUntil((route) => route.isFirst);
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
   });
@@ -3970,53 +3989,177 @@ void main() {
     expect(repo.searches.every((call) => call.query.q == 'find'), isTrue);
   });
 
-  testWidgets('pending agent proposal shows the client and approves its stored digest', (tester) async {
-    final proposal = repo.proposal;
-    repo.pendingProposals.add(proposal);
-    await show(tester, const Scaffold(body: PublishSheet()));
-    await tester.tap(find.widgetWithText(ListTile, proposal.snapshot.title));
-    await tester.pumpAndSettle();
-    expect(find.text(proposal.clientLabel!), findsOneWidget);
-    final approve = find.widgetWithText(FilledButton, 'Agree and publish this version');
-    await tester.scrollUntilVisible(approve, 150);
-    expect(tester.widget<FilledButton>(approve).onPressed, isNull);
-    await tester.tap(find.byType(CheckboxListTile));
-    await tester.pump();
-    await tester.tap(approve);
-    await tester.pumpAndSettle();
-    expect(repo.calls, ['approve:${proposal.receipt.proposalId}:${proposal.receipt.snapshotDigest.value}']);
-  });
-  testWidgets('publishing remembers the author and approves only after explicit review of the staged snapshot', (
-    tester,
-  ) async {
-    await show(tester, const Scaffold(body: PublishSheet()));
-    expect(find.text('Paper Kite'), findsOneWidget);
-    await tester.tap(find.byTooltip('Save public pseudonym'));
-    await tester.pumpAndSettle();
-    expect(repo.calls, ['remember:Paper Kite']);
-    final stage = find.widgetWithText(FilledButton, 'Review what will be public');
-    await tester.scrollUntilVisible(stage, 150, scrollable: find.byType(Scrollable).first);
-    expect(tester.widget<FilledButton>(stage).onPressed, isNull);
-    await tester.ensureVisible(find.byType(CheckboxListTile));
-    await tester.tap(find.byType(CheckboxListTile));
-    await tester.pump();
-    await tester.ensureVisible(stage);
-    await tester.tap(stage);
-    await tester.pumpAndSettle();
-    expect(repo.calls, contains('remember:Paper Kite'));
-    await tester.scrollUntilVisible(find.text('Omitted from publication'), 200);
-    expect(find.text('Omitted from publication'), findsOneWidget);
-    final approve = find.widgetWithText(FilledButton, 'Agree and publish this version');
-    await tester.scrollUntilVisible(approve, 150);
-    expect(tester.widget<FilledButton>(approve).onPressed, isNull);
-    await tester.tap(find.byType(CheckboxListTile));
-    await tester.pump();
-    await tester.tap(approve);
-    await tester.pumpAndSettle();
-    expect(
-      repo.calls.last,
-      'approve:${repo.proposal.receipt.proposalId}:${repo.proposal.receipt.snapshotDigest.value}',
+  group('publishing', () {
+    PublishedDeck published({int version = 3}) => PublishedDeck(
+      sourceDeckId: _deck.id,
+      publicDeckId: 'public-deck-7',
+      publicVersion: version,
+      title: 'Paper folds',
+      cardCount: 12,
+      addedByCount: 4,
+      publishedAt: DateTime.utc(2026),
     );
-    expect(find.text('Copy link'), findsOneWidget);
+    void useListedDecks() => session = session.withServerInfo(
+      ServerInfo.fromJson({
+        ...session.serverInfo.toJson(),
+        'features': [...session.serverInfo.features, 'published-decks-v1'],
+      }),
+    );
+    final next = find.byKey(const ValueKey('publish-continue'));
+    final approve = find.byKey(const ValueKey('publish-approve'));
+    final approved = 'approve:${_Community().proposal.receipt.proposalId}';
+
+    Future<void> tapVisible(WidgetTester tester, Finder target) async {
+      await tester.ensureVisible(target);
+      await tester.pumpAndSettle();
+      await tester.tap(target);
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('own cards need no extra fields: name and source are filled for the server', (tester) async {
+      await show(tester, const PublishScreen());
+      expect(find.text('Paper Kite'), findsOneWidget);
+      await tapVisible(tester, find.byKey(const ValueKey('publish-mine')));
+      await tapVisible(tester, next);
+      expect(repo.proposed!.target, isA<PublishTarget>());
+      expect(repo.proposed!.credits, 'Paper Kite');
+      expect(repo.proposed!.sources, ['Written by Paper Kite']);
+      expect(repo.proposed!.rightsStatement, contains('CC BY-SA 4.0'));
+      expect(repo.calls.where((call) => call.startsWith('approve')), isEmpty);
+
+      expect(find.textContaining('Those parts stay private'), findsOneWidget);
+      await tester.tap(approve);
+      await tester.pumpAndSettle();
+      expect(find.text('Tick this to publish.').hitTestable(), findsOneWidget);
+      expect(repo.calls.where((call) => call.startsWith('approve')), isEmpty);
+
+      await tapVisible(tester, find.byKey(const ValueKey('publish-rights')));
+      await tester.tap(approve);
+      await tester.pumpAndSettle();
+      expect(repo.calls.where((call) => call.startsWith(approved)), hasLength(1));
+      expect(find.text('Copy link'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('publish-share')));
+      expect(shared, hasLength(1));
+    });
+
+    testWidgets('a missing answer is named and scrolled into view instead of a grey button', (tester) async {
+      await tester.binding.setSurfaceSize(const Size(320, 568));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await show(tester, const PublishScreen());
+      await tester.tap(next);
+      await tester.pumpAndSettle();
+      expect(find.text('Pick one so people know where the cards come from.').hitTestable(), findsOneWidget);
+      expect(repo.proposed, isNull);
+
+      await tapVisible(tester, find.byKey(const ValueKey('publish-others')));
+      expect(find.text('Add at least one source.'), findsNothing);
+      await tester.tap(next);
+      await tester.pumpAndSettle();
+      expect(find.text('Add at least one source.').hitTestable(), findsOneWidget);
+      expect(repo.proposed, isNull);
+
+      await tester.enterText(find.byKey(const ValueKey('publish-sources')), 'Old atlas\n\nhttps://example.com/map');
+      await tester.pumpAndSettle();
+      await tester.tap(next);
+      await tester.pumpAndSettle();
+      expect(repo.proposed!.sources, ['Old atlas', 'https://example.com/map']);
+      expect(repo.proposed!.credits, 'Paper Kite');
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('a deck that is already public is updated, not published twice', (tester) async {
+      useListedDecks();
+      repo.publishedDecks = [published()];
+      await show(tester, const PublishScreen());
+      expect(find.text('Update your public deck'), findsOneWidget);
+      expect(find.textContaining('already public (version 3)'), findsOneWidget);
+      await tapVisible(tester, find.byKey(const ValueKey('publish-mine')));
+      await tester.ensureVisible(find.byKey(const ValueKey('publish-changes')));
+      await tester.enterText(find.byKey(const ValueKey('publish-changes')), 'Two more folds');
+      await tapVisible(tester, next);
+      final target = repo.proposed!.target as UpdateTarget;
+      expect((target.publicDeckId, target.expectedVersion), ('public-deck-7', 3));
+      expect(repo.proposed!.modificationNote, 'Two more folds');
+    });
+
+    testWidgets('a refusal is explained beside the button and keeps what was entered', (tester) async {
+      repo.proposeError = const ApiException(statusCode: 400, code: 'invalid_request', message: 'invalid input');
+      await show(tester, const PublishScreen());
+      await tapVisible(tester, find.byKey(const ValueKey('publish-mine')));
+      await tapVisible(tester, next);
+      expect(find.textContaining('The server didn’t accept this deck.').hitTestable(), findsOneWidget);
+      expect(find.textContaining('invalid input'), findsNothing);
+      repo.proposeError = null;
+      await tapVisible(tester, next);
+      expect(approve, findsOneWidget);
+    });
+
+    testWidgets('going back from the check returns to the form and leaves nothing waiting', (tester) async {
+      await show(tester, const PublishScreen());
+      await tapVisible(tester, find.byKey(const ValueKey('publish-mine')));
+      await tapVisible(tester, next);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('publish-form')), findsOneWidget);
+      expect(repo.calls.last, 'discard:${repo.proposal.receipt.proposalId}');
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text('Discard your changes?'), findsOneWidget);
+      await tester.tap(find.text('Keep editing'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('publish-form')), findsOneWidget);
+    });
+
+    testWidgets('shared decks lists public decks and prepared versions with the client that made them', (tester) async {
+      useListedDecks();
+      repo
+        ..publishedDecks = [published(version: 2)]
+        ..pendingProposals.add(repo.proposal);
+      await show(tester, const SharedDecksScreen());
+      expect(find.text('Paper folds'), findsOneWidget);
+      expect(find.text('12 cards · Added by 4 learners · Version 2'), findsOneWidget);
+      final proposal = repo.proposal;
+      final client = find.text('Prepared by ${proposal.clientLabel}');
+      await tapVisible(tester, client);
+      expect(client, findsOneWidget);
+      await tapVisible(tester, find.byKey(const ValueKey('publish-rights')));
+      await tester.tap(approve);
+      await tester.pumpAndSettle();
+      expect(repo.calls.where((call) => call != 'get'), [
+        'approve:${proposal.receipt.proposalId}:${proposal.receipt.snapshotDigest.value}',
+      ]);
+    });
+
+    testWidgets('declining a prepared version asks once and removes it', (tester) async {
+      repo.pendingProposals.add(repo.proposal);
+      await show(tester, const SharedDecksScreen());
+      await tapVisible(tester, find.text('Prepared by ${repo.proposal.clientLabel}'));
+      await tester.tap(find.byKey(const ValueKey('publish-discard')));
+      await tester.pumpAndSettle();
+      expect(repo.calls, isEmpty);
+      await tester.tap(find.descendant(of: find.byType(AlertDialog), matching: find.byType(FilledButton)));
+      await tester.pumpAndSettle();
+      expect(repo.calls, ['discard:${repo.proposal.receipt.proposalId}']);
+      expect(find.byType(SharedDecksScreen), findsOneWidget);
+      expect(find.text('Waiting for your OK'), findsNothing);
+    });
+
+    for (final locale in ['en', 'zh']) {
+      testWidgets('publishing fits a small phone at 200% in $locale', (tester) async {
+        await tester.binding.setSurfaceSize(const Size(320, 568));
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        final semantics = tester.ensureSemantics();
+        await show(tester, const PublishScreen(), locale: locale, textScale: 2);
+        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+        await tapVisible(tester, find.byKey(const ValueKey('publish-mine')));
+        await tapVisible(tester, next);
+        await tapVisible(tester, find.byType(Checkbox));
+        await tapVisible(tester, approve);
+        expect(find.byKey(const ValueKey('publish-done')), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        semantics.dispose();
+      });
+    }
   });
 }

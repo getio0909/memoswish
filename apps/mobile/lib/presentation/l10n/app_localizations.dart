@@ -2138,12 +2138,6 @@ abstract class AppLocalizations {
   /// **'Codex CLI（终端）'**
   String get mcpCli;
 
-  /// 保存本人用于社区提案的工作区公开笔名
-  ///
-  /// In zh, this message translates to:
-  /// **'保存公开笔名'**
-  String get communitySavePseudonym;
-
   /// 社区提案的授权和本人确认流程
   ///
   /// In zh, this message translates to:
@@ -2387,19 +2381,19 @@ abstract class AppLocalizations {
   /// 公开发布卡组
   ///
   /// In zh, this message translates to:
-  /// **'公开发布卡组'**
+  /// **'公开一个卡组'**
   String get communityPublish;
 
   /// 公开笔名
   ///
   /// In zh, this message translates to:
-  /// **'公开笔名'**
+  /// **'公开名字'**
   String get communityName;
 
   /// 我有权以 CC BY-SA 4.0 分享此版本，并允许本站存储、展示和分发。
   ///
   /// In zh, this message translates to:
-  /// **'我有权以 CC BY-SA 4.0 分享此版本，并允许本站存储、展示和分发。'**
+  /// **'我有权以 CC BY-SA 4.0 许可公开这些卡片，并同意本服务器保存、展示和分发它们。'**
   String get communityRights;
 
   /// 贡献者与署名
@@ -2411,7 +2405,7 @@ abstract class AppLocalizations {
   /// 来源（每行一项）
   ///
   /// In zh, this message translates to:
-  /// **'来源（每行一项）'**
+  /// **'来源（每行一个）'**
   String get communitySources;
 
   /// 修改说明
@@ -2420,28 +2414,22 @@ abstract class AppLocalizations {
   /// **'修改说明'**
   String get communityChanges;
 
-  /// 预览待发布快照
-  ///
-  /// In zh, this message translates to:
-  /// **'预览将要发布的内容'**
-  String get communityStage;
-
   /// 同意并发布此版本
   ///
   /// In zh, this message translates to:
-  /// **'同意并发布此版本'**
+  /// **'公开'**
   String get communityApprove;
 
   /// 待我批准
   ///
   /// In zh, this message translates to:
-  /// **'待我批准'**
+  /// **'等你确认'**
   String get communityPending;
 
   /// 已从公开版中省略
   ///
   /// In zh, this message translates to:
-  /// **'已从公开版中省略'**
+  /// **'有些卡片带有图片、声音或附加信息，这些内容不会公开。'**
   String get communityOmitted;
 
   /// 语言
@@ -2461,12 +2449,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'预览卡组'**
   String get communityPreview;
-
-  /// 本实例公开
-  ///
-  /// In zh, this message translates to:
-  /// **'本实例公开'**
-  String get communityAudience;
 
   /// 选择可写工作区。该工作区的成员可以看到副本。
   ///
@@ -2555,7 +2537,7 @@ abstract class AppLocalizations {
   /// 此卡组没有可公开的已发布卡片。
   ///
   /// In zh, this message translates to:
-  /// **'此卡组没有正在学习的卡片，暂时不能公开发布。'**
+  /// **'这个卡组里的卡片都还是草稿。先把卡片加入学习，再来公开。'**
   String get communityNoSource;
 
   /// 学习卡片界面文案 cardMoreActions
@@ -3833,43 +3815,43 @@ abstract class AppLocalizations {
   /// Publish sheet: discard a pending proposal
   ///
   /// In zh, this message translates to:
-  /// **'放弃'**
+  /// **'不公开'**
   String get communityDiscardProposal;
 
   /// Publish sheet: proposal discarded notice
   ///
   /// In zh, this message translates to:
-  /// **'已放弃此提案。'**
+  /// **'没有公开。'**
   String get communityProposalDiscarded;
 
   /// Community: author removes a published deck
   ///
   /// In zh, this message translates to:
-  /// **'撤回发布'**
+  /// **'停止公开'**
   String get communityUnpublish;
 
   /// Community: unpublish confirmation
   ///
   /// In zh, this message translates to:
-  /// **'要从社区目录撤下此卡组吗？新的学习者将无法找到或加入它。'**
+  /// **'别人将无法再找到或加入这个卡组。已经加入的人会保留自己的那一份。'**
   String get communityUnpublishConfirm;
 
   /// Community: unpublish done
   ///
   /// In zh, this message translates to:
-  /// **'卡组已撤回发布。'**
+  /// **'已停止公开。'**
   String get communityUnpublished;
 
   /// Community: open card reports on the author’s published decks
   ///
   /// In zh, this message translates to:
-  /// **'我发布的卡片收到的报告'**
+  /// **'别人反馈的问题'**
   String get communityOwnerReports;
 
   /// Community: no open card reports
   ///
   /// In zh, this message translates to:
-  /// **'你发布的卡片暂无待处理报告。'**
+  /// **'没有人反馈问题。'**
   String get communityOwnerReportsEmpty;
 
   /// Community: reported card position and version
@@ -4579,6 +4561,282 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'会分成 {decks} 个卡组，每个最多 {count} 张。'**
   String contentPasteSplit(int decks, int count);
+
+  /// 我公开的卡组页面标题
+  ///
+  /// In zh, this message translates to:
+  /// **'公开的卡组'**
+  String get sharedDecksTitle;
+
+  /// 已公开卡组分组标题
+  ///
+  /// In zh, this message translates to:
+  /// **'所有人都能找到'**
+  String get sharedDecksPublic;
+
+  /// 尚未公开卡组
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有公开过卡组。公开后，别人可以找到它并一起学习。'**
+  String get sharedDecksEmpty;
+
+  /// 公开卡组的说明
+  ///
+  /// In zh, this message translates to:
+  /// **'公开后，社区里的人都能找到、学习和复制这个卡组。你的学习进度不会公开。'**
+  String get publishIntro;
+
+  /// 选择要公开的卡组
+  ///
+  /// In zh, this message translates to:
+  /// **'卡组'**
+  String get publishDeck;
+
+  /// 未选择卡组
+  ///
+  /// In zh, this message translates to:
+  /// **'先选一个卡组。'**
+  String get publishDeckMissing;
+
+  /// 没有可公开的卡组
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有可以公开的卡组。先在“我的内容”里新建一个，或加几张卡片。'**
+  String get publishNoDecks;
+
+  /// 卡组已公开的标记
+  ///
+  /// In zh, this message translates to:
+  /// **'已公开'**
+  String get publishAlreadyPublic;
+
+  /// 超过公开张数上限
+  ///
+  /// In zh, this message translates to:
+  /// **'公开的卡组最多 {limit} 张卡片。这里有 {count} 张，会公开前 {limit} 张。'**
+  String publishTooMany(int limit, int count);
+
+  /// 草稿不公开
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 张草稿不会公开。'**
+  String publishDraftsStay(int count);
+
+  /// 更新已公开卡组的页面标题
+  ///
+  /// In zh, this message translates to:
+  /// **'更新公开的卡组'**
+  String get publishUpdateTitle;
+
+  /// 更新而不是重复公开
+  ///
+  /// In zh, this message translates to:
+  /// **'这个卡组已经公开（版本 {version}）。这次会更新它，不会多出一份。'**
+  String publishUpdateHint(int version);
+
+  /// 确认更新公开卡组
+  ///
+  /// In zh, this message translates to:
+  /// **'更新'**
+  String get publishUpdateAction;
+
+  /// 公开名字说明
+  ///
+  /// In zh, this message translates to:
+  /// **'会显示在卡组旁边。别人看不到你的账户名和邮箱。'**
+  String get publishNameHint;
+
+  /// 未填写公开名字
+  ///
+  /// In zh, this message translates to:
+  /// **'填一个公开名字。'**
+  String get publishNameMissing;
+
+  /// 卡片来源问题
+  ///
+  /// In zh, this message translates to:
+  /// **'这些卡片是哪来的？'**
+  String get publishOrigin;
+
+  /// 卡片由本人编写
+  ///
+  /// In zh, this message translates to:
+  /// **'是我自己写的'**
+  String get publishOriginMine;
+
+  /// 卡片使用了他人内容
+  ///
+  /// In zh, this message translates to:
+  /// **'用了别人的内容'**
+  String get publishOriginOthers;
+
+  /// 他人内容举例
+  ///
+  /// In zh, this message translates to:
+  /// **'比如课本、网站或别人的卡组'**
+  String get publishOriginOthersHint;
+
+  /// 未选择来源
+  ///
+  /// In zh, this message translates to:
+  /// **'选一项，别人才知道内容从哪来。'**
+  String get publishOriginMissing;
+
+  /// 来源填写提示
+  ///
+  /// In zh, this message translates to:
+  /// **'书名、网址或作者。'**
+  String get publishSourcesHint;
+
+  /// 未填写来源
+  ///
+  /// In zh, this message translates to:
+  /// **'至少写一个来源。'**
+  String get publishSourcesMissing;
+
+  /// 本人编写的来源说明
+  ///
+  /// In zh, this message translates to:
+  /// **'{name} 自己编写'**
+  String publishOwnSource(String name);
+
+  /// 进入公开前的核对
+  ///
+  /// In zh, this message translates to:
+  /// **'预览'**
+  String get publishContinue;
+
+  /// 公开前核对页面标题
+  ///
+  /// In zh, this message translates to:
+  /// **'公开前看一遍'**
+  String get publishReviewTitle;
+
+  /// 公开作者
+  ///
+  /// In zh, this message translates to:
+  /// **'作者 {name}'**
+  String publishBy(String name);
+
+  /// 改动说明标签
+  ///
+  /// In zh, this message translates to:
+  /// **'改动'**
+  String get publishChangesLabel;
+
+  /// CC BY-SA 的通俗说明
+  ///
+  /// In zh, this message translates to:
+  /// **'别人可以复制和修改，但要写明来自你，并用同样的方式分享。'**
+  String get publishLicence;
+
+  /// 未勾选授权
+  ///
+  /// In zh, this message translates to:
+  /// **'勾选后才能公开。'**
+  String get publishRightsMissing;
+
+  /// 提案来自外部客户端
+  ///
+  /// In zh, this message translates to:
+  /// **'由 {client} 准备'**
+  String publishPreparedBy(String client);
+
+  /// 放弃提案的确认标题
+  ///
+  /// In zh, this message translates to:
+  /// **'不公开这个卡组？'**
+  String get publishDiscardTitle;
+
+  /// 放弃提案的确认说明
+  ///
+  /// In zh, this message translates to:
+  /// **'这份待公开的内容会被删除，你自己的卡组不受影响。'**
+  String get publishDiscardMessage;
+
+  /// 公开成功
+  ///
+  /// In zh, this message translates to:
+  /// **'卡组已公开'**
+  String get publishDoneTitle;
+
+  /// 更新成功
+  ///
+  /// In zh, this message translates to:
+  /// **'公开的卡组已更新'**
+  String get publishUpdatedTitle;
+
+  /// 公开成功说明
+  ///
+  /// In zh, this message translates to:
+  /// **'现在大家都能在社区里找到“{title}”。'**
+  String publishDoneHint(String title);
+
+  /// 打开公开的卡组
+  ///
+  /// In zh, this message translates to:
+  /// **'在社区里查看'**
+  String get publishOpen;
+
+  /// 服务器拒绝公开
+  ///
+  /// In zh, this message translates to:
+  /// **'服务器没有接受这个卡组。检查来源和名字里有没有私人链接或编号，再试一次。'**
+  String get publishRefused;
+
+  /// 卡组版本已变化
+  ///
+  /// In zh, this message translates to:
+  /// **'卡组刚刚有变化。返回后再预览一次。'**
+  String get publishChanged;
+
+  /// 完成并关闭
+  ///
+  /// In zh, this message translates to:
+  /// **'完成'**
+  String get doneAction;
+
+  /// 离开未保存页面的确认标题
+  ///
+  /// In zh, this message translates to:
+  /// **'放弃没保存的内容？'**
+  String get unsavedTitle;
+
+  /// 离开未保存页面的确认说明
+  ///
+  /// In zh, this message translates to:
+  /// **'现在离开，刚才填的内容就没有了。'**
+  String get unsavedMessage;
+
+  /// 放弃未保存内容
+  ///
+  /// In zh, this message translates to:
+  /// **'放弃'**
+  String get unsavedDiscard;
+
+  /// 返回继续编辑
+  ///
+  /// In zh, this message translates to:
+  /// **'继续编辑'**
+  String get unsavedKeep;
+
+  /// 我的页面：公开的卡组说明
+  ///
+  /// In zh, this message translates to:
+  /// **'公开卡组给大家一起学'**
+  String get profileSharedHint;
+
+  /// Optional credits field when publishing a deck
+  ///
+  /// In zh, this message translates to:
+  /// **'要感谢的人（可不填）'**
+  String get publishCredits;
+
+  /// Optional field describing what changed in a new public version
+  ///
+  /// In zh, this message translates to:
+  /// **'改了什么（可不填）'**
+  String get publishChanges;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
