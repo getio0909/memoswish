@@ -27,7 +27,7 @@ class PasswordScreen extends ConsumerStatefulWidget {
   ConsumerState<PasswordScreen> createState() => _PasswordScreenState();
 }
 
-enum _PasswordNotice { error, httpsRequired, accepted, verified, resetDone }
+enum _PasswordNotice { error, httpsRequired, accepted, resetAccepted, verified, resetDone }
 
 class _PasswordScreenState extends ConsumerState<PasswordScreen> {
   late final TextEditingController _email = TextEditingController(text: widget.email);
@@ -195,13 +195,14 @@ class _PasswordScreenState extends ConsumerState<PasswordScreen> {
               messageKey: const ValueKey('password-notice'),
               tone: switch (notice) {
                 _PasswordNotice.httpsRequired || _PasswordNotice.error => NoticeTone.error,
-                _PasswordNotice.accepted => NoticeTone.info,
+                _PasswordNotice.accepted || _PasswordNotice.resetAccepted => NoticeTone.info,
                 _PasswordNotice.verified || _PasswordNotice.resetDone => NoticeTone.success,
               },
               message: switch (notice) {
                 _PasswordNotice.httpsRequired => s.remoteHttpsRequired,
                 _PasswordNotice.error => s.passwordError,
                 _PasswordNotice.accepted => s.passwordAccepted,
+                _PasswordNotice.resetAccepted => s.passwordResetAccepted,
                 _PasswordNotice.verified => s.passwordVerified,
                 _PasswordNotice.resetDone => s.passwordResetDone,
               },
@@ -229,7 +230,7 @@ class _PasswordScreenState extends ConsumerState<PasswordScreen> {
                 () => _run(
                   () => _api((api) async {
                     await api.requestPasswordReset(PasswordEmailRequest(email: _email.text));
-                    return _PasswordNotice.accepted;
+                    return _PasswordNotice.resetAccepted;
                   }),
                 ),
               ),

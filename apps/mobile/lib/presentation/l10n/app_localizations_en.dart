@@ -554,6 +554,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'If this email can be used, a code arrives within a few minutes. Asking again cancels the earlier code.';
 
   @override
+  String get passwordResetAccepted =>
+      'If this email was verified earlier, a code arrives within a few minutes. Asking again cancels the earlier code. If nothing comes, it was never verified: ask the person who runs the server to reset your password.';
+
+  @override
   String get passwordVerified => 'Your email is verified and can reset your password.';
 
   @override
@@ -2908,7 +2912,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get passwordForgotHint =>
-      'The code works for 30 minutes. Afterwards every device, AI assistant and key has to sign in or connect again.';
+      'Only an email you verified earlier gets a code, and it works for 30 minutes. Afterwards every device, AI assistant and key has to sign in or connect again.';
 
   @override
   String get passwordVerifyTitle => 'Verify your email';

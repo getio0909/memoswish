@@ -704,6 +704,10 @@
   "@passwordAccepted": {
     "description": "密码与邮箱验证页面文案 accepted"
   },
+  "passwordResetAccepted": "If this email was verified earlier, a code arrives within a few minutes. Asking again cancels the earlier code. If nothing comes, it was never verified: ask the person who runs the server to reset your password.",
+  "@passwordResetAccepted": {
+    "description": "Shown after asking for a reset code; must not reveal whether the account exists"
+  },
   "passwordVerified": "Your email is verified and can reset your password.",
   "@passwordVerified": {
     "description": "密码与邮箱验证页面文案 verified"
@@ -3898,7 +3902,7 @@
   "@passwordForgotTitle": {
     "description": "Section title"
   },
-  "passwordForgotHint": "The code works for 30 minutes. Afterwards every device, AI assistant and key has to sign in or connect again.",
+  "passwordForgotHint": "Only an email you verified earlier gets a code, and it works for 30 minutes. Afterwards every device, AI assistant and key has to sign in or connect again.",
   "@passwordForgotHint": {
     "description": "Note under the reset section"
   },

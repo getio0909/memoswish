@@ -1100,6 +1100,12 @@ abstract class AppLocalizations {
   /// **'如果这个邮箱可以使用，几分钟内会收到验证码。重新发送后，旧的验证码会失效。'**
   String get passwordAccepted;
 
+  /// Shown after asking for a reset code; must not reveal whether the account exists
+  ///
+  /// In zh, this message translates to:
+  /// **'如果这个邮箱以前验证过，几分钟内会收到验证码。重新发送后，旧的验证码会失效。一直没有收到，说明它没有验证过，请联系管理服务器的人重设密码。'**
+  String get passwordResetAccepted;
+
   /// 密码与邮箱验证页面文案 verified
   ///
   /// In zh, this message translates to:
@@ -5057,7 +5063,7 @@ abstract class AppLocalizations {
   /// Note under the reset section
   ///
   /// In zh, this message translates to:
-  /// **'验证码 30 分钟内有效。重设后，所有设备、AI 助手和密钥都要重新登录或连接。'**
+  /// **'只有以前验证过的邮箱才会收到验证码，30 分钟内有效。重设后，所有设备、AI 助手和密钥都要重新登录或连接。'**
   String get passwordForgotHint;
 
   /// Section title

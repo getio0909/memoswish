@@ -539,6 +539,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get passwordAccepted => '如果这个邮箱可以使用，几分钟内会收到验证码。重新发送后，旧的验证码会失效。';
 
   @override
+  String get passwordResetAccepted => '如果这个邮箱以前验证过，几分钟内会收到验证码。重新发送后，旧的验证码会失效。一直没有收到，说明它没有验证过，请联系管理服务器的人重设密码。';
+
+  @override
   String get passwordVerified => '邮箱已验证，可以用来重设密码。';
 
   @override
@@ -2754,7 +2757,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get passwordForgotTitle => '用邮件重设密码';
 
   @override
-  String get passwordForgotHint => '验证码 30 分钟内有效。重设后，所有设备、AI 助手和密钥都要重新登录或连接。';
+  String get passwordForgotHint => '只有以前验证过的邮箱才会收到验证码，30 分钟内有效。重设后，所有设备、AI 助手和密钥都要重新登录或连接。';
 
   @override
   String get passwordVerifyTitle => '验证邮箱';
