@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -134,6 +135,18 @@ class PrivacyController extends AsyncNotifier<PrivacyView> {
     if (view == null) return ref.invalidateSelf();
     AsyncValue<PrivacyView>? next;
     try {
+      // 换新期间服务器可能更新了条款或可用地区。内容没变时沿用同一份政策，页面不动。
+      final api = ref.read(apiFactoryProvider)(session.baseUrl);
+      final PrivacyPolicy policy;
+      try {
+        policy = await api.privacyPolicy();
+      } finally {
+        api.close();
+      }
+      if (!ref.mounted || !identical(session, _session) || !identical(state, current)) return;
+      if (jsonEncode(policy.toJson()) != jsonEncode(view.policy.toJson())) {
+        return ref.invalidate(publicPrivacyPolicyProvider(session.baseUrl));
+      }
       next = AsyncData(await _command(session, view.policy, (api) => api.privacyState()));
     } on NetworkException {
       // 断网不改变结论，下次换新时再读。
