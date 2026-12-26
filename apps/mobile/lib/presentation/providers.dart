@@ -1102,12 +1102,14 @@ class SessionController extends Notifier<Session?> {
     try {
       await _persistPending();
     } finally {
-      if (retired) await resources.retireAccount();
-    }
-    if (!retired) {
-      final draining = resources.retire();
-      state = null;
-      await draining;
+      // 撤销记录写不下去时也要关闭：旋转结果不明的凭据不能再被用来请求。
+      if (retired) {
+        await resources.retireAccount();
+      } else {
+        final draining = resources.retire();
+        state = null;
+        await draining;
+      }
     }
     try {
       await _store.clearSession();

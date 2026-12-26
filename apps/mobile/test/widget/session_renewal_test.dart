@@ -26,6 +26,13 @@ class _RenewalApi extends SessionApi {
   }
 }
 
+/// 写不下撤销记录的手机，例如存储已满。
+class _FullStore extends MemorySessionStore {
+  _FullStore({super.session});
+  @override
+  Future<void> savePendingRevocations(List<Session> sessions) async => throw const SessionStorageException('Full');
+}
+
 class _World {
   bool offline = false;
   int probes = 0;
@@ -37,6 +44,7 @@ void main() {
   late SessionNetwork network;
   late _World world;
   late ProviderContainer container;
+  late ProviderContainer Function() build;
   late SessionController sessions;
   late Session session;
   var closed = 0;
@@ -50,7 +58,7 @@ void main() {
     network.rotate = (token) async => token.contains('workspace')
         ? credential('workspace-${network.rotations.length}', tenant: 'one')
         : credential('root-${network.rotations.length}');
-    container = ProviderContainer(
+    build = () => ProviderContainer(
       overrides: [
         clockProvider.overrideWithValue(clock),
         schedulerProvider.overrideWithValue(ManualScheduler(clock)),
@@ -61,7 +69,8 @@ void main() {
         ),
       ],
     );
-    addTearDown(container.dispose);
+    container = build();
+    addTearDown(() => container.dispose());
     sessions = container.read(sessionProvider.notifier);
     session = container.read(sessionProvider)!;
     container.read(sessionResourcesProvider).register(() async => closed++);
@@ -115,6 +124,25 @@ void main() {
     expect(closed, 1);
     expect(sessions.pendingRevocations, hasLength(1));
     expect(container.read(sessionNoticeProvider), isA<ReauthenticationException>());
+  });
+
+  test('a renewal that cannot even be journaled still closes the session and never repeats the rotation', () async {
+    store = _FullStore(session: store.session);
+    container.dispose();
+    container = build();
+    sessions = container.read(sessionProvider.notifier);
+    session = container.read(sessionProvider)!;
+    container.read(sessionResourcesProvider).register(() async => closed++);
+    clock.advance(const Duration(seconds: 61));
+    network.rotate = (_) async => throw const NetworkException('Response lost');
+    await expectLater(sessions.freshAccess(session), throwsA(isA<SessionStorageException>()));
+    expect(container.read(sessionProvider), isNull);
+    expect(closed, 1);
+    expect(sessions.pendingRevocations, hasLength(1));
+    // 没能写下撤销记录时，磁盘上带未决标记的会话留着，由下次启动接手。
+    expect(store.session!.rotationPending, isTrue);
+    expect(sessions.freshAccess(session), isNull);
+    expect(network.rotations, hasLength(1));
   });
 
   test('losing the workspace falls back to the account and closes the private pages', () async {
@@ -178,6 +206,18 @@ void main() {
       await expectLater(api.deleteDeck('deck'), throwsA(isA<ApiException>()));
       expect(reported, 0);
       await expectLater(api.deleteDeck('deck'), throwsA(isA<ApiException>()));
+      expect(reported, 1);
+    });
+
+    test('do not report a late rejection of a diagnostic report either', () async {
+      var reported = 0;
+      http.status = 401;
+      api.onUnauthorized = () => reported++;
+      http.onRequest = (_) => token = 'new';
+      final report = DiagnosticReport.fromJson(loadFixture('diagnostic-report.json'));
+      await expectLater(api.sendDiagnostic(report, CancelToken()), throwsA(isA<RequestException>()));
+      expect(reported, 0);
+      await expectLater(api.sendDiagnostic(report, CancelToken()), throwsA(isA<RequestException>()));
       expect(reported, 1);
     });
   });

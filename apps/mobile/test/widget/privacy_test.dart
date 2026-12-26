@@ -206,6 +206,25 @@ void main() {
       expect(container.read(studyAccessProvider), StudyAccess.unavailable);
     });
 
+    test('a renewal reads again what could not be read before', () async {
+      network.stateFailure = const ApiException(statusCode: 503, code: 'unavailable', message: 'Down');
+      await renew();
+      expect(container.read(studyAccessProvider), StudyAccess.unavailable);
+      network.stateFailure = null;
+      await renew();
+      expect(container.read(studyAccessProvider), StudyAccess.confirmed);
+
+      network.policyFailure = const NetworkException('Offline');
+      container.invalidate(publicPrivacyPolicyProvider);
+      await renew();
+      await renew();
+      expect(container.read(studyAccessProvider), StudyAccess.offline);
+      network.policyFailure = null;
+      await renew();
+      await renew();
+      expect(container.read(studyAccessProvider), StudyAccess.confirmed);
+    });
+
     test('diagnostics follow consent withdrawn on another device', () async {
       network.deploymentPolicy = const PrivacyPolicy(
         hosted: true,

@@ -196,7 +196,7 @@ class MemoswishApi implements OidcGateway, OpaqueOidcGateway {
       await response.data?.stream.listen(null).cancel();
     } on DioException catch (error) {
       if (error.error is CredentialTransportException) throw const CredentialTransportException();
-      if (error.response?.statusCode == 401) onUnauthorized?.call();
+      if (_rejectsCurrentToken(error)) onUnauthorized?.call();
       throw const RequestException('Diagnostic delivery failed');
     } catch (_) {
       throw const RequestException('Diagnostic delivery failed');
@@ -829,12 +829,13 @@ class MemoswishApi implements OidcGateway, OpaqueOidcGateway {
     return data;
   }
 
+  /// 换新前发出的请求才收到的 401 不说明当前令牌失效。
+  bool _rejectsCurrentToken(DioException e) =>
+      e.response?.statusCode == 401 && e.requestOptions.headers['Authorization'] == authHeaders['Authorization'];
+
   MemoswishException _mapError(DioException e) {
     if (e.error is CredentialTransportException) return const CredentialTransportException();
-    // 换新前发出的请求才收到的 401 不说明当前令牌失效。
-    if (e.response?.statusCode == 401 && e.requestOptions.headers['Authorization'] == authHeaders['Authorization']) {
-      onUnauthorized?.call();
-    }
+    if (_rejectsCurrentToken(e)) onUnauthorized?.call();
     final res = e.response;
     if (res == null) {
       return switch (e.type) {

@@ -43,6 +43,10 @@ final studyAccessProvider = Provider<StudyAccess>((ref) {
     return ref.watch(cachedStudyDeniedProvider) ? StudyAccess.unavailable : StudyAccess.confirmed;
   }
   final policy = ref.watch(publicPrivacyPolicyProvider(session.baseUrl));
+  // 政策没读到时，换新成功说明服务器又通了，再读一次。
+  ref.listen(sessionRenewalsProvider, (_, _) {
+    if (policy.hasError && !policy.isLoading) ref.invalidate(publicPrivacyPolicyProvider(session.baseUrl));
+  });
   if (policy.isLoading) return StudyAccess.checking;
   if (policy.hasError) {
     return policy.error is NetworkException ? StudyAccess.offline : StudyAccess.unavailable;
@@ -125,7 +129,9 @@ class PrivacyController extends AsyncNotifier<PrivacyView> {
     final current = state;
     final session = _session;
     final view = current.asData?.value;
-    if (_saving || current.isLoading || view == null || session == null) return;
+    if (_saving || current.isLoading || session == null) return;
+    // 上次没读到时没有结论可沿用，从头再读。
+    if (view == null) return ref.invalidateSelf();
     AsyncValue<PrivacyView>? next;
     try {
       next = AsyncData(await _command(session, view.policy, (api) => api.privacyState()));
