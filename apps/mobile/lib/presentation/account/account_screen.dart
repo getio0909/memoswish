@@ -72,6 +72,7 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
 
   Future<void> _link(String provider) async {
     final session = ref.read(sessionProvider)!;
+    await ref.read(sessionProvider.notifier).freshAccess(session);
     if (session.isOpaque) {
       final api = ref.read(apiFactoryProvider)(session.baseUrl, accessToken: session.accessToken);
       try {

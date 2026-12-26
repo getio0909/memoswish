@@ -282,7 +282,7 @@ class SettingsScreen extends ConsumerWidget {
                       title: Text(strings.refreshToken),
                       onTap: () async {
                         try {
-                          await ref.read(sessionProvider.notifier).refreshSession();
+                          await ref.read(sessionProvider.notifier).renewNow();
                           if (context.mounted) {
                             ScaffoldMessenger.of(context).showMotionSnackBar(
                               SnackBar(content: LocalizedText((s) => s.tokenRefreshed)),
