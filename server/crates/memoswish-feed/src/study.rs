@@ -69,14 +69,16 @@ impl FeedService {
                 }
                 let studied = card.memory.as_ref().filter(|memory| memory.reps > 0);
                 totals.last_review_at = totals.last_review_at.max(studied.and_then(|memory| memory.last_review));
-                if waiting.contains(&card.card_id) {
-                    let due = studied.is_some_and(|memory| is_due(memory, now, self.scheduler(), self.day()));
-                    totals.reviewed_today += usize::from(due);
+                // 第一次学的卡片不算复习；同一张卡片当天只占一个名额，没记住再来一遍也一样。
+                let again = studied.filter(|memory| memory.reps > 1).and_then(|memory| memory.last_review);
+                let reviewed_today = again.is_some_and(|at| self.day().same(at, now));
+                let waiting = waiting.contains(&card.card_id);
+                let outstanding =
+                    waiting && studied.is_some_and(|memory| is_due(memory, now, self.scheduler(), self.day()));
+                totals.reviewed_today += usize::from(reviewed_today || outstanding);
+                if waiting {
                     return Ok(());
                 }
-                // 第一次学的卡片不算复习。
-                let again = studied.filter(|memory| memory.reps > 1).and_then(|memory| memory.last_review);
-                totals.reviewed_today += usize::from(again.is_some_and(|at| self.day().same(at, now)));
                 if is_postponed(card.memory.as_ref(), now, self.day()) {
                     let due = card.memory.as_ref().and_then(|memory| rests_until(memory, self.day()));
                     totals.next_due_at = totals.next_due_at.into_iter().chain(due).min();

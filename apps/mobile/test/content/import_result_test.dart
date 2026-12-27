@@ -459,6 +459,22 @@ void main() {
     expect(find.text('500 cards imported. 600 were left out because they can’t be shown here.'), findsOneWidget);
   });
 
+  testWidgets('a file that never yields a card stops after the last possible part', (tester) async {
+    const empty = ApiException(
+      statusCode: 400,
+      code: 'bad_request',
+      message: 'invalid input: Anki file has no cards that can be imported',
+    );
+    final repository = _ImportRepository()..apkgAnswers.addAll(List.filled(100, empty));
+    final files = _Files()..picks.add(DeckFile('Empty.apkg', Uint8List.fromList([1, 2, 3])));
+    final strings = await _openContent(tester, repository, files);
+    await _add(tester, strings.contentImport);
+    await _tap(tester, strings.contentChooseFile);
+    await _tap(tester, strings.contentImportPublish);
+    expect(find.text(strings.ankiNoCards), findsOneWidget);
+    expect(repository.apkgRequests, hasLength(40));
+  });
+
   testWidgets('an older server gets no parts and files from a current Anki are explained first', (tester) async {
     final repository = _ImportRepository();
     final modern = Uint8List.fromList([80, 75, ...ascii.encode('collection.anki21b'), 0]);

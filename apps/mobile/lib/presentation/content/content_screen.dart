@@ -133,6 +133,9 @@ class _Workspace extends StatefulWidget {
 /// 服务端每部分导入的卡片数。
 const _ankiPartCards = 500;
 
+/// 服务端最多接受 20,000 张卡片的文件，再往后没有内容。
+const _ankiMaxParts = 40;
+
 /// 一份 Anki 文件的导入结果，各部分相加。
 class _AnkiImport {
   int decks = 0, imported = 0, total = 0, restored = 0, audioOmitted = 0;
@@ -542,12 +545,15 @@ class _WorkspaceState extends State<_Workspace> {
           if (!_supportsParts || !error.message.contains('Anki file has no')) rethrow;
           if (first == null && error.message.contains('no such part')) throw refused ?? error;
           refused ??= error;
-          if (first == null) parts = part + 2;
+          if (first == null) {
+            if (part + 1 >= _ankiMaxParts) throw refused;
+            parts = part + 2;
+          }
           continue;
         }
         first ??= answer.deck;
         result.add(answer);
-        parts = _supportsParts ? (answer.total / _ankiPartCards).ceil().clamp(1, 1000) : 1;
+        parts = _supportsParts ? (answer.total / _ankiPartCards).ceil().clamp(1, _ankiMaxParts) : 1;
         if (mounted && part + 1 < parts) setState(() => _importPart = (part: part + 2, parts: parts));
       }
     } finally {
