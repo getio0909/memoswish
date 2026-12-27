@@ -151,8 +151,8 @@ void main() {
       _page(0, StudyProgress(due: 0, fresh: 0, practice: 9, later: 270, lastReviewAt: _lastWeek)),
       _page(5, StudyProgress(due: 25, fresh: 0, practice: 0, later: 240, lastReviewAt: _lastWeek)),
     ]);
-    // 已取到的五张也在等着复习。
-    expect(find.textContaining('300 cards are waiting').hitTestable(), findsOneWidget);
+    // 样例卡片都标成新卡，只有还没取到的算复习。
+    expect(find.textContaining('295 cards are waiting').hitTestable(), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('review-pace-choose')).hitTestable());
     await tester.pumpAndSettle();
     expect(find.text('Caught up in about 10 days'), findsOneWidget);
