@@ -1,4 +1,4 @@
-# Memoswish 前后端通信协议（2.43）
+# Memoswish 前后端通信协议（2.44）
 
 ## 1. 通用约定
 
@@ -8,7 +8,7 @@
 | 时间 | 默认 RFC 3339 UTC 字符串，例如 `2026-09-21T13:33:20Z`；会话 `auth_time` 与隐私证据 `recorded_at` 使用服务端 Unix 秒 |
 | 时长 | 毫秒整数，字段名以 `_ms` 结尾 |
 | ID | 字符串（服务端使用 UUID v7），客户端不得假定格式 |
-| 版本 | `PROTOCOL_VERSION = 2.43.0`，通过 `GET /v1/server-info` 下发；主版本不同时 App 必须提示升级 |
+| 版本 | `PROTOCOL_VERSION = 2.44.0`，通过 `GET /v1/server-info` 下发；主版本不同时 App 必须提示升级 |
 | 认证 | App API 使用 `Authorization: Bearer <lts_at_ 不透明访问令牌、JWT 或 ltk_ API Token>`；MCP OAuth 启用时 `/mcp` 额外接受 `lto_at_` 访问令牌；单用户模式可省略 |
 | 错误 | App REST 非 2xx 返回 [`ApiError`](../protocol/schemas/api-error.schema.json)：`{"code": "...", "message": "..."}`；MCP 与标准 OAuth 端点使用各自错误格式 |
 | 资产 URL | 以 `/` 开头表示相对服务端 base URL；私有资产仅向配置 API 的精确 origin 及资产端点携带 `Authorization` |
@@ -245,6 +245,7 @@ q 为 1–120 个 Unicode 字符，去掉首尾空白后须非空，禁止控制
 | 2.41.0 | 新增 `GET v1/community/published`，列出本人公开的卡组和它们在工作区里的来源，App 据此更新已有作品，不再重复发布。服务端以 `published-decks-v1` 声明支持。 |
 | 2.42.0 | 服务器能发送找回密码的邮件时，`GET v1/server-info` 的 features 含 `password-email-v1`，App 登录前据此说明能否用邮件找回密码。 |
 | 2.43.0 | `mode=study` 接受 `review_limit`，把积压的到期卡片分到几天，`progress` 增加 `later` 和 `last_review_at`。Anki 导入支持当前版本默认导出的 `collection.anki21b`、文件里的复习进度，以及用 `part` 分次导入超过 500 张的文件；报告增加 `cards_total`、`cards_skipped` 和 `progress_restored`。 |
+| 2.44.0 | `POST /v1/content/decks/{id}/cards` 往已有卡组里一次添加一批卡片，`GET /v1/decks/{id}/cards` 接受 `query` 在卡组内查找。每日新卡、连续天数和学习动态统一按凌晨 4 点换日。 |
 | 2.37.0 | 反馈增加可选 `recall_failed`，长按改判为 Hard；学习偏好增加每日新卡上限与保持率建议；新增 `GET v1/stats/activity`、`DELETE v1/decks/{deck_id}`；解释增加可选 `task`（更多例句、检查句子）；复习历史、隐藏卡片、隐藏卡组和屏蔽作者返回可选名称。 |
 | 2.36.0 | 访客刷流 `GET v1/community/feed` 接受可选 `preferred_community_language`，同主要语言的卡组排在前面，其余随后。 |
 | 2.35.0 | 密码注册增加可选 consent，托管开户与告知、条款和成年地区声明同事务提交。 |
@@ -495,6 +496,7 @@ DeckPack 仅支持格式 1.0，完整校验先于入库；导入的 TTS/BGM 继�
 | --- | --- | --- |
 | POST `/v1/content/decks` | 既有 NewDeck → Deck（revision 缺省 1） | content:write |
 | POST `/v1/content/decks/{id}` | DeckEdit（expected_revision、title、description、language）→ Deck | content:write |
+| POST `/v1/content/decks/{id}/cards`（2.44） | DeckCardsAdd（cards 1–200、publish=false）→ DeckCardsAdded（added、skipped、deck） | content:write |
 | POST `/v1/content/cards` | CardSave（card、publish=false、可选 provenance/report_id）→ Card | content:write |
 | POST `/v1/content/cards/{id}/publication` | PublicationCommand（expected_revision、publish）→ Card | content:write |
 | GET `/v1/content/cards/{id}/revisions` | before（默认 4294967296）、limit → CardRevision[] | content:read + content:write |
@@ -504,6 +506,8 @@ DeckPack 仅支持格式 1.0，完整校验先于入库；导入的 TTS/BGM 继�
 | POST `/v1/content/starters/{id}/install` | StarterInstall（idempotency_key）→ Deck；明确加入并学习 | content:write |
 | POST `/v1/content/import` | ContentImport（pack、idempotency_key、publish=false）→ Deck | content:write；媒体另需 media:write |
 | POST `/v1/content/import/apkg` | ContentApkgImport（apkg 请求内必传 request_id、publish=false）→ 既有 ApkgReport | content:write；媒体另需 media:write |
+
+`POST /v1/content/decks/{id}/cards` 在一个事务里写入整批卡片，卡片语言跟随卡组。正反面都与组内已有卡片相同的跳过，只比较文字，不比较语言标签和录音；同一批里重复的也只写一张。因此响应丢失后可以原样重试。任何一张不合规时整批都不写入。每次请求按提交的张数计入 `card_writes`。
 
 严格更新必须提供 card.id 与 card.expected_revision；新建两者都省略。保存草稿/保存并发布各自只有一个 CAS 提交，冲突为 409，不能盲重试新 revision。report_id 只在同卡打开报告上原子纠正；历史仍绑定 observed_revision。报告缺失旧证据时 evidence_available=false，未来修订拒绝。所有新命令及查询使用 no-store，分页上限 100，作者普通列表仍使用既有有界分页。
 
@@ -581,13 +585,15 @@ DeckPack 1.2 / portable 2.2 才能携带上述新媒体意义；旧格式仍可�
 | POST /v1/learning/decks/{id}/control（2.38） | StudyDeckCommand：expected_revision、in_study_list → StudyDeckControl | feedback:write |
 | GET /v1/learning/hidden?after={card_id}&limit=50 | HiddenCardsPage：items、可选 next_after；按 card_id 稳定游标，limit 限 1..100 | feed:read |
 
-每日新卡上限（2.37）只约束首次投放的卡片，取值 0–1000，到期复习不受影响。一天从 `utc_offset_minutes`（-840 到 840）对应的本地零点算起，发页事务内按实际投放计数，达到上限后本日不再引入新卡。`recommended_retention` 只由 2.37 至 2.39 的服务端返回；2.40 起不再给出建议，因为它没有可靠的依据。
+每日新卡上限（2.37）只约束首次投放的卡片，取值 0–1000，到期复习不受影响。一天从 `utc_offset_minutes`（-840 到 840）对应的本地凌晨 4 点算起（2.44；此前是零点），发页事务内按实际投放计数。2.44 起，发页请求带有 `utc_offset_minutes` 时以它为准并保存下来，旅行和夏令时随之更新，达到上限后本日不再引入新卡。`recommended_retention` 只由 2.37 至 2.39 的服务端返回；2.40 起不再给出建议，因为它没有可靠的依据。
 
 学习清单（2.38）决定不指定卡组时学什么。工作区里的卡组默认都在清单内，包括自己创建、导入和从社区加入的卡组。移出清单后，它的卡片不再进入「全部」，也不计入到期数和未来到期；记忆、复习历史、收藏和卡片总数不变，加回后按原进度继续。用 `deck_id` 指定某个卡组时，无论它是否在清单内都能学习。设置按学习者保存，同一工作区的成员互不影响。
 
 `GET /v1/feed?mode=study`（2.38）只投放本人的卡片，可带 `deck_id`。到期的卡片全部排在前面，先出最可能忘记的，之后才是新卡和未到期的卡片。续页必须带 cursor，反馈必须带 `delivery_id`，与 `include_community=true` 同时使用返回 400。
 
 2.39 起 `mode=study` 有终点。顺序为：满 10 分钟的失误卡、到期的卡片、当天名额内的新卡；这些都没有时，提前给出 10 分钟内的失误卡；全部学完后返回空页。最近一次评分为 Again 且在 12 小时内的卡片算失误卡，直到再次记住为止。已发出但还没有收到反馈的卡片不会重复出现。`mode=practice` 把已学过、尚未到期的卡片按最可能忘记的顺序各给一遍，照常记录复习。响应的 `progress` 含 `due`、`new`、`practice` 与可选 `next_due_at`，只统计本页之后仍可学的卡片。
+
+2.44 起，`mode=study` 的新卡从最早的三份内容里轮流给出，不再等一个卡组学完才轮到下一个。标题只差末尾编号的卡组（例如 `Words (1/2)` 和 `Words (2/2)`）算同一份，按先后顺序学。同一卡组里正反面对调的两张卡片尽量不在同一天第一次出现；没有别的新卡时仍会给出。名额、`progress` 和到期卡片的顺序不变。
 
 到期指到期时间已到，或当前可提取率低于学习者的目标保持率；信息流、`due_cards`、学习清单和未来到期数都按此计算。
 
