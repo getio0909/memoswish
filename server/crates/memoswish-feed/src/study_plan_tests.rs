@@ -709,3 +709,90 @@ async fn activity_without_an_offset_keeps_exact_due_times() {
     let whole_days = (due - evening).num_hours() as f64 / 24.0;
     assert_ne!((evening + Duration::days(whole_days.round() as i64)).date_naive(), due.date_naive());
 }
+
+#[tokio::test]
+async fn a_backlog_comes_back_in_daily_portions_with_the_best_remembered_first() {
+    let study = Study::new(40).await;
+    // 离开 40 天：30 张到期，记得牢的程度各不相同，另有 10 张新卡。
+    let away = test_now() - Duration::days(40);
+    for i in 0..30 {
+        let memory = MemoryState {
+            tenant_id: study.p.tenant_id.clone(),
+            user_id: study.p.user_id.clone(),
+            card_id: format!("card-{i:03}"),
+            stability: 1.0 + f64::from(i),
+            difficulty: 5.0,
+            reps: 3,
+            lapses: 0,
+            exposures: 3,
+            last_review: Some(away),
+            due: Some(away + Duration::days(1)),
+            starred: false,
+            last_rating: Some(3),
+        };
+        study.repo.upsert_memory(&memory).await.unwrap();
+    }
+    let next = async |after: Option<&FeedPage>, review_limit| {
+        let query = FeedQuery {
+            mode: Some("study".into()),
+            session_id: after.map(|page| page.session_id.clone()),
+            cursor: after.map(|page| page.next_cursor.clone()),
+            limit: Some(10),
+            review_limit,
+            ..Default::default()
+        };
+        study.feed.next_page(&study.p, &query).await
+    };
+    // 不设名额时沿用原来的顺序：快忘光的先来，后面跟着新卡。
+    let all = next(None, None).await.unwrap();
+    assert_eq!(all.items[0].card.id, "card-000");
+    let progress = all.progress.unwrap();
+    assert_eq!((progress.due, progress.new, progress.later), (20, 10, None));
+    assert_eq!(progress.last_review_at, Some(away));
+    for limit in [0, 1001] {
+        assert!(matches!(next(None, Some(limit)).await, Err(CoreError::Invalid(_))));
+    }
+
+    let first = next(None, Some(12)).await.unwrap();
+    let expected: Vec<_> = (20..30).rev().map(|i| format!("card-{i:03}")).collect();
+    assert_eq!(card_ids(&first), expected);
+    let progress = first.progress.clone().unwrap();
+    assert_eq!((progress.due, progress.new, progress.later), (2, 0, Some(18)));
+    // 还没作答的卡片也占名额，续页不会多给。
+    let second = next(Some(&first), Some(12)).await.unwrap();
+    assert_eq!(card_ids(&second), ["card-019", "card-018"]);
+    for index in 0..10 {
+        study.answer(&first, index, index != 0).await;
+    }
+    study.answer(&second, 0, true).await;
+    study.answer(&second, 1, true).await;
+    // 没记住的卡片当天还会回来，不受名额限制。
+    let again = next(Some(&second), Some(12)).await.unwrap();
+    assert_eq!(card_ids(&again), ["card-029"]);
+    study.answer(&again, 0, true).await;
+    let done = next(Some(&again), Some(12)).await.unwrap();
+    assert!(done.items.is_empty());
+    let progress = done.progress.unwrap();
+    assert_eq!((progress.due, progress.new, progress.later), (0, 0, Some(18)));
+    // 当天再打开也不会重新给一份；想继续时调高名额即可。
+    assert!(next(None, Some(12)).await.unwrap().items.is_empty());
+    assert_eq!(next(None, Some(15)).await.unwrap().items.len(), 3);
+
+    // 第二天接着来，积压清完后新卡才出现。
+    study.wait(Duration::days(1));
+    let mut page = next(None, Some(20)).await.unwrap();
+    let mut introduced = 0;
+    for _ in 0..12 {
+        if page.items.is_empty() {
+            break;
+        }
+        for index in 0..page.items.len() {
+            introduced += usize::from(page.items[index].reason == FeedReason::New);
+            study.answer(&page, index, true).await;
+        }
+        page = next(Some(&page), Some(20)).await.unwrap();
+    }
+    assert!(page.items.is_empty());
+    assert_eq!(page.progress.unwrap().later, None);
+    assert_eq!(introduced, 10);
+}

@@ -25,6 +25,9 @@ struct Totals {
     unseen: usize,
     practice: usize,
     next_due_at: Option<DateTime<Utc>>,
+    last_review_at: Option<DateTime<Utc>>,
+    /// 今天已经复习过、或已发出待作答的到期卡片，都占用当天的复习名额。
+    reviewed_today: usize,
 }
 
 fn count(value: usize) -> u32 {
@@ -50,6 +53,9 @@ impl FeedService {
         let waiting = self.repo().unanswered_cards(&session).await?;
         let epoch = DateTime::<Utc>::UNIX_EPOCH;
         let mut due = RankedPool::default();
+        // 到期的比今天的名额多时，改从还记得比较牢的开始。
+        let mut easiest = RankedPool::default();
+        let review_limit = q.review_limit.filter(|_| !practising).map(|limit| limit as usize);
         let mut relearn = RankedPool::default();
         let mut resting = RankedPool::default();
         let mut started = RankedPool::default();
@@ -58,9 +64,19 @@ impl FeedService {
         let mut totals = Totals::default();
         self.repo()
             .visit_feed_metadata(&p.tenant_id, &p.user_id, deck, &mut |card| {
-                if !card.studyable(deck, now) || waiting.contains(&card.card_id) {
+                if !card.studyable(deck, now) {
                     return Ok(());
                 }
+                let studied = card.memory.as_ref().filter(|memory| memory.reps > 0);
+                totals.last_review_at = totals.last_review_at.max(studied.and_then(|memory| memory.last_review));
+                if waiting.contains(&card.card_id) {
+                    let due = studied.is_some_and(|memory| is_due(memory, now, self.scheduler(), self.day()));
+                    totals.reviewed_today += usize::from(due);
+                    return Ok(());
+                }
+                // 第一次学的卡片不算复习。
+                let again = studied.filter(|memory| memory.reps > 1).and_then(|memory| memory.last_review);
+                totals.reviewed_today += usize::from(again.is_some_and(|at| self.day().same(at, now)));
                 if is_postponed(card.memory.as_ref(), now, self.day()) {
                     let due = card.memory.as_ref().and_then(|memory| rests_until(memory, self.day()));
                     totals.next_due_at = totals.next_due_at.into_iter().chain(due).min();
@@ -84,7 +100,11 @@ impl FeedService {
                     pool.offer(&card, 0.0, reviewed, limit);
                 } else if is_due(memory, now, self.scheduler(), self.day()) {
                     totals.due += 1;
-                    due.offer(&card, self.retrievability(memory, now), epoch, limit);
+                    let retrievability = self.retrievability(memory, now);
+                    due.offer(&card, retrievability, epoch, limit);
+                    if review_limit.is_some() {
+                        easiest.offer(&card, -retrievability, epoch, limit);
+                    }
                 } else {
                     totals.next_due_at =
                         totals.next_due_at.into_iter().chain(due_at(memory, self.scheduler(), self.day())).min();
@@ -99,6 +119,17 @@ impl FeedService {
             .await?;
 
         totals.unseen = totals.unseen.min(allowance);
+        let reviews_left = review_limit.map_or(usize::MAX, |limit| limit.saturating_sub(totals.reviewed_today));
+        let later = totals.due.saturating_sub(reviews_left);
+        if later > 0 {
+            // 积压清完之前不再加新卡，否则每天都会多出一批要复习的。
+            totals.due = reviews_left;
+            totals.started = 0;
+            totals.unseen = 0;
+            due = easiest;
+            started = RankedPool::default();
+            unseen = RankedPool::default();
+        }
         let mut picked = Vec::new();
         if practising {
             picked.extend(practice.into_metadata().into_iter().map(|card| (FeedReason::Reinforce, card)));
@@ -107,7 +138,7 @@ impl FeedService {
             for (reason, pool, total) in
                 [(FeedReason::Reinforce, relearn, &mut totals.relearn), (FeedReason::Due, due, &mut totals.due)]
             {
-                let room = limit - picked.len();
+                let room = (limit - picked.len()).min(*total);
                 let before = picked.len();
                 picked.extend(pool.into_metadata().into_iter().take(room).map(|card| (reason, card)));
                 *total -= picked.len() - before;
@@ -160,6 +191,8 @@ impl FeedService {
             new: count(totals.started + totals.unseen),
             practice: count(totals.practice),
             next_due_at: totals.next_due_at,
+            later: (later > 0).then(|| count(later)),
+            last_review_at: totals.last_review_at,
         });
         Ok((page, session))
     }
