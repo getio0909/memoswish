@@ -348,9 +348,7 @@ async fn apkg_reads_what_current_anki_exports_by_default() {
 
 #[tokio::test]
 async fn apkg_modern_entries_stay_within_the_same_limits() {
-    let zstd = |bytes: &[u8]| {
-        ruzstd::encoding::compress_to_vec(bytes, ruzstd::encoding::CompressionLevel::Fastest)
-    };
+    let zstd = |bytes: &[u8]| ruzstd::encoding::compress_to_vec(bytes, ruzstd::encoding::CompressionLevel::Fastest);
     let package = |database: &[u8], media: &[u8]| {
         archive::read(support::zip(vec![
             ("collection.anki21b", database.to_vec()),

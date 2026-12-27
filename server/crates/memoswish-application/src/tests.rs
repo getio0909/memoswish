@@ -2500,7 +2500,7 @@ async fn authored_import_cancellation_before_acceptance_releases_all_preparation
                                         title: None,
                                         language: None,
                                         part: None,
-                    },
+                                    },
                                     publish: false,
                                 },
                                 None,

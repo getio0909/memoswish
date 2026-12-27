@@ -12,9 +12,9 @@ use std::sync::Arc;
 
 use chrono::{DateTime, Utc};
 use memoswish_core::ids::{new_id, sha256_hex};
+use memoswish_core::imports::{ANKI_NO_CARDS, ANKI_TOO_LARGE, ANKI_TOO_MANY};
 use memoswish_core::store::{ObjectStore, validate_key};
 use memoswish_core::{CoreError, CoreResult, Permission, Principal};
-use memoswish_core::imports::{ANKI_NO_CARDS, ANKI_TOO_LARGE, ANKI_TOO_MANY};
 use memoswish_protocol::{AssetRef, Card, CardProgress, ContentBlock, Deck};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
@@ -170,8 +170,7 @@ impl ContentService {
                 .await
                 .map_err(CoreError::internal)??;
             let now = Utc::now();
-            let collection =
-                collection::read_budget(&package.database, package.modern, budget.clone(), now).await?;
+            let collection = collection::read_budget(&package.database, package.modern, budget.clone(), now).await?;
             tokio::task::spawn_blocking(move || {
                 budget.scope(|| prepare(p, options, package.media, collection, hash, (permit, slot), now))
             })
@@ -249,7 +248,8 @@ fn prepare(
     if options.part.is_none() && cards_total > ApkgLimits::CARDS {
         return Err(CoreError::invalid(ANKI_TOO_MANY));
     }
-    let sources = collection.cards.chunks(ApkgLimits::CARDS).nth(part).ok_or_else(|| CoreError::invalid(ANKI_NO_CARDS))?;
+    let sources =
+        collection.cards.chunks(ApkgLimits::CARDS).nth(part).ok_or_else(|| CoreError::invalid(ANKI_NO_CARDS))?;
     let deck_id = new_id();
     let mut cards = Vec::new();
     let mut progress = Vec::new();

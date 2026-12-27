@@ -94,7 +94,9 @@ pub fn render(template: &str, r: &Rendering<'_>, warnings: &mut Warnings) -> Cor
             }
             continue;
         }
-        if let Some((sign, name)) = token.strip_prefix('#').map(|n| (true, n)).or(token.strip_prefix('^').map(|n| (false, n))) {
+        if let Some((sign, name)) =
+            token.strip_prefix('#').map(|n| (true, n)).or(token.strip_prefix('^').map(|n| (false, n)))
+        {
             let name = name.trim();
             if sections.len() >= 32 {
                 return Err(CoreError::invalid("Anki template conditions exceed 32 levels"));

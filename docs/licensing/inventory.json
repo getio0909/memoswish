@@ -1,7 +1,7 @@
 {
   "generatedBy": "Upstream source: make licenses-generate",
   "locks": {
-    "server/Cargo.lock": "5bb789b65c66472ed9f3128f68742a5e18f7e6194dfb91e74ede236284b0fde1",
+    "server/Cargo.lock": "409b1751c124fe57e7f954639f3afd4add92d81d0ff705187a3161478791899d",
     "apps/mobile/pubspec.lock": "4d9d05bd7cdfd7f159b684c10e80208c7c5903b9faccc73aa2859ea96331e9c3",
     "scripts/fitness/pubspec.lock": "916eb3da6ba5213261e908ee1dacca70af3b1e666a011036a0d5c04cd75bb6c7"
   },
@@ -5668,6 +5668,20 @@
     },
     {
       "ecosystem": "cargo",
+      "name": "ruzstd",
+      "version": "0.9.1",
+      "source": "https://static.crates.io/crates/ruzstd/ruzstd-0.9.1.crate",
+      "upstream": "https://github.com/KillingSpark/zstd-rs",
+      "licenseExpression": "MIT",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "d715eb0d9cfe1cc0cc22577e387436aa568b31ca272a7c837004dc0cdde925b5"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
       "name": "ryu",
       "version": "1.0.23",
       "source": "https://static.crates.io/crates/ryu/ryu-1.0.23.crate",
@@ -7180,6 +7194,20 @@
         {
           "path": "LICENSE",
           "sha256": "c816a0749cdc6bf062a5111c159723de51b2bfac66a1dac2655abd9e6b1583eb"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "twox-hash",
+      "version": "2.1.5",
+      "source": "https://static.crates.io/crates/twox-hash/twox-hash-2.1.5.crate",
+      "upstream": "https://github.com/shepmaster/twox-hash",
+      "licenseExpression": "MIT",
+      "licenses": [
+        {
+          "path": "LICENSE.txt",
+          "sha256": "f59bcb1c02654665f78a5f290bae76b6358137675f6459f51e6d474a4623d8ea"
         }
       ]
     },

@@ -47,9 +47,10 @@ pub struct Schedule {
 /// 集合的创建时间；复习卡的到期日按距它的天数保存。
 pub async fn created(conn: &mut SqliteConnection) -> CoreResult<Option<DateTime<Utc>>> {
     // 旧测试包没有这一列时按没有学习记录处理。
-    let Ok(row) = sqlx::query("SELECT CASE WHEN typeof(crt) = 'integer' THEN crt END AS crt FROM main.col NOT INDEXED LIMIT 1")
-        .fetch_one(conn)
-        .await
+    let Ok(row) =
+        sqlx::query("SELECT CASE WHEN typeof(crt) = 'integer' THEN crt END AS crt FROM main.col NOT INDEXED LIMIT 1")
+            .fetch_one(conn)
+            .await
     else {
         return Ok(None);
     };
@@ -161,7 +162,8 @@ mod tests {
     fn intervals_carry_over_with_and_without_fsrs() {
         let created = at("2026-01-01T04:00:00Z");
         let now = at("2026-12-27T00:00:00Z");
-        let card = Schedule { kind: 2, queue: 2, due: 330, ivl: 30, factor: 2500, reps: 7, lapses: 1, ..Default::default() };
+        let card =
+            Schedule { kind: 2, queue: 2, due: 330, ivl: 30, factor: 2500, reps: 7, lapses: 1, ..Default::default() };
         // 第 330 天到期、间隔 30 天，所以第 300 天复习过。
         let progress = card.progress(9, created, None, now).unwrap();
         assert_eq!(progress.card_id, "anki:9");
@@ -205,7 +207,10 @@ mod tests {
         };
         let odd = odd.progress(2, created, Some(now + Duration::days(9)), now).unwrap();
         assert_eq!((odd.last_review, odd.lapses, odd.last_rating), (Some(now), 1, Some(1)));
-        memoswish_core::progress::validate(&memoswish_protocol::DeckProgress { card_count: None, cards: vec![paused, odd] }, now)
-            .unwrap();
+        memoswish_core::progress::validate(
+            &memoswish_protocol::DeckProgress { card_count: None, cards: vec![paused, odd] },
+            now,
+        )
+        .unwrap();
     }
 }

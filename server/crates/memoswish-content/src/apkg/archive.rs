@@ -357,7 +357,10 @@ fn unzstd(bytes: &[u8], limit: usize) -> CoreResult<Option<Vec<u8>>> {
         }
         output.extend_from_slice(&chunk[..n]);
     }
-    if decoder.decoder.get_checksum_from_data().is_some_and(|sum| decoder.decoder.get_calculated_checksum() != Some(sum))
+    if decoder
+        .decoder
+        .get_checksum_from_data()
+        .is_some_and(|sum| decoder.decoder.get_calculated_checksum() != Some(sum))
     {
         return Err(CoreError::invalid("APKG entry failed its checksum"));
     }

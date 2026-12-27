@@ -1,4 +1,4 @@
-# Memoswish 前后端通信协议（2.42）
+# Memoswish 前后端通信协议（2.43）
 
 ## 1. 通用约定
 
@@ -8,7 +8,7 @@
 | 时间 | 默认 RFC 3339 UTC 字符串，例如 `2026-09-21T13:33:20Z`；会话 `auth_time` 与隐私证据 `recorded_at` 使用服务端 Unix 秒 |
 | 时长 | 毫秒整数，字段名以 `_ms` 结尾 |
 | ID | 字符串（服务端使用 UUID v7），客户端不得假定格式 |
-| 版本 | `PROTOCOL_VERSION = 2.42.0`，通过 `GET /v1/server-info` 下发；主版本不同时 App 必须提示升级 |
+| 版本 | `PROTOCOL_VERSION = 2.43.0`，通过 `GET /v1/server-info` 下发；主版本不同时 App 必须提示升级 |
 | 认证 | App API 使用 `Authorization: Bearer <lts_at_ 不透明访问令牌、JWT 或 ltk_ API Token>`；MCP OAuth 启用时 `/mcp` 额外接受 `lto_at_` 访问令牌；单用户模式可省略 |
 | 错误 | App REST 非 2xx 返回 [`ApiError`](../protocol/schemas/api-error.schema.json)：`{"code": "...", "message": "..."}`；MCP 与标准 OAuth 端点使用各自错误格式 |
 | 资产 URL | 以 `/` 开头表示相对服务端 base URL；私有资产仅向配置 API 的精确 origin 及资产端点携带 `Authorization` |
@@ -244,6 +244,7 @@ q 为 1–120 个 Unicode 字符，去掉首尾空白后须非空，禁止控制
 | 2.40.0 | 信息流、学习统计和学习清单接受 `utc_offset_minutes`，按本地学习日判断到期，学完当天的卡片后当天不再有新的到期卡片。朗读循环次数不再影响评分和收藏；看过答案或要点后停留超过 2 分钟也计为一次复习。不再返回 `recommended_retention`。新增 `GET`/`POST v1/learning/decks/{id}/progress`，备份和搬家时读取、恢复学习进度。社区目录接受 `sort`。 |
 | 2.41.0 | 新增 `GET v1/community/published`，列出本人公开的卡组和它们在工作区里的来源，App 据此更新已有作品，不再重复发布。服务端以 `published-decks-v1` 声明支持。 |
 | 2.42.0 | 服务器能发送找回密码的邮件时，`GET v1/server-info` 的 features 含 `password-email-v1`，App 登录前据此说明能否用邮件找回密码。 |
+| 2.43.0 | `mode=study` 接受 `review_limit`，把积压的到期卡片分到几天，`progress` 增加 `later` 和 `last_review_at`。Anki 导入支持当前版本默认导出的 `collection.anki21b`、文件里的复习进度，以及用 `part` 分次导入超过 500 张的文件；报告增加 `cards_total`、`cards_skipped` 和 `progress_restored`。 |
 | 2.37.0 | 反馈增加可选 `recall_failed`，长按改判为 Hard；学习偏好增加每日新卡上限与保持率建议；新增 `GET v1/stats/activity`、`DELETE v1/decks/{deck_id}`；解释增加可选 `task`（更多例句、检查句子）；复习历史、隐藏卡片、隐藏卡组和屏蔽作者返回可选名称。 |
 | 2.36.0 | 访客刷流 `GET v1/community/feed` 接受可选 `preferred_community_language`，同主要语言的卡组排在前面，其余随后。 |
 | 2.35.0 | 密码注册增加可选 consent，托管开户与告知、条款和成年地区声明同事务提交。 |
@@ -263,9 +264,17 @@ q 为 1–120 个 Unicode 字符，去掉首尾空白后须非空，禁止控制
 
 `POST /v1/decks/import/apkg?title=Biology&language=en` 接受 `application/octet-stream` 原始文件。超出 10 MiB 或无法读取的请求体、错误 ZIP 和不支持的内容返回 400 `ApiError`。并发预算或卡片写入额度不足返回 429。REST 对导入请求执行租户限流。
 
-`ApkgReport` 由内容适配器定义，字段为 `deck`（现有 Deck）、`notes_read`、`cards_imported`、`media_imported`、`audio_omitted`、`warnings`（英文字符串数组）与 `warnings_truncated`（布尔值）。音频计数按唯一 `[sound:...]` 文件汇总。最多 100 条警告，每条最多 1024 字符。默认语言为 `und`。不自动生成 TTS。
+`ApkgReport` 由内容适配器定义，字段为 `deck`（现有 Deck）、`notes_read`、`cards_imported`、`cards_total`（整个文件的卡片数）、`cards_skipped`、`progress_restored`、`media_imported`、`audio_omitted`、`warnings`（英文字符串数组）与 `warnings_truncated`（布尔值）。音频计数按唯一 `[sound:...]` 文件汇总。最多 100 条警告，每条最多 1024 字符。默认语言为 `und`。不自动生成 TTS。
 
-只接受 `collection.anki2` / `collection.anki21` 和 JSON `media` 映射。新版 `collection.anki21b` 返回重新勾选 “Support older Anki versions” 导出的指引。支持 Basic、现有反向卡和 Cloze，所有源卡组归入一个新卡组，源标识保存在 `attributes.anki`。图片在租户前缀下保存，缺失图片显示占位和警告。
+接受 Anki 2.1.50 起默认导出的 `collection.anki21b`（zstd 压缩，媒体清单为 protobuf），以及旧版 `collection.anki2` / `collection.anki21` 和 JSON `media` 映射。压缩数据按与旧版相同的大小上限解压，窗口不超过 32 MiB。模板支持条件段落、`type:`、`hint:`、注音与 `cloze:` 等过滤器；所有源卡组归入一个新卡组，源标识保存在 `attributes.anki`。去掉 HTML 和音频后没有内容的卡片，以及图片遮挡卡片不导入，计入 `cards_skipped` 并给出警告；全部无法导入时返回 400。
+
+一次最多导入 500 张卡片。更大的文件用从 0 开始的 `part` 分次导入，每部分成为一个卡组，按 `cards_total` 判断是否还有下一部分；没有 `part` 且超过 500 张时返回 400。单个文件最多 20,000 张卡片。每部分使用自己的重试身份。
+
+文件带有学习记录、且凭据可以写反馈时，导入后按卡片恢复进度：有 FSRS 参数时直接采用，否则由间隔和难易系数换算；在 Anki 里暂停的卡片保持暂停。恢复失败不影响导入的内容，`progress_restored` 为实际恢复的张数。
+
+以下四种原因用固定的英文句子返回，App 据此说明：文件超过 10 MiB、卡片太多、来自更新版本的 Anki、没有可以导入的卡片。其他情况仍返回通用错误。
+
+图片在租户前缀下保存，缺失图片显示占位和警告。
 
 该入口的请求选项与 `ApkgReport` 定义在 `memoswish-content::apkg`，属于服务端内容 API 类型。
 
@@ -583,6 +592,8 @@ DeckPack 1.2 / portable 2.2 才能携带上述新媒体意义；旧格式仍可�
 到期指到期时间已到，或当前可提取率低于学习者的目标保持率；信息流、`due_cards`、学习清单和未来到期数都按此计算。
 
 2.40 起，`GET /v1/feed`、`GET /v1/stats`、`GET /v1/learning/decks` 和 MCP `learning_stats` 接受可选的 `utc_offset_minutes`（-840 到 840），改为按本地学习日判断到期。学习日从凌晨 4 点开始；间隔四舍五入到整天，至少一天，因此当天到期的卡片一早就全部可学，学完后当天不再冒出新的到期卡片。跨过学习日的复习按经过的学习日数计算间隔，隔天早一点复习不会算作不足一天。`progress.next_due_at` 此时是某个学习日的开始时刻。省略该参数时仍精确到时刻，旧 App 的行为不变。它只影响何时取出卡片，不改写已保存的到期时间。
+
+2.43 起，`mode=study` 接受可选的 `review_limit`（1 到 1000），表示当天最多复习多少张到期卡片。当天已经复习的，以及已发出、还没有收到反馈的到期卡片都占用名额；第一次学的卡片不占。到期的卡片不超过剩余名额时，顺序不变。超过时改从可提取率高的开始，并且在赶上进度之前不再投放新卡，`progress.later` 是留到以后的张数。`review_limit` 只决定当天取出哪些卡片，不改写到期时间，也不影响 `stats` 和学习清单里的到期数。`progress.last_review_at` 是所选范围内最近一次复习的时间，从没学过时省略。
 
 反馈批次的 `sent_at` 晚于服务器接收时间时，说明手机时间偏快，服务端把同批 `shown_at` 减去这段差值后再排期，原始事件不变。
 

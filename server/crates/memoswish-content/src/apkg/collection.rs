@@ -169,10 +169,11 @@ pub async fn read_budget(
     }
     let (mut models, decks) = if modern { modern_types(&mut conn).await? } else { legacy_types(&mut conn).await? };
     // 只检查用到的笔记类型；集合里其余的类型与这次导入无关。
-    let used: Vec<i64> = sqlx::query_scalar("SELECT DISTINCT mid FROM main.notes NOT INDEXED WHERE typeof(mid) = 'integer'")
-        .fetch_all(&mut conn)
-        .await
-        .map_err(invalid)?;
+    let used: Vec<i64> =
+        sqlx::query_scalar("SELECT DISTINCT mid FROM main.notes NOT INDEXED WHERE typeof(mid) = 'integer'")
+            .fetch_all(&mut conn)
+            .await
+            .map_err(invalid)?;
     let used: HashSet<_> = used.iter().map(i64::to_string).collect();
     models.retain(|id, _| used.contains(id));
     if models.len() > 500 || decks.len() > 5000 {
@@ -252,11 +253,14 @@ pub async fn read_budget(
     if invalid_types.is_some() {
         return Err(CoreError::invalid("card columns must contain integers"));
     }
-    let scheduled =
-        ["type", "queue", "due", "odue", "ivl", "factor", "reps", "lapses", "data"].iter().all(|c| card_columns.contains(*c));
-    let mut reviewed = if scheduled && has_reviews { schedule::last_reviews(&mut conn).await? } else { BTreeMap::new() };
+    let scheduled = ["type", "queue", "due", "odue", "ivl", "factor", "reps", "lapses", "data"]
+        .iter()
+        .all(|c| card_columns.contains(*c));
+    let mut reviewed =
+        if scheduled && has_reviews { schedule::last_reviews(&mut conn).await? } else { BTreeMap::new() };
     let created = if scheduled { schedule::created(&mut conn).await? } else { None };
-    let query = if scheduled { schedule::CARDS } else { "SELECT id, nid, did, odid, ord FROM main.cards NOT INDEXED LIMIT ?" };
+    let query =
+        if scheduled { schedule::CARDS } else { "SELECT id, nid, did, odid, ord FROM main.cards NOT INDEXED LIMIT ?" };
     let rows =
         sqlx::query(query).bind(ApkgLimits::FILE_CARDS as i64 + 1).fetch_all(&mut conn).await.map_err(invalid)?;
     if rows.is_empty() {
@@ -363,14 +367,20 @@ async fn modern_types(conn: &mut SqliteConnection) -> CoreResult<NoteTypes> {
     }
     // Anki 导出的包里会留下已删除笔记类型的字段和模板，直接略过。
     for row in sqlx::query("SELECT ntid, ord, name FROM main.fields").fetch_all(&mut *conn).await.map_err(invalid)? {
-        let Some(model) = models.get_mut(&row.try_get::<i64, _>("ntid").map_err(invalid)?.to_string()) else { continue };
+        let Some(model) = models.get_mut(&row.try_get::<i64, _>("ntid").map_err(invalid)?.to_string()) else {
+            continue;
+        };
         model.flds.push(Field {
             name: row.try_get("name").map_err(invalid)?,
             ord: usize::try_from(row.try_get::<i64, _>("ord").map_err(invalid)?).map_err(invalid)?,
         });
     }
-    for row in sqlx::query("SELECT ntid, ord, config FROM main.templates").fetch_all(&mut *conn).await.map_err(invalid)? {
-        let Some(model) = models.get_mut(&row.try_get::<i64, _>("ntid").map_err(invalid)?.to_string()) else { continue };
+    for row in
+        sqlx::query("SELECT ntid, ord, config FROM main.templates").fetch_all(&mut *conn).await.map_err(invalid)?
+    {
+        let Some(model) = models.get_mut(&row.try_get::<i64, _>("ntid").map_err(invalid)?.to_string()) else {
+            continue;
+        };
         let config: Vec<u8> = row.try_get("config").map_err(invalid)?;
         let config = TemplateConfig::decode(config.as_slice()).map_err(invalid)?;
         model.tmpls.push(Template {
@@ -380,7 +390,9 @@ async fn modern_types(conn: &mut SqliteConnection) -> CoreResult<NoteTypes> {
         });
     }
     let mut decks = BTreeMap::new();
-    for row in sqlx::query("SELECT id, name FROM main.decks NOT INDEXED").fetch_all(&mut *conn).await.map_err(invalid)? {
+    for row in
+        sqlx::query("SELECT id, name FROM main.decks NOT INDEXED").fetch_all(&mut *conn).await.map_err(invalid)?
+    {
         // 新版用 0x1F 分隔上下级卡组，换回大家熟悉的写法。
         let name = row.try_get::<String, _>("name").map_err(invalid)?.replace('\x1f', "::");
         decks.insert(row.try_get::<i64, _>("id").map_err(invalid)?.to_string(), SourceDeck { name });

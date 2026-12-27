@@ -86,7 +86,7 @@ URI、资源模板、提示名称与参数见 [生成参考](generated/mcp-tools
 
 `deck_import_apkg` 接收标准 base64 编码的 `.apkg`，解码前限制为 13981016 字节，解码后最多 10485760 字节。不接受服务端文件路径。HTTP 传输的 16 MiB 请求上限容纳该负载。所有入口按实际生成卡片数消耗 `card_writes`，MCP 额外保留每次工具调用的 `mcp_calls` 计量与租户限流。
 
-只支持旧版 JSON 媒体映射与 `.anki2` / `.anki21`。新版包会提示使用 Anki 的 “Support older Anki versions” 导出选项。结果包含 `deck`、`notes_read`、`cards_imported`、`media_imported`、`audio_omitted`、`warnings` 和 `warnings_truncated`。默认 `language=und`，可提供 `title` 覆盖新卡组名。音频省略、缺失图片和保真降级通过英文警告报告，不自动合成 TTS。
+支持当前 Anki 默认导出的 `.anki21b` 和旧版 `.anki2` / `.anki21`。超过 500 张卡片时从 `part=0` 起逐部分导入，直到覆盖 `cards_total`。结果包含 `deck`、`notes_read`、`cards_imported`、`cards_total`、`cards_skipped`、`progress_restored`、`media_imported`、`audio_omitted`、`warnings` 和 `warnings_truncated`。默认 `language=und`，可提供 `title` 覆盖新卡组名。音频省略、缺失图片和保真降级通过英文警告报告，不自动合成 TTS。
 
 无效 base64 与超长编码返回 JSON-RPC `-32602`。进入领域分发后的包内容、权限和额度错误采用 `isError=true` 的工具结果。OAuth 权限预检失败按第 1 节返回 HTTP 403。
 

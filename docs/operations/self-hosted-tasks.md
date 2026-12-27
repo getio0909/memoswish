@@ -19,7 +19,7 @@ fi
 
 - 把一个账户的全部卡组和学习进度搬到另一个服务器（包括在公共服务和自己的服务器之间）：在 App 的“设置 → 备份或搬家”保存备份，登录另一个服务器后恢复同一个文件。连续天数、每日记录和已分享的卡组留在原账户。
 - Memoswish 卡组使用 `GET /v1/decks/{deck_id}/export/portable`，或调用 MCP `deck_export_portable` 并取出返回的 `structuredContent`。当前服务端根据卡片元数据导出 PortableDeckPack 2.1 或 2.2。将完整的内容包 JSON 粘贴到文本框，上限为 12 MiB。
-- Anki 卡组导出为 Anki Deck Package (`.apkg`)，勾选“Support older Anki versions”（支持较旧的 Anki 版本）。将导出的文件内容编码为单行 Base64，再把形如 `{"apkg_base64":"<Base64 字符串>"}` 的完整 JSON 粘贴到文本框。APKG 原文件上限为 10 MiB。[Anki 导出说明](https://docs.ankiweb.net/manual/exporting#deck-apkg)
+- Anki 卡组导出为 Anki Deck Package (`.apkg`)，用默认选项即可；想带上复习进度时勾选“Include scheduling information”（包含学习进度信息）。在 App 的“导入文件”里直接选择它。没有文件选择器时，将导出的文件内容编码为单行 Base64，再把形如 `{"apkg_base64":"<Base64 字符串>"}` 的完整 JSON 粘贴到文本框。APKG 原文件上限为 10 MiB。[Anki 导出说明](https://docs.ankiweb.net/manual/exporting#deck-apkg)
 
 选择“导入为草稿”或“导入并发布”后直接提交。导入成功后，App 打开新卡组并立即显示第一页卡片。如果卡片加载失败，App 会提示“卡组已导入，但卡片加载失败。”点“重试”即可再次加载卡片，已导入的卡组会保留。
 
