@@ -40,6 +40,7 @@ class _ImportRepository implements ContentRepository {
   int deckReads = 0;
   bool importFails = false;
   ApkgImportResult? apkgResult;
+  final apkgAnswers = <Object>[];
   bool cardsFail = false;
 
   Completer<void>? decksGate;
@@ -74,6 +75,11 @@ class _ImportRepository implements ContentRepository {
   Future<ApkgImportResult> importApkg(ContentApkgImport input) async {
     apkgRequests.add(input);
     if (importFails) throw const NetworkException('Import request failed');
+    if (apkgAnswers.isNotEmpty) {
+      final answer = apkgAnswers.removeAt(0);
+      if (answer is Exception) throw answer;
+      return answer as ApkgImportResult;
+    }
     return apkgResult ?? ApkgImportResult(deck: imported);
   }
 
@@ -397,7 +403,7 @@ void main() {
     repository.apkgResult = ApkgImportResult(
       deck: repository.imported,
       imported: 400,
-      total: 1200,
+      total: 1206,
       skipped: 2,
       restored: 150,
       audioOmitted: 7,
@@ -419,6 +425,38 @@ void main() {
       ),
       findsOneWidget,
     );
+  });
+
+  testWidgets('parts without a usable card are passed over', (tester) async {
+    const empty = ApiException(
+      statusCode: 400,
+      code: 'bad_request',
+      message: 'invalid input: Anki file has no cards that can be imported',
+    );
+    const missing = ApiException(
+      statusCode: 400,
+      code: 'bad_request',
+      message: 'invalid input: Anki file has no such part',
+    );
+    final repository = _ImportRepository();
+    final file = DeckFile('Spanish.apkg', Uint8List.fromList([1, 2, 3]));
+    final files = _Files()..picks.addAll([file, file]);
+    final strings = await _openContent(tester, repository, files);
+    await _add(tester, strings.contentImport);
+    await _tap(tester, strings.contentChooseFile);
+    repository.apkgAnswers.addAll([empty, missing]);
+    await _tap(tester, strings.contentImportPublish);
+    expect(find.text(strings.ankiNoCards), findsOneWidget);
+    expect(repository.apkgRequests, hasLength(2));
+
+    repository.apkgAnswers.addAll([
+      empty,
+      ApkgImportResult(deck: repository.imported, imported: 500, total: 1100),
+      empty,
+    ]);
+    await _tap(tester, strings.contentImportPublish);
+    expect(repository.apkgRequests.map((request) => request.apkg.part), [0, 1, 0, 1, 2]);
+    expect(find.text('500 cards imported. 600 were left out because they can’t be shown here.'), findsOneWidget);
   });
 
   testWidgets('an older server gets no parts and files from a current Anki are explained first', (tester) async {

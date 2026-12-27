@@ -112,16 +112,21 @@ class _StudyTipNoticeState extends ConsumerState<StudyTipNotice> {
     );
     if (choice == null || !mounted) return;
     final count = choice.value;
-    if (count != null && api != null) {
+    var changed = false;
+    if (api != null) {
       try {
         final current = await api.learnerPreferences();
-        await api.setRetention(
-          RetentionCommand.dailyLimit(
-            expectedRevision: current.revision,
-            newCardsPerDay: count,
-            utcOffsetMinutes: DateTime.now().timeZoneOffset.inMinutes,
-          ),
-        );
+        // 已经有上限时，选「不限」也要取消它。
+        changed = current.newCardsPerDay != count;
+        if (changed) {
+          await api.setRetention(
+            RetentionCommand.dailyLimit(
+              expectedRevision: current.revision,
+              newCardsPerDay: count,
+              utcOffsetMinutes: DateTime.now().timeZoneOffset.inMinutes,
+            ),
+          );
+        }
       } catch (_) {
         messenger.showMotionSnackBar(
           SnackBar(content: LocalizedText((s) => s.controlsUnsaved)),
@@ -132,7 +137,7 @@ class _StudyTipNoticeState extends ConsumerState<StudyTipNotice> {
     }
     if (!mounted) return;
     await _settings.skipNewPace();
-    if (count != null && mounted) widget.onPace();
+    if (changed && mounted) widget.onPace();
   });
 
   @override

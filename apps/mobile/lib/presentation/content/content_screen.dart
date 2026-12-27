@@ -135,14 +135,17 @@ const _ankiPartCards = 500;
 
 /// 一份 Anki 文件的导入结果，各部分相加。
 class _AnkiImport {
-  int decks = 0, imported = 0, skipped = 0, restored = 0, audioOmitted = 0;
+  int decks = 0, imported = 0, total = 0, restored = 0, audioOmitted = 0;
+
+  /// 包括整部分都没有导入的卡片。
+  int get skipped => math.max(0, total - imported);
 
   void add(ApkgImportResult part) {
     decks++;
     imported += part.imported;
-    skipped += part.skipped;
     restored += part.restored;
     audioOmitted = math.max(audioOmitted, part.audioOmitted);
+    total = math.max(total, part.total);
   }
 
   /// 旧服务端不报告张数时不显示。
@@ -516,21 +519,32 @@ class _WorkspaceState extends State<_Workspace> {
   /// 大文件按服务端的上限分几次导入，每部分是一个卡组；重试时已导入的部分不会重复。
   Future<Deck> _importApkg(String apkg, {String? title, String? language, required bool publish}) async {
     Deck? first;
+    ApiException? refused;
     final result = _AnkiImport();
     try {
       for (var part = 0, parts = 1; part < parts; part++) {
-        final answer = await widget.repository.importApkg(
-          ContentApkgImport(
-            apkg: ApkgImportRequest(
-              apkgBase64: apkg,
-              title: part == 0 || title == null ? title : '$title (${part + 1})',
-              language: language,
-              requestId: part == 0 ? importKey! : '$importKey-$part',
-              part: _supportsParts ? part : null,
+        final ApkgImportResult answer;
+        try {
+          answer = await widget.repository.importApkg(
+            ContentApkgImport(
+              apkg: ApkgImportRequest(
+                apkgBase64: apkg,
+                title: part == 0 || title == null ? title : '$title (${part + 1})',
+                language: language,
+                requestId: part == 0 ? importKey! : '$importKey-$part',
+                part: _supportsParts ? part : null,
+              ),
+              publish: publish,
             ),
-            publish: publish,
-          ),
-        );
+          );
+        } on ApiException catch (error) {
+          // 这一部分的卡片全都无法显示，后面的部分可能还有能用的。
+          if (!_supportsParts || !error.message.contains('Anki file has no')) rethrow;
+          if (first == null && error.message.contains('no such part')) throw refused ?? error;
+          refused ??= error;
+          if (first == null) parts = part + 2;
+          continue;
+        }
         first ??= answer.deck;
         result.add(answer);
         parts = _supportsParts ? (answer.total / _ankiPartCards).ceil().clamp(1, 1000) : 1;

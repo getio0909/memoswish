@@ -774,6 +774,11 @@ async fn a_backlog_comes_back_in_daily_portions_with_the_best_remembered_first()
     assert!(done.items.is_empty());
     let progress = done.progress.unwrap();
     assert_eq!((progress.due, progress.new, progress.later), (0, 0, Some(18)));
+    // 名额次日凌晨 4 点重新开始，停在完成页的 App 据此知道何时重新取卡。
+    let renewal = progress.next_due_at.unwrap();
+    let now = *study.time.lock().unwrap();
+    assert!(renewal > now && renewal - now <= Duration::days(1));
+    assert_eq!(renewal.format("%H:%M:%S").to_string(), "04:00:00");
     // 当天再打开也不会重新给一份；想继续时调高名额即可。
     assert!(next(None, Some(12)).await.unwrap().items.is_empty());
     assert_eq!(next(None, Some(15)).await.unwrap().items.len(), 3);

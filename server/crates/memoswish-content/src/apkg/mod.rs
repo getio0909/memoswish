@@ -12,7 +12,7 @@ use std::sync::Arc;
 
 use chrono::{DateTime, Utc};
 use memoswish_core::ids::{new_id, sha256_hex};
-use memoswish_core::imports::{ANKI_NO_CARDS, ANKI_TOO_LARGE, ANKI_TOO_MANY};
+use memoswish_core::imports::{ANKI_NO_CARDS, ANKI_NO_PART, ANKI_TOO_LARGE, ANKI_TOO_MANY};
 use memoswish_core::store::{ObjectStore, validate_key};
 use memoswish_core::{CoreError, CoreResult, Permission, Principal};
 use memoswish_protocol::{AssetRef, Card, CardProgress, ContentBlock, Deck};
@@ -248,8 +248,9 @@ fn prepare(
     if options.part.is_none() && cards_total > ApkgLimits::CARDS {
         return Err(CoreError::invalid(ANKI_TOO_MANY));
     }
-    let sources =
-        collection.cards.chunks(ApkgLimits::CARDS).nth(part).ok_or_else(|| CoreError::invalid(ANKI_NO_CARDS))?;
+    // 整份文件没有卡片时，第一部分给出原因；之后的部分只说明没有这一部分。
+    let missing = if part == 0 { ANKI_NO_CARDS } else { ANKI_NO_PART };
+    let sources = collection.cards.chunks(ApkgLimits::CARDS).nth(part).ok_or_else(|| CoreError::invalid(missing))?;
     let deck_id = new_id();
     let mut cards = Vec::new();
     let mut progress = Vec::new();
@@ -294,7 +295,9 @@ fn prepare(
         cards.push(card);
     }
     if cards.is_empty() {
-        return Err(skipped.unwrap_or_else(|| CoreError::invalid(ANKI_NO_CARDS)));
+        // 分次导入时，调用方据此跳过这一部分，继续下一部分。
+        let whole = skipped.filter(|_| options.part.is_none());
+        return Err(whole.unwrap_or_else(|| CoreError::invalid(ANKI_NO_CARDS)));
     }
     if part == 0 {
         let used: BTreeSet<_> = collection.cards.iter().map(|card| card.nid).collect();

@@ -403,7 +403,24 @@ async fn apkg_larger_files_import_in_parts() {
         seen.extend(prepared.cards.iter().map(|card| card.attributes["anki"]["card_id"].to_string()));
     }
     assert_eq!(seen.len(), 1_201);
-    assert!(part(Some(3)).await.is_err());
+    assert_eq!(part(Some(3)).await.err().unwrap().public_message(), memoswish_core::imports::ANKI_NO_PART);
+}
+
+#[tokio::test]
+async fn apkg_part_without_usable_cards_can_be_passed_over() {
+    let _guard = IMPORT_TEST.lock().await;
+    let (svc, _, _) = service().await;
+    let p = Principal::local_owner("test");
+    let bytes = support::zip(vec![
+        ("collection.anki2", support::database("basic", "[sound:a.mp3]\x1fBack", &[0]).await),
+        ("media", b"{}".to_vec()),
+    ]);
+    let message = async |part| {
+        let options = ApkgOptions { part, ..Default::default() };
+        svc.prepare_apkg(&p, bytes.clone(), options).await.err().unwrap().public_message().to_string()
+    };
+    assert_eq!(message(Some(0)).await, memoswish_core::imports::ANKI_NO_CARDS);
+    assert_eq!(message(Some(1)).await, memoswish_core::imports::ANKI_NO_PART);
 }
 
 #[test]

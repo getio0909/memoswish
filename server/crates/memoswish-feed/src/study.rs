@@ -183,6 +183,8 @@ impl FeedService {
             });
             session.next_slot += 1;
         }
+        // 留到以后的卡片在名额重新开始时就能学，早于它们之外的下次到期。
+        let deferred = (later > 0).then(|| self.day().renewal(now)).flatten();
         // 有终点的会话要记住出现过的全部卡片，才能认出还没收到答案的和练过的，不能只留最近几十张。
         session.updated_at = now;
         let mut page = self.feed_page(&session, items, now);
@@ -190,7 +192,7 @@ impl FeedService {
             due: count(totals.due + totals.relearn),
             new: count(totals.started + totals.unseen),
             practice: count(totals.practice),
-            next_due_at: totals.next_due_at,
+            next_due_at: totals.next_due_at.into_iter().chain(deferred).min(),
             later: (later > 0).then(|| count(later)),
             last_review_at: totals.last_review_at,
         });
