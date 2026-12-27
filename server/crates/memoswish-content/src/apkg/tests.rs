@@ -421,6 +421,19 @@ async fn apkg_part_without_usable_cards_can_be_passed_over() {
     };
     assert_eq!(message(Some(0)).await, memoswish_core::imports::ANKI_NO_CARDS);
     assert_eq!(message(Some(1)).await, memoswish_core::imports::ANKI_NO_PART);
+    // 没有任何卡片的文件也要有尽头，逐部分导入的客户端才能停下来。
+    let bytes = support::zip(vec![
+        ("collection.anki2", support::database("basic", "Front\x1fBack", &[]).await),
+        ("media", b"{}".to_vec()),
+    ]);
+    for (part, message) in [
+        (None, memoswish_core::imports::ANKI_NO_CARDS),
+        (Some(0), memoswish_core::imports::ANKI_NO_CARDS),
+        (Some(1), memoswish_core::imports::ANKI_NO_PART),
+    ] {
+        let options = ApkgOptions { part, ..Default::default() };
+        assert_eq!(svc.prepare_apkg(&p, bytes.clone(), options).await.err().unwrap().public_message(), message);
+    }
 }
 
 #[test]

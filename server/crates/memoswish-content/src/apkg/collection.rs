@@ -263,9 +263,6 @@ pub async fn read_budget(
         if scheduled { schedule::CARDS } else { "SELECT id, nid, did, odid, ord FROM main.cards NOT INDEXED LIMIT ?" };
     let rows =
         sqlx::query(query).bind(ApkgLimits::FILE_CARDS as i64 + 1).fetch_all(&mut conn).await.map_err(invalid)?;
-    if rows.is_empty() {
-        return Err(CoreError::invalid(memoswish_core::imports::ANKI_NO_CARDS));
-    }
     if rows.len() > ApkgLimits::FILE_CARDS {
         return Err(CoreError::invalid(memoswish_core::imports::ANKI_TOO_MANY));
     }

@@ -299,6 +299,27 @@ impl Study {
         self.feed.next_page(&self.p, &query).await.unwrap()
     }
 
+    /// 前 `count` 张卡片在 `away` 复习过、早已到期，编号越大记得越牢。
+    async fn overdue(&self, count: u32, away: DateTime<Utc>) {
+        for i in 0..count {
+            let memory = MemoryState {
+                tenant_id: self.p.tenant_id.clone(),
+                user_id: self.p.user_id.clone(),
+                card_id: format!("card-{i:03}"),
+                stability: 1.0 + f64::from(i),
+                difficulty: 5.0,
+                reps: 3,
+                lapses: 0,
+                exposures: 3,
+                last_review: Some(away),
+                due: Some(away + Duration::days(1)),
+                starred: false,
+                last_rating: Some(3),
+            };
+            self.repo.upsert_memory(&memory).await.unwrap();
+        }
+    }
+
     async fn answer(&self, page: &FeedPage, index: usize, remembered: bool) {
         self.answer_after(page, index, remembered, 4).await;
     }
@@ -715,23 +736,7 @@ async fn a_backlog_comes_back_in_daily_portions_with_the_best_remembered_first()
     let study = Study::new(40).await;
     // 离开 40 天：30 张到期，记得牢的程度各不相同，另有 10 张新卡。
     let away = test_now() - Duration::days(40);
-    for i in 0..30 {
-        let memory = MemoryState {
-            tenant_id: study.p.tenant_id.clone(),
-            user_id: study.p.user_id.clone(),
-            card_id: format!("card-{i:03}"),
-            stability: 1.0 + f64::from(i),
-            difficulty: 5.0,
-            reps: 3,
-            lapses: 0,
-            exposures: 3,
-            last_review: Some(away),
-            due: Some(away + Duration::days(1)),
-            starred: false,
-            last_rating: Some(3),
-        };
-        study.repo.upsert_memory(&memory).await.unwrap();
-    }
+    study.overdue(30, away).await;
     let next = async |after: Option<&FeedPage>, review_limit| {
         let query = FeedQuery {
             mode: Some("study".into()),
@@ -800,4 +805,31 @@ async fn a_backlog_comes_back_in_daily_portions_with_the_best_remembered_first()
     assert!(page.items.is_empty());
     assert_eq!(page.progress.unwrap().later, None);
     assert_eq!(introduced, 10);
+}
+
+#[tokio::test]
+async fn relearning_a_card_does_not_open_another_place_in_the_daily_portion() {
+    let study = Study::new(6).await;
+    study.overdue(6, test_now() - Duration::days(40)).await;
+    let next = async |request: &str| {
+        let query = FeedQuery { review_limit: Some(2), ..on_the_west_coast("study", request) };
+        study.feed.next_page(&study.p, &query).await.unwrap()
+    };
+    let first = next("first").await;
+    assert_eq!(card_ids(&first), ["card-005", "card-004"]);
+    study.answer(&first, 0, false).await;
+    study.answer(&first, 1, true).await;
+    let again = next("again").await;
+    assert_eq!(card_ids(&again), ["card-005"]);
+    // 重学的卡片还没作答时再取一次，名额仍然是满的。
+    let query = FeedQuery {
+        session_id: Some(again.session_id.clone()),
+        cursor: Some(again.next_cursor.clone()),
+        request_id: None,
+        review_limit: Some(2),
+        ..on_the_west_coast("study", "")
+    };
+    let more = study.feed.next_page(&study.p, &query).await.unwrap();
+    assert!(more.items.is_empty(), "{:?}", card_ids(&more));
+    assert_eq!(more.progress.unwrap().later, Some(4));
 }
