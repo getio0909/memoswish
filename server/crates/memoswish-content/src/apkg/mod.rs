@@ -371,8 +371,13 @@ fn convert_card(
     let rendering = convert::Rendering { model, note, front: "", active, answer: false };
     let question = convert::render(&template.qfmt, &rendering, &mut converter.warnings)?;
     let rendering = convert::Rendering { front: &question, answer: true, ..rendering };
-    let answer = convert::render(&template.afmt, &rendering, &mut converter.warnings)?;
     let front = converter.face(&question, &format!("Anki card {}", note.id), true)?;
+    // 背面顶部本来就显示正面标题，正面只有标题时不再重复一遍。
+    let afmt = if front.blocks.is_empty() { convert::without_front_side(&template.afmt) } else { &template.afmt };
+    let mut answer = convert::render(afmt, &rendering, &mut converter.warnings)?;
+    if convert::is_blank(&answer) {
+        answer = convert::render(&template.afmt, &rendering, &mut converter.warnings)?;
+    }
     let back = converter.face(&answer, "", false)?;
     let did = if source.odid > 0 { source.odid } else { source.did };
     let source_deck =

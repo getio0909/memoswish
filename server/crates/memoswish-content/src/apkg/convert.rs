@@ -35,7 +35,7 @@ pub struct Rendering<'a> {
 const SPECIAL_FIELDS: [&str; 7] = ["Tags", "Type", "Deck", "Subdeck", "Card", "CardFlag", "CardID"];
 
 /// 只有空白和换行标签的字段算空，与 Anki 判断是否显示一致。
-fn is_blank(field: &str) -> bool {
+pub fn is_blank(field: &str) -> bool {
     let mut rest = field.trim_start();
     while let Some(tag) = rest.strip_prefix('<') {
         let Some(end) = tag.find('>') else { return false };
@@ -67,6 +67,18 @@ fn ruby(field: &str, reading: bool) -> String {
     }
     output.push_str(rest);
     output
+}
+
+/// 去掉背面模板开头重复的正面和它后面的分隔线；开头不是正面时原样返回。
+pub fn without_front_side(template: &str) -> &str {
+    let after = template.trim_start().strip_prefix("{{").map(str::trim_start);
+    let after = after.and_then(|rest| rest.strip_prefix("FrontSide")).map(str::trim_start);
+    let Some(mut rest) = after.and_then(|rest| rest.strip_prefix("}}")).map(str::trim_start) else { return template };
+    while let Some(tag) = rest.strip_prefix("<hr").or_else(|| rest.strip_prefix("<br")) {
+        let Some(end) = tag.find('>') else { break };
+        rest = tag[end + 1..].trim_start();
+    }
+    rest
 }
 
 pub fn render(template: &str, r: &Rendering<'_>, warnings: &mut Warnings) -> CoreResult<String> {
@@ -478,6 +490,13 @@ impl Converter {
                 plain.push(if c == '\\' { chars.next().unwrap_or(c) } else { c });
             }
             let title: String = plain.split_whitespace().collect::<Vec<_>>().join(" ").chars().take(200).collect();
+            // 只有一行短文字的正面全部写在标题里，正文不再重复；公式和代码留在正文显示。
+            let repeated = matches!(blocks.as_slice(), [ContentBlock::Text { .. }])
+                && plain.trim() == title
+                && !plain.contains(['$', '`', '*', '_']);
+            if repeated {
+                blocks.clear();
+            }
             if title.is_empty() { fallback.to_string() } else { title }
         } else {
             String::new()

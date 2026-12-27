@@ -266,7 +266,7 @@ q 为 1–120 个 Unicode 字符，去掉首尾空白后须非空，禁止控制
 
 `ApkgReport` 由内容适配器定义，字段为 `deck`（现有 Deck）、`notes_read`、`cards_imported`、`cards_total`（整个文件的卡片数）、`cards_skipped`、`progress_restored`、`media_imported`、`audio_omitted`、`warnings`（英文字符串数组）与 `warnings_truncated`（布尔值）。音频计数按唯一 `[sound:...]` 文件汇总。最多 100 条警告，每条最多 1024 字符。默认语言为 `und`。不自动生成 TTS。
 
-接受 Anki 2.1.50 起默认导出的 `collection.anki21b`（zstd 压缩，媒体清单为 protobuf），以及旧版 `collection.anki2` / `collection.anki21` 和 JSON `media` 映射。压缩数据按与旧版相同的大小上限解压，窗口不超过 32 MiB。模板支持条件段落、`type:`、`hint:`、注音与 `cloze:` 等过滤器；所有源卡组归入一个新卡组，源标识保存在 `attributes.anki`。去掉 HTML 和音频后没有内容的卡片，以及图片遮挡卡片不导入，计入 `cards_skipped` 并给出警告；全部无法导入时返回 400。
+接受 Anki 2.1.50 起默认导出的 `collection.anki21b`（zstd 压缩，媒体清单为 protobuf），以及旧版 `collection.anki2` / `collection.anki21` 和 JSON `media` 映射。压缩数据按与旧版相同的大小上限解压，窗口不超过 32 MiB。模板支持条件段落、`type:`、`hint:`、注音与 `cloze:` 等过滤器；所有源卡组归入一个新卡组，源标识保存在 `attributes.anki`。只有一行短文字的正面全部写入标题，背面不再重复它。去掉 HTML 和音频后没有内容的卡片，以及图片遮挡卡片不导入，计入 `cards_skipped` 并给出警告；全部无法导入时返回 400。
 
 一次最多导入 500 张卡片。更大的文件用从 0 开始的 `part` 分次导入，每部分成为一个卡组，按 `cards_total` 判断是否还有下一部分；没有 `part` 且超过 500 张时返回 400。单个文件最多 20,000 张卡片。每部分使用自己的重试身份。
 

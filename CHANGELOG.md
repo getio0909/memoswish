@@ -12,7 +12,7 @@
 ### 变更
 
 - 协议升为 `2.43.0`：`mode=study` 接受 `review_limit`，`progress` 增加 `later` 和 `last_review_at`；Anki 导入接受 `part`，报告增加 `cards_total`、`cards_skipped` 和 `progress_restored`。数据库无新迁移。
-- Anki 导入支持条件模板、输入答案的模板和注音。个别卡片无法显示时只跳过它们，不再拒绝整个文件。
+- Anki 导入支持条件模板、输入答案的模板和注音。个别卡片无法显示时只跳过它们，不再拒绝整个文件。正面和背面不再重复显示问题。
 - 新增依赖 `ruzstd` 0.9.1（MIT）和它使用的 `twox-hash` 2.1.5（MIT），用来读取新版 Anki 文件。
 
 ### 修复

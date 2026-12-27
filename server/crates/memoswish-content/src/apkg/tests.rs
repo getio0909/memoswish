@@ -271,7 +271,11 @@ async fn service() -> (ContentService, Arc<dyn Repository>, Arc<MemoryStore>) {
     (ContentService::new(repo.clone()).with_import_store(store.clone()), repo, store)
 }
 
+/// 学习者看到的文字；只有标题的正面没有正文。
 fn text(face: &memoswish_protocol::CardFace) -> String {
+    if face.blocks.is_empty() {
+        return face.title.clone();
+    }
     face.blocks.iter().filter_map(ContentBlock::speakable_text).collect::<Vec<_>>().join(" ")
 }
 
@@ -323,12 +327,14 @@ async fn apkg_reads_what_current_anki_exports_by_default() {
     let faces: Vec<_> = prepared.cards.iter().map(|card| (text(&card.front), text(&card.back))).collect();
     let find = |front: &str| &faces.iter().find(|(face, _)| face == front).unwrap_or_else(|| panic!("{faces:?}")).1;
     assert!(find("el punto").contains("the dot"));
+    // 背面顶部已有标题，正文不再重复正面。
+    assert_eq!(find("la casa"), "the house");
     // 默认的「可选双向」笔记类型用条件段决定要不要反面卡片。
     assert!(find("the dog").contains("el perro"));
     assert!(!faces.iter().any(|(front, _)| front == "the cat"));
     // 输入答案的卡片正面不能露出答案。
     assert!(find("el pan").contains("the bread"));
-    assert!(find("El cielo es \\[color\\] y la hierba verde").contains("azul"));
+    assert!(find("El cielo es [color] y la hierba verde").contains("azul"));
     let image = prepared.cards.iter().flat_map(|card| &card.front.blocks);
     assert_eq!(image.filter(|block| matches!(block, ContentBlock::Image { .. })).count(), 1);
 
