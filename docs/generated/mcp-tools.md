@@ -46,7 +46,7 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
 | `deck_export_portable` | Export bounded self-contained DeckPack 2.0 including media. | true | false |
 | `deck_import_portable` | Import embedded media atomically without TTS generation. | false | false |
 | `deck_export` | Export legacy DeckPack 1.0 content references; use deck_export_portable for self-contained media. | true | false |
-| `deck_import_apkg` | Import a legacy .apkg (base64, <= 10 MiB) into a fresh deck. Requires content:write and media:write for retained images. Audio is omitted with warnings. Re-export modern packages with Support older Anki versions enabled. | false | false |
+| `deck_import_apkg` | Import an Anki .apkg (base64, <= 10 MiB) into a fresh deck. Requires content:write and media:write for retained images. Audio is omitted with warnings. Each import takes up to 500 cards; for a larger file, call again with part 0, 1, 2 and so on until every card in cards_total is covered. Study progress in the file carries over when the credential has feedback:write. | false | false |
 | `deck_import_status` | Read the original credential-owned import disposition without executing work. | true | false |
 | `deck_import` | Import a DeckPack JSON bundle into a new deck and optionally synthesize TTS for all imported cards. | false | false |
 
@@ -4499,9 +4499,9 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
     "destructiveHint": false,
     "openWorldHint": false,
     "readOnlyHint": false,
-    "title": "Import legacy Anki package"
+    "title": "Import Anki package"
   },
-  "description": "Import a legacy .apkg (base64, <= 10 MiB) into a fresh deck. Requires content:write and media:write for retained images. Audio is omitted with warnings. Re-export modern packages with Support older Anki versions enabled.",
+  "description": "Import an Anki .apkg (base64, <= 10 MiB) into a fresh deck. Requires content:write and media:write for retained images. Audio is omitted with warnings. Each import takes up to 500 cards; for a larger file, call again with part 0, 1, 2 and so on until every card in cards_total is covered. Study progress in the file carries over when the credential has feedback:write.",
   "inputSchema": {
     "properties": {
       "apkg_base64": {
@@ -4510,6 +4510,15 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
       "language": {
         "type": [
           "string",
+          "null"
+        ]
+      },
+      "part": {
+        "description": "从 0 起的第几部分，每部分 500 张卡片，各成一个卡组；缺省时文件不能超过 500 张（2.43）。",
+        "format": "uint32",
+        "minimum": 0,
+        "type": [
+          "integer",
           "null"
         ]
       },
@@ -4532,7 +4541,7 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
     "type": "object"
   },
   "name": "deck_import_apkg",
-  "title": "Import legacy Anki package"
+  "title": "Import Anki package"
 }
 ```
 
