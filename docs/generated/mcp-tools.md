@@ -4499,7 +4499,7 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
     "destructiveHint": false,
     "openWorldHint": false,
     "readOnlyHint": false,
-    "title": "Import legacy Anki package"
+    "title": "Import Anki package"
   },
   "description": "Import an Anki .apkg (base64, <= 10 MiB) into a fresh deck. Requires content:write and media:write for retained images. Audio is omitted with warnings. Each import takes up to 500 cards; for a larger file, call again with part 0, 1, 2 and so on until every card in cards_total is covered. Study progress in the file carries over when the credential has feedback:write.",
   "inputSchema": {
@@ -4541,7 +4541,7 @@ MCP 协商版本由 SDK handler 限定为 2025-11-25、2025-06-18。HTTP 使用�
     "type": "object"
   },
   "name": "deck_import_apkg",
-  "title": "Import legacy Anki package"
+  "title": "Import Anki package"
 }
 ```
 
