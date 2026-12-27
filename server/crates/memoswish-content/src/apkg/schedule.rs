@@ -114,7 +114,9 @@ impl Schedule {
             .and_then(|at| DateTime::from_timestamp(at, 0))
             .or(reviewed)
             .or_else(|| {
-                let due = (self.kind == 2 && (0..=100_000).contains(&self.due)).then(|| Duration::days(self.due))?;
+                // 搬进较新的集合后，早就到期的卡片会得到负数。
+                let due =
+                    (self.kind == 2 && (-100_000..=100_000).contains(&self.due)).then(|| Duration::days(self.due))?;
                 created.checked_add_signed(due)?.checked_sub_signed(days)
             })
             .map(|at| at.min(now))
@@ -170,6 +172,10 @@ mod tests {
         assert_eq!((progress.stability, progress.difficulty, progress.reps, progress.lapses), (30.0, 5.0, 7, 1));
         assert_eq!(progress.last_review, Some(created + Duration::days(300)));
         assert_eq!(progress.due, Some(created + Duration::days(330)));
+        let overdue = Schedule { due: -12, ivl: 30, kind: 2, queue: 2, ..Default::default() };
+        assert_eq!(overdue.progress(9, created, None, now).unwrap().due, Some(created - Duration::days(12)));
+        let damaged = Schedule { due: i64::MIN, ivl: 30, kind: 2, queue: 2, ..Default::default() };
+        assert!(damaged.progress(9, created, None, now).is_none());
         // 作答记录比推算的准，FSRS 自己的时间又优先于记录。
         let answered = at("2026-10-01T08:00:00Z");
         assert_eq!(card.progress(9, created, Some(answered), now).unwrap().last_review, Some(answered));
