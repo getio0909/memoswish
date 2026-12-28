@@ -11,6 +11,8 @@ import 'package:memoswish/presentation/accessibility/motion_dropdown.dart';
 import 'package:memoswish/presentation/feed/widgets/card_view.dart';
 import 'package:memoswish/presentation/feed/widgets/code_block.dart';
 import 'package:memoswish/presentation/feed/widgets/command_examples.dart';
+import 'package:memoswish/presentation/l10n/app_localizations.dart';
+import 'package:memoswish/presentation/layout/paper.dart';
 import 'package:memoswish/presentation/privacy/privacy_controller.dart';
 
 import '../support/fakes.dart';
@@ -542,6 +544,40 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Next card').hitTestable(), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the reason and card type wrap above the red line at 200% on a narrow phone', (tester) async {
+    tester.view
+      ..devicePixelRatio = 1
+      ..physicalSize = const Size(320, 720);
+    addTearDown(tester.view.reset);
+    final item = FeedItem(
+      slot: 0,
+      reason: FeedReason.surprise,
+      deliveryId: 'delivery-formula',
+      card: LearnCard.fromJson({...testCard('formula').toJson(), 'template': 'formula'}),
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(2)),
+            child: child!,
+          ),
+          home: Scaffold(body: _cardView(item)),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    final reason = tester.getRect(find.text('Surprise review'));
+    final type = tester.getRect(find.text('Formula'));
+    final line = tester.getRect(find.byType(HeadLine).first);
+    expect(type.top, greaterThanOrEqualTo(reason.bottom));
+    expect(type.bottom, lessThanOrEqualTo(line.top));
   });
 }
 

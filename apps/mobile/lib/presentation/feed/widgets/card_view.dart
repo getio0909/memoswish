@@ -849,17 +849,23 @@ class _CardHead extends StatelessWidget {
     child: Padding(
       padding: _headPadding.add(const EdgeInsets.symmetric(vertical: 8)),
       child: header == null
-          ? Row(
-              spacing: 16,
-              children: [
-                _CardLabels(item: item),
-                Expanded(
-                  child: Align(
-                    alignment: AlignmentDirectional.centerEnd,
-                    child: item.card.tags.isEmpty ? null : _TagRow(tags: item.card.tags),
+          ? LayoutBuilder(
+              builder: (context, constraints) => Row(
+                spacing: 16,
+                children: [
+                  // 大字号时说明可以换行，标签用剩下的宽度。
+                  ConstrainedBox(
+                    constraints: BoxConstraints(maxWidth: constraints.maxWidth - 16),
+                    child: _CardLabels(item: item),
                   ),
-                ),
-              ],
+                  Expanded(
+                    child: Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: item.card.tags.isEmpty ? null : _TagRow(tags: item.card.tags),
+                    ),
+                  ),
+                ],
+              ),
             )
           : Align(alignment: AlignmentDirectional.centerStart, heightFactor: 1, child: header),
     ),
