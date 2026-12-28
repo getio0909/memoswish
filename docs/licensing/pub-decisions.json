@@ -417,9 +417,9 @@
     {
       "ecosystem": "pub-mobile",
       "name": "flutter_markdown_plus",
-      "version": "1.0.12",
+      "version": "1.1.0",
       "source": "https://pub.dev",
-      "checksum": "fce641d6c2106cc495de1cd603f97a4f9d615a97a64011928ded380dbdade935",
+      "checksum": "9c5b93d76d087b8f5f56313517d35d9e5e4b77ef6ea15201787f93ef39e45fcb",
       "selected_license": "BSD-3-Clause",
       "licenses": [
         {
@@ -932,9 +932,9 @@
     {
       "ecosystem": "pub-mobile",
       "name": "markdown",
-      "version": "7.3.1",
+      "version": "7.4.0",
       "source": "https://pub.dev",
-      "checksum": "ee85086ad7698b42522c6ad42fe195f1b9898e4d974a1af4576c1a3a176cada9",
+      "checksum": "da4d5fb01371422ff394014df98687f37f6c1378ee7bbee858050bd3edb222f5",
       "selected_license": "BSD-3-Clause",
       "licenses": [
         {
@@ -1128,9 +1128,9 @@
     {
       "ecosystem": "pub-mobile",
       "name": "path_provider",
-      "version": "2.1.6",
+      "version": "2.1.7",
       "source": "https://pub.dev",
-      "checksum": "a7f4874f987173da295a61c181b8ee71dab59b332a486b391babf26a1b884825",
+      "checksum": "0c96a414722bb63f2aa059adef62ff675bb019630b02d45813aedd09669fd413",
       "selected_license": "BSD-3-Clause",
       "licenses": [
         {
@@ -1614,9 +1614,9 @@
     {
       "ecosystem": "pub-mobile",
       "name": "sqflite",
-      "version": "2.4.6",
+      "version": "2.4.8",
       "source": "https://pub.dev",
-      "checksum": "ed2ff27268e051bde8f0848d6ab86e0f6c01566484d3d358a46ff5e842b36216",
+      "checksum": "bf2de447f90270654affca8ce75e17eee68bc3dfe333def75bf21b3cfd39d789",
       "selected_license": "BSD-2-Clause",
       "licenses": [
         {
@@ -1629,9 +1629,9 @@
     {
       "ecosystem": "pub-mobile",
       "name": "sqflite_android",
-      "version": "2.4.6",
+      "version": "2.4.8",
       "source": "https://pub.dev",
-      "checksum": "e75917dbfe721e6938fc4ff18d3e61549f17cf88a4eba189e2b270290d0c9be3",
+      "checksum": "c88a6f704fef798d6dc963e2bb86615fc0880f09202e1fa905a3eda423c8a6ef",
       "selected_license": "BSD-2-Clause",
       "licenses": [
         {
@@ -1644,9 +1644,9 @@
     {
       "ecosystem": "pub-mobile",
       "name": "sqflite_common",
-      "version": "2.5.17",
+      "version": "2.5.19",
       "source": "https://pub.dev",
-      "checksum": "35a65713b6695fbc5f3596921c8af1dfe767942c96b6c5c80a739b16a10d47eb",
+      "checksum": "ef817cad357aa0b58455367fe291b9aa1973d7141a9b2cc038461e40d0db6062",
       "selected_license": "BSD-2-Clause",
       "licenses": [
         {
@@ -1659,9 +1659,9 @@
     {
       "ecosystem": "pub-mobile",
       "name": "sqflite_common_ffi",
-      "version": "2.4.7",
+      "version": "2.4.8",
       "source": "https://pub.dev",
-      "checksum": "9aad7a63bb8de6fe4c1e5367e8dcd8dfc89d491f44a526edf8e58a5a1fb1feed",
+      "checksum": "6cab7807a0fc5b254ed294477bed122c726cb006ad80a5f726bc9dda6e4f7d9d",
       "selected_license": "BSD-2-Clause",
       "licenses": [
         {
@@ -2022,9 +2022,9 @@
     {
       "ecosystem": "pub-mobile",
       "name": "uuid",
-      "version": "4.6.0",
+      "version": "4.7.0",
       "source": "https://pub.dev",
-      "checksum": "9b129329f58692f6e6578329498a8fe9fbe98f090beb764ffbb8ee2eadd01dcd",
+      "checksum": "83dbef912bd344d484f1fabbde8e38e83c81b1a78d77f15d22017325e12ba013",
       "selected_license": "MIT",
       "licenses": [
         {
