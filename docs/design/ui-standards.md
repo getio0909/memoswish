@@ -36,6 +36,7 @@ Use `StudyActionScope` and the active card/generation checks for touch, keyboard
 - One outline per thing. No boxes inside boxes, no icons in front of rows, no round badges, no gradients and no shadows on cards.
 - Two tilted cards show under a card when more follow. The last card lies alone.
 - A saved card gets a red ribbon at its top right.
+- Labels side by side keep one letter size. When one does not fit, shrink them together with `ReadingLayout.fitTogether`.
 - Red text goes on cards only. On the desk it is below 4.5:1, so use ink there.
 
 Flutter logical pixels are denoted **dp**. Font sizes below are **base sp** with line boxes at scale 1.0. Resolve text through the platform scaler once. Use the existing Material 3 `buildMemoswishTheme`, `ColorScheme`, `ReadingLayout` and `BrandMark`; keep edition names in `brand/names.json`. Use the existing platform sans with CJK fallback and platform monospace with CJK fallback. Preserve the generated brand art and its decorative semantics. [App theme](../../apps/mobile/lib/presentation/theme.dart) · [Brand source and use](../../apps/mobile/assets/brand/README.md) · [Material 3 color roles](https://m3.material.io/styles/color/roles) · [Material 3 typography](https://m3.material.io/styles/typography/applying-type)
