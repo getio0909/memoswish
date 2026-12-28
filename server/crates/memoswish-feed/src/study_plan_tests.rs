@@ -403,6 +403,26 @@ async fn a_study_session_ends_and_brings_back_what_was_forgotten() {
 }
 
 #[tokio::test]
+async fn new_cards_held_back_by_the_daily_limit_are_next_tomorrow() {
+    let study = Study::new(5).await;
+    set_daily_limit(&study.feed, &study.p, Some(2)).await;
+    let first = study.page("study", None).await;
+    assert_eq!(first.items.len(), 2);
+    study.answer(&first, 0, true).await;
+    study.answer(&first, 1, true).await;
+    let done = study.page("study", None).await;
+    assert!(done.items.is_empty());
+    // 学过的两张几天后才到期，剩下的新卡明天就能学。
+    let next = done.progress.unwrap().next_due_at.unwrap();
+    let now = *study.time.lock().unwrap();
+    assert!(next > now && next <= now + Duration::days(1), "{next}");
+    // 选了不学新卡时，不说明天有新卡。
+    set_daily_limit(&study.feed, &study.p, Some(0)).await;
+    let none = study.page("study", None).await.progress.unwrap().next_due_at.unwrap();
+    assert!(none > next);
+}
+
+#[tokio::test]
 async fn a_new_card_swiped_past_quickly_comes_back_the_next_day() {
     let study = Study::new(2).await;
     let quick = Duration::milliseconds(800);

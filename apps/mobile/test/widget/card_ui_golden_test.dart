@@ -529,14 +529,13 @@ Future<void> _tabTo(WidgetTester tester, Finder finder) async {
   await tester.pumpAndSettle();
 }
 
-Rect _expectDock(WidgetTester tester, AppLocalizations s, {String? primary}) {
+Rect _expectDock(WidgetTester tester, AppLocalizations s, {String? primary, bool back = false}) {
   final dock = find.byKey(const ValueKey('study-action-dock'));
   final bounds = tester.getRect(dock);
   final nav = tester.getRect(find.byType(MainNavigation));
   expect(bounds.bottom, closeTo(nav.top, .01));
   final actions = [
-    primary ?? s.favorite,
-    s.flip,
+    if (back) ...[s.recallFailedAction, s.recallRememberedAction] else ...[primary ?? s.favorite, s.flip],
     s.cardMoreActions,
   ].map((label) => find.byTooltip(label).hitTestable()).toList();
   final targets = actions.map(tester.getRect).toList();
@@ -564,11 +563,18 @@ Rect _expectDock(WidgetTester tester, AppLocalizations s, {String? primary}) {
 }
 
 /// 翻面时页眉和底栏不动，只有卡片翻过来；背面的标题在卡片顶部的红线上面。
-void _expectBackChrome(WidgetTester tester, AppLocalizations s, Rect frontHeader, Rect frontDock, double scale) {
+void _expectBackChrome(
+  WidgetTester tester,
+  AppLocalizations s,
+  Rect frontHeader,
+  Rect frontDock,
+  double scale, {
+  bool answers = true,
+}) {
   final backHeader = tester.getRect(find.byKey(const ValueKey('study-back-header')));
   final viewport = tester.getRect(find.byKey(const ValueKey('command-examples')));
   final card = tester.getRect(find.byKey(const ValueKey('study-front-card')));
-  expect(_expectDock(tester, s), frontDock);
+  expect(_expectDock(tester, s, back: answers), frontDock);
   expect(tester.getRect(find.byKey(const ValueKey('study-front-header'))), frontHeader);
   expect(backHeader.top, closeTo(card.top, .01));
   expect(viewport.left, card.left);
@@ -966,7 +972,8 @@ void main() {
             }
             await tester.tap(find.byTooltip(s.flip));
             await capture('back');
-            _expectBackChrome(tester, s, frontHeader, frontDock, scale);
+            // 这里的服务端不接受「没记住」，背面仍是收藏和翻转。
+            _expectBackChrome(tester, s, frontHeader, frontDock, scale, answers: false);
             expect(find.byType(FeedHeader), findsOneWidget);
             await tester.tap(find.byKey(const ValueKey('deck-filter-button')));
             await capture('picker');
@@ -1299,7 +1306,9 @@ void main() {
               final back = tester.getRect(find.byKey(const ValueKey('command-examples')));
               final rail = tester.getRect(find.byType(CardActionBar).hitTestable());
               expect(rail.left - back.right, greaterThanOrEqualTo(8));
-              expect(tester.getRect(find.byTooltip(s.flip)).shortestSide, greaterThanOrEqualTo(48));
+              for (final answer in [s.recallFailedAction, s.recallRememberedAction]) {
+                expect(tester.getRect(find.byTooltip(answer)).shortestSide, greaterThanOrEqualTo(48));
+              }
             } else {
               _expectBackChrome(tester, s, header!, dock!, scale);
             }

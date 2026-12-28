@@ -164,11 +164,13 @@ impl FeedService {
             })
             .await?;
 
+        let mut held_back = false;
         if let Some(limit) = state.new_cards_per_day {
             // 名额按今天第一次学的卡片算；以前发出却没学的也在名额之内，不会叠加到今天。
             let studied =
                 self.repo().new_cards_studied(&p.tenant_id, &p.user_id, now, q.utc_offset_minutes).await? as usize;
             let left = (limit as usize).saturating_sub(studied + totals.new_waiting);
+            held_back = limit > 0 && totals.started + totals.unseen > left;
             totals.started = totals.started.min(left);
             totals.unseen = totals.unseen.min(left - totals.started);
         }
@@ -237,8 +239,8 @@ impl FeedService {
             });
             session.next_slot += 1;
         }
-        // 留到以后的卡片在名额重新开始时就能学，早于它们之外的下次到期。
-        let deferred = (later > 0).then(|| self.day().renewal(now)).flatten();
+        // 留到以后的复习和被每日上限挡住的新卡，在名额重新开始时就能学，早于其余卡片的到期时间。
+        let deferred = (later > 0 || held_back).then(|| self.day().renewal(now)).flatten();
         // 有终点的会话要记住出现过的全部卡片，才能认出还没收到答案的和练过的，不能只留最近几十张。
         session.updated_at = now;
         let mut page = self.feed_page(&session, items, now);
