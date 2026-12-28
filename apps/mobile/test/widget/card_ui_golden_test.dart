@@ -14,7 +14,6 @@ import 'package:memoswish/domain/domain.dart';
 import 'package:memoswish/domain/ports/audio_session.dart';
 import 'package:memoswish/presentation/appearance/appearance_controller.dart';
 import 'package:memoswish/presentation/appearance/card_content_scale.dart';
-import 'package:memoswish/presentation/brand_mark.dart';
 import 'package:memoswish/presentation/community/community_providers.dart';
 import 'package:memoswish/presentation/community/guest_feed.dart';
 import 'package:memoswish/presentation/community/preview_card.dart';
@@ -487,31 +486,15 @@ Future<ProviderContainer> _feed(
   return container;
 }
 
-Future<void> _precacheStudyBrand(WidgetTester tester) async {
-  final mark = find.descendant(of: find.byType(FeedHeader), matching: find.byType(Image));
-  await tester.runAsync(() => precacheImage(tester.widget<Image>(mark).image, tester.element(mark)));
-  await tester.pumpAndSettle();
-}
-
 Future<void> _capture(WidgetTester tester, String name, {bool header = false}) async {
   if (find.byType(RawScrollbar).evaluate().isNotEmpty) {
     await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
   }
-  if (header) {
-    final brand = find.byType(BrandMark);
-    final image = find.descendant(of: brand, matching: find.byType(Image));
-    await tester.runAsync(() async {
-      await precacheImage(tester.widget<Image>(image).image, tester.element(image));
-    });
-    await tester.pumpAndSettle();
-    final raw = find.descendant(of: image, matching: find.byType(RawImage));
-    expect(tester.widget<RawImage>(raw).image, isNotNull);
-  }
   final boundary = tester.renderObject<RenderRepaintBoundary>(find.byKey(const ValueKey('capture')));
   final image = await boundary.toImage(pixelRatio: 2);
   if (header) {
-    final height = ((tester.getBottomLeft(find.byType(FeedHeader)).dy + 4) * 2).ceil();
+    final height = (tester.getBottomLeft(find.byType(FeedHeader)).dy * 2).ceil();
     final recorder = ui.PictureRecorder();
     Canvas(recorder).drawImage(image, Offset.zero, Paint());
     final picture = recorder.endRecording();
@@ -955,7 +938,6 @@ void main() {
               },
             );
 
-            await _precacheStudyBrand(tester);
             if (!english) {
               await capture('banner');
               final dismiss = find.byTooltip('关闭版本提醒');
@@ -1299,7 +1281,6 @@ void main() {
               locale: locale,
               contrastFont: contrastFont,
             );
-            await _precacheStudyBrand(tester);
             Future<void> capture(String face) async {
               await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
               await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
@@ -1384,7 +1365,6 @@ void main() {
                 firstCard: ownCard,
                 contrastFont: contrastFont,
               );
-              await _precacheStudyBrand(tester);
               final header = find.byKey(const ValueKey('study-front-header')).hitTestable();
               final ownHeader = landscape ? null : tester.getRect(header);
               final ownDock = landscape ? null : _expectDock(tester, s);
@@ -2025,7 +2005,6 @@ void main() {
         );
         tester.view.physicalSize = Size(width * 2, height * 2);
         await tester.pumpAndSettle();
-        await _precacheStudyBrand(tester);
         final face = activeCardGesture(tester);
         final front = find.descendant(of: face, matching: find.byType(Scrollable));
         final position = tester.state<ScrollableState>(front).position;
@@ -2104,7 +2083,6 @@ void main() {
         tester.view.physicalSize = const Size(568 * 2, 320 * 2);
         if (!withInsets) tester.view.padding = const FakeViewPadding();
         await tester.pumpAndSettle();
-        await _precacheStudyBrand(tester);
 
         void expectContained(Finder child, Finder viewport) {
           final target = tester.getRect(child);

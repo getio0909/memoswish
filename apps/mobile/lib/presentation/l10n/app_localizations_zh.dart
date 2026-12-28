@@ -2187,11 +2187,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String studyLeft(int count) {
-    return '剩 $count 张';
-  }
-
-  @override
   String studyLeftLabel(int count) {
     return '还有 $count 张要学';
   }

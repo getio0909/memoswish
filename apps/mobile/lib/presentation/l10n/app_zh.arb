@@ -3073,18 +3073,9 @@
       }
     }
   },
-  "studyLeft": "剩 {count} 张",
-  "@studyLeft": {
-    "description": "Short count of cards left to study today, next to the deck name.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "studyLeftLabel": "还有 {count} 张要学",
   "@studyLeftLabel": {
-    "description": "Screen reader text for the short count next to the deck name.",
+    "description": "Cards left to study today, under the deck name in the Study title bar.",
     "placeholders": {
       "count": {
         "type": "int"

@@ -4058,13 +4058,7 @@ abstract class AppLocalizations {
   /// **'今天复习了 {count} 次'**
   String studyTodayReviews(int count);
 
-  /// Short count of cards left to study today, next to the deck name.
-  ///
-  /// In zh, this message translates to:
-  /// **'剩 {count} 张'**
-  String studyLeft(int count);
-
-  /// Screen reader text for the short count next to the deck name.
+  /// Cards left to study today, under the deck name in the Study title bar.
   ///
   /// In zh, this message translates to:
   /// **'还有 {count} 张要学'**

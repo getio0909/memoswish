@@ -2283,11 +2283,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String studyLeft(int count) {
-    return '$count left';
-  }
-
-  @override
   String studyLeftLabel(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

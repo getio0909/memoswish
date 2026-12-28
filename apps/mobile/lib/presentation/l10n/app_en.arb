@@ -3073,18 +3073,9 @@
       }
     }
   },
-  "studyLeft": "{count} left",
-  "@studyLeft": {
-    "description": "Short count of cards left to study today, next to the deck name.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "studyLeftLabel": "{count, plural, =1{1 card left to study} other{{count} cards left to study}}",
   "@studyLeftLabel": {
-    "description": "Screen reader text for the short count next to the deck name.",
+    "description": "Cards left to study today, under the deck name in the Study title bar.",
     "placeholders": {
       "count": {
         "type": "int"

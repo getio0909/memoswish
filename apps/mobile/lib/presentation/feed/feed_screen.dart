@@ -972,43 +972,40 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
             void openDecks() => _openDeckPicker(context, controller);
             void openStats() => showStatsAndStarredSheet(context, deckId: state.selectedDeckId);
             void toggleDebugHud() => ref.read(settingsProvider.notifier).setShowDebugHud(!settings.showDebugHud);
-            final header = Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              child: FeedHeader(
-                brand: strings.appName,
-                deck: state.discovering
-                    ? strings.communityBrowse
-                    : shortDeckTitle(
-                        context,
-                        state.selectedDeckTitle ??
-                            (state.selectedDeckId == null ? strings.allDecks : strings.communityDeck),
-                      ),
-                left: state.studyLeft,
-                selectDeck: online ? openDecks : null,
-                deckFocusNode: compact ? _deckPickerFocus : null,
-                stats: online ? openStats : null,
-                trailing: compact && (statusLabel != null || updateNotice != null)
-                    ? Row(
-                        spacing: ReadingLayout.gap,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          if (statusLabel != null)
-                            IconButton(
-                              key: const ValueKey('study-status'),
-                              style: ReadingLayout.buttonStyle,
-                              tooltip: statusDetails,
-                              onPressed: statusRetry,
-                              icon: Icon(statusIcon),
-                            ),
-                          ?updateNotice,
-                        ],
-                      )
-                    : null,
-                menu: [
-                  if (debugAvailable)
-                    (strings.debugHud, Icons.bug_report_outlined, toggleDebugHud, const ValueKey('debug-hud-button')),
-                ],
-              ),
+            final header = FeedHeader(
+              deck: state.discovering
+                  ? strings.communityBrowse
+                  : shortDeckTitle(
+                      context,
+                      state.selectedDeckTitle ??
+                          (state.selectedDeckId == null ? strings.allDecks : strings.communityDeck),
+                    ),
+              left: state.studyLeft,
+              selectDeck: online ? openDecks : null,
+              deckFocusNode: compact ? _deckPickerFocus : null,
+              compact: compact,
+              stats: online ? openStats : null,
+              trailing: compact && (statusLabel != null || updateNotice != null)
+                  ? Row(
+                      spacing: ReadingLayout.gap,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (statusLabel != null)
+                          IconButton(
+                            key: const ValueKey('study-status'),
+                            style: ReadingLayout.buttonStyle,
+                            tooltip: statusDetails,
+                            onPressed: statusRetry,
+                            icon: Icon(statusIcon),
+                          ),
+                        ?updateNotice,
+                      ],
+                    )
+                  : null,
+              menu: [
+                if (debugAvailable)
+                  (strings.debugHud, Icons.bug_report_outlined, toggleDebugHud, const ValueKey('debug-hud-button')),
+              ],
             );
             // 静音时没有可继续的声音。
             final canResumeSound = current is MixedLearningItem && state.lifecycle is FeedPaused && !settings.muted;

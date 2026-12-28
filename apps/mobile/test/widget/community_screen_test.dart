@@ -39,7 +39,6 @@ import 'package:memoswish/presentation/feed/widgets/card_metadata.dart';
 import 'package:memoswish/presentation/feed/widgets/code_block.dart';
 import 'package:memoswish/presentation/feed/widgets/deep_explain_drawer.dart';
 import 'package:memoswish/presentation/feed/widgets/feed_end_card.dart';
-import 'package:memoswish/presentation/feed/widgets/feed_header.dart';
 import 'package:memoswish/presentation/l10n/app_localizations.dart';
 import 'package:memoswish/presentation/layout/app_sheet.dart';
 import 'package:memoswish/presentation/layout/main_navigation.dart';
@@ -1053,11 +1052,6 @@ void main() {
         expect(find.descendant(of: preview, matching: find.text(text)).hitTestable(), findsOneWidget);
       }
       if (locale == 'en') {
-        final brand = find.descendant(of: find.byType(FeedHeader), matching: find.byType(Image));
-        await tester.runAsync(() async {
-          await precacheImage(tester.widget<Image>(brand).image, tester.element(brand));
-        });
-        await tester.pumpAndSettle();
         await expectLater(
           find.byKey(const ValueKey('mixed-feed-golden')),
           matchesGoldenFile('goldens/community_preview.png'),

@@ -25,6 +25,7 @@ import 'card_face_title.dart';
 import 'card_metadata.dart';
 import 'code_block.dart';
 import 'command_examples.dart';
+import 'feed_header.dart';
 import 'flip_card.dart';
 import 'heart_burst.dart';
 import 'karaoke_text.dart';
@@ -41,7 +42,8 @@ double _studyHeaderHeight(
   required bool large,
   required int titleLines,
 }) {
-  if (!large) return 56;
+  // 正反两面同高：翻面时内容不跳。
+  if (!large) return FeedHeader.heightOf(context);
   final scale = MediaQuery.textScalerOf(context);
   final titleSize = math.max(scale.scale(20), titleScaler.scale(20));
   return 16 + titleSize * 1.2 * titleLines + scale.scale(12) * 4 / 3;
