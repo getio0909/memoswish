@@ -36,6 +36,9 @@ pub struct FeedItem {
     /// 用户对此卡当前的记忆可提取率估计（0~1），新卡为空。
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub retrievability: Option<f32>,
+    /// 学过以后没记住的次数，从没有过时省略（2.45）。
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub lapses: Option<u32>,
 }
 
 /// 预加载条目：客户端应提前下载并解码的资产。
