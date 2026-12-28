@@ -1559,12 +1559,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String previewViewAll(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'View all $count cards',
-      one: 'View 1 card',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'All $count cards', one: 'See the card');
     return '$_temp0';
   }
 
@@ -2662,6 +2657,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsMore => 'More';
+
+  @override
+  String get settingsLicences => 'Open-source licenses';
 
   @override
   String get settingsAdvancedHint => 'AI keys, connected apps, server and troubleshooting';

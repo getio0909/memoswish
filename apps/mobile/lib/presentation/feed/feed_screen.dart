@@ -971,7 +971,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
             void toggleDebugHud() => ref.read(settingsProvider.notifier).setShowDebugHud(!settings.showDebugHud);
             final header = FeedHeader(
               deck: state.discovering
-                  ? strings.communityBrowse
+                  ? strings.communityTitle
                   : shortDeckTitle(
                       context,
                       state.selectedDeckTitle ??
@@ -1004,8 +1004,12 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
                   (strings.debugHud, Icons.bug_report_outlined, toggleDebugHud, const ValueKey('debug-hud-button')),
               ],
             );
-            // 静音时没有可继续的声音。
-            final canResumeSound = current is MixedLearningItem && state.lifecycle is FeedPaused && !settings.muted;
+            // 静音时没有可继续的声音；打开面板时的暂停会自己恢复，不提示，免得后面的卡片跳动。
+            final canResumeSound =
+                current is MixedLearningItem &&
+                state.lifecycle is FeedPaused &&
+                !settings.muted &&
+                studyRoute?.isCurrent == true;
             // 页内还没学的几张也算在内，和标题栏的剩余张数一致。
             var waiting = (reviews: state.progress?.due ?? 0, fresh: state.progress?.fresh ?? 0);
             for (final entry in state.entries.skip(state.currentIndex - state.baseOffset)) {
@@ -1013,8 +1017,10 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
               final fresh = entry.learning.reason == FeedReason.new_;
               waiting = (reviews: waiting.reviews + (fresh ? 0 : 1), fresh: waiting.fresh + (fresh ? 1 : 0));
             }
+            // 横屏时卡片本来就矮，提示等转回竖屏再出现。
             final tip =
-                online &&
+                !compact &&
+                    online &&
                     state.source == FeedSource.study &&
                     state.entries.isNotEmpty &&
                     session?.serverInfo.supportsReviewPortions == true

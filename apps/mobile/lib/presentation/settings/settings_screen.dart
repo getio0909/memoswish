@@ -153,6 +153,11 @@ class SettingsScreen extends ConsumerWidget {
                 hint: s.slogan,
                 value: ref.watch(appVersionProvider).value,
               ),
+              SettingRow(
+                key: const ValueKey('open-source-licences'),
+                title: s.settingsLicences,
+                onTap: () => openPage(context, LicensePage(applicationName: s.appName)),
+              ),
             ],
           ),
           SectionCard.rows(

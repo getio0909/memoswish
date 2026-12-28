@@ -3187,7 +3187,7 @@ void main() {
       await tester.tap(find.text(action).hitTestable());
       await tester.pumpAndSettle();
 
-      final all = find.widgetWithText(OutlinedButton, 'View all 84 cards');
+      final all = find.widgetWithText(OutlinedButton, 'All 84 cards');
       expect(tester.widget<OutlinedButton>(all).onPressed, isNull);
       expect(tester.widget<ButtonStyleButton>(_button('Add to study')).onPressed, isNull);
       final deckMore = find.descendant(
@@ -3227,7 +3227,7 @@ void main() {
     repo.deck = linuxDeck(description: '');
     await show(tester, const CommunityDeckScreen(id: 'public-deck-7'));
     expect(find.text('Try a card to see what you’ll learn.'), findsOneWidget);
-    await tester.tap(find.text('View all 84 cards').hitTestable());
+    await tester.tap(find.text('All 84 cards').hitTestable());
     await tester.pumpAndSettle();
     expect(find.text('如何查找文件？ 1').hitTestable(), findsOneWidget);
     final list = find.byKey(const ValueKey('all-deck-cards'));
