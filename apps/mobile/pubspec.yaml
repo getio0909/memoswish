@@ -82,6 +82,13 @@ flutter:
   uses-material-design: true
   assets:
     - packages/memoswish/assets/brand/icon.png
+    - assets/fonts/OFL.txt
+
+  # 卡片上的字，原样收录，未作修改；许可见 assets/fonts/OFL.txt。
+  fonts:
+    - family: LXGW WenKai Lite
+      fonts:
+        - asset: assets/fonts/LXGWWenKaiLite-Medium.ttf
 
   # To add assets to your application, add an assets section, like this:
   # assets:
