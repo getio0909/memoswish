@@ -197,6 +197,7 @@ GET 包含 Axum 自动提供的 HEAD。通配兜底也列入清单。注册不�
 | HEAD | `/v1/content/cards/{id}/revisions` | `revisions（GET 自动提供）` | 所有构建 | [源码](../../server/crates/memoswishd/src/content_lifecycle.rs) |
 | POST | `/v1/content/decks` | `create_deck` | 所有构建 | [源码](../../server/crates/memoswishd/src/content_lifecycle.rs) |
 | POST | `/v1/content/decks/{id}` | `edit_deck` | 所有构建 | [源码](../../server/crates/memoswishd/src/content_lifecycle.rs) |
+| POST | `/v1/content/decks/{id}/cards` | `add_cards` | 所有构建 | [源码](../../server/crates/memoswishd/src/content_lifecycle.rs) |
 | POST | `/v1/content/import` | `import` | 所有构建 | [源码](../../server/crates/memoswishd/src/content_lifecycle.rs) |
 | POST | `/v1/content/import/apkg` | `import_apkg` | 所有构建 | [源码](../../server/crates/memoswishd/src/content_lifecycle.rs) |
 | GET | `/v1/content/starters` | `starters` | 所有构建 | [源码](../../server/crates/memoswishd/src/content_lifecycle.rs) |
