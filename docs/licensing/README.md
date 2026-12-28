@@ -22,6 +22,10 @@ dpkg-query -W -f='${binary:Package}\t${Version}\t${source:Package}\t${source:Ver
 
 Flutter 原生 CocoaPods、Gradle、字体、语音模型与系统库依照实际发行产物继续清点；pub 清单覆盖 Dart/Flutter 包发布内容。发布时另外保存 Flutter SDK 的 license/notice 产物，并核对 `flutter build` 附带的许可证。Piper 或第三方声音模型须各自核对许可后再加入发行。
 
+## 字体
+
+App 内置霞鹜文楷 Lite Medium（LXGW WenKai Lite），来自 [lxgw/LxgwWenKai-Lite](https://github.com/lxgw/LxgwWenKai-Lite)，许可为 SIL Open Font License 1.1。字体文件保持原样分发，不裁剪、不改名：许可保留了字体名称，改动后的文件不能沿用。许可全文 `assets/fonts/OFL.txt` 随 App 一起打包。
+
 ## 安全公告
 
 cargo-deny 固定 0.20.2，运行 advisories、bans、licenses、sources 全部检查，advisories 使用实时 RustSec 数据，yanked 与漏洞失败，未维护公告按 workspace 范围报告。来源限制为 crates.io，无 git 来源例外。

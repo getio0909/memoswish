@@ -72,6 +72,7 @@ class FeedHeader extends StatelessWidget {
                   minimumSize: const Size.square(ReadingLayout.touchTarget),
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                   foregroundColor: color.onSurface,
+                  textStyle: Theme.of(context).textTheme.bodySmall,
                   // 离线时不能换卡组，名称仍要看得清。
                   disabledForegroundColor: color.onSurface,
                 ),
@@ -126,7 +127,7 @@ class FeedHeader extends StatelessWidget {
             key: const ValueKey('stats-starred-button'),
             style: ReadingLayout.buttonStyle,
             tooltip: s.learningStatsTitle,
-            icon: Icon(Icons.insights_outlined, semanticLabel: s.learningStatsTitle),
+            icon: Icon(Icons.bar_chart, semanticLabel: s.learningStatsTitle),
             onPressed: stats,
           ),
           if (trailing != null) ...[const SizedBox(width: ReadingLayout.gap), trailing!],

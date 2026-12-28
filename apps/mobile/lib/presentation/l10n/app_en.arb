@@ -1890,10 +1890,6 @@
       }
     }
   },
-  "cardBackContext": "Card back",
-  "@cardBackContext": {
-    "description": "无命令示例的学习卡片背面标题栏副标题"
-  },
   "cardBackContextProgress": "Examples · {current} of {total}",
   "@cardBackContextProgress": {
     "description": "学习卡片背面标题栏中的当前命令示例和总数",
@@ -1922,14 +1918,6 @@
         "type": "String"
       }
     }
-  },
-  "profileLibraryHint": "All your cards, saved ones and your history",
-  "@profileLibraryHint": {
-    "description": "界面文案 profileLibraryHint"
-  },
-  "profileContentHint": "Create and edit decks",
-  "@profileContentHint": {
-    "description": "界面文案 profileContentHint"
   },
   "profileMetric": "{metric} {count}",
   "@profileMetric": {
@@ -3575,10 +3563,6 @@
   "@unsavedKeep": {
     "description": "返回继续编辑"
   },
-  "profileSharedHint": "Publish a deck for everyone",
-  "@profileSharedHint": {
-    "description": "我的页面：公开的卡组说明"
-  },
   "publishCredits": "People to credit (optional)",
   "@publishCredits": {
     "description": "Optional credits field when publishing a deck"
@@ -3819,10 +3803,6 @@
   "logoutEverywhereTitle": "Sign out everywhere?",
   "@logoutEverywhereTitle": {
     "description": "Confirmation title"
-  },
-  "profileSettingsHint": "Reminders, sound, look and account",
-  "@profileSettingsHint": {
-    "description": "Hint under Settings in My space"
   },
   "accessDevicesTitle": "Signed-in devices",
   "@accessDevicesTitle": {

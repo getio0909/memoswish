@@ -12,6 +12,7 @@ import 'package:memoswish/presentation/feed/widgets/card_view.dart';
 import 'package:memoswish/presentation/feed/widgets/feed_end_card.dart';
 import 'package:memoswish/presentation/feed/widgets/feed_header.dart';
 import 'package:memoswish/presentation/l10n/app_localizations.dart';
+import 'package:memoswish/presentation/layout/paper.dart';
 import 'package:memoswish/presentation/layout/reading_layout.dart';
 import 'package:memoswish/presentation/privacy/privacy_controller.dart';
 import 'package:memoswish/presentation/providers.dart';
@@ -99,6 +100,10 @@ Future<void> _swipeBack(WidgetTester tester) async {
   await tester.fling(find.byType(PageView), const Offset(0, 500), 1800);
   await tester.pumpAndSettle();
 }
+
+Widget _card(StudyFinished finished) => Builder(
+  builder: (context) => DeskCard(title: finished.title(context), children: finished.rows(context)),
+);
 
 void main() {
   testWidgets('a session asks once more after the last answers, then says it is done', (tester) async {
@@ -207,8 +212,8 @@ void main() {
             child: child!,
           ),
           home: Scaffold(
-            body: SingleChildScrollView(
-              child: StudyFinished(
+            body: _card(
+              StudyFinished(
                 progress: const StudyProgress(due: 0, fresh: 0, practice: 4),
                 practised: false,
                 now: _clock.nowUtc(),
@@ -294,10 +299,12 @@ void main() {
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
-          body: StudyFinished(
-            progress: StudyProgress(due: 0, fresh: 0, practice: 0, nextDueAt: due.toUtc()),
-            practised: false,
-            now: now.toUtc(),
+          body: _card(
+            StudyFinished(
+              progress: StudyProgress(due: 0, fresh: 0, practice: 0, nextDueAt: due.toUtc()),
+              practised: false,
+              now: now.toUtc(),
+            ),
           ),
         ),
       ),

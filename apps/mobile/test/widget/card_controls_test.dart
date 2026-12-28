@@ -495,8 +495,8 @@ void main() {
       hasLength(greaterThan(1)),
     );
     expect(find.bySemanticsLabel(title), findsOneWidget);
-    expect(find.text('#first'), findsOneWidget);
-    expect(find.text('+5'), findsOneWidget);
+    // 红线上面放不下时不显示标签，完整阅读页里仍有。
+    expect(find.text('#first'), findsNothing);
     await tester.tap(find.byTooltip('更多操作'));
     await tester.pumpAndSettle();
     for (final label in ['上一张', '下一张']) {

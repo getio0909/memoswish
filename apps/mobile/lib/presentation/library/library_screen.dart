@@ -16,6 +16,7 @@ import '../l10n/localization.dart';
 import '../layout/empty_state.dart';
 import '../layout/form_page.dart';
 import '../layout/notice.dart';
+import '../layout/plain_chips.dart';
 import '../layout/reading_layout.dart';
 import '../layout/search_field.dart';
 import '../layout/section_card.dart';
@@ -279,17 +280,23 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       title: s.libraryTitle,
       busy: _busy,
       children: [
-        Wrap(
-          spacing: ReadingLayout.gap,
-          runSpacing: ReadingLayout.gap,
-          children: [
-            for (final (tab, label) in [
-              (_Tab.all, s.libraryAll),
-              (_Tab.saved, s.starredLibraryTitle),
-              (_Tab.history, s.reviewHistory),
-            ])
-              ChoiceChip(label: Text(label), selected: _tab == tab, onSelected: (_) => _show(tab)),
-          ],
+        PlainChips(
+          child: Wrap(
+            spacing: ReadingLayout.gap,
+            runSpacing: ReadingLayout.gap,
+            children: [
+              for (final (tab, label) in [
+                (_Tab.all, s.libraryAll),
+                (_Tab.saved, s.starredLibraryTitle),
+                (_Tab.history, s.reviewHistory),
+              ])
+                ChoiceChip(
+                  label: PlainChips.label(context, label, selected: _tab == tab),
+                  selected: _tab == tab,
+                  onSelected: (_) => _show(tab),
+                ),
+            ],
+          ),
         ),
         if (_tab != _Tab.history)
           SearchField(
@@ -322,6 +329,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                 SettingRow(
                   key: ValueKey(('library-card', entry.card.id)),
                   title: entry.card.front.title.isEmpty ? entry.card.front.primaryText : entry.card.front.title,
+                  handwritten: true,
                   hint: _join([
                     if (entry.card.back.title.isNotEmpty) entry.card.back.title else entry.card.back.primaryText,
                     ?_controlText(entry.control),
@@ -338,6 +346,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
               for (final item in _history)
                 SettingRow(
                   title: item.cardTitle ?? s.archivedCard,
+                  handwritten: true,
                   hint: _join([
                     s.reviewDisposition(item.disposition),
                     localizedDateTime(context, item.receivedAt),
