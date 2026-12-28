@@ -3394,4 +3394,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get demoRestart => 'Start again';
+
+  @override
+  String get communityFollowed => 'Followed. New versions show up under Following.';
+
+  @override
+  String get communityUnfollowed => 'You no longer follow this deck.';
 }

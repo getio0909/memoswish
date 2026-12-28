@@ -2879,6 +2879,7 @@ void main() {
     await tester.tap(find.text('Unfollow deck'));
     await tester.pumpAndSettle();
     expect(repo.followed, isFalse);
+    expect(find.text('You no longer follow this deck.'), findsOneWidget);
     await tester.tap(find.text('Add to study'));
     await tester.pumpAndSettle();
     expect(repo.calls, contains('fork:public-deck-7:2'));

@@ -3181,4 +3181,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get demoRestart => '再看一遍';
+
+  @override
+  String get communityFollowed => '已关注，有新版本时会显示在「已关注」里。';
+
+  @override
+  String get communityUnfollowed => '已取消关注。';
 }

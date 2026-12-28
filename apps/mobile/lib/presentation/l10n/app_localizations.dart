@@ -5827,6 +5827,18 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'再看一遍'**
   String get demoRestart;
+
+  /// 关注卡组后的提示
+  ///
+  /// In zh, this message translates to:
+  /// **'已关注，有新版本时会显示在「已关注」里。'**
+  String get communityFollowed;
+
+  /// 取消关注后的提示
+  ///
+  /// In zh, this message translates to:
+  /// **'已取消关注。'**
+  String get communityUnfollowed;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

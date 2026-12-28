@@ -529,6 +529,14 @@ Future<void> _tabTo(WidgetTester tester, Finder finder) async {
   await tester.pumpAndSettle();
 }
 
+/// 背面只留两个答案，回到正面在「更多」里。
+Future<void> _flipToFront(WidgetTester tester, AppLocalizations s) async {
+  await tester.tap(find.byTooltip(s.cardMoreActions).hitTestable());
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(s.flipToFront).hitTestable());
+  await tester.pumpAndSettle();
+}
+
 Rect _expectDock(WidgetTester tester, AppLocalizations s, {String? primary, bool back = false}) {
   final dock = find.byKey(const ValueKey('study-action-dock'));
   final bounds = tester.getRect(dock);
@@ -1626,7 +1634,7 @@ void main() {
       expect(find.byKey(const ValueKey('study-back')).hitTestable(), findsOneWidget);
       expect(front, findsNothing);
 
-      await tester.tap(flip);
+      await _flipToFront(tester, s);
       await tester.pumpAndSettle();
       expect(position().viewportDimension, initialHeight);
       expect(position().pixels, closeTo(before, 0.01));
@@ -1758,7 +1766,7 @@ void main() {
             expect(copy.hitTestable(at: const Alignment(.95, .95)), findsOneWidget);
             if (index == 3) {
               final offset = position().pixels;
-              await tester.tap(find.byTooltip(s.flip));
+              await _flipToFront(tester, s);
               await tester.pumpAndSettle();
               expect(tester.getRect(header), frontHeader);
               await tester.tap(find.byTooltip(s.flip));

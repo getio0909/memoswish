@@ -4502,5 +4502,13 @@
   "demoRestart": "再看一遍",
   "@demoRestart": {
     "description": "演示模式的最后一页：回到第一张"
+  },
+  "communityFollowed": "已关注，有新版本时会显示在「已关注」里。",
+  "@communityFollowed": {
+    "description": "关注卡组后的提示"
+  },
+  "communityUnfollowed": "已取消关注。",
+  "@communityUnfollowed": {
+    "description": "取消关注后的提示"
   }
 }

@@ -4502,5 +4502,13 @@
   "demoRestart": "Start again",
   "@demoRestart": {
     "description": "演示模式的最后一页：回到第一张"
+  },
+  "communityFollowed": "Followed. New versions show up under Following.",
+  "@communityFollowed": {
+    "description": "关注卡组后的提示"
+  },
+  "communityUnfollowed": "You no longer follow this deck.",
+  "@communityUnfollowed": {
+    "description": "取消关注后的提示"
   }
 }
