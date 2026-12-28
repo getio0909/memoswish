@@ -243,16 +243,20 @@ impl Config {
     }
 
     fn parse(text: &str) -> anyhow::Result<Self> {
-        let cfg: Self = serde_path_to_error::deserialize(toml::Deserializer::new(text)).map_err(|error| {
+        // 语法错误在解析阶段就会返回，此时还没有键路径。
+        let document = toml::Deserializer::parse(text)
+            .map_err(|error| diagnostics::sanitized(text, &error, &serde_path_to_error::Track::new().path()))?;
+        let cfg: Self = serde_path_to_error::deserialize(document).map_err(|error| {
             // 严格子结构的未知键本身也可能是误填的凭据，不能进入诊断路径或原因。
             if error.inner().message().starts_with("unknown field `") {
                 anyhow::anyhow!("config contains unknown fields")
             } else {
-                diagnostics::sanitized(text, error)
+                diagnostics::sanitized(text, error.inner(), error.path())
             }
         })?;
         let mut unknown = false;
-        let _: Self = serde_ignored::deserialize(toml::Deserializer::new(text), |_| unknown = true)
+        let _: Self = toml::Deserializer::parse(text)
+            .and_then(|document| serde_ignored::deserialize(document, |_| unknown = true))
             .map_err(|_| anyhow::anyhow!("invalid config"))?;
         anyhow::ensure!(!unknown, "config contains unknown fields");
         Ok(cfg)
