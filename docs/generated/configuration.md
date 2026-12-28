@@ -75,7 +75,7 @@
 | `sessions.legacy_verify_until` | `Option < i64 >` | `null` | — | 所有构建 | [源码](../../server/crates/memoswish-auth/src/sessions.rs) |
 | `registration_open` | `bool` | `false` | `MEMOSWISH_REGISTRATION_OPEN` | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
 | `default_plan` | `String` | `"self_hosted"` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
-| `seed_demo` | `bool` | `true` | `MEMOSWISH_SEED_DEMO` | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
+| `seed_demo` | `bool` | `false` | `MEMOSWISH_SEED_DEMO` | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
 | `cors_origins` | `Vec < String >` | `[]` | `MEMOSWISH_CORS_ORIGINS_JSON` | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
 | `tts.default_engine` | `String` | `"unconfigured"` | `MEMOSWISH_TTS_ENGINE` | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |
 | `tts.auto_detect_espeak` | `bool` | `false` | — | 所有构建 | [源码](../../server/crates/memoswishd/src/config.rs) |

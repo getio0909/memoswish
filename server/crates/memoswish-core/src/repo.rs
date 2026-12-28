@@ -199,7 +199,7 @@ pub struct FeedIssuanceState {
     pub replayable: bool,
     pub controls_epoch: i64,
     pub desired_retention: Option<f64>,
-    /// 今天还可以引入多少张从未投递过的新卡；`None` 表示没有每日上限。
+    /// 今天还可以引入多少张从未投递过的新卡；`None` 表示没有每日上限，或学习模式改按 `new_cards_per_day` 限制。
     pub new_card_allowance: Option<u32>,
     /// 学习者设置的每日新卡上限。
     pub new_cards_per_day: Option<u32>,

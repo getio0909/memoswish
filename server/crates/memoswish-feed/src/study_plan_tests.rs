@@ -403,6 +403,35 @@ async fn a_study_session_ends_and_brings_back_what_was_forgotten() {
 }
 
 #[tokio::test]
+async fn cards_handed_out_from_one_deck_do_not_use_up_the_limit_of_another() {
+    let study = Study::new(6).await;
+    let other = Deck { id: "other-deck".into(), card_count: 0, ..examples::sample_deck() };
+    study.repo.insert_deck(&study.p.tenant_id, &other).await.unwrap();
+    for i in 0..6 {
+        let mut card = examples::sample_card();
+        card.id = format!("other-{i}");
+        card.deck_id = other.id.clone();
+        study.repo.insert_card(&study.p.tenant_id, &card).await.unwrap();
+    }
+    set_daily_limit(&study.feed, &study.p, Some(4)).await;
+    // 打开后没学就换到另一个卡组：今天仍能学满四张，一张不多。
+    assert_eq!(study.page("study", None).await.items.len(), 4);
+    let query = FeedQuery {
+        mode: Some("study".into()),
+        deck_id: Some(other.id.clone()),
+        limit: Some(10),
+        ..Default::default()
+    };
+    let page = study.feed.next_page(&study.p, &query).await.unwrap();
+    assert_eq!(page.items.len(), 4);
+    for index in 0..4 {
+        study.answer(&page, index, true).await;
+    }
+    assert!(study.page("study", None).await.items.is_empty());
+    assert_eq!(study.feed.learner_preferences(&study.p).await.unwrap().new_cards_today, Some(4));
+}
+
+#[tokio::test]
 async fn new_cards_held_back_by_the_daily_limit_are_next_tomorrow() {
     let study = Study::new(5).await;
     set_daily_limit(&study.feed, &study.p, Some(2)).await;

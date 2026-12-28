@@ -81,7 +81,6 @@ impl FeedService {
     ) -> CoreResult<(FeedPage, FeedSession)> {
         let mut session = state.session.clone();
         let limit = q.limit.unwrap_or(self.config().default_page).clamp(1, self.config().max_page) as usize;
-        let allowance = state.new_card_allowance.map_or(usize::MAX, |left| left as usize);
         let deck = q.deck_id.as_deref();
         let practising = q.is_practice();
         let started_at = session.created_at;
@@ -166,7 +165,7 @@ impl FeedService {
 
         let mut held_back = false;
         if let Some(limit) = state.new_cards_per_day {
-            // 名额按今天第一次学的卡片算；以前发出却没学的也在名额之内，不会叠加到今天。
+            // 名额按今天第一次学的卡片算：以前发出却没学的不会叠加到今天，换个卡组学时也不占掉名额。
             let studied =
                 self.repo().new_cards_studied(&p.tenant_id, &p.user_id, now, q.utc_offset_minutes).await? as usize;
             let left = (limit as usize).saturating_sub(studied + totals.new_waiting);
@@ -174,7 +173,6 @@ impl FeedService {
             totals.started = totals.started.min(left);
             totals.unseen = totals.unseen.min(left - totals.started);
         }
-        totals.unseen = totals.unseen.min(allowance);
         let reviews_left = review_limit.map_or(usize::MAX, |limit| limit.saturating_sub(totals.reviewed_today));
         let later = totals.due.saturating_sub(reviews_left);
         if later > 0 {

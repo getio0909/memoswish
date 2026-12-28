@@ -1066,7 +1066,7 @@
           "minimum": 0
         },
         "next_due_at": {
-          "description": "其余卡片中最早的到期时间。",
+          "description": "最早什么时候又有卡片可学：其余卡片的到期时间，或每日名额重新开始的时刻。",
           "type": [
             "string",
             "null"
