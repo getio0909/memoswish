@@ -3587,6 +3587,10 @@
   "@settingsMore": {
     "description": "Last settings group: advanced and about"
   },
+  "settingsLicences": "开放源代码许可",
+  "@settingsLicences": {
+    "description": "Opens the list of licences for the packages and the font in the app"
+  },
   "settingsAdvancedHint": "AI 密钥、已连接的应用、服务器和故障排查",
   "@settingsAdvancedHint": {
     "description": "Hint under Advanced in settings"

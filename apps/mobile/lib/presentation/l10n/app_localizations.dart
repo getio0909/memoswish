@@ -4640,6 +4640,12 @@ abstract class AppLocalizations {
   /// **'其他'**
   String get settingsMore;
 
+  /// Opens the list of licences for the packages and the font in the app
+  ///
+  /// In zh, this message translates to:
+  /// **'开放源代码许可'**
+  String get settingsLicences;
+
   /// Hint under Advanced in settings
   ///
   /// In zh, this message translates to:

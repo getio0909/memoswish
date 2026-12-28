@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import 'paper.dart';
@@ -44,6 +46,15 @@ abstract final class ReadingLayout {
     painter.dispose();
     return width;
   }
+
+  /// 并排的几个标签各有多宽的位置；返回能让它们全部放下的同一个缩放比例，免得字号各不相同。
+  static double fitTogether(
+    BuildContext context,
+    Iterable<(String, double)> labels,
+    TextStyle style, {
+    TextScaler? scaler,
+  }) =>
+      labels.fold(1, (scale, label) => math.min(scale, label.$2 / textWidth(context, label.$1, style, scaler: scaler)));
 
   static bool fitsPrompt(BuildContext context, String text, TextStyle style, double width, TextScaler scaler) {
     final painter = _textPainter(context, text, style, maxLines: 2, scaler: scaler)..layout(maxWidth: width);

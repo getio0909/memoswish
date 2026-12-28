@@ -124,8 +124,10 @@ class _DeckSampleCardsState extends State<DeckSampleCards> {
                           key: ValueKey((index, back)),
                           primary: false,
                           physics: const ClampingScrollPhysics(),
-                          padding: const EdgeInsets.symmetric(horizontal: ReadingLayout.faceInset, vertical: 12),
-                          child: PublicStudyFace(card: card, back: back),
+                          child: RuledRest(
+                            minHeight: widget.viewportHeight,
+                            child: PublicStudyFace(card: card, back: back, onCard: true),
+                          ),
                         ),
                       ),
                     );
@@ -197,10 +199,13 @@ class _RoomToTurn extends CustomClipper<Rect> {
 
 // 复用学习卡面的标题和内容块渲染。公开文本按原文显示，保留净化边界。
 class PublicStudyFace extends StatelessWidget {
-  const PublicStudyFace({super.key, required this.card, required this.back});
+  const PublicStudyFace({super.key, required this.card, required this.back, this.onCard = false});
 
   final PublicCardSnapshot card;
   final bool back;
+
+  /// 画在卡片上时，第一行小标题写在红线上面，内容下面有一条蓝线。
+  final bool onCard;
 
   @override
   Widget build(BuildContext context) {
@@ -234,11 +239,12 @@ class PublicStudyFace extends StatelessWidget {
         },
       ),
     );
-    return Column(
+    final label = heading(back ? s.previewAnswer : s.previewPrompt);
+    final content = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: ReadingLayout.gap,
       children: [
-        heading(back ? s.previewAnswer : s.previewPrompt),
+        if (!onCard) label,
         if (title != null && prompt != null)
           PronunciationRow(
             value: PronunciationText.of(title, titleLang, audio: lead?.assetRef),
@@ -252,6 +258,20 @@ class PublicStudyFace extends StatelessWidget {
           blockView(blocks.first),
         if (back && blocks.length > 1) heading(s.previewExplanation),
         for (final block in blocks.skip(1)) blockView(block),
+      ],
+    );
+    if (!onCard) return content;
+    const inset = ReadingLayout.faceInset;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(padding: const EdgeInsets.fromLTRB(inset, 10, inset, 10), child: label),
+        const HeadLine(),
+        Container(
+          padding: const EdgeInsets.fromLTRB(inset, 12, inset, 12),
+          decoration: BoxDecoration(border: Border(bottom: Paper.rule(context))),
+          child: content,
+        ),
       ],
     );
   }

@@ -22,6 +22,17 @@ class CardActionBar extends StatelessWidget {
     return (labelHeight + 40).clamp(64.0, double.infinity);
   }
 
+  static const _dockInset = 20.0;
+  static const _pairGap = 4.0;
+
+  /// 底部三格里一格的宽度。
+  static double _dockCell(BuildContext context) =>
+      (MediaQuery.sizeOf(context).width -
+          MediaQuery.paddingOf(context).horizontal -
+          _dockInset * 2 -
+          ReadingLayout.gap * 2) /
+      3;
+
   const CardActionBar({
     super.key,
     required this.callbacks,
@@ -75,6 +86,15 @@ class CardActionBar extends StatelessWidget {
             MediaQuery.textScalerOf(context).scale(12) >= 24);
     final width = secondaryActions == null ? studyWidth : null;
     final preview = previewPrimary;
+    final saveLabel = isFavorite ? s.studyDockSaved : s.studyDockSave;
+    // 「收藏」和「没记住」并排时各占半格，用同一个字号。
+    final pairSize = docked && recall != null && preview == null
+        ? _RailButton.dockLabelSize *
+              ReadingLayout.fitTogether(context, [
+                for (final label in [saveLabel, s.recallFailedShort])
+                  (label, (_dockCell(context) - _pairGap) / 2 - _RailButton.dockLabelInset * 2),
+              ], _RailButton.dockLabelStyle(context, selected: true))
+        : null;
     final flip = _RailButton(
       emphasized: preview == null,
       docked: docked,
@@ -88,7 +108,8 @@ class CardActionBar extends StatelessWidget {
       docked: docked,
       iconOnly: iconOnly,
       width: width,
-      label: docked ? (isFavorite ? s.studyDockSaved : s.studyDockSave) : (favoriteLabel ?? s.favorite),
+      labelSize: pairSize,
+      label: docked ? saveLabel : (favoriteLabel ?? s.favorite),
       tooltip: docked ? s.favorite : null,
       selected: isFavorite,
       icon: isFavorite ? Icons.favorite : Icons.favorite_border,
@@ -114,6 +135,7 @@ class CardActionBar extends StatelessWidget {
             docked: docked,
             iconOnly: iconOnly,
             width: width,
+            labelSize: pairSize,
             label: s.recallFailedShort,
             tooltip: recall!.failed ? s.recallFailedUndo : s.recallFailedAction,
             selected: recall!.failed,
@@ -190,7 +212,7 @@ class CardActionBar extends StatelessWidget {
         height: dockHeight(context),
         child: Padding(
           // 与下面的标签隔开 8，两边都不会误触。
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+          padding: const EdgeInsets.fromLTRB(_dockInset, 0, _dockInset, 8),
           child: Row(
             spacing: ReadingLayout.gap,
             children: [
@@ -199,7 +221,7 @@ class CardActionBar extends StatelessWidget {
                 child: forgot == null
                     ? primary
                     : Row(
-                        spacing: 4,
+                        spacing: _pairGap,
                         children: [
                           for (final action in [primary, forgot]) Expanded(child: action),
                         ],
@@ -284,9 +306,21 @@ class _RailButton extends StatelessWidget {
     this.tooltip,
     this.emphasized = false,
     this.docked = false,
+    this.labelSize,
   });
 
+  static const dockLabelSize = 13.0;
+  static const dockLabelInset = 2.0;
+
+  static TextStyle dockLabelStyle(BuildContext context, {required bool selected, double? size}) => Theme.of(context)
+      .textTheme
+      .labelLarge!
+      .copyWith(fontSize: size ?? dockLabelSize, height: 1.2, fontWeight: selected ? FontWeight.w700 : FontWeight.w400);
+
   final String label;
+
+  /// 停靠栏里与旁边的按钮共用的字号。
+  final double? labelSize;
   final bool primary;
   final IconData icon;
   final VoidCallback? onPressed;
@@ -384,20 +418,14 @@ class _RailButton extends StatelessWidget {
         child: TextButton(
           style: TextButton.styleFrom(
             minimumSize: const Size(double.infinity, 48),
-            padding: const EdgeInsets.symmetric(horizontal: 4),
+            padding: EdgeInsets.symmetric(horizontal: filled ? 4 : dockLabelInset),
             backgroundColor: filled ? colors.primary : null,
             foregroundColor: filled ? colors.onPrimary : colors.onSurface,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(ReadingLayout.fieldRadius),
               side: filled ? Paper.edgeSide(context) : BorderSide.none,
             ),
-            textStyle: filled
-                ? written(20)
-                : theme.textTheme.labelLarge!.copyWith(
-                    fontSize: 13,
-                    height: 1.2,
-                    fontWeight: saved ? FontWeight.w700 : FontWeight.w400,
-                  ),
+            textStyle: filled ? written(20) : dockLabelStyle(context, selected: saved, size: labelSize),
           ),
           onPressed: onPressed,
           child: filled

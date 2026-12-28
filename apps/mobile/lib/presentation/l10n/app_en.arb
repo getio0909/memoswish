@@ -2082,7 +2082,7 @@
   "@previewShowPrompt": {
     "description": "社区目录及卡组预览 previewShowPrompt"
   },
-  "previewViewAll": "{count, plural, =1{View 1 card} other{View all {count} cards}}",
+  "previewViewAll": "{count, plural, =1{See the card} other{All {count} cards}}",
   "@previewViewAll": {
     "description": "社区目录及卡组预览 previewViewAll",
     "placeholders": {
@@ -3586,6 +3586,10 @@
   "settingsMore": "More",
   "@settingsMore": {
     "description": "Last settings group: advanced and about"
+  },
+  "settingsLicences": "Open-source licenses",
+  "@settingsLicences": {
+    "description": "Opens the list of licences for the packages and the font in the app"
   },
   "settingsAdvancedHint": "AI keys, connected apps, server and troubleshooting",
   "@settingsAdvancedHint": {

@@ -125,22 +125,11 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
           LibraryQuery(query: _search.text, starred: _tab == _Tab.saved ? true : null, cursor: _cursor),
         );
         if (!mounted || _retired || generation != _generation) return;
-        final store = ref.read(feedbackQueueStoreProvider);
-        for (final entry in page.items) {
-          if (store is FavoriteStore) {
-            await (store as FavoriteStore).cacheFavorite(entry.favorite);
-          }
-          if (!mounted || _retired || generation != _generation) return;
-          final value = store is FavoriteStore
-              ? await (store as FavoriteStore).favorite(entry.card.id)
-              : entry.favorite;
-          if (!mounted || _retired || generation != _generation) return;
-          ref.read(favoriteStatesProvider.notifier).put(value ?? entry.favorite);
-        }
         setState(() {
           _cards = next ? [..._cards, ...page.items] : page.items;
           _next = page.nextCursor;
         });
+        unawaited(_syncFavorites(page.items));
       } else {
         final page = await repo.history(LibraryQuery(cursor: _cursor));
         if (!mounted || _retired || generation != _generation) return;
@@ -153,6 +142,26 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       if (mounted && !_retired && generation == _generation) setState(() => _error = e);
     } finally {
       if (mounted && !_retired && generation == _generation) setState(() => _busy = false);
+    }
+  }
+
+  /// 逐张写入本机要花一两秒，卡片先显示出来，收藏状态随后对上。
+  Future<void> _syncFavorites(List<LibraryEntry> entries) async {
+    final store = ref.read(feedbackQueueStoreProvider);
+    for (final entry in entries) {
+      // 翻页后前几页还在，接着对；换了搜索或标签，不在清单里的就不用写了。
+      if (!_cards.contains(entry)) continue;
+      var value = entry.favorite;
+      if (store case final FavoriteStore favorites) {
+        try {
+          await favorites.cacheFavorite(value);
+          value = await favorites.favorite(entry.card.id) ?? value;
+        } catch (_) {
+          // 本机写不进去时显示服务器的状态。
+        }
+      }
+      if (!mounted || _retired) return;
+      if (_cards.contains(entry)) ref.read(favoriteStatesProvider.notifier).put(value);
     }
   }
 

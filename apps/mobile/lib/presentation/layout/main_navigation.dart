@@ -16,6 +16,10 @@ class MainNavigation extends StatelessWidget {
 
   static const _fontSize = 19.0;
   static const _raised = 6.0;
+  static const _gap = 8.0;
+
+  /// 文字到标签两边的距离。
+  static const _inset = 9.0;
 
   @override
   Widget build(BuildContext context) {
@@ -41,23 +45,35 @@ class MainNavigation extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 8),
               child: SizedBox(
                 height: height + _raised + 4,
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: 8,
-                  children: [
-                    for (final (index, label) in labels.indexed)
-                      Expanded(
-                        child: NavigationTab(
-                          label: label,
-                          position: MaterialLocalizations.of(context)
-                              .tabLabel(tabIndex: index + 1, tabCount: labels.length),
-                          selected: index == selected.index,
-                          height: height + (index == selected.index ? _raised : 0),
-                          scaler: scaler,
-                          onTap: () => onSelected(MainDestination.values[index]),
-                        ),
-                      ),
-                  ],
+                child: LayoutBuilder(
+                  builder: (context, area) {
+                    final room = (area.maxWidth - _gap * (labels.length - 1)) / labels.length - _inset * 2;
+                    final fit = ReadingLayout.fitTogether(
+                      context,
+                      [for (final label in labels) (label, room)],
+                      written(_fontSize),
+                      scaler: scaler,
+                    );
+                    return Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: _gap,
+                      children: [
+                        for (final (index, label) in labels.indexed)
+                          Expanded(
+                            child: NavigationTab(
+                              label: label,
+                              position: MaterialLocalizations.of(context)
+                                  .tabLabel(tabIndex: index + 1, tabCount: labels.length),
+                              selected: index == selected.index,
+                              height: height + (index == selected.index ? _raised : 0),
+                              fontSize: _fontSize * fit,
+                              scaler: scaler,
+                              onTap: () => onSelected(MainDestination.values[index]),
+                            ),
+                          ),
+                      ],
+                    );
+                  },
                 ),
               ),
             ),
@@ -76,6 +92,7 @@ class NavigationTab extends StatelessWidget {
     required this.position,
     required this.selected,
     required this.height,
+    required this.fontSize,
     required this.scaler,
     required this.onTap,
   });
@@ -84,6 +101,7 @@ class NavigationTab extends StatelessWidget {
   final String position;
   final bool selected;
   final double height;
+  final double fontSize;
   final TextScaler scaler;
   final VoidCallback onTap;
 
@@ -116,7 +134,7 @@ class NavigationTab extends StatelessWidget {
                         label,
                         maxLines: 1,
                         textScaler: scaler,
-                        style: written(MainNavigation._fontSize, color: scheme.onSurface),
+                        style: written(fontSize, color: scheme.onSurface),
                       ),
                     ),
                   ),

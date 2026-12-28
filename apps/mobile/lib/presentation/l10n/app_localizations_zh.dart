@@ -2521,6 +2521,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsMore => '其他';
 
   @override
+  String get settingsLicences => '开放源代码许可';
+
+  @override
   String get settingsAdvancedHint => 'AI 密钥、已连接的应用、服务器和故障排查';
 
   @override
