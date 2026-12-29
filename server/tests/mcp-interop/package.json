@@ -9,6 +9,6 @@
     "@modelcontextprotocol/client": "2.6.0"
   },
   "devDependencies": {
-    "@modelcontextprotocol/inspector": "2.20.0"
+    "@modelcontextprotocol/inspector": "2.21.0"
   }
 }
