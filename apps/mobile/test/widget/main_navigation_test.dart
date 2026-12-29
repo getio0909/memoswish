@@ -8,7 +8,7 @@ import 'package:memoswish/presentation/layout/paper.dart';
 import 'package:memoswish/presentation/theme.dart';
 
 void main() {
-  for (final (width, scale) in [(360.0, 1.0), (320.0, 2.0), (800.0, 1.0)]) {
+  for (final (width, scale) in [(360.0, 1.0), (392.0, .8), (320.0, 2.0), (800.0, 1.0)]) {
     for (final language in ['en', 'zh']) {
       testWidgets('tabs share one letter size: $language, $width wide, text x$scale', (tester) async {
         tester.view
@@ -47,6 +47,49 @@ void main() {
       });
     }
   }
+
+  testWidgets('the tabs are closed boxes that stay clear of each other and of the screen edges', (tester) async {
+    tester.view
+      ..physicalSize = const Size(392, 640)
+      ..devicePixelRatio = 1
+      ..padding = const FakeViewPadding(bottom: 16);
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: buildMemoswishTheme(brightness: Brightness.light),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          bottomNavigationBar: MainNavigation(selected: MainDestination.community, onSelected: (_) {}),
+        ),
+      ),
+    );
+    final tabs = [for (final tab in find.byType(NavigationTab).evaluate()) tester.getRect(find.byWidget(tab.widget))];
+    expect(tabs.first.left, Paper.deskMargin);
+    expect(tabs.last.right, closeTo(392 - Paper.deskMargin, .01));
+    expect(tabs[2].width, closeTo(tabs[0].width, .01));
+    expect(tabs.map((tab) => tab.top).toSet(), hasLength(1));
+    expect(tabs.first.height, greaterThanOrEqualTo(48));
+    expect(tabs[1].left - tabs[0].right, closeTo(8, .01));
+    // 手势条上方还露着桌面。
+    expect(tabs.first.bottom, lessThanOrEqualTo(640 - 16 - 4));
+    for (final (index, box)
+        in tester
+            .widgetList<AnimatedContainer>(
+              find.descendant(of: find.byType(MainNavigation), matching: find.byType(AnimatedContainer)),
+            )
+            .indexed) {
+      final edge = (box.foregroundDecoration! as BoxDecoration).border! as Border;
+      expect(edge.isUniform && edge.top.width > 0, isTrue, reason: 'tab $index is outlined on all four sides');
+    }
+  });
+
+  test('the phone adds no white film behind a transparent gesture bar', () {
+    for (final brightness in Brightness.values) {
+      expect(systemBars(brightness).systemNavigationBarColor, Colors.transparent);
+      expect(systemBars(brightness).systemNavigationBarContrastEnforced, isFalse);
+    }
+  });
 
   testWidgets('the licence list includes the bundled font', (tester) async {
     registerFontLicence();

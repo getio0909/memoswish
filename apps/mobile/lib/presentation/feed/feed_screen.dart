@@ -968,7 +968,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
     }
 
     final study = Scaffold(
-      backgroundColor: Paper.desk(context),
+      backgroundColor: Paper.desk,
       // 解析面板自行处理键盘边距，底层卡片保持完整视口。
       resizeToAvoidBottomInset: false,
       body: SafeArea(
@@ -1200,6 +1200,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
         _selectDestination(MainDestination.study);
       },
       child: Scaffold(
+        backgroundColor: Paper.desk,
         resizeToAvoidBottomInset: false,
         body: IndexedStack(
           index: _destination.index,
