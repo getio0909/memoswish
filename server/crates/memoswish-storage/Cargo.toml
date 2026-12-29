@@ -36,7 +36,7 @@ async-trait.workspace = true
 chrono.workspace = true
 hex.workspace = true
 rusty-s3 = { version = "=0.10.2", default-features = false, features = ["rustcrypto"], optional = true }
-jiff = { version = "0.2", default-features = false, features = ["std"], optional = true }
+jiff = { version = "1.0", default-features = false, features = ["std"], optional = true }
 reqwest = { workspace = true, optional = true }
 serde.workspace = true
 serde_json.workspace = true
