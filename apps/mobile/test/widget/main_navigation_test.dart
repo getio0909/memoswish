@@ -84,6 +84,52 @@ void main() {
     }
   });
 
+  testWidgets('the open tab stands out on every desk, in light and dark', (tester) async {
+    for (final brightness in Brightness.values) {
+      for (final desk in ['default', ...deskTones.keys, 'image']) {
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: buildMemoswishTheme(brightness: brightness, desk: desk),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Scaffold(
+              bottomNavigationBar: MainNavigation(selected: MainDestination.study, onSelected: (_) {}),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final light = [
+          for (final box in tester.widgetList<AnimatedContainer>(
+            find.descendant(of: find.byType(MainNavigation), matching: find.byType(AnimatedContainer)),
+          ))
+            (box.decoration! as BoxDecoration).color!.computeLuminance(),
+        ];
+        expect(light[0], greaterThan(light[1]), reason: '$brightness $desk');
+        expect(light[1], light[2]);
+      }
+    }
+  });
+
+  test('both edges of a deck tab are drawn inside the card', () {
+    const side = BorderSide(width: 2);
+    const border = DividerTabBorder(side: side, tabStart: 16, tabWidth: 104);
+    const rect = Rect.fromLTWH(0, 0, 300, 120);
+    final shape = border.getOuterPath(rect);
+    final edges = <Path>[];
+    border.paint(_PathCanvas(edges), rect);
+    final bounds = [
+      for (final metric in edges.single.computeMetrics())
+        for (var at = 0.0; at < metric.length; at += 1) metric.getTangentForOffset(at)!.position,
+    ];
+    // 标签上缘那一段：左右两边离裁剪边缘一样远。
+    final top = [
+      for (final point in bounds)
+        if (point.dy < 2) point.dx,
+    ]..sort();
+    expect(top.first - 16, closeTo(16 + 104 - top.last, 1));
+    expect(bounds.where((point) => point.dy < 119 && !shape.contains(point)), isEmpty);
+  });
+
   test('the phone adds no white film behind a transparent gesture bar', () {
     for (final brightness in Brightness.values) {
       expect(systemBars(brightness).systemNavigationBarColor, Colors.transparent);
@@ -97,4 +143,14 @@ void main() {
     final font = entries!.singleWhere((entry) => entry.packages.contains(paperFont));
     expect(font.paragraphs.map((p) => p.text).join(' '), contains('SIL OPEN FONT LICENSE'));
   });
+}
+
+/// 记下画出的路径。
+class _PathCanvas extends Fake implements Canvas {
+  _PathCanvas(this.paths);
+
+  final List<Path> paths;
+
+  @override
+  void drawPath(Path path, Paint paint) => paths.add(path);
 }
