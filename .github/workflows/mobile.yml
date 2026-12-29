@@ -31,6 +31,13 @@ jobs:
       - run: flutter pub get
       - run: dart format --output=none --set-exit-if-changed lib test e2e
       - run: flutter analyze
+      # 听写和跟读用真正的模型测试；摘要与 tool/build_practice_models.py 一致。
+      - name: Fetch the inference library for the practice tests
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/ort.tgz" https://github.com/microsoft/onnxruntime/releases/download/v1.32.0/onnxruntime-linux-x64-1.32.0.tgz
+          echo "bb169b7e374731730d2ae406fb39de7be4b315f413a9132efe896261c31bb503  $RUNNER_TEMP/ort.tgz" | sha256sum -c
+          mkdir "$RUNNER_TEMP/ort" && tar -xzf "$RUNNER_TEMP/ort.tgz" -C "$RUNNER_TEMP/ort" --strip-components=1
+          echo "ONNXRUNTIME_LIBRARY=$RUNNER_TEMP/ort/lib/libonnxruntime.so" >> "$GITHUB_ENV"
       - run: flutter test
       - run: flutter build bundle
 

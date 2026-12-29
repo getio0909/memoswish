@@ -84,8 +84,9 @@ PracticeWord? practiceWord(LearnCard card, {required String interface, String? c
     ];
     found =
         tagged.where((side) => _primary(side.$2) != _primary(interface)).firstOrNull ??
-        tagged.firstOrNull ??
-        _guess(card, interface);
+        // 界面也用要学的语言：另一面是别的文字时，标记的这一面仍是要学的词。
+        tagged.where((side) => !_writtenIn(_body(_across(card, side.$1)), side.$2)).firstOrNull ??
+        (_technical(card) ? null : _guess(card, interface));
   }
   if (found == null) return null;
   final (face, language) = found;
@@ -93,9 +94,9 @@ PracticeWord? practiceWord(LearnCard card, {required String interface, String? c
   if (answers.isEmpty) return null;
   final text = answers.first;
   // 挖空的句子和问句题面没有一个确定的词可写。
-  if (text.runes.length > practiceMaxLength || text.contains('__') || text.contains('…')) return null;
-  final other = identical(face, card.front) ? card.back : card.front;
-  final meaning = _plain(other.title.trim().isNotEmpty ? other.title : other.primaryText).split('\n').first.trim();
+  if (text.runes.length > practiceMaxLength || RegExp('__|…').hasMatch(face.title)) return null;
+  final other = _across(card, face);
+  final meaning = _plain(_body(other)).split('\n').first.trim();
   final hidden = meaning.toLowerCase().contains(text.toLowerCase());
   return PracticeWord(
     card: card,
@@ -116,15 +117,24 @@ bool mayBeWord(LearnCard card, String interface) {
   return front.isNotEmpty &&
       back.isNotEmpty &&
       math.max(front.runes.length, back.runes.length) <= practiceMaxLength &&
+      !_technical(card) &&
       [front, back].every((title) => _writtenIn(title, interface)) &&
       _latin.hasMatch(front);
 }
 
+CardFace _across(LearnCard card, CardFace face) => identical(face, card.front) ? card.back : card.front;
+
+String _body(CardFace face) => face.title.trim().isNotEmpty ? face.title : face.primaryText;
+
+/// 命令、公式和问答里的拉丁字母不是要学的外语。
+bool _technical(LearnCard card) =>
+    const {'code', 'formula', 'qa'}.contains(card.template) ||
+    [...card.front.blocks, ...card.back.blocks].any((block) => block is CodeBlock || block is MathBlock);
+
 /// 没有注明语言时看两面的文字：不是界面语言的那一面是要学的词。
 (CardFace, String)? _guess(LearnCard card, String interface) {
-  String body(CardFace face) => face.title.trim().isNotEmpty ? face.title : face.primaryText;
-  final front = body(card.front);
-  final back = body(card.back);
+  final front = _body(card.front);
+  final back = _body(card.back);
   final known = _primary(interface);
   for (final (face, text, against) in [(card.front, front, back), (card.back, back, front)]) {
     if (_writtenIn(text, known) || !_writtenIn(against, known)) continue;
@@ -134,10 +144,12 @@ bool mayBeWord(LearnCard card, String interface) {
     if (_hangul.hasMatch(text)) return (face, 'ko');
     if (_han.hasMatch(text)) return (face, 'zh-CN');
     // 拉丁字母有很多语言；界面是中文时绝大多数是英语，别的情况问一句。
-    if (_writtenIn(text, 'en') && known == 'zh') return (face, 'en-US');
+    if (known == 'zh' && _writtenIn(text, 'en') && _words.hasMatch(text)) return (face, 'en-US');
   }
   return null;
 }
+
+final _words = RegExp(r"^[\p{L}\p{M}\s'’.,!?*()（）;；\-]+$", unicode: true);
 
 String _plain(String text) => text.replaceAll(RegExp(r'[*_`~]{1,3}(?=\S)|(?<=\S)[*_`~]{1,3}'), '');
 

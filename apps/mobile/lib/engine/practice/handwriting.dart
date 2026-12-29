@@ -121,13 +121,20 @@ class HandwritingReader {
     if (script == null || strokes.isEmpty) return const WritingResult('');
     final digits = answers.any((answer) => answer.runes.any(_isDigit));
     final columns = _allowed.putIfAbsent((script, digits), () => _columns(script, digits));
-    WritingResult? best;
+    String? answered;
     var bestGap = double.infinity;
+    // 没写对时说出最像的读法：能当一行读就不拆开，拆成几行要清楚得多才算。
+    var shown = '';
+    var clearest = double.negativeInfinity;
     // 写成几行时逐行认再接起来；分行没有把握，几种分法都试。
     for (final lines in _layouts(strokes)) {
       final steps = [for (final line in lines) ..._probabilities(line, columns)];
       final read = _greedy(steps, columns);
       final top = _score(steps, columns, read);
+      if (top - 2 * (lines.length - 1) > clearest) {
+        clearest = top - 2 * (lines.length - 1);
+        shown = read.trim();
+      }
       for (final answer in answers) {
         final same = read.isNotEmpty && writtenForm(read) == writtenForm(answer);
         var gap = double.infinity;
@@ -136,13 +143,13 @@ class HandwritingReader {
         }
         if (same) gap = math.min(gap, 0);
         final close = gap <= (script == WritingScript.latin ? _closeLatin : _closeHan);
-        if (best == null || gap < bestGap) {
+        if (gap < bestGap) {
           bestGap = gap;
-          best = WritingResult(read.trim(), answer: close ? answer : null);
+          answered = close ? answer : null;
         }
       }
     }
-    return best!;
+    return WritingResult(shown, answer: answered);
   }
 
   List<int> _columns(WritingScript script, bool digits) => [

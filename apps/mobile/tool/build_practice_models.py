@@ -43,7 +43,14 @@ SOURCES = {
         "https://files.pythonhosted.org/packages/56/b3/22faa9366922669d356cb01edf1daae4d7bc8cdbe9738c4e3c8d6eb6bc03/pypinyin-0.56.0-py2.py3-none-any.whl",
         "6b7d286e06e362ad8a099112e0b53ab0159fb9e6239940f50b27b2873eba24fa",
     ),
+    # Only the licence texts; the app gets the library itself from Maven, the tests get it from here.
+    "runtime": (
+        "https://github.com/microsoft/onnxruntime/releases/download/v1.32.0/onnxruntime-linux-x64-1.32.0.tgz",
+        "bb169b7e374731730d2ae406fb39de7be4b315f413a9132efe896261c31bb503",
+    ),
 }
+RECORD = ROOT / "tool" / "practice-models.json"
+RECORDS: dict[str, dict] = {}
 
 # One letter per phone keeps the word list small. The order is the order of PHONES in speech_target.dart.
 PHONES = (
@@ -64,13 +71,18 @@ def fetch(name: str, cache: pathlib.Path) -> bytes:
     return data
 
 
-def write(name: str, data: bytes) -> None:
+def write(name: str, data: bytes, *sources: str) -> None:
     (OUT / name).write_bytes(data)
-    print(f"{hashlib.sha256(data).hexdigest()}  {len(data):>9}  {name}")
+    digest = hashlib.sha256(data).hexdigest()
+    RECORDS[name] = {
+        "sha256": digest,
+        "sources": [{"url": SOURCES[s][0], "sha256": SOURCES[s][1]} for s in sources],
+    }
+    print(f"{digest}  {len(data):>9}  {name}")
 
 
-def pack(name: str, text: str) -> None:
-    write(name, gzip.compress(text.encode(), 9, mtime=0))
+def pack(name: str, text: str, *sources: str) -> None:
+    write(name, gzip.compress(text.encode(), 9, mtime=0), *sources)
 
 
 def writing(wheel: bytes) -> None:
@@ -93,8 +105,8 @@ def writing(wheel: bytes) -> None:
     graph.initializer.extend(weights)
     graph.node.extend(nodes)
     onnx.checker.check_model(model)
-    write("writing.onnx", model.SerializeToString(deterministic=True))
-    pack("writing.txt.gz", letters)
+    write("writing.onnx", model.SerializeToString(deterministic=True), "writing")
+    pack("writing.txt.gz", letters, "writing")
 
 
 def speech(archive: bytes) -> None:
@@ -103,9 +115,9 @@ def speech(archive: bytes) -> None:
     read = lambda name: files.extractfile(folder + name).read()  # noqa: E731
     tag = "epoch-13-avg-2-chunk-16-left-64"
     encoder = read(f"encoder-{tag}.int8.onnx")
-    write("speech-encoder.onnx", encoder)
-    write("speech-decoder.onnx", read(f"decoder-{tag}.onnx"))
-    write("speech-joiner.onnx", read(f"joiner-{tag}.int8.onnx"))
+    write("speech-encoder.onnx", encoder, "speech")
+    write("speech-decoder.onnx", read(f"decoder-{tag}.onnx"), "speech")
+    write("speech-joiner.onnx", read(f"joiner-{tag}.int8.onnx"), "speech")
     graph = onnx.load_from_string(encoder).graph
     states = [
         [
@@ -118,7 +130,8 @@ def speech(archive: bytes) -> None:
     outputs = [value.name for value in graph.output]
     assert outputs == ["encoder_out"] + [f"new_{name}" for name, _, _ in states]
     tokens = [line.rsplit(" ", 1)[0] for line in read("tokens.txt").decode().splitlines()]
-    pack("speech.json.gz", json.dumps({"tokens": tokens, "states": states}, ensure_ascii=False, separators=(",", ":")))
+    settings = json.dumps({"tokens": tokens, "states": states}, ensure_ascii=False, separators=(",", ":"))
+    pack("speech.json.gz", settings, "speech")
 
 
 def english(wheel: bytes) -> None:
@@ -131,7 +144,7 @@ def english(wheel: bytes) -> None:
         code = "".join(letter[p.rstrip("012")] + (p[-1] if p[-1] in "12" else "") for p in phones)
         if code not in words.setdefault(word, []):
             words[word].append(code)
-    pack("english.txt.gz", "\n" + "\n".join(f"{w} {' '.join(words[w])}" for w in sorted(words)) + "\n")
+    pack("english.txt.gz", "\n" + "\n".join(f"{w} {' '.join(words[w])}" for w in sorted(words)) + "\n", "english")
 
 
 def pinyin(wheel: bytes) -> None:
@@ -151,17 +164,36 @@ def pinyin(wheel: bytes) -> None:
         # 只收多音字不读第一个音的词，其余的逐字查。
         if 2 <= len(phrase) <= 4 and len(spoken) == len(phrase) and spoken != usual and all(c in readings for c in phrase):
             lines.append(f"{phrase} {' '.join(spoken)}")
-    pack("pinyin.txt.gz", "\n" + "\n".join(lines) + "\n")
+    pack("pinyin.txt.gz", "\n" + "\n".join(lines) + "\n", "pinyin")
+
+
+def licences(files: dict[str, bytes]) -> None:
+    """What the licence page of the app shows for the parts that are not Dart packages."""
+    apache = (ROOT.parent.parent / "LICENSE").read_text()
+    wheel = lambda name, path: zipfile.ZipFile(io.BytesIO(files[name])).read(path).decode()  # noqa: E731
+    runtime = tarfile.open(fileobj=io.BytesIO(files["runtime"]), mode="r:gz")
+    text = lambda path: runtime.extractfile(f"onnxruntime-linux-x64-1.32.0/{path}").read().decode()  # noqa: E731
+    parts = [
+        ("PP-OCRv6 (PaddleOCR, RapidOCR)", "Weights: copyright Baidu and the PaddlePaddle Authors, converted by RapidOCR; stored here as 16-bit floats.\n\n" + apache),
+        ("sherpa-onnx keyword model zh-en 3M", "Copyright (c) k2-fsa contributors, Xiaomi Corporation.\n\n" + apache),
+        ("CMU Pronouncing Dictionary", wheel("english", "cmudict/data/LICENSE")),
+        ("pypinyin", wheel("pinyin", "pypinyin-0.56.0.dist-info/licenses/LICENSE.txt")),
+        ("ONNX Runtime", text("LICENSE") + "\n" + text("ThirdPartyNotices.txt")),
+    ]
+    pack("licences.txt.gz", "\f".join(f"{name}\n{body.strip()}\n" for name, body in parts), "runtime", "english", "pinyin")
 
 
 def main() -> None:
     cache = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/memoswish-practice-models")
     cache.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
-    writing(fetch("writing", cache))
-    speech(fetch("speech", cache))
-    english(fetch("english", cache))
-    pinyin(fetch("pinyin", cache))
+    files = {name: fetch(name, cache) for name in SOURCES}
+    writing(files["writing"])
+    speech(files["speech"])
+    english(files["english"])
+    pinyin(files["pinyin"])
+    licences(files)
+    RECORD.write_text(json.dumps(RECORDS, indent=2) + "\n")
 
 
 if __name__ == "__main__":

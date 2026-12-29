@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../domain/domain.dart';
@@ -142,7 +144,7 @@ class PracticeActions extends StatelessWidget {
   }
 }
 
-/// 内容放得下时 [stage] 占满剩下的高度；字号很大时整页滚动，[stage] 给固定高度。
+/// [stage] 占满 [top] 和 [bottom] 之间的高度；字号很大、剩下的太矮时，上面的部分可以滚动，按钮始终看得见。
 /// 横屏时左右分开，写字的地方不用滚动。
 class PracticeBody extends StatelessWidget {
   const PracticeBody({super.key, required this.top, required this.stage, required this.bottom, this.scroll});
@@ -150,6 +152,8 @@ class PracticeBody extends StatelessWidget {
   final Widget stage;
   final Widget bottom;
   final ScrollController? scroll;
+
+  static const _minStage = 230.0;
 
   @override
   Widget build(BuildContext context) => SafeArea(
@@ -174,28 +178,34 @@ class PracticeBody extends StatelessWidget {
             ),
           );
         }
-        final scale = MediaQuery.textScalerOf(context).scale(1).clamp(.8, 3);
-        final fits = area.maxHeight >= 200 + 230 * scale;
         return Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 640),
-            child: fits
-                ? Padding(
-                    padding: padding,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        ...top,
-                        Expanded(child: stage),
-                        bottom,
+            child: Padding(
+              padding: padding,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: CustomScrollView(
+                      controller: scroll,
+                      slivers: [
+                        SliverToBoxAdapter(child: column(top)),
+                        SliverLayoutBuilder(
+                          builder: (context, view) => SliverToBoxAdapter(
+                            child: SizedBox(
+                              height: math.max(_minStage, view.viewportMainAxisExtent - view.precedingScrollExtent),
+                              child: stage,
+                            ),
+                          ),
+                        ),
                       ],
                     ),
-                  )
-                : SingleChildScrollView(
-                    controller: scroll,
-                    padding: padding,
-                    child: column([...top, SizedBox(height: 300, child: stage), bottom]),
                   ),
+                  bottom,
+                ],
+              ),
+            ),
           ),
         );
       },

@@ -8,6 +8,7 @@
 | `make mobile-android` | 用 JDK 21 和 Android SDK 编译 `community` 的 debug 和 profile APK |
 | `cargo test --locked --manifest-path server/Cargo.toml --workspace --doc` | 运行 doctest，包括服务端库的私有 API 编译失败用例 |
 | `make e2e-local` | 构建本地 daemon，通过实际 HTTP 连接运行客户端场景 |
+| `ONNXRUNTIME_LIBRARY=…/libonnxruntime.so flutter test test/engine/practice_judge_test.dart` | 用真正的模型核对手写和录音；没有设置这个变量时跳过。CI 从 ONNX Runtime 的发布页下载 Linux 版并核对摘要 |
 | `make supply-chain-check` | 核对依赖例外、来源、许可和公告 |
 
 公开 CI 使用 nextest 的 `ci` 档位运行 Rust 工作区分片，普通用例每 30 秒报告慢测，120 秒终止。协议回放、OIDC JWKS 和 stdio 启动用例保留同一提示周期，180 秒终止。CI 另行运行工作区 doctest。

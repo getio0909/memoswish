@@ -346,69 +346,87 @@ class _Prompt extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final note = TextStyle(fontSize: 14, height: 1.35, color: scheme.onSurfaceVariant);
     final meaning = word.meaning;
-    // 大字号时放到文字下面，不把说明挤成一列。
+    // 大字号时按钮在上、文字在下，不把说明挤成一列。
     final large = MediaQuery.textScalerOf(context).scale(20) > 26;
     final slow = TextButton(
       key: const ValueKey('dictation-slow'),
-      style: large ? ReadingLayout.inlineButtonStyle : ReadingLayout.compactButtonStyle,
+      style: ReadingLayout.compactButtonStyle,
       onPressed: onSlow,
       child: Text(s.dictationSlow),
     );
+    final play = Tooltip(
+      message: s.dictationReplay,
+      excludeFromSemantics: true,
+      child: Semantics(
+        button: true,
+        label: s.dictationReplay,
+        child: ExcludeSemantics(
+          child: FilledButton(
+            key: const ValueKey('dictation-play'),
+            style: FilledButton.styleFrom(
+              minimumSize: const Size.square(64),
+              maximumSize: const Size.square(64),
+              padding: EdgeInsets.zero,
+            ),
+            onPressed: onPlay,
+            child: Icon(saying ? Icons.graphic_eq : Icons.volume_up, size: 30),
+          ),
+        ),
+      ),
+    );
+    final listen = mode == _PromptMode.listen;
+    final question = [
+      Text(switch (mode) {
+        _PromptMode.listen => s.dictationListen,
+        _PromptMode.meaning => s.dictationFromMeaning,
+        _PromptMode.copy => s.dictationCopy,
+      }, style: written(listen ? 20 : 17, color: scheme.onSurface)),
+      if (mode == _PromptMode.copy && !covered)
+        Text(word.text, style: written(28, color: scheme.onSurface))
+      else if (meaning != null)
+        Text(
+          meaning,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: mode == _PromptMode.meaning ? written(24, color: scheme.onSurface) : note,
+        ),
+      if (languageName case final language?) Text(s.practiceNoVoice(language), style: note),
+    ];
     return PaperCard(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
-        child: Row(
-          spacing: 14,
-          children: [
-            if (mode == _PromptMode.listen)
-              Tooltip(
-                message: s.dictationReplay,
-                excludeFromSemantics: true,
-                child: Semantics(
-                  button: true,
-                  label: s.dictationReplay,
-                  child: ExcludeSemantics(
-                    child: FilledButton(
-                      key: const ValueKey('dictation-play'),
-                      style: FilledButton.styleFrom(
-                        minimumSize: const Size.square(64),
-                        maximumSize: const Size.square(64),
-                        padding: EdgeInsets.zero,
-                      ),
-                      onPressed: onPlay,
-                      child: Icon(saying ? Icons.graphic_eq : Icons.volume_up, size: 30),
-                    ),
-                  ),
-                ),
-              ),
-            Expanded(
-              child: Column(
+        child: large
+            ? Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: 4,
+                spacing: 8,
                 children: [
-                  Text(switch (mode) {
-                    _PromptMode.listen => s.dictationListen,
-                    _PromptMode.meaning => s.dictationFromMeaning,
-                    _PromptMode.copy => s.dictationCopy,
-                  }, style: written(mode == _PromptMode.listen ? 20 : 17, color: scheme.onSurface)),
-                  if (mode == _PromptMode.copy && !covered)
-                    Text(word.text, style: written(28, color: scheme.onSurface))
-                  else if (meaning != null)
-                    Text(
-                      meaning,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: mode == _PromptMode.meaning ? written(24, color: scheme.onSurface) : note,
+                  if (listen)
+                    Row(
+                      spacing: 14,
+                      children: [
+                        play,
+                        Flexible(child: slow),
+                      ],
                     ),
-                  if (languageName case final language?) Text(s.practiceNoVoice(language), style: note),
-                  if (mode == _PromptMode.listen && large) slow,
+                  ...question,
+                ],
+              )
+            : Row(
+                spacing: 14,
+                children: [
+                  if (listen) play,
+                  Expanded(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: 4,
+                      children: question,
+                    ),
+                  ),
+                  if (listen) slow,
                 ],
               ),
-            ),
-            if (mode == _PromptMode.listen && !large) slow,
-          ],
-        ),
       ),
     );
   }

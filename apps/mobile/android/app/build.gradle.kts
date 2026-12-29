@@ -94,7 +94,7 @@ android {
         }
     }
 
-    // 原生库压缩后放进安装包，下载小四成左右；听写和跟读的运行库只带 64 位 ARM，其他手机由学习者自己对照。
+    // 原生库压缩后放进安装包，下载更小，安装后占用更多；听写和跟读的运行库只带 64 位 ARM，其他手机由学习者自己对照。
     packaging {
         jniLibs {
             useLegacyPackaging = true
@@ -123,6 +123,7 @@ flutter {
 
 // 原生状态机在 JVM 执行，不依赖设备或 Android 框架 mock。
 dependencies {
+    // 换版本时同步更新 tool/android-release-native.mjs 与 docs/licensing/practice-models.md。
     implementation("com.microsoft.onnxruntime:onnxruntime-android:1.32.0")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.17")

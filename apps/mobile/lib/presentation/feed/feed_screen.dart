@@ -661,12 +661,17 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
         ? practiceWord(card, interface: strings.localeName, chosen: settings.practiceLanguages[card.deckId])
         : null;
     final selectedDeck = state.decks.where((deck) => deck.id == state.selectedDeckId).firstOrNull;
-    // 学习页上有外语词，或给这个卡组选过语言，才显示入口。
+    // 给卡组选过语言，或学习页上有外语词，才显示入口；一个卡组里只有零星几张像外语时不算。
+    final cards = [
+      for (final entry in state.entries)
+        if (entry is MixedLearningItem) entry.learning.card,
+    ];
+    final words = supportsPractice && !state.discovering ? cards.where((card) => wordOn(card) != null).length : 0;
     final hasWords =
-        supportsPractice &&
-        !state.discovering &&
-        (settings.practiceLanguages.containsKey(state.selectedDeckId) ||
-            state.entries.any((entry) => entry is MixedLearningItem && wordOn(entry.learning.card) != null));
+        words > 0 &&
+        (state.selectedDeckId == null ||
+            settings.practiceLanguages.containsKey(state.selectedDeckId) ||
+            words * 2 >= cards.length);
     final practise = hasWords ? () => unawaited(_practise(deckId: state.selectedDeckId, deck: selectedDeck)) : null;
 
     StudyFinished? finished({required bool active}) {
