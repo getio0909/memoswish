@@ -6,7 +6,7 @@ Rust（Tokio + Axum）实现的 Memoswish 服务端：为 App 提供 HTTP API，
 
 ```bash
 cd server
-cargo run -p memoswishd -- serve          # 默认 127.0.0.1:8787，SQLite 存于 ./data，首次启动写入演示卡组
+cargo run -p memoswishd -- serve          # 默认 127.0.0.1:8787，SQLite 存于 ./data；需要演示卡组时先运行 memoswishd seed
 curl http://127.0.0.1:8787/v1/server-info
 curl "http://127.0.0.1:8787/v1/feed?limit=3"
 ```

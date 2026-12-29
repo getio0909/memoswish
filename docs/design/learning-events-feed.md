@@ -1,6 +1,6 @@
 # 学习事件与信息流
 
-卡片归 tenant，memory 以 tenant/user/card 为键，feedback 和 feed session 同时携带 tenant/user。FeedService 使用官方 FSRS crate 封装，SignalPolicy 将隐式交互解释为 rating/star。配置包含保持率、桶权重、惊喜概率及近期窗口。学习者在卡背标记的「没记住」优先于停留、翻面和长按等推断信号，直接记为 Again。每日新卡上限在发页事务内按实际首次投放计数，候选阶段先按剩余额度筛选，到期复习始终可以投放。候选排序 保留 `feed.scan_limit` 的配置兼容，其覆盖上限语义已弃用。
+卡片归 tenant，memory 以 tenant/user/card 为键，feedback 和 feed session 同时携带 tenant/user。FeedService 使用官方 FSRS crate 封装，SignalPolicy 将隐式交互解释为 rating/star。配置包含保持率、桶权重、惊喜概率及近期窗口。学习者在卡背标记的「没记住」优先于停留、翻面和长按等推断信号，直接记为 Again；看过答案而没有标记的记为 Good，不看停留时间，因为停留里既有回想也有读答案。每日新卡上限按当天第一次学过的卡片计数，同一次学习里已发出未学的先占着名额，其他模式仍按首次投放计数，候选阶段先按剩余额度筛选，到期复习始终可以投放。候选排序 保留 `feed.scan_limit` 的配置兼容，其覆盖上限语义已弃用。
 
 学习清单决定「全部卡组」包含哪些卡组。`learner_deck_controls` 按 tenant/user/deck 保存移出状态和 revision，没有记录即视为在清单中，所以升级不会改变任何人的队列。移出只影响不带 `deck_id` 的学习流、到期数和未来到期统计，不改动 memory；指定该卡组时照常学习。`mode=discover` 只推进社区预览位置，不读取候选卡片，也不写入个人投递。
 
@@ -9,6 +9,8 @@
 到期由 [study_day.rs](../../server/crates/memoswish-feed/src/study_day.rs) 判断。请求带时区时按学习日计算，投递凭据保存该时区，反馈据此计算经过的天数；不带时区时精确到时刻。数据库里的到期时间始终按时刻保存，两种口径可以混用。
 
 没学过的卡片第一次被快速划走时不评分，只在 memory 的 `due` 写入约 16 小时后的时间，`reps` 仍为 0。到时之前它不进入队列，也不计入新卡数；到时再次快速划走才评为 Easy。规则版本随投递签发固定，旧投递仍按签发时的规则解释。
+
+到期日在读取时错开：`due_at` 用卡片标识和复习次数得出固定的随机数，在 Anki 的范围内移动整天数，不写入数据库。退回旧版本时，到期日恢复为未错开的日期。
 
 ## 当前提交和发页规则
 

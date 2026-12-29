@@ -1,4 +1,4 @@
-# Memoswish 前后端通信协议（2.44）
+# Memoswish 前后端通信协议（2.45）
 
 ## 1. 通用约定
 
@@ -8,7 +8,7 @@
 | 时间 | 默认 RFC 3339 UTC 字符串，例如 `2026-09-21T13:33:20Z`；会话 `auth_time` 与隐私证据 `recorded_at` 使用服务端 Unix 秒 |
 | 时长 | 毫秒整数，字段名以 `_ms` 结尾 |
 | ID | 字符串（服务端使用 UUID v7），客户端不得假定格式 |
-| 版本 | `PROTOCOL_VERSION = 2.44.0`，通过 `GET /v1/server-info` 下发；主版本不同时 App 必须提示升级 |
+| 版本 | `PROTOCOL_VERSION = 2.45.0`，通过 `GET /v1/server-info` 下发；主版本不同时 App 必须提示升级 |
 | 认证 | App API 使用 `Authorization: Bearer <lts_at_ 不透明访问令牌、JWT 或 ltk_ API Token>`；MCP OAuth 启用时 `/mcp` 额外接受 `lto_at_` 访问令牌；单用户模式可省略 |
 | 错误 | App REST 非 2xx 返回 [`ApiError`](../protocol/schemas/api-error.schema.json)：`{"code": "...", "message": "..."}`；MCP 与标准 OAuth 端点使用各自错误格式 |
 | 资产 URL | 以 `/` 开头表示相对服务端 base URL；私有资产仅向配置 API 的精确 origin 及资产端点携带 `Authorization` |
@@ -140,14 +140,14 @@ Schema：[feedback-batch.schema.json](../protocol/schemas/feedback-batch.schema.
 | `recall_failed`（2.37） | 学习者在背面标记「没记住」，优先于其余信号 | Again |
 | `dwell < 1500ms` 且上滑且未翻转 | 学过的卡片：已掌握。没学过的卡片：还没看，约 16 小时后再出现；届时再次快划才算已掌握 | Easy；没学过的卡片第一次不评分 |
 | `long_pressed` | 求助 AI 解析，掌握不牢，但未必没记住；停留多久都算 | Hard |
-| `flipped` 且 `dwell >= 8s` | 需要看答案；停留多久都算 | Hard |
+| `flipped`（2.45） | 看过答案并继续；停留多久都算，因为时间里既有回想也有读答案 | Good |
 | `double_tapped` | 点赞 / 加入重点记忆库 | 不影响评分，标星 |
 | `dwell > 120s`，且没有以上任何操作 | 疑似挂机 | 忽略 |
 | 其它 | 正常学完 | Good |
 
 `loop_count` 只作记录。朗读会自动循环，听几遍不代表记得费力，也不代表收藏。
 
-2.40 之前签发的投递按签发时的规则解释：非静音的 `loop_count >= 2` 记为 Hard 并标星，停留超过 120 秒一律忽略。2.37 之前签发的投递还有两处不同：长按仍判为 Again，补传时间不影响结果。2.39 之前签发的投递中，第一次快划没学过的卡片仍判为 Easy；已经这样排期的卡片保留原来的日期。
+2.45 之前签发的投递按签发时的规则解释：翻面后停留满 8 秒记为 Hard。2.40 之前签发的投递，非静音的 `loop_count >= 2` 记为 Hard 并标星，停留超过 120 秒一律忽略。2.37 之前签发的投递还有两处不同：长按仍判为 Again，补传时间不影响结果。2.39 之前签发的投递中，第一次快划没学过的卡片仍判为 Easy；已经这样排期的卡片保留原来的日期。
 
 ### 3.4 社区分享与匿名刷流（2.23）
 
@@ -246,6 +246,7 @@ q 为 1–120 个 Unicode 字符，去掉首尾空白后须非空，禁止控制
 | 2.42.0 | 服务器能发送找回密码的邮件时，`GET v1/server-info` 的 features 含 `password-email-v1`，App 登录前据此说明能否用邮件找回密码。 |
 | 2.43.0 | `mode=study` 接受 `review_limit`，把积压的到期卡片分到几天，`progress` 增加 `later` 和 `last_review_at`。Anki 导入支持当前版本默认导出的 `collection.anki21b`、文件里的复习进度，以及用 `part` 分次导入超过 500 张的文件；报告增加 `cards_total`、`cards_skipped` 和 `progress_restored`。 |
 | 2.44.0 | `POST /v1/content/decks/{id}/cards` 往已有卡组里一次添加一批卡片，`GET /v1/decks/{id}/cards` 接受 `query` 在卡组内查找。每日新卡、连续天数和学习动态统一按凌晨 4 点换日。 |
+| 2.45.0 | 看过答案、没有标记没记住的卡片一律记为 Good，不再因为停留超过 8 秒判为 Hard。同一天学的卡片到期日稍微错开。每日新卡上限只计当天第一次学的卡片，以前发出却没学的不再叠加；被上限挡住的新卡计入 `progress.next_due_at`。`FeedItem` 增加可选 `lapses`，`StarterDeck` 增加可选 `explained_in` 和 `card_count`。 |
 | 2.37.0 | 反馈增加可选 `recall_failed`，长按改判为 Hard；学习偏好增加每日新卡上限与保持率建议；新增 `GET v1/stats/activity`、`DELETE v1/decks/{deck_id}`；解释增加可选 `task`（更多例句、检查句子）；复习历史、隐藏卡片、隐藏卡组和屏蔽作者返回可选名称。 |
 | 2.36.0 | 访客刷流 `GET v1/community/feed` 接受可选 `preferred_community_language`，同主要语言的卡组排在前面，其余随后。 |
 | 2.35.0 | 密码注册增加可选 consent，托管开户与告知、条款和成年地区声明同事务提交。 |
@@ -577,7 +578,7 @@ DeckPack 1.2 / portable 2.2 才能携带上述新媒体意义；旧格式仍可�
 
 | 端点 | 请求 → 响应 | 权限 |
 | --- | --- | --- |
-| GET /v1/learning/preferences | LearnerPreferences：revision、可选 desired_retention、effective_retention；2.37 起另有可选 recommended_retention 与 new_cards_per_day，以及始终返回的 new_cards_today（当天已引入的新卡数） | feed:read |
+| GET /v1/learning/preferences | LearnerPreferences：revision、可选 desired_retention、effective_retention；2.37 起另有可选 recommended_retention 与 new_cards_per_day，以及始终返回的 new_cards_today（当天第一次学的卡片数；2.45 之前是当天发出的新卡数） | feed:read |
 | POST /v1/learning/preferences | RetentionCommand：expected_revision、desired_retention 与 new_cards_per_day（均为省略不修改，null 恢复默认或取消上限，数值设置覆盖值）、可选 utc_offset_minutes → LearnerPreferences | feedback:write |
 | GET /v1/learning/cards/{id}/control | LearnerCardControl：card_id、revision、suspended、可选 buried_until | feed:read |
 | POST /v1/learning/cards/{id}/control | CardControlCommand：expected_revision、action=suspend/bury/resume → LearnerCardControl | feedback:write |
@@ -585,7 +586,7 @@ DeckPack 1.2 / portable 2.2 才能携带上述新媒体意义；旧格式仍可�
 | POST /v1/learning/decks/{id}/control（2.38） | StudyDeckCommand：expected_revision、in_study_list → StudyDeckControl | feedback:write |
 | GET /v1/learning/hidden?after={card_id}&limit=50 | HiddenCardsPage：items、可选 next_after；按 card_id 稳定游标，limit 限 1..100 | feed:read |
 
-每日新卡上限（2.37）只约束首次投放的卡片，取值 0–1000，到期复习不受影响。一天从 `utc_offset_minutes`（-840 到 840）对应的本地凌晨 4 点算起（2.44；此前是零点），发页事务内按实际投放计数。2.44 起，发页请求带有 `utc_offset_minutes` 时以它为准并保存下来，旅行和夏令时随之更新，达到上限后本日不再引入新卡。`recommended_retention` 只由 2.37 至 2.39 的服务端返回；2.40 起不再给出建议，因为它没有可靠的依据。
+每日新卡上限（2.37）只约束首次投放的卡片，取值 0–1000，到期复习不受影响。一天从 `utc_offset_minutes`（-840 到 840）对应的本地凌晨 4 点算起（2.44；此前是零点），2.45 起计数的是当天第一次学过的卡片，同一次学习里已发出、还没学的先占着名额；以前发出却没学的不叠加到今天，换卡组时也不占名额。此前按投放计数，其他模式仍是这样。2.44 起，发页请求带有 `utc_offset_minutes` 时以它为准并保存下来，旅行和夏令时随之更新，达到上限后本日不再引入新卡。`recommended_retention` 只由 2.37 至 2.39 的服务端返回；2.40 起不再给出建议，因为它没有可靠的依据。
 
 学习清单（2.38）决定不指定卡组时学什么。工作区里的卡组默认都在清单内，包括自己创建、导入和从社区加入的卡组。移出清单后，它的卡片不再进入「全部」，也不计入到期数和未来到期；记忆、复习历史、收藏和卡片总数不变，加回后按原进度继续。用 `deck_id` 指定某个卡组时，无论它是否在清单内都能学习。设置按学习者保存，同一工作区的成员互不影响。
 
@@ -598,6 +599,8 @@ DeckPack 1.2 / portable 2.2 才能携带上述新媒体意义；旧格式仍可�
 到期指到期时间已到，或当前可提取率低于学习者的目标保持率；信息流、`due_cards`、学习清单和未来到期数都按此计算。
 
 2.40 起，`GET /v1/feed`、`GET /v1/stats`、`GET /v1/learning/decks` 和 MCP `learning_stats` 接受可选的 `utc_offset_minutes`（-840 到 840），改为按本地学习日判断到期。学习日从凌晨 4 点开始；间隔四舍五入到整天，至少一天，因此当天到期的卡片一早就全部可学，学完后当天不再冒出新的到期卡片。跨过学习日的复习按经过的学习日数计算间隔，隔天早一点复习不会算作不足一天。`progress.next_due_at` 此时是某个学习日的开始时刻。省略该参数时仍精确到时刻，旧 App 的行为不变。它只影响何时取出卡片，不改写已保存的到期时间。
+
+2.45 起，带 `utc_offset_minutes` 时，间隔满两天的卡片按卡片和复习次数算出固定的错开天数：两天的可能推到第三天，更长的按 Anki 的范围前后移动（7 天前后最多 2 天，30 天前后最多 3 天），同一天学的一批卡片因此不会挤在同一天回来。错开天数每次计算都相同，不保存，也不改变记忆状态。
 
 2.43 起，`mode=study` 接受可选的 `review_limit`（1 到 1000），表示当天最多复习多少张到期卡片。当天已经复习的，以及已发出、还没有收到反馈的到期卡片都占用名额；第一次学的卡片不占。到期的卡片不超过剩余名额时，顺序不变。超过时改从可提取率高的开始，并且在赶上进度之前不再投放新卡，`progress.later` 是留到以后的张数。`review_limit` 只决定当天取出哪些卡片，不改写到期时间，也不影响 `stats` 和学习清单里的到期数。`progress.last_review_at` 是所选范围内最近一次复习的时间，从没学过时省略。有留到以后的卡片时，`next_due_at` 不晚于下一个学习日的开始。
 

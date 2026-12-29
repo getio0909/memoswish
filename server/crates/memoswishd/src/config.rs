@@ -67,7 +67,7 @@ pub struct Config {
     pub registration_open: bool,
     /// 旧安装的标识兼容键。资源上限由 resource_policy 设置。
     pub default_plan: String,
-    /// 首次启动时写入演示卡组。
+    /// 没有任何卡组时写入演示卡组，供开发和测试使用；平时由用户在 App 里选现成的卡组。
     pub seed_demo: bool,
     /// 允许跨域访问 HTTP API 的 Origin（仅 Flutter Web / 浏览器管理后台需要）；`*` 表示任意，仅限开发。
     /// 默认为空：单用户模式免登录，开放 CORS 会让任意网页读取本机学习数据。
@@ -176,7 +176,7 @@ impl Default for Config {
             sessions: Default::default(),
             registration_open: false,
             default_plan: "self_hosted".into(),
-            seed_demo: true,
+            seed_demo: false,
             cors_origins: vec![],
             tts: TtsConfig::default(),
             mcp: McpConfig::default(),
