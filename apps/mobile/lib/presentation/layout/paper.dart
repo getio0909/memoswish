@@ -38,6 +38,9 @@ abstract final class Paper {
 
   static Color card(BuildContext context) => Theme.of(context).colorScheme.surfaceContainerLowest;
 
+  /// 没有翻到的标签：介于桌面和卡片之间，深色里也比翻到的一张暗。
+  static Color behind(BuildContext context) => Color.lerp(Theme.of(context).colorScheme.surfaceDim, card(context), .5)!;
+
   /// 卡片和标签的描边。
   static Color edge(BuildContext context) => _edge(Theme.of(context).colorScheme);
 
@@ -334,11 +337,11 @@ class DividerTabBorder extends OutlinedBorder {
   /// 最后一张画出下缘；其余的下缘被后面一张挡住。
   final bool closed;
 
-  Path _path(Rect rect, {required bool close}) {
+  Path _path(Rect rect, {required bool close, double inset = 0}) {
     const h = tabHeight;
     const r = Paper.radius;
     final left = rect.left + tabStart;
-    final right = left + tabWidth;
+    final right = left + tabWidth - inset * 2;
     final top = rect.top;
     final body = top + h;
     final path = Path()
@@ -367,7 +370,8 @@ class DividerTabBorder extends OutlinedBorder {
 
   @override
   void paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) =>
-      canvas.drawPath(_path(rect.deflate(side.width / 2), close: closed), side.toPaint());
+      // 描边整条画在卡片里面；标签右边也往里收，否则会被裁掉一半。
+      canvas.drawPath(_path(rect.deflate(side.width / 2), close: closed, inset: side.width / 2), side.toPaint());
 
   @override
   DividerTabBorder copyWith({BorderSide? side}) =>

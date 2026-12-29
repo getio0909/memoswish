@@ -124,7 +124,7 @@ class NavigationTab extends StatelessWidget {
           duration: duration,
           curve: Curves.easeOutCubic,
           decoration: BoxDecoration(
-            color: selected ? Paper.card(context) : scheme.surfaceContainerHigh,
+            color: selected ? Paper.card(context) : Paper.behind(context),
             borderRadius: radius,
           ),
           foregroundDecoration: BoxDecoration(

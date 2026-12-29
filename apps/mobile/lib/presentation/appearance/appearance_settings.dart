@@ -123,7 +123,10 @@ class BackgroundOptions extends ConsumerWidget {
           children: [
             _BackgroundRow(
               key: const ValueKey('background-pick'),
-              swatch: const Icon(Icons.photo_library_outlined, size: ReadingLayout.actionIcon),
+              swatch: const SizedBox(
+                width: _Swatch.width,
+                child: Icon(Icons.photo_library_outlined, size: ReadingLayout.actionIcon),
+              ),
               title: photo ? s.backgroundChange : s.backgroundPick,
               selected: photo,
               onTap: () => _run(context, controller.pick),
@@ -186,11 +189,13 @@ class _BackgroundRow extends StatelessWidget {
 class _Swatch extends StatelessWidget {
   const _Swatch({required this.color});
 
+  static const width = 28.0;
+
   final Color color;
 
   @override
   Widget build(BuildContext context) => Container(
-    width: 28,
+    width: width,
     height: 20,
     decoration: BoxDecoration(
       borderRadius: BorderRadius.circular(3),
