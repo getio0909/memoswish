@@ -23,3 +23,7 @@
 ## 卡组文件
 
 内容页的「选择文件」经系统文件选择器读入一个 `.apkg` 或 `.json` 卡组文件，在本机按服务端上限（内容包 12 MiB、APKG 10 MiB）拒绝过大或其他格式的文件。Android 选择器会把所选文件复制到本应用缓存目录，读入内存后删除这份副本，原文件不受影响。「导出为文件」读取服务端可移植卡组包，写入本应用临时目录的 `deck-export` 后交给系统分享（Linux 改用保存对话框复制到用户选择的位置，取消时不提示已导出）；每次导出前清空该目录，会话结束时删除。实现：[文件传输](../lib/data/storage/deck_files.dart)。回归：[文件边界](../test/data/deck_files_test.dart)、[导入导出界面](../test/content/import_result_test.dart)。
+
+## 听写和跟读
+
+白板上的笔迹和跟读的录音只交给手机上的模型核对，不写文件、不上传，也不进入诊断、备份或账户导出。离开这个词时丢弃；切到后台时停止录音。麦克风权限在第一次按下录音时才询问，拒绝后听写照常可用。保存下来的只有卡组选定的语言。示范发音沿用[卡片发音](../../../docs/design/ui-standards.md)的规则，可能使用服务端语音。实现：[录音](../android/app/src/main/kotlin/com/memoswish/app/VoiceRecorder.kt)、[核对](../lib/engine/practice/practice_judge.dart)。

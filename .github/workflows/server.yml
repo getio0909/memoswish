@@ -145,6 +145,14 @@ jobs:
           node-version: '24'
           package-manager-cache: false
       - run: node scripts/supply-chain-policy.mjs --ledger-only
+      # 与组包时同样的核对，早一步发现第三方声明和清单不一致。
+      - name: Check the third-party notices against the inventory
+        run: |
+          node --input-type=module -e "
+            import { readFileSync } from 'node:fs';
+            import { checkNotices } from './scripts/release-server-package.mjs';
+            checkNotices(readFileSync('THIRD_PARTY_NOTICES.txt', 'utf8'), JSON.parse(readFileSync('docs/licensing/inventory.json', 'utf8')));
+          "
       - run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
       - name: Install cargo-deny 0.20.2
         working-directory: ${{ runner.temp }}

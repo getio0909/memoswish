@@ -1,6 +1,6 @@
 # 第三方许可与再分发
 
-[锁定依赖清单](inventory.json)记录精确版本和来源。[第三方声明](../../THIRD_PARTY_NOTICES.txt)收录许可原文。Flutter 包的许可选择见 [pub-decisions.json](pub-decisions.json)，原生音频组件见 [SoLoud 说明](flutter_soloud-5.2.3.md)。
+[锁定依赖清单](inventory.json)记录精确版本和来源。[第三方声明](../../THIRD_PARTY_NOTICES.txt)收录许可原文。Flutter 包的许可选择见 [pub-decisions.json](pub-decisions.json)，原生音频组件见 [SoLoud 说明](flutter_soloud-5.2.3.md)，听写与跟读的模型和运行库见[单独一页](practice-models.md)。
 
 ## MPL 与多许可证选择
 

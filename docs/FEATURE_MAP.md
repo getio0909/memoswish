@@ -1,6 +1,6 @@
 # 功能地图
 
-从你在产品里要做的事出发，找到当前规则、决策记录、代码和对应测试。发行和设备支持范围见[发行说明](release/1.9.1.md)。
+从你在产品里要做的事出发，找到当前规则、决策记录、代码和对应测试。发行和设备支持范围见[发行说明](release/1.9.2.md)。
 
 | 能力 | 当前设计 | ADR 及产品方向 | 服务端与 App 入口 | 关键测试 |
 | --- | --- | --- | --- | --- |
@@ -17,6 +17,7 @@
 | 发布与治理 | [社区](design/community.md) | — | [发布仓储](../server/crates/memoswish-storage/src/community/publication.rs) · [发布面板](../apps/mobile/lib/presentation/community/publish_sheet.dart) | [社区仓储](../server/crates/memoswish-storage/src/community_conformance.rs)、[授权提案](../server/crates/memoswishd/src/oauth_tests/community.rs) |
 | 自己的卡组：创建、编辑、粘贴词表、文件导入导出、删除 | [通信契约](design/contracts-and-versioning.md) · 词表在本机解析，沿用便携卡组导入 | — | [内容服务](../server/crates/memoswish-content/src/lifecycle.rs) · [内容页](../apps/mobile/lib/presentation/content/content_screen.dart)、[词表解析](../apps/mobile/lib/domain/word_list.dart) | [内容页](../apps/mobile/test/content/import_result_test.dart)、[词表](../apps/mobile/test/domain/word_list_test.dart) |
 | MCP 连接与工具 | [通信契约](design/contracts-and-versioning.md)、[MCP 接口](mcp.md) | — | [网关](../server/crates/memoswish-mcp/src/) · [连接指引](../apps/mobile/lib/presentation/account/mcp_help_screen.dart) | [SDK 互操作](../server/tests/mcp-interop/) · [连接指引](../apps/mobile/test/widget/mcp_help_screen_test.dart) |
+| 听写、跟读，本机识字与听音 | [UI 规范](design/ui-standards.md)、[模型与许可](licensing/practice-models.md) | [0095](adr/0095-on-device-writing-and-speaking-practice.md) | [页面](../apps/mobile/lib/presentation/practice) · [识字与听音](../apps/mobile/lib/engine/practice) · [录音](../apps/mobile/android/app/src/main/kotlin/com/memoswish/app/VoiceRecorder.kt) | [页面](../apps/mobile/test/widget/practice_test.dart) · [真实模型](../apps/mobile/test/engine/practice_judge_test.dart) · [录音状态](../apps/mobile/android/app/src/test/kotlin/com/memoswish/app/VoiceRecorderTest.kt) |
 | 托管注册与网页开户 | [切换与运行](operations/public-instance.md) | [0094](adr/0094-hosted-consent-and-web-signup.md) | [网页](../server/crates/memoswishd/src/signup.rs) · [账户事务](../server/crates/memoswish-storage/src/sessions.rs) · [App 连接与注册](../apps/mobile/lib/presentation/connect/connect_screen.dart) | [双库和网页回归](../server/crates/memoswishd/src/tests/signup.rs) · [双语组件](../apps/mobile/test/widget/privacy_test.dart) |
 | 账户、授权与隐私 | [身份与会话](design/identity-session-membership.md)、[隐私](design/privacy-state.md) | [0094](adr/0094-hosted-consent-and-web-signup.md) | [账户 HTTP](../server/crates/memoswishd/src/account.rs)、[隐私 HTTP](../server/crates/memoswishd/src/privacy.rs) · [账户](../apps/mobile/lib/presentation/account/account_screen.dart) | [账户用例](../server/crates/memoswishd/src/account_tests.rs) · [隐私界面](../apps/mobile/test/widget/privacy_test.dart) |
 | 自托管与部署 | [部署](operations/deployment.md)、[集群](design/cluster-deployment.md) | — | [配置示例](../server/config/memoswishd.example.toml)、[Compose](../deploy/compose/) · [设置](../apps/mobile/lib/presentation/settings/settings_screen.dart) | [Compose 演练](../deploy/compose/TESTING.md) |
