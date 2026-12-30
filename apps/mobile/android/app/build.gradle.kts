@@ -77,9 +77,11 @@ android {
     productFlavors {
         create("community") {
             dimension = "edition"
+            applicationIdSuffix = ".preview"
+            versionNameSuffix = "-test"
             resValue("string", "memoswish_edition", "community")
             resValue("string", "memoswish_namespace", "")
-            resValue("string", "memoswish_callback_scheme", "com.memoswish.app")
+            resValue("string", "memoswish_callback_scheme", "com.memoswish.app.preview")
         }
     }
 

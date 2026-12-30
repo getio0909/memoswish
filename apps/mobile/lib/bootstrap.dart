@@ -36,8 +36,8 @@ Future<void> validateNativeIdentity(TargetPlatform platform) async {
 
   final identity = await const MethodChannel('com.memoswish.app/edition').invokeMapMethod<String, String>('identity');
   if (identity?['edition'] != 'community' ||
-      identity?['applicationId'] != 'com.memoswish.app' ||
-      identity?['callbackScheme'] != 'com.memoswish.app' ||
+      identity?['applicationId'] != 'com.memoswish.app.preview' ||
+      identity?['callbackScheme'] != 'com.memoswish.app.preview' ||
       identity?['namespace'] != '') {
     throw StateError('Native app identity mismatch');
   }
