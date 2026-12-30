@@ -72,6 +72,16 @@ void main() {
     expect((await judge.read(_dog(), ['dig']))!.correct, isFalse);
     expect((await judge.read(_han(), ['中人']))!.correct, isTrue);
     expect((await judge.read(_han(), ['中大']))!.correct, isFalse);
+    // 只点了一下。
+    expect(
+      (await judge.read(
+        [
+          _line([5, 5]),
+        ],
+        ['cat'],
+      ))!.correct,
+      isFalse,
+    );
     expect(judge.canRead('Привет'), isFalse);
     expect(judge.canRead('안녕'), isFalse);
   }, skip: _library == null);
@@ -90,7 +100,10 @@ void main() {
           if (!sound.correct) (sound.symbol, sound.heard),
     ];
     expect(off, [('θ', 't')]);
-    expect((await judge.listen(Float32List(32000), 'house', 'en-US'))!.verdict, SpeechVerdict.unheard);
+    // 一点就停、录得太短也有结果。
+    for (final length in [0, 100, 800, 32000]) {
+      expect((await judge.listen(Float32List(length), 'house', 'en-US'))!.verdict, SpeechVerdict.unheard);
+    }
   }, skip: _library == null);
 
   test('looks up how a word is said, and says so when it cannot', () async {

@@ -75,8 +75,11 @@ class OnDeviceJudge implements PracticeJudge {
           _waiting.remove(id)?.complete(value);
         case null || List<Object?>():
           // 线程退出：没有答完的一律按不能判断处理。
-          if (!port.isCompleted) port.complete(null);
+          final started = port.isCompleted;
+          if (!started) port.complete(null);
           _stop();
+          // 核对途中出错时，下一次重新启动；一开始就打不开的不再试。
+          if (started) _starting = null;
       }
     });
     try {
