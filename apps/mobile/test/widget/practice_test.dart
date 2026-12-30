@@ -413,6 +413,17 @@ void main() {
     expect(find.text('中  Say tone 1. It sounded like tone 2'), findsOneWidget);
   }, variant: _android);
 
+  testWidgets('a word can be skipped without speaking', (tester) async {
+    final phone = _Phone(tester);
+    await phone.open(_practice(_words));
+    await phone.tap('practice-speaking');
+    await tester.tap(find.text('Skip'));
+    await tester.pumpAndSettle();
+    await phone.say(_heard(SpeechVerdict.good));
+    await phone.tap('practice-next');
+    expect(find.text('1 of 2 right'), findsOneWidget);
+  }, variant: _android);
+
   testWidgets('without the microphone the page says what to do', (tester) async {
     final phone = _Phone(tester)..recorder.failure = VoiceFailure.blocked;
     await phone.open(_practice(_words));

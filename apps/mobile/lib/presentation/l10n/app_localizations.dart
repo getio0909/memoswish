@@ -5936,6 +5936,12 @@ abstract class AppLocalizations {
   /// **'自己对照一下'**
   String get practiceCompare;
 
+  /// 跟读页没有录音就换下一个词
+  ///
+  /// In zh, this message translates to:
+  /// **'跳过'**
+  String get practiceSkip;
+
   /// 自己判断没有写对或读对
   ///
   /// In zh, this message translates to:

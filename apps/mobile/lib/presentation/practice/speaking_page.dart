@@ -271,12 +271,11 @@ class _SpeakingPageState extends ConsumerState<SpeakingPage> with PracticeRound,
                     child: Text(nextLabel),
                   ),
                 ] else ...[
-                  if (_failure != null || result?.verdict == SpeechVerdict.unheard)
-                    OutlinedButton(
-                      key: const ValueKey('practice-next'),
-                      onPressed: listening ? null : () => finishWord(right: false),
-                      child: Text(nextLabel),
-                    ),
+                  OutlinedButton(
+                    key: const ValueKey('practice-next'),
+                    onPressed: _voice == _Voice.idle ? () => finishWord(right: false) : null,
+                    child: Text(_failure == null && result == null ? s.practiceSkip : nextLabel),
+                  ),
                   FilledButton.icon(
                     key: const ValueKey('speaking-record'),
                     onPressed: _voice == _Voice.checking

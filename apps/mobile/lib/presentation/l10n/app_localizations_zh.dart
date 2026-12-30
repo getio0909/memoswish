@@ -3241,6 +3241,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get practiceCompare => '自己对照一下';
 
   @override
+  String get practiceSkip => '跳过';
+
+  @override
   String get practiceNotYet => '还不对';
 
   @override

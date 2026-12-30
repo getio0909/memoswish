@@ -4588,6 +4588,10 @@
   "@practiceCompare": {
     "description": "手机不能判断时由学习者自己对照"
   },
+  "practiceSkip": "跳过",
+  "@practiceSkip": {
+    "description": "跟读页没有录音就换下一个词"
+  },
   "practiceNotYet": "还不对",
   "@practiceNotYet": {
     "description": "自己判断没有写对或读对"

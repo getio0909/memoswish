@@ -3457,6 +3457,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get practiceCompare => 'Compare it yourself';
 
   @override
+  String get practiceSkip => 'Skip';
+
+  @override
   String get practiceNotYet => 'Not yet';
 
   @override

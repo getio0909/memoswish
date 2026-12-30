@@ -58,4 +58,7 @@ jobs:
       - run: flutter config --jdk-dir="$JAVA_HOME"
       - run: flutter pub get
       - run: flutter build apk --debug --flavor community
+      # Flutter 构建时生成 gradlew。
+      - run: ./gradlew :app:testCommunityDebugUnitTest
+        working-directory: apps/mobile/android
       - run: flutter build apk --profile --flavor community
