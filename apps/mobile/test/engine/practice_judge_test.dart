@@ -125,6 +125,20 @@ void main() {
     });
   });
 
+  test('leaving the page gives the models back', () async {
+    final page = OnDeviceJudge((name) async => File('assets/practice/$name').readAsBytesSync(), library: _library);
+    expect((await page.read(_cat(), ['cat']))!.correct, isTrue);
+    final unfinished = page.listen(_voice('house'), 'house', 'en-US');
+    page.close();
+    expect(await unfinished, isNull);
+    expect(await page.read(_cat(), ['cat']), isNull);
+    // 刚打开就离开。
+    final hurried = OnDeviceJudge((name) async => File('assets/practice/$name').readAsBytesSync(), library: _library);
+    final asked = hurried.ready;
+    hurried.close();
+    expect(await asked, isFalse);
+  }, skip: _library == null);
+
   test('without the engine everything is left to the learner', () async {
     final missing = OnDeviceJudge((name) async => Uint8List(0), library: '/nowhere/libonnxruntime.so');
     addTearDown(missing.close);

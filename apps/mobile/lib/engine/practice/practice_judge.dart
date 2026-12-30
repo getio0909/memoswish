@@ -50,6 +50,7 @@ class OnDeviceJudge implements PracticeJudge {
   ReceivePort? _answers;
   Isolate? _worker;
   Future<SendPort?>? _starting;
+  Completer<SendPort?>? _port;
   int _next = 0;
   bool _closed = false;
 
@@ -66,7 +67,7 @@ class OnDeviceJudge implements PracticeJudge {
 
   Future<SendPort?> _start() => _starting ??= () async {
     final answers = _answers = ReceivePort();
-    final port = Completer<SendPort?>();
+    final port = _port = Completer<SendPort?>();
     answers.listen((message) {
       switch (message) {
         case final SendPort send:
@@ -76,7 +77,6 @@ class OnDeviceJudge implements PracticeJudge {
         case null || List<Object?>():
           // 线程退出：没有答完的一律按不能判断处理。
           final started = port.isCompleted;
-          if (!started) port.complete(null);
           _stop();
           // 核对途中出错时，下一次重新启动；一开始就打不开的不再试。
           if (started) _starting = null;
@@ -91,13 +91,16 @@ class OnDeviceJudge implements PracticeJudge {
         }
       }
       if (_closed) return null;
-      _worker = await Isolate.spawn(
+      final worker = await Isolate.spawn(
         _work,
         (port: answers.sendPort, library: _library, files: files),
         onExit: answers.sendPort,
         onError: answers.sendPort,
         debugName: 'practice',
       );
+      // 还没有加载模型，直接停掉就行。
+      if (_closed) worker.kill();
+      _worker = worker;
       return await port.future;
     } catch (error, stack) {
       _log.warning('Practice models could not be loaded', error, stack);
@@ -134,6 +137,7 @@ class OnDeviceJudge implements PracticeJudge {
       _ask((samples: samples, text: text, language: language, hint: hint));
 
   void _stop() {
+    if (_port case final port? when !port.isCompleted) port.complete(null);
     _worker?.kill();
     _worker = null;
     _answers?.close();
@@ -147,6 +151,11 @@ class OnDeviceJudge implements PracticeJudge {
   @override
   void close() {
     _closed = true;
+    // 模型占的内存不归 Dart 管，要让线程自己释放，不能直接停掉它。
+    if (_port case final port? when port.isCompleted && _worker != null) {
+      _worker = null;
+      unawaited(port.future.then((port) => port?.send(null)));
+    }
     _stop();
   }
 }
@@ -183,6 +192,11 @@ void _work(_Setup setup) {
 
   final requests = ReceivePort();
   requests.listen((message) {
+    if (message == null) {
+      runtime.close();
+      requests.close();
+      return;
+    }
     final (id, request) = message as (int, Object);
     Object? answer;
     try {

@@ -84,6 +84,7 @@ final class OnnxRuntime {
   final _name = 'memoswish'.toNativeUtf8();
   late final _Handle _env;
   late final _Handle _memory;
+  final _sessions = <_Handle>[];
 
   Pointer<T> _fn<T extends NativeType>(int slot) => (_table + slot).value.cast();
 
@@ -152,6 +153,7 @@ final class OnnxRuntime {
           _slot,
         ),
       );
+      _sessions.add(_slot.value);
       return OnnxModel._(this, _slot.value, inputs, outputs);
     } finally {
       if (options.value != nullptr) _release[_Slot.releaseSessionOptions]!(options.value);
@@ -159,6 +161,13 @@ final class OnnxRuntime {
         ..free(options)
         ..free(bytes);
     }
+  }
+
+  /// 释放加载过的模型，之后不能再用。
+  void close() {
+    _sessions
+      ..forEach(_release[_Slot.releaseSession]!)
+      ..clear();
   }
 
   OnnxValue floats(Float32List values, List<int> shape) {
