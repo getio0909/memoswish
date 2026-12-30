@@ -93,6 +93,8 @@ jobs:
           pulseaudio --start --exit-idle-time=-1
           pactl load-module module-null-sink sink_name=mic
           pactl set-default-sink mic; pactl set-default-source mic.monitor; pactl info | grep Default
+          echo 'hw.audioInput=yes' >> "$ANDROID_AVD_HOME/t.avd/config.ini"
+          export QEMU_AUDIO_DRV=pa QEMU_PA_SOURCE=mic.monitor QEMU_PA_SINK=mic
           emulator -avd t -no-window -audio pa -allow-host-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > emu.log 2>&1 &
           timeout 300 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
-          python3 ../../.github/smoke/smoke.py build/app/outputs/flutter-apk/app-community-release.apk
+          python3 ../../.github/smoke/smoke.py build/app/outputs/flutter-apk/app-community-release.apk "$ANDROID_AVD_HOME/t.avd/config.ini"
