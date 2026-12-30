@@ -61,4 +61,6 @@ jobs:
       # Flutter 构建时生成 gradlew。
       - run: ./gradlew :app:testCommunityDebugUnitTest
         working-directory: apps/mobile/android
+        env:
+          TMPDIR: ${{ runner.temp }}
       - run: flutter build apk --profile --flavor community

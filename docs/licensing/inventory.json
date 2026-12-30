@@ -11193,6 +11193,81 @@
           "sha256": "d47b93335401b052d79a2f5a3710e4cf7b5aed782faedf84d40fbdd6eb934ec7"
         }
       ]
+    },
+    {
+      "ecosystem": "mobile-practice",
+      "name": "PP-OCRv6 small",
+      "version": "rapidocr-3.10.1",
+      "source": "https://files.pythonhosted.org/packages/95/6b/9867b4316ef83931a631470c9a79145a4f1206866085363b012b7bf58c75/rapidocr-3.10.1-py3-none-any.whl",
+      "checksum": "2ee479ab844a802aaffb22b8dd3ae05b5a5f73094578cfdd533c16bf8431a31d",
+      "upstream": "https://github.com/PaddlePaddle/PaddleOCR",
+      "licenseExpression": "Apache-2.0",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "1750b0b66b993ecf44527947508b22b3b17344a532783e2aed238e509043d7a2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "mobile-practice",
+      "name": "sherpa-onnx-kws-zipformer-zh-en-3M",
+      "version": "2025-12-20",
+      "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download/kws-models/sherpa-onnx-kws-zipformer-zh-en-3M-2025-12-20.tar.bz2",
+      "checksum": "68447f4fbc67e70eee3a93961f36e81e98f47aef73ce7e7ca00885c6cd3616a6",
+      "upstream": "https://github.com/k2-fsa/sherpa-onnx",
+      "licenseExpression": "Apache-2.0",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "fb1da6f01ba68b277002b7c34c2730f1ab91753fdf021be6cbe7331990ff43ce"
+        }
+      ]
+    },
+    {
+      "ecosystem": "mobile-practice",
+      "name": "CMU Pronouncing Dictionary",
+      "version": "cmudict-1.1.3",
+      "source": "https://files.pythonhosted.org/packages/fe/1c/580ae2d5b3eef081305b4b8bd89f7e7945c4d6351c10069ecd2590da1310/cmudict-1.1.3-py3-none-any.whl",
+      "checksum": "e4d421341bf9fa774bcded8e7d6c5d73a1bf8f88edbe129207713850abac4995",
+      "upstream": "http://www.speech.cs.cmu.edu/cgi-bin/cmudict",
+      "licenseExpression": "BSD-2-Clause",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "706c6733aa3feccad30b1662803d89dc1b70034d10b3feec493fcc0c28730b5d"
+        }
+      ]
+    },
+    {
+      "ecosystem": "mobile-practice",
+      "name": "pypinyin",
+      "version": "0.56.0",
+      "source": "https://files.pythonhosted.org/packages/56/b3/22faa9366922669d356cb01edf1daae4d7bc8cdbe9738c4e3c8d6eb6bc03/pypinyin-0.56.0-py2.py3-none-any.whl",
+      "checksum": "6b7d286e06e362ad8a099112e0b53ab0159fb9e6239940f50b27b2873eba24fa",
+      "upstream": "https://github.com/mozillazg/python-pinyin",
+      "licenseExpression": "MIT",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "294a34a1215bd76d49298ef8eb6796aa26955d3319c5dcd3a02b9baf527a0d80"
+        }
+      ]
+    },
+    {
+      "ecosystem": "mobile-practice",
+      "name": "ONNX Runtime",
+      "version": "1.32.0",
+      "source": "https://repo1.maven.org/maven2/com/microsoft/onnxruntime/onnxruntime-android/1.32.0/onnxruntime-android-1.32.0.aar",
+      "checksum": "8e8dbb412ed4939675a157702f0c1e3621b436a645af7f7244536ac20bfad628",
+      "upstream": "https://github.com/microsoft/onnxruntime",
+      "licenseExpression": "MIT",
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "sha256": "3c08b9a6b53026b45839469369ca6248bc90ddb347879613512a63b50b4c09da"
+        }
+      ]
     }
   ]
 }
